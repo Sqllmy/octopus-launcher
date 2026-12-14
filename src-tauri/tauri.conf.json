@@ -38,6 +38,11 @@
       "icons/icon.png",
       "icons/icon.icns",
       "icons/icon.ico"
+    ],
+    "targets": [
+      "nsis",
+      "deb",
+      "appimage"
     ]
   }
 }
