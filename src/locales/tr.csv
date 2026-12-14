@@ -1,0 +1,476 @@
+key,value
+_name,Türkçe
+common.cancel,İptal
+common.clear,Temizle
+common.download,İndir
+common.loading,Yükleniyor…
+common.loadMore,Daha fazla yükle
+common.remove,Kaldır
+common.save,Kaydet
+common.search,Ara…
+window.minimize,Küçült
+window.maximize,Büyüt
+window.restore,Geri yükle
+window.close,Kapat
+nav.instances,Profiller
+nav.browse,İçerik tarayıcı
+nav.settings,Ayarlar
+nav.console,Konsol
+top.noInstance,Etkin profil yok
+top.preparing,Hazırlanıyor…
+top.running,Oyun çalışıyor
+top.ready,Oynamaya hazır
+app.gameExited,Oyun kapandı (çıkış kodu: {code})
+play.play,OYNA
+play.playBig,OYNA
+play.preparing,HAZIRLANIYOR…
+play.preparingShort,Hazırlanıyor…
+play.stop,DURDUR
+play.stopBig,DURDUR
+inst.title,Profiller
+inst.count,"{n} profil · her birinin kendi klasörü, modları ve dünyaları var"
+inst.new,Yeni profil
+inst.emptyTitle,Henüz profilin yok
+inst.emptyText,"Vanilla, Fabric, Forge veya NeoForge profili oluştur ya da içerik tarayıcıdan hazır bir mod paketi kur."
+inst.createFirst,İlk profilini oluştur
+inst.mods,Modlar
+inst.playtime,Oynama süresi
+new.title,Yeni profil
+new.name,Ad
+new.namePlaceholder,örn. Vanilla 1.21
+new.mcVersion,Minecraft sürümü
+new.choose,Seç…
+new.change,Değiştir
+new.loader,Yükleyici
+new.colorIcon,Renk ve simge
+new.create,Profil oluştur
+picker.title,Minecraft sürümünü seç
+picker.release,Kararlı sürümler
+picker.snapshot,Snapshot'lar
+picker.old,Eski sürümler
+picker.all,Tümü
+picker.error,Sürüm listesi yüklenemedi: {error}
+console.title,Konsol
+console.clear,Temizle
+console.empty,Launcher ve oyun günlükleri burada görünecek.
+list.enabled,{on}/{total} etkin
+list.noMods,Bu profil modları desteklemiyor
+list.disable,Devre dışı bırak
+list.enable,Etkinleştir
+list.remove,Kaldır
+list.empty.mods,Kurulu mod yok
+list.empty.shaderpacks,Gölgelendirici yok
+list.empty.resourcepacks,Kaynak paketi yok
+list.empty.saves,Dünya yok – ilk kayıttan sonra görünecek
+java.launcher,launcher
+java.system,sistem
+detail.allInstances,Tüm profiller
+detail.modsCount,{n} mod
+detail.tab.overview,Genel bakış
+detail.tab.mods,Modlar
+detail.tab.shaders,Gölgelendiriciler
+detail.tab.packs,Kaynak paketleri
+detail.tab.saves,Dünyalar
+detail.addMods,+ Mod ekle
+detail.addShaders,+ Gölgelendirici ekle
+detail.addPacks,+ Kaynak paketi ekle
+detail.launchSettings,Başlatma ayarları
+detail.name,Profil adı
+detail.ram,Bellek (RAM)
+detail.javaAuto,Varsayılan / otomatik
+detail.info,Bilgi ve işlemler
+detail.created,Oluşturulma
+detail.lastPlayed,Son oynama
+detail.dir,Klasör
+detail.openFolder,Klasörü aç
+detail.duplicate,Çoğalt
+detail.confirmDelete,Gerçekten silinsin mi?
+detail.delete,Profili sil
+kind.mod,Modlar
+kind.modpack,Mod paketleri
+kind.shader,Gölgelendiriciler
+kind.resourcepack,Kaynak paketleri
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,En popüler
+sort.newest,En yeni
+sort.updated,Yakın zamanda güncellenen
+sort.relevance,Alaka
+browse.source,Kaynak
+browse.targetInstance,Hedef profil
+browse.packCreatesInstance,"Mod paketi, doğru MC sürümü ve yükleyiciyle yeni bir profil oluşturur."
+browse.noInstances,Profil yok
+browse.sort,Sırala
+browse.categories,Kategoriler
+browse.catsModrinthOnly,Kategori filtreleme yalnızca Modrinth'te çalışır.
+browse.search,{kind} ara…
+browse.searching,Aranıyor…
+browse.noResults,Sonuç yok
+browse.noInstance,Önce Profiller sekmesinde bir profil oluştur.
+browse.vanillaNoMods,"“{name}” profili Vanilla yükleyicisini kullanıyor – modlar için Fabric, Forge veya NeoForge profili gerekir."
+browse.needCfKey,CurseForge API anahtarı yok – Ayarlar → Entegrasyonlar ve API bölümüne gir.
+cat.optimization,Optimizasyon
+cat.technology,Teknoloji
+cat.adventure,Macera
+cat.magic,Büyü
+cat.decoration,Dekorasyon
+cat.equipment,Ekipman
+cat.mobs,Yaratıklar
+cat.worldgen,Dünya üretimi
+cat.storage,Depolama
+cat.food,Yiyecek
+cat.utility,Yardımcı araçlar
+cat.library,Kütüphaneler
+cat.lightweight,Hafif
+cat.quests,Görevler
+cat.combat,Savaş
+cat.multiplayer,Çok oyunculu
+cat.kitchen-sink,Hepsi bir arada
+cat.realistic,Gerçekçi
+cat.semi-realistic,Yarı gerçekçi
+cat.vanilla-like,Vanilla benzeri
+cat.cartoon,Çizgi film
+cat.fantasy,Fantastik
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Sade
+cat.themed,Temalı
+cat.tweaks,İnce ayarlar
+project.back,Geri
+project.openInBrowser,Tarayıcıda aç
+project.tab.overview,Genel bakış
+project.tab.gallery,Galeri
+project.tab.versions,Sürümler
+project.downloads,İndirmeler
+project.downloadsShort,indirme
+project.followers,Takipçiler
+project.published,Yayınlanma
+project.updated,Güncellenme
+project.license,Lisans
+project.loaders,Yükleyiciler
+project.noDescription,Açıklama yok.
+project.noGallery,Bu projenin galerisi yok.
+project.noVersions,Seçilen filtreler için sürüm yok.
+project.noChangelog,Değişiklik günlüğü yok.
+project.targetInstance,Şuraya kur
+project.newInstance,Yeni profil
+project.mcVersion,Minecraft sürümü
+project.allVersions,Tümü
+project.loader,Yükleyici
+project.allLoaders,Tümü
+project.changelog,Değişiklik günlüğü
+project.hideChangelog,Gizle
+project.install,Kur
+project.createInstance,Profil oluştur
+project.installed,Kuruldu
+project.installedDeps,Kuruldu (+{n} bağımlılık)
+project.instanceCreated,Profil oluşturuldu
+project.incompatible,Seçilen profille uyumlu değil
+project.noGameVersion,Bu sürüm uyumlu bir Minecraft sürümü belirtmiyor.
+project.noLoader,"Bu sürüm, kurabileceğimiz bir yükleyiciyi desteklemiyor (Fabric / Forge / NeoForge)."
+project.type.release,Kararlı
+project.type.beta,Beta
+project.type.alpha,Alfa
+account.title,Hesap
+account.offline,Çevrimdışı
+account.offlineShort,OFF
+account.nick,Kullanıcı adı
+account.useOffline,Çevrimdışı hesabı kullan
+account.signedIn,Giriş yapıldı
+account.loginFailed,Giriş başarısız
+account.loginBrowser,Microsoft web sitesiyle giriş yap
+account.reloginBrowser,Microsoft web sitesiyle yeniden giriş yap
+account.loginDevice,Cihaz koduyla giriş yap
+account.methodsHint,Microsoft giriş sayfası varsayılan tarayıcında açılır. Kodu elle girmeyi tercih ediyorsan cihaz kodunu kullan.
+account.browserWaiting,Girişi tarayıcında tamamla…
+account.browserHint,Launcher yanıtı otomatik yakalar (127.0.0.1 üzerinde yerel geri çağrı).
+account.deviceEnter,Sayfayı aç ve kodu gir:
+account.open,{host} adresini aç
+account.deviceWaiting,Onay bekleniyor…
+account.logout,Çıkış yap
+account.useThis,Bu hesabı kullan
+settings.title,Ayarlar
+settings.section.general,Genel ve görünüm
+settings.section.java,Java ve performans
+settings.section.integrations,Entegrasyonlar ve API
+settings.section.diagnostics,Tanılama
+settings.gen.language,Dil
+settings.gen.interfaceLanguage,Arayüz dili
+settings.gen.auto,Otomatik (sistem)
+settings.gen.languageHint,Etkin: {lang}. Ek diller (★) custom/locales/ klasöründeki *.csv veya *.json dosyalarından yüklenir.
+settings.gen.dataDir,Veri dizini
+settings.gen.dataDirPath,Yol
+settings.gen.openFolder,Klasörü aç
+settings.gen.behavior,Launcher davranışı
+settings.gen.afterLaunch,Oyun başladıktan sonra
+settings.gen.afterConsole,Konsola geç
+settings.gen.afterNothing,Hiçbir şey yapma
+settings.gen.afterMinimize,Launcher'ı küçült
+settings.gen.channel,Güncelleme kanalı
+settings.java.runtimes,Java çalışma ortamları
+settings.java.runtimesHint,"Kendi, yalıtılmış Eclipse Temurin ortamları – sistem Java'na dokunulmaz. Eksik Java, oyun başlatılırken otomatik indirilir."
+settings.java.downloading,İndiriliyor
+settings.java.extracting,Çıkarılıyor
+settings.java.notInstalled,Eclipse Temurin (JRE) – indirilmedi
+settings.java.detected,Algılanan sistem Java'ları
+settings.java.none,Sistemde Java bulunamadı.
+settings.java.default,Varsayılan Java
+settings.java.auto,Otomatik (önerilir)
+settings.java.customPath,…veya java için özel bir yol gir
+settings.perf.ram,Varsayılan bellek (RAM)
+settings.perf.ramHint,Bu sistemde kullanılabilir: en fazla {max} GB. Her profil bunu değiştirebilir.
+settings.perf.jvm,JVM bağımsız değişkenleri
+settings.perf.jvmArgs,Ek bağımsız değişkenler
+settings.perf.jvmHint,Her oyun başlatmasına eklenir (boşlukla ayrılmış).
+settings.perf.preset.aikar,GC bayrakları (hafif)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft hesabı
+settings.int.notSignedIn,Giriş yapılmadı
+settings.int.signInHint,Premium hesapla oynamak için giriş yap
+settings.int.active,Etkin
+settings.int.manage,Hesabı yönet…
+settings.int.keys,API anahtarları
+settings.int.cfKey,CurseForge API anahtarı (isteğe bağlı)
+settings.int.azure,Özel AZURE_CLIENT_ID (isteğe bağlı)
+settings.int.azureHint,"İsteğe bağlı. Boş = launcher'ın yerleşik istemci kimliği. Özel bir Azure uygulaması, http://localhost yönlendirmeli genel bir istemci olmalı ve “genel istemci akışlarına izin ver” etkin olmalıdır."
+settings.int.cache,Önbellek
+settings.int.cacheHint,"Sürüm manifestosunu ve cache/tmp klasörünü (indirilen paketler, yükleyiciler) siler; cache/loaders içindeki yükleyici işaretleri korunur. İndirilen oyunlar ve kütüphaneler (runtime/) ile profiller (instances/) dokunulmaz."
+settings.int.clearCache,Önbelleği temizle
+settings.int.cacheCleared,Önbellek temizlendi ({size} boşaltıldı).
+settings.diag.about,Hakkında
+settings.diag.version,Sürüm
+settings.diag.system,Sistem
+settings.diag.channel,Kanal
+settings.diag.exportHint,"Dışa aktarma; launcher konsolunu, sistem bilgilerini, ayarları (anahtarlar hariç) ve oyun günlüklerini içeren bir .zip oluşturur."
+settings.diag.export,Günlükleri dışa aktar (.zip)
+settings.diag.openExports,Dışa aktarma klasörünü aç
+settings.diag.exported,Kaydedildi: {path}
+nav.expand,Paneli genişlet
+nav.collapse,Paneli daralt
+account.switch,Hesap değiştir
+inst.menu,Diğer işlemler
+inst.settings,Profil ayarları
+icon.title,Profil simgesi
+icon.upload,Görsel yükle…
+icon.remove,Görseli kaldır
+account.none,Hesap yok
+accounts.title,Hesaplar ve kostümler
+accounts.subtitle,"Birden fazla Microsoft ve çevrimdışı hesap, 3D önizleme ve kostüm kütüphanesi"
+accounts.add,Başka hesap ekle
+accounts.addOffline,Çevrimdışı hesap ekle
+accounts.list,Hesaplar
+accounts.empty,Henüz hesap yok – oynamak için bir tane ekle.
+accounts.active,Etkin
+accounts.setActive,Etkin yap
+accounts.remove,Kaldır
+accounts.confirmRemove,{name} hesabı launcher'dan kaldırılsın mı?
+accounts.preview,3D önizleme
+accounts.noSkin,Gösterilecek kostüm yok
+accounts.offlineNoSkin,Çevrimdışı hesapların kostümü yoktur – önizlemek için kütüphaneden bir kostüm seç
+accounts.anim.walk,Yürü
+accounts.anim.run,Koş
+accounts.anim.idle,Boşta
+accounts.model,Model
+accounts.cape,pelerin
+accounts.refresh,Hesap verilerini yenile
+accounts.refreshed,Hesap verileri yenilendi
+skins.library,Kostüm kütüphanesi
+skins.upload,Kostüm yükle (.png)
+skins.empty,Kendi kütüphaneni oluşturmak için 64x64 veya 64x32 PNG dosyaları yükle.
+skins.preview,3D önizleme
+skins.apply,Minecraft hesabına uygula
+skins.applied,Kostüm Minecraft hesabına uygulandı
+skins.msOnly,Bir Microsoft hesabı seç
+browse.clearTags,Etiketleri temizle
+missing.title,Elle indirilecek dosyalar
+missing.intro,“{name}” paketinin bazı dosyaları otomatik indirilemedi. Gerisi kuruldu – eksikleri başka bir kaynaktan tamamla veya tarayıcında indir.
+missing.progress,{total} dosyadan {done} tanesi algılandı
+missing.allDone,Tüm dosyalar bulundu ve profile eklendi.
+missing.download,Sayfayı aç
+missing.hint,İndirilenler klasöründeki .jar dosyaları otomatik algılanır ve mods/ içine kopyalanır.
+common.close,Kapat
+browse.zipHint,.zip dosyasından içe aktar (CurseForge) – dosyayı pencereye bırak veya yolunu yapıştır
+browse.zipImport,İçe aktar
+missing.fromModrinth,Eksikleri Modrinth'ten kur
+missing.modrinthResult,Modrinth'ten indirilen: {found}. Elle indirilmek üzere kalan: {left}.
+missing.fromCurseforge,Eksikleri CurseForge'dan kur
+missing.curseforgeResult,CurseForge'dan indirilen: {found}. Elle indirilmek üzere kalan: {left}.
+theme.title,Arayüz teması
+theme.dark,Koyu
+theme.neutral,Nötr gri
+theme.light,Açık
+theme.create,Özel tema oluştur
+theme.edit,Temayı düzenle
+theme.delete,Temayı sil
+theme.export,Temayı dışa aktar (.json)
+theme.import,Temayı içe aktar (.json)
+theme.openExports,Dışa aktarma klasörünü aç
+theme.confirmDelete,“{name}” teması silinsin mi?
+theme.name,Tema adı
+theme.namePlaceholder,Benim temam
+theme.base,Temel tema
+theme.color.bg,Ana arka plan
+theme.color.panel,Kartlar ve yüzeyler
+theme.color.sidebar,Kenar çubuğu
+theme.color.border,Kenarlıklar
+theme.color.accent,Vurgu
+theme.color.text,Ana metin
+theme.color.muted,İkincil metin
+theme.liveHint,Değişiklikler tüm launcher'a anında uygulanır; “İptal” önceki temayı geri yükler.
+theme.exported,Kaydedildi: {path}
+theme.imported,“{name}” teması içe aktarıldı
+theme.importFailed,Tema içe aktarılamadı
+locale.exportTitle,Topluluk çevirileri
+locale.import,Çeviri içe aktar (.json / .csv)
+locale.hint,"Her dil, custom/locales/ içinde iki sütunlu bir CSV dosyasıdır: key,value (UTF-8). Dosyayı düzenle ve “Çevirileri diskten yeniden yükle”ye bas – yeniden başlatmaya gerek yok. Eksik anahtarlar İngilizce ile tamamlanır."
+locale.exported,Kaydedildi: {path}
+locale.importFailed,Çeviri okunamadı
+locale.code,Dil kodu (örn. de)
+locale.name,Dil adı
+locale.stats,{total} ifadeden {done} tanesi çevrildi
+locale.unknown,{n} bilinmeyen anahtar yok sayıldı
+locale.save,Dili kaydet
+locale.badCode,"Dil kodu: 2–12 karakter (a–z, 0–9, - _)"
+locale.saved,“{name}” ({code}) dili eklendi – artık dil listesinde.
+queue.title,Görev kuyruğu
+queue.queued,Kuyrukta
+queue.waiting,+{n} kuyrukta
+queue.installingGame,Oyun kuruluyor: {name}
+folders.root,Ayarlar (settings.json) ve hesaplar (accounts.json)
+folders.instances,Yalıtılmış oyuncu profilleri ve mod paketleri – profil başına bir klasör
+folders.runtime,"Ortak oyun dosyaları: assets/, libraries/, versions/, natives/ ve java/ (Temurin ortamları)"
+folders.custom,"Kaynakların: themes/, locales/ (çeviriler), skins/ (kostüm kütüphanesi)"
+folders.cache,Önbellek ve geçici dosyalar (güvenle silinebilir)
+folders.exports,"Dışa aktarılan günlükler, temalar ve çeviri şablonları"
+common.add,Ekle
+global.title,Genel Minecraft ayarları
+global.hint,Tüm profiller için varsayılanlar. Bir profil bunları kullanabilir veya kendi ayarlarında kendi değerleriyle geçersiz kılabilir.
+global.ramMin,Minimum bellek (Xms)
+global.window,Oyun penceresi
+global.fullscreen,Tam ekran
+global.resolution,Pencere çözünürlüğü (g × y)
+global.resolutionHint,Boş veya 0 = oyunun varsayılan çözünürlüğü.
+global.useGlobal,Genel ayarları kullan
+global.current,Genel: RAM {min}–{ram} GB (Ayarlar → Java ve performans bölümünden değiştir).
+fav.title,Favoriler
+fav.open,Favoriler
+fav.add,Favorilere ekle
+fav.addShort,Favorilere ekle
+fav.addTitle,Favorilere ekle: {name}
+fav.added,Favorilere eklendi: {name}
+fav.mcVersions,Desteklenen Minecraft sürümleri
+fav.allVersions,tüm sürümler
+fav.loaders,Desteklenen yükleyiciler
+fav.anyLoader,herhangi biri
+fav.loadersHintMod,Bu modun çalıştığı en az bir yükleyici seç.
+fav.loadersHintPack,Gölgelendiriciler ve kaynak paketleri genelde yükleyiciye bağlı değildir – “herhangi biri”ni bırak.
+fav.kind.mod,Modlar
+fav.kind.shader,Gölgelendiriciler
+fav.kind.resourcepack,Kaynak paketleri
+fav.forInstance,"“{name}” profili – Minecraft {mc}, {loader}"
+fav.onlyMatching,Yalnızca bu profille uyumlu olanlar
+fav.empty,Bu kategoride favori yok.
+fav.edit,Sürümleri ve yükleyicileri düzenle
+fav.remove,Favorilerden çıkar
+fav.apply,Uyumlu favorileri uygula ({n})
+fav.result,"Eklenen: {copied}, atlanan (zaten var): {skipped}, başarısız: {failed}."
+fav.withNew,"Uyumlu favorileri (mod, gölgelendirici, kaynak paketi) yeni profile dahil et"
+pack.tabItems,Öğeler
+pack.tabPacks,Setler
+pack.new,Yeni set
+pack.name,Set adı
+pack.namePlaceholder,örn. Performans ve QoL
+pack.items,İçerik ({n} seçili)
+pack.none,Henüz setin yok.
+pack.count,{n} öğe
+pack.pickInstance,Bir profil seç…
+pack.addToInstance,Seti profile ekle
+pack.createInstance,Bu setten profil oluştur
+pack.createTitle,Setten profil: {name}
+pack.create,Profil oluştur ({n} öğe)
+pack.empty,Set boş.
+pack.compatible,Uyumlu
+pack.universal,Evrensel / Gölgelendirici / Kaynak paketi
+pack.unsupported,Bu sürümde desteklenmiyor — atlanacak
+pack.skipped,atlandı
+upd.title,Mod güncellemeleri
+upd.check,Mod güncellemelerini denetle
+upd.globalButton,Mod güncellemeleri
+upd.profiles,Denetlenecek profiller
+upd.all,Tümü
+upd.none,Hiçbiri
+upd.noModded,Modlu profil yok (Fabric/Forge/NeoForge).
+upd.upToDate,Tüm modlar güncel.
+upd.found,Mevcut güncellemeler: {n}
+upd.disabled,devre dışı
+upd.updateSelected,Seçilenleri güncelle ({n})
+upd.queued,Güncellemeler görev kuyruğuna eklendi – ilerlemeyi yan panelden izle.
+upd.task,Mod güncellemeleri: {name} ({n})
+splash.loading,Başlatılıyor…
+splash.ready,Hazır
+upd.short,Güncellemeler
+inst.running,Çalışıyor
+inst.updates,{n} güncelleme
+inst.modsN,{n} mod
+inst.never,hiç
+settings.section.updates,Güncellemeler
+settings.section.notifications,Bildirimler
+settings.section.about,Hakkında
+about.title,Octopus Launcher hakkında
+about.tagline,"Yalıtılmış profillere sahip, hafif ve açık kaynaklı bir Minecraft launcher'ı."
+about.author,Yazar
+about.license,Lisans
+about.stack,Teknolojiler
+about.platform,Sistem
+about.repo,GitHub deposu
+about.report,Hata bildir
+about.dirs,Veri klasörleri
+upd.l.title,Launcher güncellemeleri
+upd.l.installed,Kurulu sürüm
+upd.l.lastCheck,Son denetim
+upd.l.never,hiç
+upd.l.auto,Açılışta güncellemeleri otomatik denetle
+upd.l.checkNow,Güncellemeleri şimdi denetle
+upd.l.available,Yeni bir sürüm var: {v}
+upd.l.download,İndirmeye git
+upd.l.upToDate,Seçili kanalda en son sürüme ({v}) sahipsin.
+upd.l.noReleases,{channel} kanalında sürüm yok.
+notif.title,Bildirimler
+notif.empty,Bildirim yok.
+notif.markRead,Tümünü okundu say
+notif.clear,Tümünü temizle
+notif.now,az önce
+notif.minAgo,{n} dk önce
+notif.hAgo,{n} sa önce
+notif.dAgo,{n} gün önce
+notif.show,Göster
+notif.openConsole,Konsolu aç
+notif.launcherUpdate,Octopus Launcher güncellemesi mevcut: {v}
+notif.modUpdates,“{name}” profilinde {n} mod güncellemesi
+notif.taskDone,Tamamlandı: {title}
+notif.taskFailed,Görev başarısız: {title}
+notif.launchFailed,Oyun başlatılamadı
+notif.gameCrashed,Oyun {code} koduyla kapandı
+notif.settingsTitle,Bildirim kategorileri
+notif.settingsHint,Launcher'ın sana nelerden haber vereceğini seç (kenar çubuğundaki zil).
+notif.cat.launcherUpdate,Octopus Launcher güncellemeleri
+notif.cat.modUpdates,Profillerdeki mevcut mod güncellemeleri
+notif.cat.downloads,Biten kuyruk görevleri ve indirmeler
+notif.cat.errors,Başlatma hataları ve oyun çökmeleri
+notif.system,Sistem bildirimleri
+notif.systemToggle,Yerel sistem bildirimlerini de göster
+notif.systemHint,Sistem izni gerektirir; yukarıda etkin kategoriler için geçerlidir.
+nav.about,Hakkında
+common.next,İleri
+locale.openFolder,Çeviri klasörünü aç (custom/locales/)
+locale.exportTemplate,CSV şablonunu dışa aktar
+locale.reload,Çevirileri diskten yeniden yükle
+locale.reloaded,Çeviriler yeniden yüklendi ({n} dil).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,x.x.x biçimindeki resmî sürümler – test edilmiş ve çoğu oyuncu için önerilir.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – dahili test sürümleri (x.x.x-notr) ve daha yeni Release sürümleri; kararsız olabilir.

@@ -1,0 +1,476 @@
+key,value
+_name,日本語
+common.cancel,キャンセル
+common.clear,クリア
+common.download,ダウンロード
+common.loading,読み込み中…
+common.loadMore,さらに読み込む
+common.remove,削除
+common.save,保存
+common.search,検索…
+window.minimize,最小化
+window.maximize,最大化
+window.restore,元に戻す
+window.close,閉じる
+nav.instances,インスタンス
+nav.browse,コンテンツブラウザ
+nav.settings,設定
+nav.console,コンソール
+top.noInstance,アクティブなインスタンスがありません
+top.preparing,準備中…
+top.running,ゲーム実行中
+top.ready,プレイ準備完了
+app.gameExited,ゲームが終了しました（終了コード: {code}）
+play.play,プレイ
+play.playBig,プレイ
+play.preparing,準備中…
+play.preparingShort,準備中…
+play.stop,停止
+play.stopBig,停止
+inst.title,インスタンス
+inst.count,{n} 個のインスタンス · それぞれ専用のフォルダ、Mod、ワールドを持ちます
+inst.new,新しいインスタンス
+inst.emptyTitle,インスタンスがまだありません
+inst.emptyText,Vanilla、Fabric、Forge、NeoForge のインスタンスを作成するか、コンテンツブラウザから既成の Modpack をインストールしましょう。
+inst.createFirst,最初のインスタンスを作成
+inst.mods,Mod
+inst.playtime,プレイ時間
+new.title,新しいインスタンス
+new.name,名前
+new.namePlaceholder,例: Vanilla 1.21
+new.mcVersion,Minecraft のバージョン
+new.choose,選択…
+new.change,変更
+new.loader,ローダー
+new.colorIcon,色とアイコン
+new.create,インスタンスを作成
+picker.title,Minecraft のバージョンを選択
+picker.release,リリース
+picker.snapshot,スナップショット
+picker.old,旧バージョン
+picker.all,すべて
+picker.error,バージョン一覧を読み込めませんでした: {error}
+console.title,コンソール
+console.clear,クリア
+console.empty,ここにランチャーとゲームのログが表示されます。
+list.enabled,{on}/{total} 有効
+list.noMods,このインスタンスは Mod に対応していません
+list.disable,無効化
+list.enable,有効化
+list.remove,削除
+list.empty.mods,インストール済みの Mod はありません
+list.empty.shaderpacks,シェーダーはありません
+list.empty.resourcepacks,リソースパックはありません
+list.empty.saves,ワールドはありません – 最初のセーブ後に表示されます
+java.launcher,ランチャー
+java.system,システム
+detail.allInstances,すべてのインスタンス
+detail.modsCount,{n} 個の Mod
+detail.tab.overview,概要
+detail.tab.mods,Mod
+detail.tab.shaders,シェーダー
+detail.tab.packs,リソースパック
+detail.tab.saves,ワールド
+detail.addMods,+ Mod を追加
+detail.addShaders,+ シェーダーを追加
+detail.addPacks,+ リソースパックを追加
+detail.launchSettings,起動設定
+detail.name,インスタンス名
+detail.ram,メモリ (RAM)
+detail.javaAuto,既定 / 自動
+detail.info,情報と操作
+detail.created,作成日
+detail.lastPlayed,最後にプレイ
+detail.dir,フォルダ
+detail.openFolder,フォルダを開く
+detail.duplicate,複製
+detail.confirmDelete,本当に削除しますか？
+detail.delete,インスタンスを削除
+kind.mod,Mod
+kind.modpack,Modpack
+kind.shader,シェーダー
+kind.resourcepack,リソースパック
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,人気順
+sort.newest,新着順
+sort.updated,最近更新
+sort.relevance,関連度
+browse.source,ソース
+browse.targetInstance,対象インスタンス
+browse.packCreatesInstance,Modpack は、適切な MC バージョンとローダーで新しいインスタンスを作成します。
+browse.noInstances,インスタンスがありません
+browse.sort,並べ替え
+browse.categories,カテゴリ
+browse.catsModrinthOnly,カテゴリ絞り込みは Modrinth のみ対応しています。
+browse.search,{kind}を検索…
+browse.searching,検索中…
+browse.noResults,結果がありません
+browse.noInstance,まず「インスタンス」タブでインスタンスを作成してください。
+browse.vanillaNoMods,インスタンス「{name}」は Vanilla ローダーを使用しています。Mod には Fabric、Forge、NeoForge のインスタンスが必要です。
+browse.needCfKey,CurseForge の API キーがありません。設定 → 連携と API で入力してください。
+cat.optimization,最適化
+cat.technology,テクノロジー
+cat.adventure,アドベンチャー
+cat.magic,魔法
+cat.decoration,装飾
+cat.equipment,装備
+cat.mobs,モブ
+cat.worldgen,ワールド生成
+cat.storage,ストレージ
+cat.food,食べ物
+cat.utility,ユーティリティ
+cat.library,ライブラリ
+cat.lightweight,軽量
+cat.quests,クエスト
+cat.combat,戦闘
+cat.multiplayer,マルチプレイ
+cat.kitchen-sink,全部入り
+cat.realistic,リアル
+cat.semi-realistic,セミリアル
+cat.vanilla-like,バニラ風
+cat.cartoon,カートゥーン
+cat.fantasy,ファンタジー
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,シンプル
+cat.themed,テーマ系
+cat.tweaks,調整
+project.back,戻る
+project.openInBrowser,ブラウザで開く
+project.tab.overview,概要
+project.tab.gallery,ギャラリー
+project.tab.versions,バージョン
+project.downloads,ダウンロード数
+project.downloadsShort,DL
+project.followers,フォロワー
+project.published,公開日
+project.updated,更新日
+project.license,ライセンス
+project.loaders,ローダー
+project.noDescription,説明はありません。
+project.noGallery,このプロジェクトにはギャラリーがありません。
+project.noVersions,選択したフィルターに該当するバージョンはありません。
+project.noChangelog,変更履歴はありません。
+project.targetInstance,インストール先
+project.newInstance,新しいインスタンス
+project.mcVersion,Minecraft のバージョン
+project.allVersions,すべて
+project.loader,ローダー
+project.allLoaders,すべて
+project.changelog,変更履歴
+project.hideChangelog,非表示
+project.install,インストール
+project.createInstance,インスタンスを作成
+project.installed,インストール済み
+project.installedDeps,インストール済み（依存 +{n}）
+project.instanceCreated,インスタンスを作成しました
+project.incompatible,選択したインスタンスと互換性がありません
+project.noGameVersion,このバージョンには対応する Minecraft のバージョンが記載されていません。
+project.noLoader,このバージョンは、インストール可能なローダー（Fabric / Forge / NeoForge）に対応していません。
+project.type.release,リリース
+project.type.beta,ベータ
+project.type.alpha,アルファ
+account.title,アカウント
+account.offline,オフライン
+account.offlineShort,OFF
+account.nick,ユーザー名
+account.useOffline,オフラインアカウントを使用
+account.signedIn,サインイン済み
+account.loginFailed,サインインに失敗しました
+account.loginBrowser,Microsoft の Web サイトでサインイン
+account.reloginBrowser,Microsoft の Web サイトで再サインイン
+account.loginDevice,デバイスコードでサインイン
+account.methodsHint,Microsoft のサインインページが既定のブラウザーで開きます。コードを手入力したい場合はデバイスコードを使用してください。
+account.browserWaiting,ブラウザーでサインインを完了してください…
+account.browserHint,ランチャーが応答を自動的に取得します（127.0.0.1 のローカルコールバック）。
+account.deviceEnter,ページを開いてコードを入力してください:
+account.open,{host} を開く
+account.deviceWaiting,承認を待っています…
+account.logout,サインアウト
+account.useThis,このアカウントを使用
+settings.title,設定
+settings.section.general,一般と外観
+settings.section.java,Java とパフォーマンス
+settings.section.integrations,連携と API
+settings.section.diagnostics,診断
+settings.gen.language,言語
+settings.gen.interfaceLanguage,表示言語
+settings.gen.auto,自動（システム）
+settings.gen.languageHint,使用中: {lang}。追加言語（★）は custom/locales/ 内の *.csv または *.json ファイルから読み込まれます。
+settings.gen.dataDir,データディレクトリ
+settings.gen.dataDirPath,パス
+settings.gen.openFolder,フォルダを開く
+settings.gen.behavior,ランチャーの動作
+settings.gen.afterLaunch,ゲーム起動後
+settings.gen.afterConsole,コンソールに切り替える
+settings.gen.afterNothing,何もしない
+settings.gen.afterMinimize,ランチャーを最小化する
+settings.gen.channel,更新チャンネル
+settings.java.runtimes,Java ランタイム
+settings.java.runtimesHint,専用の独立した Eclipse Temurin ランタイムです。システムの Java には影響しません。Java がない場合は、ゲーム起動時に自動でダウンロードされます。
+settings.java.downloading,ダウンロード中
+settings.java.extracting,展開中
+settings.java.notInstalled,Eclipse Temurin (JRE) – 未ダウンロード
+settings.java.detected,検出されたシステムの Java
+settings.java.none,システムに Java が見つかりません。
+settings.java.default,既定の Java
+settings.java.auto,自動（推奨）
+settings.java.customPath,…または java へのパスを入力
+settings.perf.ram,既定のメモリ (RAM)
+settings.perf.ramHint,このシステムで利用可能: 最大 {max} GB。インスタンスごとに上書きできます。
+settings.perf.jvm,JVM 引数
+settings.perf.jvmArgs,追加の引数
+settings.perf.jvmHint,ゲーム起動のたびに追加されます（スペース区切り）。
+settings.perf.preset.aikar,GC フラグ（穏やか）
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft アカウント
+settings.int.notSignedIn,サインインしていません
+settings.int.signInHint,正規アカウントでプレイするにはサインインしてください
+settings.int.active,使用中
+settings.int.manage,アカウントを管理…
+settings.int.keys,API キー
+settings.int.cfKey,CurseForge API キー（任意）
+settings.int.azure,カスタム AZURE_CLIENT_ID（任意）
+settings.int.azureHint,任意。空欄の場合はランチャー内蔵のクライアント ID を使用します。独自の Azure アプリは、http://localhost リダイレクトを持つパブリッククライアントで、「パブリッククライアントフローを許可する」が有効である必要があります。
+settings.int.cache,キャッシュ
+settings.int.cacheHint,バージョンマニフェストと cache/tmp（ダウンロードしたパックやインストーラー）を削除します。cache/loaders のローダー情報は保持されます。ダウンロード済みのゲームとライブラリ（runtime/）およびプロファイル（instances/）には影響しません。
+settings.int.clearCache,キャッシュを消去
+settings.int.cacheCleared,キャッシュを消去しました（{size} 解放）。
+settings.diag.about,情報
+settings.diag.version,バージョン
+settings.diag.system,システム
+settings.diag.channel,チャンネル
+settings.diag.exportHint,エクスポートすると、ランチャーのコンソール、システム情報、設定（キーを除く）、ゲームログを含む .zip が作成されます。
+settings.diag.export,ログをエクスポート (.zip)
+settings.diag.openExports,エクスポートフォルダを開く
+settings.diag.exported,保存しました: {path}
+nav.expand,パネルを展開
+nav.collapse,パネルを折りたたむ
+account.switch,アカウントを切り替え
+inst.menu,その他の操作
+inst.settings,インスタンス設定
+icon.title,インスタンスのアイコン
+icon.upload,画像をアップロード…
+icon.remove,画像を削除
+account.none,アカウントなし
+accounts.title,アカウントとスキン
+accounts.subtitle,複数の Microsoft／オフラインアカウント、3D プレビュー、スキンライブラリ
+accounts.add,別のアカウントを追加
+accounts.addOffline,オフラインアカウントを追加
+accounts.list,アカウント
+accounts.empty,アカウントがまだありません。プレイするには追加してください。
+accounts.active,使用中
+accounts.setActive,使用中にする
+accounts.remove,削除
+accounts.confirmRemove,アカウント {name} をランチャーから削除しますか？
+accounts.preview,3D プレビュー
+accounts.noSkin,表示するスキンがありません
+accounts.offlineNoSkin,オフラインアカウントにはスキンがありません。ライブラリからスキンを選んでプレビューしてください
+accounts.anim.walk,歩く
+accounts.anim.run,走る
+accounts.anim.idle,待機
+accounts.model,モデル
+accounts.cape,マント
+accounts.refresh,アカウント情報を更新
+accounts.refreshed,アカウント情報を更新しました
+skins.library,スキンライブラリ
+skins.upload,スキンをアップロード (.png)
+skins.empty,64x64 または 64x32 の PNG ファイルをアップロードして、自分のライブラリを作りましょう。
+skins.preview,3D プレビュー
+skins.apply,Minecraft アカウントに適用
+skins.applied,スキンを Minecraft アカウントに適用しました
+skins.msOnly,Microsoft アカウントを選択してください
+browse.clearTags,タグをクリア
+missing.title,手動でダウンロードするファイル
+missing.intro,「{name}」の一部のファイルを自動ダウンロードできませんでした。残りはインストール済みです。他の入手先で補うか、ブラウザーでダウンロードしてください。
+missing.progress,{total} 件中 {done} 件を検出
+missing.allDone,すべてのファイルが見つかり、プロファイルに追加されました。
+missing.download,ページを開く
+missing.hint,ダウンロードフォルダに保存された .jar ファイルは自動的に検出され、mods/ にコピーされます。
+common.close,閉じる
+browse.zipHint,.zip ファイル（CurseForge）からインポート – ファイルをウィンドウにドロップするか、パスを貼り付けてください
+browse.zipImport,インポート
+missing.fromModrinth,不足分を Modrinth からインストール
+missing.modrinthResult,Modrinth からダウンロード: {found} 件。手動ダウンロードが必要: {left} 件。
+missing.fromCurseforge,不足分を CurseForge からインストール
+missing.curseforgeResult,CurseForge からダウンロード: {found} 件。手動ダウンロードが必要: {left} 件。
+theme.title,インターフェーステーマ
+theme.dark,ダーク
+theme.neutral,ニュートラルグレー
+theme.light,ライト
+theme.create,カスタムテーマを作成
+theme.edit,テーマを編集
+theme.delete,テーマを削除
+theme.export,テーマをエクスポート (.json)
+theme.import,テーマをインポート (.json)
+theme.openExports,エクスポートフォルダを開く
+theme.confirmDelete,テーマ「{name}」を削除しますか？
+theme.name,テーマ名
+theme.namePlaceholder,マイテーマ
+theme.base,ベーステーマ
+theme.color.bg,メイン背景
+theme.color.panel,カードと面
+theme.color.sidebar,サイドバー
+theme.color.border,枠線
+theme.color.accent,アクセント
+theme.color.text,メインテキスト
+theme.color.muted,サブテキスト
+theme.liveHint,変更はランチャー全体に即座に反映されます。「キャンセル」で元のテーマに戻ります。
+theme.exported,保存しました: {path}
+theme.imported,テーマ「{name}」をインポートしました
+theme.importFailed,テーマをインポートできませんでした
+locale.exportTitle,コミュニティ翻訳
+locale.import,翻訳をインポート (.json / .csv)
+locale.hint,"各言語は custom/locales/ 内の 2 列 CSV ファイル（key,value、UTF-8）です。ファイルを編集して「翻訳をディスクから再読み込み」を押してください。再起動は不要です。不足しているキーは英語で補われます。"
+locale.exported,保存しました: {path}
+locale.importFailed,翻訳を読み込めませんでした
+locale.code,言語コード（例: de）
+locale.name,言語名
+locale.stats,{total} 件中 {done} 件のフレーズを翻訳済み
+locale.unknown,未知のキー {n} 件を無視しました
+locale.save,言語を保存
+locale.badCode,言語コード: 2〜12 文字（a–z、0–9、- _）
+locale.saved,言語「{name}」（{code}）を追加しました。言語リストに表示されます。
+queue.title,タスクキュー
+queue.queued,待機中
+queue.waiting,+{n} 件待機中
+queue.installingGame,ゲームをインストール中: {name}
+folders.root,設定 (settings.json) とアカウント (accounts.json)
+folders.instances,独立したプレイヤープロファイルと Modpack – プロファイルごとに 1 フォルダ
+folders.runtime,共有ゲームファイル: assets/、libraries/、versions/、natives/、java/（Temurin ランタイム）
+folders.custom,ユーザーのリソース: themes/、locales/（翻訳）、skins/（スキンライブラリ）
+folders.cache,キャッシュと一時ファイル（安全に削除できます）
+folders.exports,エクスポートしたログ、テーマ、翻訳テンプレート
+common.add,追加
+global.title,Minecraft の全体設定
+global.hint,すべてのプロファイルの既定値です。プロファイルはこれを使うことも、プロファイル設定で独自の値に上書きすることもできます。
+global.ramMin,最小メモリ (Xms)
+global.window,ゲームウィンドウ
+global.fullscreen,フルスクリーン
+global.resolution,ウィンドウの解像度（幅 × 高さ）
+global.resolutionHint,空欄または 0 = ゲームの既定の解像度。
+global.useGlobal,全体設定を使用
+global.current,全体設定: RAM {min}–{ram} GB（設定 → Java とパフォーマンスで変更）。
+fav.title,お気に入り
+fav.open,お気に入り
+fav.add,お気に入りに追加
+fav.addShort,お気に入りに追加
+fav.addTitle,お気に入りに追加: {name}
+fav.added,お気に入りに追加しました: {name}
+fav.mcVersions,対応する Minecraft バージョン
+fav.allVersions,すべてのバージョン
+fav.loaders,対応ローダー
+fav.anyLoader,すべて
+fav.loadersHintMod,この Mod が動作するローダーを 1 つ以上選択してください。
+fav.loadersHintPack,シェーダーやリソースパックは通常ローダーに依存しません。「すべて」のままにしてください。
+fav.kind.mod,Mod
+fav.kind.shader,シェーダー
+fav.kind.resourcepack,リソースパック
+fav.forInstance,プロファイル「{name}」 – Minecraft {mc}、{loader}
+fav.onlyMatching,このプロファイルに合うものだけ
+fav.empty,このカテゴリにお気に入りはありません。
+fav.edit,バージョンとローダーを編集
+fav.remove,お気に入りから削除
+fav.apply,一致するお気に入りを適用 ({n})
+fav.result,追加: {copied}、スキップ（既存）: {skipped}、失敗: {failed}。
+fav.withNew,一致するお気に入り（Mod、シェーダー、リソースパック）を新しいプロファイルに含める
+pack.tabItems,アイテム
+pack.tabPacks,セット
+pack.new,新しいセット
+pack.name,セット名
+pack.namePlaceholder,例: パフォーマンスと QoL
+pack.items,内容（{n} 件選択）
+pack.none,セットがまだありません。
+pack.count,{n} 個のアイテム
+pack.pickInstance,プロファイルを選択…
+pack.addToInstance,セットをインスタンスに追加
+pack.createInstance,このセットからインスタンスを作成
+pack.createTitle,セットからインスタンスを作成: {name}
+pack.create,インスタンスを作成（{n} 個のアイテム）
+pack.empty,セットは空です。
+pack.compatible,互換あり
+pack.universal,共通 / シェーダー / リソースパック
+pack.unsupported,このバージョンでは非対応 — スキップされます
+pack.skipped,スキップ
+upd.title,Mod の更新
+upd.check,Mod の更新を確認
+upd.globalButton,Mod の更新
+upd.profiles,確認するプロファイル
+upd.all,すべて
+upd.none,なし
+upd.noModded,Mod 入りのプロファイル（Fabric/Forge/NeoForge）がありません。
+upd.upToDate,すべての Mod が最新です。
+upd.found,利用可能な更新: {n} 件
+upd.disabled,無効
+upd.updateSelected,選択を更新 ({n})
+upd.queued,更新をタスクキューに追加しました。進行状況はサイドパネルで確認できます。
+upd.task,Mod の更新: {name}（{n}）
+splash.loading,初期化中…
+splash.ready,準備完了
+upd.short,更新
+inst.running,実行中
+inst.updates,{n} 件の更新
+inst.modsN,{n} 個の Mod
+inst.never,なし
+settings.section.updates,更新
+settings.section.notifications,通知
+settings.section.about,情報
+about.title,Octopus Launcher について
+about.tagline,独立したプロファイルを備えた、軽量なオープンソースの Minecraft ランチャー。
+about.author,作者
+about.license,ライセンス
+about.stack,技術スタック
+about.platform,システム
+about.repo,GitHub リポジトリ
+about.report,不具合を報告
+about.dirs,データフォルダ
+upd.l.title,ランチャーの更新
+upd.l.installed,インストール済みバージョン
+upd.l.lastCheck,最終確認
+upd.l.never,なし
+upd.l.auto,起動時に自動で更新を確認する
+upd.l.checkNow,今すぐ更新を確認
+upd.l.available,新しいバージョンがあります: {v}
+upd.l.download,ダウンロードへ
+upd.l.upToDate,選択したチャンネルで最新バージョン（{v}）を使用しています。
+upd.l.noReleases,{channel} チャンネルにリリースはありません。
+notif.title,通知
+notif.empty,通知はありません。
+notif.markRead,すべて既読にする
+notif.clear,すべて消去
+notif.now,たった今
+notif.minAgo,{n} 分前
+notif.hAgo,{n} 時間前
+notif.dAgo,{n} 日前
+notif.show,表示
+notif.openConsole,コンソールを開く
+notif.launcherUpdate,Octopus Launcher の更新があります: {v}
+notif.modUpdates,「{name}」に {n} 件の Mod 更新
+notif.taskDone,完了: {title}
+notif.taskFailed,タスクに失敗: {title}
+notif.launchFailed,ゲームを起動できませんでした
+notif.gameCrashed,ゲームがコード {code} で終了しました
+notif.settingsTitle,通知カテゴリ
+notif.settingsHint,ランチャーが知らせる内容を選択します（サイドバーのベル）。
+notif.cat.launcherUpdate,Octopus Launcher の更新
+notif.cat.modUpdates,プロファイルで利用可能な Mod の更新
+notif.cat.downloads,完了したキューのタスクとダウンロード
+notif.cat.errors,起動エラーとゲームのクラッシュ
+notif.system,システム通知
+notif.systemToggle,ネイティブのシステム通知も表示する
+notif.systemHint,システムの許可が必要です。上で有効にしたカテゴリに適用されます。
+nav.about,情報
+common.next,次へ
+locale.openFolder,翻訳フォルダを開く (custom/locales/)
+locale.exportTemplate,CSV テンプレートをエクスポート
+locale.reload,翻訳をディスクから再読み込み
+locale.reloaded,翻訳を再読み込みしました（{n} 言語）。
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,x.x.x 形式の正式リリース – テスト済みで、ほとんどのプレイヤーに推奨。
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – 内部テストビルド（x.x.x-notr）と、より新しい Release 版。不安定な場合があります。

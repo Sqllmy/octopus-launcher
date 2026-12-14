@@ -1,0 +1,476 @@
+key,value
+_name,Ελληνικά
+common.cancel,Ακύρωση
+common.clear,Εκκαθάριση
+common.download,Λήψη
+common.loading,Φόρτωση…
+common.loadMore,Φόρτωση περισσότερων
+common.remove,Αφαίρεση
+common.save,Αποθήκευση
+common.search,Αναζήτηση…
+window.minimize,Ελαχιστοποίηση
+window.maximize,Μεγιστοποίηση
+window.restore,Επαναφορά
+window.close,Κλείσιμο
+nav.instances,Προφίλ
+nav.browse,Περιήγηση περιεχομένου
+nav.settings,Ρυθμίσεις
+nav.console,Κονσόλα
+top.noInstance,Κανένα ενεργό προφίλ
+top.preparing,Προετοιμασία…
+top.running,Το παιχνίδι εκτελείται
+top.ready,Έτοιμο για παιχνίδι
+app.gameExited,Το παιχνίδι τερματίστηκε (κωδικός εξόδου: {code})
+play.play,ΠΑΙΞΕ
+play.playBig,ΠΑΙΞΕ
+play.preparing,ΠΡΟΕΤΟΙΜΑΣΙΑ…
+play.preparingShort,Προετοιμασία…
+play.stop,ΣΤΟΠ
+play.stopBig,ΣΤΟΠ
+inst.title,Προφίλ
+inst.count,"{n} προφίλ · το καθένα με δικό του φάκελο, mods και κόσμους"
+inst.new,Νέο προφίλ
+inst.emptyTitle,Δεν έχεις ακόμη προφίλ
+inst.emptyText,"Δημιούργησε προφίλ Vanilla, Fabric, Forge ή NeoForge ή εγκατέστησε έτοιμο modpack από την περιήγηση περιεχομένου."
+inst.createFirst,Δημιούργησε το πρώτο σου προφίλ
+inst.mods,Mods
+inst.playtime,Χρόνος παιχνιδιού
+new.title,Νέο προφίλ
+new.name,Όνομα
+new.namePlaceholder,π.χ. Vanilla 1.21
+new.mcVersion,Έκδοση Minecraft
+new.choose,Επιλογή…
+new.change,Αλλαγή
+new.loader,Loader
+new.colorIcon,Χρώμα και εικονίδιο
+new.create,Δημιουργία προφίλ
+picker.title,Επιλογή έκδοσης Minecraft
+picker.release,Σταθερές
+picker.snapshot,Snapshots
+picker.old,Παλαιότερες
+picker.all,Όλες
+picker.error,Δεν ήταν δυνατή η φόρτωση της λίστας εκδόσεων: {error}
+console.title,Κονσόλα
+console.clear,Εκκαθάριση
+console.empty,Εδώ θα εμφανίζονται τα αρχεία καταγραφής του launcher και του παιχνιδιού.
+list.enabled,{on}/{total} ενεργά
+list.noMods,Αυτό το προφίλ δεν υποστηρίζει mods
+list.disable,Απενεργοποίηση
+list.enable,Ενεργοποίηση
+list.remove,Αφαίρεση
+list.empty.mods,Δεν υπάρχουν εγκατεστημένα mods
+list.empty.shaderpacks,Δεν υπάρχουν shaders
+list.empty.resourcepacks,Δεν υπάρχουν resource packs
+list.empty.saves,Δεν υπάρχουν κόσμοι – θα εμφανιστούν μετά την πρώτη αποθήκευση
+java.launcher,launcher
+java.system,σύστημα
+detail.allInstances,Όλα τα προφίλ
+detail.modsCount,{n} mods
+detail.tab.overview,Επισκόπηση
+detail.tab.mods,Mods
+detail.tab.shaders,Shaders
+detail.tab.packs,Resource packs
+detail.tab.saves,Κόσμοι
+detail.addMods,+ Προσθήκη mods
+detail.addShaders,+ Προσθήκη shaders
+detail.addPacks,+ Προσθήκη resource packs
+detail.launchSettings,Ρυθμίσεις εκκίνησης
+detail.name,Όνομα προφίλ
+detail.ram,Μνήμη (RAM)
+detail.javaAuto,Προεπιλογή / αυτόματο
+detail.info,Πληροφορίες και ενέργειες
+detail.created,Δημιουργήθηκε
+detail.lastPlayed,Τελευταίο παιχνίδι
+detail.dir,Φάκελος
+detail.openFolder,Άνοιγμα φακέλου
+detail.duplicate,Αντίγραφο
+detail.confirmDelete,Να διαγραφεί πράγματι;
+detail.delete,Διαγραφή προφίλ
+kind.mod,Mods
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Resource packs
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Πιο δημοφιλή
+sort.newest,Νεότερα
+sort.updated,Πρόσφατα ενημερωμένα
+sort.relevance,Συνάφεια
+browse.source,Πηγή
+browse.targetInstance,Προφίλ προορισμού
+browse.packCreatesInstance,Ένα modpack δημιουργεί νέο προφίλ με τη σωστή έκδοση MC και loader.
+browse.noInstances,Δεν υπάρχουν προφίλ
+browse.sort,Ταξινόμηση
+browse.categories,Κατηγορίες
+browse.catsModrinthOnly,Το φιλτράρισμα κατηγοριών λειτουργεί μόνο στο Modrinth.
+browse.search,Αναζήτηση {kind}…
+browse.searching,Αναζήτηση…
+browse.noResults,Κανένα αποτέλεσμα
+browse.noInstance,Δημιούργησε πρώτα ένα προφίλ στην καρτέλα Προφίλ.
+browse.vanillaNoMods,"Το προφίλ «{name}» χρησιμοποιεί loader Vanilla – τα mods απαιτούν προφίλ Fabric, Forge ή NeoForge."
+browse.needCfKey,Λείπει το κλειδί API του CurseForge – εισήγαγέ το στις Ρυθμίσεις → Ενσωματώσεις και API.
+cat.optimization,Βελτιστοποίηση
+cat.technology,Τεχνολογία
+cat.adventure,Περιπέτεια
+cat.magic,Μαγεία
+cat.decoration,Διακόσμηση
+cat.equipment,Εξοπλισμός
+cat.mobs,Mobs
+cat.worldgen,Δημιουργία κόσμου
+cat.storage,Αποθήκευση
+cat.food,Φαγητό
+cat.utility,Βοηθητικά
+cat.library,Βιβλιοθήκες
+cat.lightweight,Ελαφρύ
+cat.quests,Αποστολές
+cat.combat,Μάχη
+cat.multiplayer,Πολλοί παίκτες
+cat.kitchen-sink,Όλα σε ένα
+cat.realistic,Ρεαλιστικό
+cat.semi-realistic,Ημι-ρεαλιστικό
+cat.vanilla-like,Τύπου Vanilla
+cat.cartoon,Καρτούν
+cat.fantasy,Φαντασία
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Μινιμαλιστικό
+cat.themed,Θεματικό
+cat.tweaks,Τροποποιήσεις
+project.back,Πίσω
+project.openInBrowser,Άνοιγμα στον περιηγητή
+project.tab.overview,Επισκόπηση
+project.tab.gallery,Συλλογή
+project.tab.versions,Εκδόσεις
+project.downloads,Λήψεις
+project.downloadsShort,λήψεις
+project.followers,Ακόλουθοι
+project.published,Δημοσιεύθηκε
+project.updated,Ενημερώθηκε
+project.license,Άδεια
+project.loaders,Loaders
+project.noDescription,Χωρίς περιγραφή.
+project.noGallery,Αυτό το έργο δεν έχει συλλογή.
+project.noVersions,Δεν υπάρχουν εκδόσεις για τα επιλεγμένα φίλτρα.
+project.noChangelog,Χωρίς σημειώσεις αλλαγών.
+project.targetInstance,Εγκατάσταση σε
+project.newInstance,Νέο προφίλ
+project.mcVersion,Έκδοση Minecraft
+project.allVersions,Όλες
+project.loader,Loader
+project.allLoaders,Όλοι
+project.changelog,Σημειώσεις αλλαγών
+project.hideChangelog,Απόκρυψη
+project.install,Εγκατάσταση
+project.createInstance,Δημιουργία προφίλ
+project.installed,Εγκαταστάθηκε
+project.installedDeps,Εγκαταστάθηκε (+{n} εξαρτήσεις)
+project.instanceCreated,Το προφίλ δημιουργήθηκε
+project.incompatible,Δεν είναι συμβατό με το επιλεγμένο προφίλ
+project.noGameVersion,Αυτή η έκδοση δεν δηλώνει συμβατή έκδοση Minecraft.
+project.noLoader,Αυτή η έκδοση δεν υποστηρίζει loader που μπορούμε να εγκαταστήσουμε (Fabric / Forge / NeoForge).
+project.type.release,Σταθερή
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Λογαριασμός
+account.offline,Εκτός σύνδεσης
+account.offlineShort,OFF
+account.nick,Όνομα χρήστη
+account.useOffline,Χρήση λογαριασμού εκτός σύνδεσης
+account.signedIn,Συνδεδεμένος
+account.loginFailed,Η σύνδεση απέτυχε
+account.loginBrowser,Σύνδεση μέσω του ιστότοπου της Microsoft
+account.reloginBrowser,Νέα σύνδεση μέσω του ιστότοπου της Microsoft
+account.loginDevice,Σύνδεση με κωδικό συσκευής
+account.methodsHint,Η σελίδα σύνδεσης της Microsoft ανοίγει στον προεπιλεγμένο περιηγητή. Χρησιμοποίησε τον κωδικό συσκευής αν προτιμάς να πληκτρολογήσεις κωδικό χειροκίνητα.
+account.browserWaiting,Ολοκλήρωσε τη σύνδεση στον περιηγητή σου…
+account.browserHint,Το launcher καταγράφει αυτόματα την απάντηση (τοπικό callback στο 127.0.0.1).
+account.deviceEnter,Άνοιξε τη σελίδα και πληκτρολόγησε τον κωδικό:
+account.open,Άνοιγμα {host}
+account.deviceWaiting,Αναμονή έγκρισης…
+account.logout,Αποσύνδεση
+account.useThis,Χρήση αυτού του λογαριασμού
+settings.title,Ρυθμίσεις
+settings.section.general,Γενικά και εμφάνιση
+settings.section.java,Java και απόδοση
+settings.section.integrations,Ενσωματώσεις και API
+settings.section.diagnostics,Διαγνωστικά
+settings.gen.language,Γλώσσα
+settings.gen.interfaceLanguage,Γλώσσα διεπαφής
+settings.gen.auto,Αυτόματα (σύστημα)
+settings.gen.languageHint,Ενεργή: {lang}. Πρόσθετες γλώσσες (★) φορτώνονται από αρχεία *.csv ή *.json στο custom/locales/.
+settings.gen.dataDir,Φάκελος δεδομένων
+settings.gen.dataDirPath,Διαδρομή
+settings.gen.openFolder,Άνοιγμα φακέλου
+settings.gen.behavior,Συμπεριφορά του launcher
+settings.gen.afterLaunch,Μετά την εκκίνηση του παιχνιδιού
+settings.gen.afterConsole,Μετάβαση στην κονσόλα
+settings.gen.afterNothing,Καμία ενέργεια
+settings.gen.afterMinimize,Ελαχιστοποίηση του launcher
+settings.gen.channel,Κανάλι ενημερώσεων
+settings.java.runtimes,Περιβάλλοντα Java
+settings.java.runtimesHint,"Δικά μας, απομονωμένα περιβάλλοντα Eclipse Temurin – η Java του συστήματος δεν αγγίζεται. Αν λείπει η Java, λαμβάνεται αυτόματα κατά την εκκίνηση του παιχνιδιού."
+settings.java.downloading,Λήψη
+settings.java.extracting,Αποσυμπίεση
+settings.java.notInstalled,Eclipse Temurin (JRE) – δεν έχει ληφθεί
+settings.java.detected,Εντοπισμένες Java συστήματος
+settings.java.none,Δεν βρέθηκε Java στο σύστημα.
+settings.java.default,Προεπιλεγμένη Java
+settings.java.auto,Αυτόματα (προτείνεται)
+settings.java.customPath,…ή δώσε προσαρμοσμένη διαδρομή προς το java
+settings.perf.ram,Προεπιλεγμένη μνήμη (RAM)
+settings.perf.ramHint,Διαθέσιμη σε αυτό το σύστημα: έως {max} GB. Κάθε προφίλ μπορεί να την αλλάξει.
+settings.perf.jvm,Παράμετροι JVM
+settings.perf.jvmArgs,Πρόσθετες παράμετροι
+settings.perf.jvmHint,Προστίθενται σε κάθε εκκίνηση του παιχνιδιού (χωρισμένες με κενά).
+settings.perf.preset.aikar,Επιλογές GC (ήπιες)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Λογαριασμός Microsoft
+settings.int.notSignedIn,Δεν έχεις συνδεθεί
+settings.int.signInHint,Συνδέσου για να παίξεις με premium λογαριασμό
+settings.int.active,Ενεργός
+settings.int.manage,Διαχείριση λογαριασμού…
+settings.int.keys,Κλειδιά API
+settings.int.cfKey,Κλειδί API CurseForge (προαιρετικό)
+settings.int.azure,Προσαρμοσμένο AZURE_CLIENT_ID (προαιρετικό)
+settings.int.azureHint,Προαιρετικό. Κενό = ενσωματωμένο client ID του launcher. Μια δική σου εφαρμογή Azure πρέπει να είναι δημόσιος client με ανακατεύθυνση http://localhost και ενεργοποιημένη την επιλογή «επιτρέπονται ροές δημόσιου client».
+settings.int.cache,Προσωρινή μνήμη
+settings.int.cacheHint,"Διαγράφει το manifest εκδόσεων και το cache/tmp (ληφθέντα πακέτα, εγκαταστάτες)· οι σημάνσεις loader στο cache/loaders διατηρούνται. Τα ληφθέντα παιχνίδια και οι βιβλιοθήκες (runtime/) και τα προφίλ (instances/) μένουν ανέγγιχτα."
+settings.int.clearCache,Εκκαθάριση προσωρινής μνήμης
+settings.int.cacheCleared,Η προσωρινή μνήμη εκκαθαρίστηκε (ελευθερώθηκαν {size}).
+settings.diag.about,Σχετικά
+settings.diag.version,Έκδοση
+settings.diag.system,Σύστημα
+settings.diag.channel,Κανάλι
+settings.diag.exportHint,"Η εξαγωγή δημιουργεί ένα .zip με την κονσόλα του launcher, πληροφορίες συστήματος, ρυθμίσεις (χωρίς κλειδιά) και αρχεία καταγραφής του παιχνιδιού."
+settings.diag.export,Εξαγωγή αρχείων καταγραφής (.zip)
+settings.diag.openExports,Άνοιγμα φακέλου εξαγωγών
+settings.diag.exported,Αποθηκεύτηκε: {path}
+nav.expand,Ανάπτυξη πλαισίου
+nav.collapse,Σύμπτυξη πλαισίου
+account.switch,Αλλαγή λογαριασμού
+inst.menu,Περισσότερες ενέργειες
+inst.settings,Ρυθμίσεις προφίλ
+icon.title,Εικονίδιο προφίλ
+icon.upload,Μεταφόρτωση εικόνας…
+icon.remove,Αφαίρεση εικόνας
+account.none,Κανένας λογαριασμός
+accounts.title,Λογαριασμοί και skins
+accounts.subtitle,"Πολλοί λογαριασμοί Microsoft και εκτός σύνδεσης, 3D προεπισκόπηση και βιβλιοθήκη skins"
+accounts.add,Προσθήκη άλλου λογαριασμού
+accounts.addOffline,Προσθήκη λογαριασμού εκτός σύνδεσης
+accounts.list,Λογαριασμοί
+accounts.empty,Δεν υπάρχουν ακόμη λογαριασμοί – πρόσθεσε έναν για να παίξεις.
+accounts.active,Ενεργός
+accounts.setActive,Ορισμός ως ενεργού
+accounts.remove,Αφαίρεση
+accounts.confirmRemove,Να αφαιρεθεί ο λογαριασμός {name} από το launcher;
+accounts.preview,3D προεπισκόπηση
+accounts.noSkin,Δεν υπάρχει skin για εμφάνιση
+accounts.offlineNoSkin,Οι λογαριασμοί εκτός σύνδεσης δεν έχουν skin – διάλεξε ένα από τη βιβλιοθήκη για προεπισκόπηση
+accounts.anim.walk,Περπάτημα
+accounts.anim.run,Τρέξιμο
+accounts.anim.idle,Ηρεμία
+accounts.model,Μοντέλο
+accounts.cape,μπέρτα
+accounts.refresh,Ανανέωση δεδομένων λογαριασμού
+accounts.refreshed,Τα δεδομένα λογαριασμού ανανεώθηκαν
+skins.library,Βιβλιοθήκη skins
+skins.upload,Μεταφόρτωση skin (.png)
+skins.empty,Ανέβασε αρχεία PNG 64x64 ή 64x32 για να φτιάξεις τη δική σου βιβλιοθήκη.
+skins.preview,3D προεπισκόπηση
+skins.apply,Εφαρμογή στον λογαριασμό Minecraft
+skins.applied,Το skin εφαρμόστηκε στον λογαριασμό σου Minecraft
+skins.msOnly,Επίλεξε λογαριασμό Microsoft
+browse.clearTags,Καθαρισμός ετικετών
+missing.title,Αρχεία για χειροκίνητη λήψη
+missing.intro,Ορισμένα αρχεία του «{name}» δεν μπόρεσαν να ληφθούν αυτόματα. Τα υπόλοιπα έχουν εγκατασταθεί – συμπλήρωσε τα κενά από άλλη πηγή ή κατέβασέ τα από τον περιηγητή σου.
+missing.progress,Εντοπίστηκαν {done} από {total}
+missing.allDone,Όλα τα αρχεία βρέθηκαν και προστέθηκαν στο προφίλ.
+missing.download,Άνοιγμα σελίδας
+missing.hint,Τα αρχεία .jar που κατεβαίνουν στον φάκελο Λήψεων εντοπίζονται αυτόματα και αντιγράφονται στο mods/.
+common.close,Κλείσιμο
+browse.zipHint,Εισαγωγή από αρχείο .zip (CurseForge) – σύρε το αρχείο στο παράθυρο ή επικόλλησε τη διαδρομή του
+browse.zipImport,Εισαγωγή
+missing.fromModrinth,Εγκατάσταση όσων λείπουν από το Modrinth
+missing.modrinthResult,Λήψη από το Modrinth: {found}. Απομένουν για χειροκίνητη λήψη: {left}.
+missing.fromCurseforge,Εγκατάσταση όσων λείπουν από το CurseForge
+missing.curseforgeResult,Λήψη από το CurseForge: {found}. Απομένουν για χειροκίνητη λήψη: {left}.
+theme.title,Θέμα διεπαφής
+theme.dark,Σκούρο
+theme.neutral,Ουδέτερο γκρι
+theme.light,Φωτεινό
+theme.create,Δημιουργία προσαρμοσμένου θέματος
+theme.edit,Επεξεργασία θέματος
+theme.delete,Διαγραφή θέματος
+theme.export,Εξαγωγή θέματος (.json)
+theme.import,Εισαγωγή θέματος (.json)
+theme.openExports,Άνοιγμα φακέλου εξαγωγών
+theme.confirmDelete,Να διαγραφεί το θέμα «{name}»;
+theme.name,Όνομα θέματος
+theme.namePlaceholder,Το θέμα μου
+theme.base,Βασικό θέμα
+theme.color.bg,Κύριο φόντο
+theme.color.panel,Κάρτες και επιφάνειες
+theme.color.sidebar,Πλαϊνή στήλη
+theme.color.border,Περιγράμματα
+theme.color.accent,Έμφαση
+theme.color.text,Κύριο κείμενο
+theme.color.muted,Δευτερεύον κείμενο
+theme.liveHint,Οι αλλαγές εφαρμόζονται άμεσα σε ολόκληρο το launcher· το «Ακύρωση» επαναφέρει το προηγούμενο θέμα.
+theme.exported,Αποθηκεύτηκε: {path}
+theme.imported,Το θέμα «{name}» εισήχθη
+theme.importFailed,Δεν ήταν δυνατή η εισαγωγή του θέματος
+locale.exportTitle,Μεταφράσεις της κοινότητας
+locale.import,Εισαγωγή μετάφρασης (.json / .csv)
+locale.hint,"Κάθε γλώσσα είναι ένα αρχείο CSV στο custom/locales/ με δύο στήλες: key,value (UTF-8). Επεξεργάσου το αρχείο και πάτα «Επαναφόρτωση μεταφράσεων από τον δίσκο» – χωρίς επανεκκίνηση. Τα κλειδιά που λείπουν συμπληρώνονται από τα αγγλικά."
+locale.exported,Αποθηκεύτηκε: {path}
+locale.importFailed,Δεν ήταν δυνατή η ανάγνωση της μετάφρασης
+locale.code,Κωδικός γλώσσας (π.χ. de)
+locale.name,Όνομα γλώσσας
+locale.stats,Μεταφράστηκαν {done} από {total} φράσεις
+locale.unknown,Αγνοήθηκαν {n} άγνωστα κλειδιά
+locale.save,Αποθήκευση γλώσσας
+locale.badCode,"Κωδικός γλώσσας: 2–12 χαρακτήρες (a–z, 0–9, - _)"
+locale.saved,Η γλώσσα «{name}» ({code}) προστέθηκε – βρίσκεται πλέον στη λίστα γλωσσών.
+queue.title,Ουρά εργασιών
+queue.queued,Σε ουρά
+queue.waiting,+{n} σε ουρά
+queue.installingGame,Εγκατάσταση παιχνιδιού: {name}
+folders.root,Ρυθμίσεις (settings.json) και λογαριασμοί (accounts.json)
+folders.instances,Απομονωμένα προφίλ παικτών και modpacks – ένας φάκελος ανά προφίλ
+folders.runtime,"Κοινά αρχεία παιχνιδιού: assets/, libraries/, versions/, natives/ και java/ (περιβάλλοντα Temurin)"
+folders.custom,"Οι πόροι σου: themes/, locales/ (μεταφράσεις), skins/ (βιβλιοθήκη skins)"
+folders.cache,Προσωρινή μνήμη και προσωρινά αρχεία (ασφαλές να διαγραφούν)
+folders.exports,"Εξαγόμενα αρχεία καταγραφής, θέματα και πρότυπα μετάφρασης"
+common.add,Προσθήκη
+global.title,Καθολικές ρυθμίσεις Minecraft
+global.hint,Προεπιλογές για όλα τα προφίλ. Ένα προφίλ μπορεί να τις χρησιμοποιεί ή να τις αντικαθιστά με δικές του τιμές στις ρυθμίσεις του.
+global.ramMin,Ελάχιστη μνήμη (Xms)
+global.window,Παράθυρο παιχνιδιού
+global.fullscreen,Πλήρης οθόνη
+global.resolution,Ανάλυση παραθύρου (π × υ)
+global.resolutionHint,Κενό ή 0 = προεπιλεγμένη ανάλυση του παιχνιδιού.
+global.useGlobal,Χρήση καθολικών ρυθμίσεων
+global.current,Καθολικά: RAM {min}–{ram} GB (άλλαξέ το στις Ρυθμίσεις → Java και απόδοση).
+fav.title,Αγαπημένα
+fav.open,Αγαπημένα
+fav.add,Προσθήκη στα αγαπημένα
+fav.addShort,Προσθήκη στα αγαπημένα
+fav.addTitle,Προσθήκη στα αγαπημένα: {name}
+fav.added,Προστέθηκε στα αγαπημένα: {name}
+fav.mcVersions,Υποστηριζόμενες εκδόσεις Minecraft
+fav.allVersions,όλες οι εκδόσεις
+fav.loaders,Υποστηριζόμενοι loaders
+fav.anyLoader,οποιοσδήποτε
+fav.loadersHintMod,Διάλεξε τουλάχιστον έναν loader με τον οποίο λειτουργεί αυτό το mod.
+fav.loadersHintPack,Τα shaders και τα resource packs συνήθως δεν εξαρτώνται από τον loader – άφησε «οποιοσδήποτε».
+fav.kind.mod,Mods
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Resource packs
+fav.forInstance,"Προφίλ «{name}» – Minecraft {mc}, {loader}"
+fav.onlyMatching,Μόνο όσα ταιριάζουν με αυτό το προφίλ
+fav.empty,Δεν υπάρχουν αγαπημένα σε αυτή την κατηγορία.
+fav.edit,Επεξεργασία εκδόσεων και loaders
+fav.remove,Αφαίρεση από τα αγαπημένα
+fav.apply,Εφαρμογή συμβατών αγαπημένων ({n})
+fav.result,"Προστέθηκαν: {copied}, παραλείφθηκαν (υπάρχουν ήδη): {skipped}, απέτυχαν: {failed}."
+fav.withNew,"Συμπερίληψη των συμβατών αγαπημένων (mods, shaders, resource packs) στο νέο προφίλ"
+pack.tabItems,Στοιχεία
+pack.tabPacks,Σύνολα
+pack.new,Νέο σύνολο
+pack.name,Όνομα συνόλου
+pack.namePlaceholder,π.χ. Απόδοση και QoL
+pack.items,Περιεχόμενο ({n} επιλεγμένα)
+pack.none,Δεν έχεις ακόμη σύνολα.
+pack.count,{n} στοιχεία
+pack.pickInstance,Διάλεξε προφίλ…
+pack.addToInstance,Προσθήκη συνόλου στο προφίλ
+pack.createInstance,Δημιουργία προφίλ από αυτό το σύνολο
+pack.createTitle,Προφίλ από σύνολο: {name}
+pack.create,Δημιουργία προφίλ ({n} στοιχεία)
+pack.empty,Το σύνολο είναι κενό.
+pack.compatible,Συμβατό
+pack.universal,Καθολικό / Shader / Resource pack
+pack.unsupported,Δεν υποστηρίζεται για αυτή την έκδοση — θα παραλειφθεί
+pack.skipped,παραλείφθηκε
+upd.title,Ενημερώσεις mods
+upd.check,Έλεγχος για ενημερώσεις mods
+upd.globalButton,Ενημερώσεις mods
+upd.profiles,Προφίλ προς έλεγχο
+upd.all,Όλα
+upd.none,Κανένα
+upd.noModded,Δεν υπάρχουν προφίλ με mods (Fabric/Forge/NeoForge).
+upd.upToDate,Όλα τα mods είναι ενημερωμένα.
+upd.found,Διαθέσιμες ενημερώσεις: {n}
+upd.disabled,απενεργοποιημένο
+upd.updateSelected,Ενημέρωση επιλεγμένων ({n})
+upd.queued,Οι ενημερώσεις προστέθηκαν στην ουρά εργασιών – παρακολούθησε την πρόοδο στο πλαϊνό πάνελ.
+upd.task,Ενημερώσεις mods: {name} ({n})
+splash.loading,Αρχικοποίηση…
+splash.ready,Έτοιμο
+upd.short,Ενημερώσεις
+inst.running,Σε εκτέλεση
+inst.updates,{n} ενημερώσεις
+inst.modsN,{n} mods
+inst.never,ποτέ
+settings.section.updates,Ενημερώσεις
+settings.section.notifications,Ειδοποιήσεις
+settings.section.about,Σχετικά
+about.title,Σχετικά με το Octopus Launcher
+about.tagline,Ένα ελαφρύ launcher Minecraft ανοιχτού κώδικα με απομονωμένα προφίλ.
+about.author,Δημιουργός
+about.license,Άδεια
+about.stack,Τεχνολογίες
+about.platform,Σύστημα
+about.repo,Αποθετήριο GitHub
+about.report,Αναφορά σφάλματος
+about.dirs,Φάκελοι δεδομένων
+upd.l.title,Ενημερώσεις launcher
+upd.l.installed,Εγκατεστημένη έκδοση
+upd.l.lastCheck,Τελευταίος έλεγχος
+upd.l.never,ποτέ
+upd.l.auto,Αυτόματος έλεγχος ενημερώσεων κατά την εκκίνηση
+upd.l.checkNow,Έλεγχος ενημερώσεων τώρα
+upd.l.available,Διατίθεται νέα έκδοση: {v}
+upd.l.download,Μετάβαση στη λήψη
+upd.l.upToDate,Έχεις την τελευταία έκδοση ({v}) στο επιλεγμένο κανάλι.
+upd.l.noReleases,Δεν υπάρχουν εκδόσεις στο κανάλι {channel}.
+notif.title,Ειδοποιήσεις
+notif.empty,Δεν υπάρχουν ειδοποιήσεις.
+notif.markRead,Σήμανση όλων ως αναγνωσμένων
+notif.clear,Εκκαθάριση όλων
+notif.now,μόλις τώρα
+notif.minAgo,πριν από {n} λ.
+notif.hAgo,πριν από {n} ώ.
+notif.dAgo,πριν από {n} ημ.
+notif.show,Εμφάνιση
+notif.openConsole,Άνοιγμα κονσόλας
+notif.launcherUpdate,Διαθέσιμη ενημέρωση του Octopus Launcher: {v}
+notif.modUpdates,{n} ενημερώσεις mods στο «{name}»
+notif.taskDone,Ολοκληρώθηκε: {title}
+notif.taskFailed,Η εργασία απέτυχε: {title}
+notif.launchFailed,Δεν ήταν δυνατή η εκκίνηση του παιχνιδιού
+notif.gameCrashed,Το παιχνίδι τερματίστηκε με κωδικό {code}
+notif.settingsTitle,Κατηγορίες ειδοποιήσεων
+notif.settingsHint,Διάλεξε για τι θα σε ενημερώνει το launcher (καμπανάκι στην πλαϊνή στήλη).
+notif.cat.launcherUpdate,Ενημερώσεις του Octopus Launcher
+notif.cat.modUpdates,Διαθέσιμες ενημερώσεις mods στα προφίλ
+notif.cat.downloads,Ολοκληρωμένες εργασίες ουράς και λήψεις
+notif.cat.errors,Σφάλματα εκκίνησης και κατάρρευση παιχνιδιού
+notif.system,Ειδοποιήσεις συστήματος
+notif.systemToggle,Εμφάνιση και εγγενών ειδοποιήσεων συστήματος
+notif.systemHint,Απαιτεί άδεια του συστήματος· ισχύει για τις κατηγορίες που είναι ενεργές παραπάνω.
+nav.about,Σχετικά
+common.next,Επόμενο
+locale.openFolder,Άνοιγμα φακέλου μεταφράσεων (custom/locales/)
+locale.exportTemplate,Εξαγωγή προτύπου CSV
+locale.reload,Επαναφόρτωση μεταφράσεων από τον δίσκο
+locale.reloaded,Οι μεταφράσεις επαναφορτώθηκαν ({n} γλώσσες).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Επίσημες εκδόσεις σε μορφή x.x.x – δοκιμασμένες και προτεινόμενες για τους περισσότερους παίκτες.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – εσωτερικές δοκιμαστικές εκδόσεις (x.x.x-notr) και νεότερες εκδόσεις Release· μπορεί να είναι ασταθείς.

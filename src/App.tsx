@@ -1,0 +1,494 @@
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { useTranslation } from "./i18n";
+import * as api from "./api";
+import type { MissingFile, AccountView, ContentKind, Instance, JavaInstall, JavaProgress, LogLine, Progress, Settings, UpdateCheck, VersionEntry } from "./api";
+const AccountsView = lazy(() => import("./components/AccountsView"));
+import ContentBrowser from "./components/ContentBrowser";
+import { configureNotifications, notify } from "./notifications";
+import type { Section } from "./components/SettingsView";
+import { applyTheme, parseTheme, type CustomTheme } from "./theme";
+import { QueueProvider } from "./queue";
+import MissingFilesModal from "./components/MissingFilesModal";
+import InstanceDetail from "./components/InstanceDetail";
+import AboutView from "./components/AboutView";
+import InstancesView from "./components/InstancesView";
+import LogConsole from "./components/LogConsole";
+import NewInstanceModal from "./components/NewInstanceModal";
+import SettingsView from "./components/SettingsView";
+import Sidebar, { type Tab } from "./components/Sidebar";
+import Splash from "./components/Splash";
+import TopBar, { type Phase, type ProgressView } from "./components/TopBar";
+
+const MAX_LOG = 3000;
+export default function App() {
+  const { t, setLanguage } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
+  const [settings, setSettings] = useState<Settings | null>(null);
+  const [instances, setInstances] = useState<Instance[]>([]);
+  const [settingsSection, setSettingsSection] = useState<Section>("general");
+  const [updCheck, setUpdCheck] = useState<UpdateCheck | null>(null);
+  const [updBusy, setUpdBusy] = useState(false);
+  const [updErr, setUpdErr] = useState<string | null>(null);
+  const [appVersion, setAppVersion] = useState("");
+  const [versions, setVersions] = useState<VersionEntry[]>([]);
+  const [versionsError, setVersionsError] = useState<string | null>(null);
+  const [javas, setJavas] = useState<JavaInstall[]>([]);
+  const [javaProgress, setJavaProgress] = useState<Record<number, JavaProgress>>({});
+  const [accounts, setAccounts] = useState<AccountView[]>([]);
+  const [maxRam, setMaxRam] = useState(16);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [progress, setProgress] = useState<ProgressView | null>(null);
+  const [logs, setLogs] = useState<LogLine[]>([]);
+  const [tab, setTab] = useState<Tab>("instances");
+  const [unread, setUnread] = useState(0);
+  const [modal, setModal] = useState<"new" | null>(null);
+  const [modsVersion, setModsVersion] = useState(0);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [browseKind, setBrowseKind] = useState<ContentKind>("mod");
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [customThemes, setCustomThemes] = useState<CustomTheme[]>([]);
+  const reloadThemes = useCallback(() => {
+    api
+      .listThemes()
+      .then((fs) =>
+        setCustomThemes(
+          fs.flatMap((f) => {
+            try {
+              return [parseTheme(f.json, f.id)];
+            } catch {
+              return [];
+            }
+          }),
+        ),
+      )
+      .catch(() => {});
+  }, []);
+  useEffect(reloadThemes, [reloadThemes]);
+  const themePref = settings?.theme;
+  useEffect(() => {
+    if (themePref) applyTheme(themePref, customThemes);
+  }, [themePref, customThemes]);
+  const resetProgress = useCallback(() => setProgress(null), []);
+  const [missing, setMissing] = useState<{ id: string; name: string; files: MissingFile[] } | null>(null);
+  const [splash, setSplash] = useState(true);
+  const [updCounts, setUpdCounts] = useState<Record<string, number>>({});
+  const instancesRef = useRef<Instance[]>([]);
+  const setUpdCount = useCallback((id: string, n: number) => {
+    setUpdCounts((m) => ({ ...m, [id]: n }));
+    if (n > 0) {
+      const name = instancesRef.current.find((i) => i.id === id)?.name ?? id;
+      notify({
+        category: "modUpdates",
+        level: "update",
+        key: `mods:${id}:${n}`,
+        title: tRef.current("notif.modUpdates", { n, name }),
+        action: { label: tRef.current("notif.show"), kind: "nav", target: `instance:${id}` },
+      });
+    }
+  }, []);
+  const stopRequested = useRef(false);
+  const [entered, setEntered] = useState(false);
+  const loaded = useRef(false);
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  const speedRef = useRef({ stage: "", t: 0, bytes: 0, speed: 0 });
+  const instTimer = useRef<number | undefined>(undefined);
+
+  const addLog = useCallback((l: LogLine) => {
+    setLogs((prev) => [...prev.slice(-(MAX_LOG - 1)), l]);
+    if (tabRef.current !== "console") setUnread((n) => n + 1);
+  }, []);
+
+  const openTab = (t: Tab) => {
+    setTab(t);
+    if (t === "instances") setDetailId(null);
+    if (t === "console") setUnread(0);
+  };
+  const openTabRef = useRef(openTab);
+  openTabRef.current = openTab;
+
+  const refreshInstances = useCallback(
+    () => api.listInstances().then(setInstances).catch(() => {}),
+    [],
+  );
+
+  const refreshJavas = useCallback(() => api.detectJava().then(setJavas).catch(() => {}), []);
+
+  // zdarzenia z backendu
+  useEffect(() => {
+    const unlisten = [
+      listen<LogLine>("launcher-log", (e) => addLog(e.payload)),
+      listen<Progress>("install-progress", (e) => {
+        const p = e.payload;
+        const s = speedRef.current;
+        const now = performance.now();
+        if (s.stage !== p.stage) {
+          speedRef.current = { stage: p.stage, t: now, bytes: p.bytesDone, speed: 0 };
+        } else if (now - s.t >= 400) {
+          const inst = ((p.bytesDone - s.bytes) / (now - s.t)) * 1000;
+          s.speed = s.speed ? s.speed * 0.6 + inst * 0.4 : inst;
+          s.t = now;
+          s.bytes = p.bytesDone;
+        }
+        setProgress({ ...p, speed: speedRef.current.speed });
+      }),
+      listen<{ code: number | null }>("game-exit", (e) => {
+        setPhase("idle");
+        setProgress(null);
+        setPlayingId(null);
+        refreshInstances();
+        if (e.payload.code != null && e.payload.code !== 0 && !stopRequested.current) {
+          notify({ category: "errors", level: "error", title: tRef.current("notif.gameCrashed", { code: e.payload.code }), action: { label: tRef.current("notif.openConsole"), kind: "nav", target: "console" } });
+        }
+        stopRequested.current = false;
+        addLog({ source: "launcher", message: tRef.current("app.gameExited", { code: e.payload.code ?? "?" }) });
+        getCurrentWindow().unminimize().catch(() => {});
+      }),
+      listen<JavaProgress>("java-progress", (e) => {
+        const p = e.payload;
+        setJavaProgress((m) => ({ ...m, [p.major]: p }));
+        if (p.stage === "done" || p.stage === "error") {
+          refreshJavas();
+          setTimeout(() => setJavaProgress((m) => {
+            const { [p.major]: _drop, ...rest } = m;
+            return rest;
+          }), 600);
+        }
+      }),
+    ];
+    return () => {
+      unlisten.forEach((p) => p.then((f) => f()));
+    };
+  }, [addLog, refreshJavas, refreshInstances]);
+
+  // start
+  useEffect(() => {
+    (async () => {
+      const [s, mem, list, acc] = await Promise.all([
+        api.loadSettings(),
+        api.systemMemoryGb(),
+        api.listInstances(),
+        api.accountsList(),
+      ]);
+      setMaxRam(Math.max(2, Math.min(mem || 16, 32)));
+      setInstances(list);
+      setAccounts(acc);
+      setSettings({
+        ...s,
+        selectedInstance: list.some((i) => i.id === s.selectedInstance) ? s.selectedInstance : (list[0]?.id ?? null),
+      });
+      setLanguage(s.language ?? "");
+      loaded.current = true;
+      refreshJavas();
+      try {
+        setVersions(await api.getVersions());
+      } catch (e) {
+        setVersionsError(String(e));
+      }
+    })();
+  }, [refreshJavas, setLanguage]);
+
+  // zapis ustawień (z opóźnieniem)
+  useEffect(() => {
+    if (!settings || !loaded.current) return;
+    const t = setTimeout(() => api.saveSettings(settings).catch(() => {}), 400);
+    return () => clearTimeout(t);
+  }, [settings]);
+
+  // podgląd offline UUID
+
+  const onSplashLeaving = useCallback(() => setEntered(true), []);
+  const onSplashDone = useCallback(() => setSplash(false), []);
+
+  const update = (patch: Partial<Settings>) => setSettings((cur) => (cur ? { ...cur, ...patch } : cur));
+
+  // ---- aktualizacje launchera i powiadomienia ----
+  const channelRef = useRef("release");
+  channelRef.current = settings?.updateChannel ?? "release";
+  instancesRef.current = instances;
+  const checkLauncher = useCallback(async (manual: boolean) => {
+    setUpdBusy(true);
+    setUpdErr(null);
+    try {
+      const r = await api.checkLauncherUpdate(channelRef.current);
+      setUpdCheck(r);
+      setSettings((cur) => (cur ? { ...cur, lastUpdateCheck: r.checkedAt } : cur));
+      if (r.updateAvailable && r.latest) {
+        notify({
+          category: "launcherUpdate",
+          level: "update",
+          key: `launcher:${r.latest.tag}`,
+          title: tRef.current("notif.launcherUpdate", { v: r.latest.tag }),
+          body: r.latest.name,
+          action: { label: tRef.current("upd.l.download"), kind: "url", target: r.latest.url },
+        });
+      }
+    } catch (e) {
+      if (manual) setUpdErr(String(e));
+    } finally {
+      setUpdBusy(false);
+    }
+  }, []);
+  const startupChecked = useRef(false);
+  useEffect(() => {
+    if (!settings || startupChecked.current) return;
+    startupChecked.current = true;
+    if (settings.autoCheckUpdates) {
+      const id = setTimeout(() => void checkLauncher(false), 2500);
+      return () => clearTimeout(id);
+    }
+  }, [settings, checkLauncher]);
+  useEffect(() => {
+    api.appInfo().then((i) => setAppVersion(i.version)).catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!settings) return;
+    configureNotifications({
+      enabled: {
+        launcherUpdate: settings.notifyLauncherUpdate,
+        modUpdates: settings.notifyModUpdates,
+        downloads: settings.notifyDownloads,
+        errors: settings.notifyErrors,
+      },
+      system: settings.systemNotifications,
+    });
+  }, [settings]);
+  const openAbout = () => {
+    openTab("about");
+  };
+  useEffect(() => {
+    const h = (e: Event) => {
+      const target = String((e as CustomEvent).detail ?? "");
+      if (target.startsWith("settings:")) {
+        setSettingsSection(target.slice(9) as Section);
+        openTabRef.current("settings");
+      } else if (target.startsWith("instance:")) {
+        openTabRef.current("instances");
+        setDetailId(target.slice(9));
+      } else openTabRef.current(target as Tab);
+    };
+    window.addEventListener("octopus:nav", h);
+    return () => window.removeEventListener("octopus:nav", h);
+  }, []);
+
+  const changeInstance = (inst: Instance) => {
+    setInstances((l) => l.map((i) => (i.id === inst.id ? inst : i)));
+    window.clearTimeout(instTimer.current);
+    instTimer.current = window.setTimeout(
+      () => api.updateInstance(inst).catch((e) => addLog({ source: "error", message: String(e) })),
+      400,
+    );
+  };
+
+  const removeInstance = async (id: string) => {
+    try {
+      await api.deleteInstance(id);
+      const rest = instances.filter((i) => i.id !== id);
+      setInstances(rest);
+      setDetailId(null);
+      update({ selectedInstance: rest[0]?.id ?? null });
+    } catch (e) {
+      addLog({ source: "error", message: String(e) });
+    }
+  };
+
+  const duplicate = async (id: string) => {
+    try {
+      await api.duplicateInstance(id);
+      await refreshInstances();
+    } catch (e) {
+      addLog({ source: "error", message: String(e) });
+    }
+  };
+
+  const onPlay = async (id: string) => {
+    if (!settings) return;
+    if (phase === "running" && playingId === id) {
+      stopRequested.current = true;
+      api.stopGame().catch((e) => addLog({ source: "error", message: String(e) }));
+      return;
+    }
+    if (phase !== "idle") return;
+    update({ selectedInstance: id });
+    setPlayingId(id);
+    setPhase("installing");
+    setProgress(null);
+    speedRef.current = { stage: "", t: 0, bytes: 0, speed: 0 };
+    try {
+      await api.play({ ...settings, selectedInstance: id }, id);
+      setPhase("running");
+      setProgress(null);
+      if (settings.launchBehavior === "console") openTab("console");
+      else if (settings.launchBehavior === "minimize") getCurrentWindow().minimize().catch(() => {});
+    } catch (e) {
+      notify({
+        category: "errors",
+        level: "error",
+        title: tRef.current("notif.launchFailed"),
+        body: String(e).slice(0, 300),
+        action: { label: tRef.current("notif.openConsole"), kind: "nav", target: "console" },
+      });
+      setPhase("idle"); // pełny komunikat błędu trafia też do konsoli z backendu
+      setPlayingId(null);
+    }
+  };
+
+  const splashEl = splash ? <Splash ready={!!settings} theme={settings?.theme} channel={settings?.updateChannel} onLeaving={onSplashLeaving} onDone={onSplashDone} /> : null;
+  if (!settings) return <>{null}{splashEl}</>;
+
+  const account = accounts.find((a) => a.active) ?? null;
+  const accountOk = !!account;
+  const canPlay = (id: string) =>
+    accountOk && (phase === "idle" || (phase === "running" && playingId === id));
+  const detail = instances.find((i) => i.id === detailId) ?? null;
+  const selected = instances.find((i) => i.id === settings.selectedInstance) ?? null;
+  const playing = instances.find((i) => i.id === playingId) ?? null;
+  const accountName = account?.username ?? "—";
+
+  return (
+    <>
+    <QueueProvider
+      externalBusy={phase === "installing"}
+      onTaskStart={resetProgress}
+      onTaskDone={(title, error) =>
+        error
+          ? notify({ category: "errors", level: "error", title: tRef.current("notif.taskFailed", { title }), body: error.slice(0, 300) })
+          : notify({ category: "downloads", level: "success", title: tRef.current("notif.taskDone", { title }) })
+      }
+    >
+      <div className={`app ${entered ? "entered" : ""}`}>
+        <div className="main">
+          <TopBar phase={phase} progress={progress} />
+          <div className="workspace">
+            <div className="view" key={`${tab}-${detailId ?? ""}`}>
+              {tab === "instances" && !detail && (
+                <InstancesView
+                  instances={instances}
+                  playingId={playingId}
+                  phase={phase}
+                  accountOk={accountOk}
+                  onOpen={(id) => {
+                    update({ selectedInstance: id });
+                    setDetailId(id);
+                  }}
+                  onNew={() => setModal("new")}
+                  onRefresh={refreshInstances}
+                  updCounts={updCounts}
+                  onUpdCount={setUpdCount}
+                  onPlay={onPlay}
+                  onDelete={removeInstance}
+                />
+              )}
+              {tab === "instances" && detail && (
+                <InstanceDetail
+                  inst={detail}
+                  settings={settings}
+                  javas={javas}
+                  maxRam={maxRam}
+                  phase={phase}
+                  active={playingId === detail.id}
+                  canPlay={canPlay(detail.id)}
+                  refreshKey={modsVersion}
+                  onBack={() => setDetailId(null)}
+                  onPlay={() => onPlay(detail.id)}
+                  onChange={changeInstance}
+                  onDelete={() => removeInstance(detail.id)}
+                  onDuplicate={() => duplicate(detail.id)}
+                  onAdd={(kind) => {
+                    update({ selectedInstance: detail.id });
+                    setBrowseKind(kind);
+                    openTab("browse");
+                  }}
+                  onChanged={refreshInstances}
+                  updCount={updCounts[detail.id]}
+                  onUpdCount={setUpdCount}
+                />
+              )}
+              {tab === "browse" && (
+                <ContentBrowser
+                  instances={instances}
+                  instanceId={settings.selectedInstance}
+                  kind={browseKind}
+                  settings={settings}
+                  onKind={setBrowseKind}
+                  onInstance={(id) => update({ selectedInstance: id })}
+                  onInstalled={() => {
+                    setModsVersion((v) => v + 1);
+                    refreshInstances();
+                  }}
+                  onModpack={(inst) => {
+                    update({ selectedInstance: inst.id });
+                    refreshInstances();
+                    api.missingFiles(inst.id, true).then((files) => files.length > 0 && setMissing({ id: inst.id, name: inst.name, files })).catch(() => {});
+                  }}
+                />
+              )}
+              {tab === "settings" && (
+                <SettingsView
+                  settings={settings}
+                  javas={javas}
+                  javaProgress={javaProgress}
+                  maxRam={maxRam}
+                  account={account}
+                  customThemes={customThemes}
+                  onReloadThemes={reloadThemes}
+                  logs={logs}
+                  onChange={update}
+                  onInstallJava={(m) =>
+                    api.installJava(m).catch((e) => addLog({ source: "error", message: `Java ${m}: ${String(e)}` }))
+                  }
+                  onRemoveJava={(m) => api.removeJava(m).then(refreshJavas)}
+                  onManageAccount={() => openTab("accounts")}
+                  section={settingsSection}
+                  onSection={setSettingsSection}
+                  update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }}
+                />
+              )}
+              {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
+              {tab === "accounts" && (
+                <Suspense fallback={null}>
+                  <AccountsView accounts={accounts} onAccounts={setAccounts} />
+                </Suspense>
+              )}
+              {tab === "console" && <LogConsole lines={logs} onClear={() => setLogs([])} />}
+            </div>
+          </div>
+        </div>
+        <Sidebar
+          tab={tab}
+          onTab={openTab}
+          unread={unread}
+          running={phase === "running"}
+          accountName={accountName}
+          account={account}
+          onAccount={() => openTab("accounts")}
+          onNew={() => setModal("new")}
+          onAbout={openAbout}
+          version={appVersion}
+          progress={progress}
+          installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
+        />
+      </div>
+
+      {modal === "new" && (
+        <NewInstanceModal
+          versions={versions}
+          versionsError={versionsError}
+          onClose={() => setModal(null)}
+          onCreated={(inst) => {
+            setInstances((l) => [...l, inst]);
+            update({ selectedInstance: inst.id });
+            setModal(null);
+            setTab("instances");
+          }}
+        />
+      )}
+      {missing && <MissingFilesModal instanceId={missing.id} name={missing.name} initial={missing.files} onClose={() => setMissing(null)} />}
+    </QueueProvider>
+    {splashEl}
+    </>
+  );
+}

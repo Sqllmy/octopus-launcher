@@ -1,0 +1,12 @@
+# zależności i artefakty budowania
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# sekrety i konfiguracja lokalna
+.env
+.env.local
+CLAUDE.md
+
+*.log

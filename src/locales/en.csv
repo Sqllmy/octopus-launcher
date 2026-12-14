@@ -1,0 +1,476 @@
+key,value
+_name,English
+common.cancel,Cancel
+common.clear,Clear
+common.download,Download
+common.loading,Loading…
+common.loadMore,Load more
+common.remove,Remove
+common.save,Save
+common.search,Search…
+window.minimize,Minimize
+window.maximize,Maximize
+window.restore,Restore
+window.close,Close
+nav.instances,Instances
+nav.browse,Content browser
+nav.settings,Settings
+nav.console,Console
+top.noInstance,No active instance
+top.preparing,Preparing…
+top.running,Game running
+top.ready,Ready to play
+app.gameExited,Game exited (exit code: {code})
+play.play,PLAY
+play.playBig,PLAY
+play.preparing,PREPARING…
+play.preparingShort,Preparing…
+play.stop,STOP
+play.stopBig,STOP
+inst.title,Instances
+inst.count,"{n} instance(s) · each with its own folder, mods and worlds"
+inst.new,New instance
+inst.emptyTitle,You have no instances yet
+inst.emptyText,"Create a Vanilla, Fabric, Forge or NeoForge instance, or install a ready-made modpack from the content browser."
+inst.createFirst,Create your first instance
+inst.mods,Mods
+inst.playtime,Play time
+new.title,New instance
+new.name,Name
+new.namePlaceholder,e.g. Vanilla 1.21
+new.mcVersion,Minecraft version
+new.choose,Choose…
+new.change,Change
+new.loader,Loader
+new.colorIcon,Color and icon
+new.create,Create instance
+picker.title,Choose Minecraft version
+picker.release,Releases
+picker.snapshot,Snapshots
+picker.old,Legacy
+picker.all,All
+picker.error,Could not load the version list: {error}
+console.title,Console
+console.clear,Clear
+console.empty,Launcher and game logs will appear here.
+list.enabled,{on}/{total} enabled
+list.noMods,This instance does not support mods
+list.disable,Disable
+list.enable,Enable
+list.remove,Remove
+list.empty.mods,No mods installed
+list.empty.shaderpacks,No shaders
+list.empty.resourcepacks,No resource packs
+list.empty.saves,No worlds – they will show up after the first save
+java.launcher,launcher
+java.system,system
+detail.allInstances,All instances
+detail.modsCount,{n} mods
+detail.tab.overview,Overview
+detail.tab.mods,Mods
+detail.tab.shaders,Shaders
+detail.tab.packs,Resource packs
+detail.tab.saves,Worlds
+detail.addMods,+ Add mods
+detail.addShaders,+ Add shaders
+detail.addPacks,+ Add resource packs
+detail.launchSettings,Launch settings
+detail.name,Instance name
+detail.ram,Memory (RAM)
+detail.javaAuto,Default / automatic
+detail.info,Info and actions
+detail.created,Created
+detail.lastPlayed,Last played
+detail.dir,Folder
+detail.openFolder,Open folder
+detail.duplicate,Duplicate
+detail.confirmDelete,Really delete?
+detail.delete,Delete instance
+kind.mod,Mods
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Resource packs
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Most popular
+sort.newest,Newest
+sort.updated,Recently updated
+sort.relevance,Relevance
+browse.source,Source
+browse.targetInstance,Target instance
+browse.packCreatesInstance,A modpack creates a new instance with the right MC version and loader.
+browse.noInstances,No instances
+browse.sort,Sort
+browse.categories,Categories
+browse.catsModrinthOnly,Category filtering works for Modrinth only.
+browse.search,Search {kind}…
+browse.searching,Searching…
+browse.noResults,No results
+browse.noInstance,Create an instance in the Instances tab first.
+browse.vanillaNoMods,"Instance “{name}” uses the Vanilla loader – mods need a Fabric, Forge or NeoForge instance."
+browse.needCfKey,No CurseForge API key – enter it in Settings → Integrations & API.
+cat.optimization,Optimization
+cat.technology,Technology
+cat.adventure,Adventure
+cat.magic,Magic
+cat.decoration,Decoration
+cat.equipment,Equipment
+cat.mobs,Mobs
+cat.worldgen,World generation
+cat.storage,Storage
+cat.food,Food
+cat.utility,Utility
+cat.library,Libraries
+cat.lightweight,Lightweight
+cat.quests,Quests
+cat.combat,Combat
+cat.multiplayer,Multiplayer
+cat.kitchen-sink,Kitchen sink
+cat.realistic,Realistic
+cat.semi-realistic,Semi-realistic
+cat.vanilla-like,Vanilla-like
+cat.cartoon,Cartoon
+cat.fantasy,Fantasy
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Simplistic
+cat.themed,Themed
+cat.tweaks,Tweaks
+project.back,Back
+project.openInBrowser,Open in browser
+project.tab.overview,Overview
+project.tab.gallery,Gallery
+project.tab.versions,Versions
+project.downloads,Downloads
+project.downloadsShort,downloads
+project.followers,Followers
+project.published,Published
+project.updated,Updated
+project.license,License
+project.loaders,Loaders
+project.noDescription,No description.
+project.noGallery,This project has no gallery.
+project.noVersions,No versions for the selected filters.
+project.noChangelog,No changelog.
+project.targetInstance,Install to
+project.newInstance,New instance
+project.mcVersion,Minecraft version
+project.allVersions,All
+project.loader,Loader
+project.allLoaders,All
+project.changelog,Changelog
+project.hideChangelog,Hide
+project.install,Install
+project.createInstance,Create instance
+project.installed,Installed
+project.installedDeps,Installed (+{n} deps)
+project.instanceCreated,Instance created
+project.incompatible,Not compatible with the selected instance
+project.noGameVersion,This version does not list a compatible Minecraft version.
+project.noLoader,This version supports no loader we can install (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Account
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Username
+account.useOffline,Use offline account
+account.signedIn,Signed in
+account.loginFailed,Sign-in failed
+account.loginBrowser,Sign in with Microsoft website
+account.reloginBrowser,Sign in again with Microsoft website
+account.loginDevice,Sign in with device code
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Use the device code if you prefer to type a code manually.
+account.browserWaiting,Finish signing in in your browser…
+account.browserHint,The launcher captures the response automatically (local 127.0.0.1 callback).
+account.deviceEnter,Open the page and enter the code:
+account.open,Open {host}
+account.deviceWaiting,Waiting for approval…
+account.logout,Sign out
+account.useThis,Use this account
+settings.title,Settings
+settings.section.general,General & appearance
+settings.section.java,Java & performance
+settings.section.integrations,Integrations & API
+settings.section.diagnostics,Diagnostics
+settings.gen.language,Language
+settings.gen.interfaceLanguage,Interface language
+settings.gen.auto,Automatic (system)
+settings.gen.languageHint,Active: {lang}. Extra languages (★) are loaded from *.json files in the locales/ folder.
+settings.gen.dataDir,Data directory
+settings.gen.dataDirPath,Path
+settings.gen.openFolder,Open folder
+settings.gen.behavior,Launcher behavior
+settings.gen.afterLaunch,After the game starts
+settings.gen.afterConsole,Switch to console
+settings.gen.afterNothing,Do nothing
+settings.gen.afterMinimize,Minimize the launcher
+settings.gen.channel,Update channel
+settings.java.runtimes,Java runtimes
+settings.java.runtimesHint,"Own, isolated Eclipse Temurin runtimes – your system Java is left alone. A missing Java is downloaded automatically when the game starts."
+settings.java.downloading,Downloading
+settings.java.extracting,Extracting
+settings.java.notInstalled,Eclipse Temurin (JRE) – not downloaded
+settings.java.detected,Detected system Javas
+settings.java.none,No Java found on the system.
+settings.java.default,Default Java
+settings.java.auto,Automatic (recommended)
+settings.java.customPath,…or enter a custom path to java
+settings.perf.ram,Default memory (RAM)
+settings.perf.ramHint,Available on this system: up to {max} GB. Each instance can override this.
+settings.perf.jvm,JVM arguments
+settings.perf.jvmArgs,Extra arguments
+settings.perf.jvmHint,Appended to every game launch (space-separated).
+settings.perf.preset.aikar,GC flags (mild)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft account
+settings.int.notSignedIn,Not signed in
+settings.int.signInHint,Sign in to play on a premium account
+settings.int.active,Active
+settings.int.manage,Manage account…
+settings.int.keys,API keys
+settings.int.cfKey,CurseForge API key (optional)
+settings.int.azure,Custom AZURE_CLIENT_ID (optional)
+settings.int.azureHint,Optional. Empty = the built-in launcher client ID. A custom Azure app must be a public client with an http://localhost redirect and “allow public client flows” enabled.
+settings.int.cache,Cache
+settings.int.cacheHint,"Removes the version manifest and cache/tmp (downloaded packs, installers); loader markers in cache/loaders are kept. Downloaded games and libraries (runtime/) and profiles (instances/) are untouched."
+settings.int.clearCache,Clear cache
+settings.int.cacheCleared,Cache cleared ({size} freed).
+settings.diag.about,About
+settings.diag.version,Version
+settings.diag.system,System
+settings.diag.channel,Channel
+settings.diag.exportHint,"The export creates a .zip with the launcher console, system info, settings (without keys) and game logs."
+settings.diag.export,Export logs (.zip)
+settings.diag.openExports,Open exports folder
+settings.diag.exported,Saved: {path}
+nav.expand,Expand panel
+nav.collapse,Collapse panel
+account.switch,Switch account
+inst.menu,More actions
+inst.settings,Instance settings
+icon.title,Instance icon
+icon.upload,Upload image…
+icon.remove,Remove image
+account.none,No account
+accounts.title,Accounts & Skins
+accounts.subtitle,"Multiple Microsoft and Offline accounts, 3D preview and a skin library"
+accounts.add,Add another account
+accounts.addOffline,Add offline account
+accounts.list,Accounts
+accounts.empty,No accounts yet – add one to play.
+accounts.active,Active
+accounts.setActive,Set as active
+accounts.remove,Remove
+accounts.confirmRemove,Remove account {name} from the launcher?
+accounts.preview,3D preview
+accounts.noSkin,No skin to display
+accounts.offlineNoSkin,Offline accounts have no skin – pick a skin from the library to preview it
+accounts.anim.walk,Walk
+accounts.anim.run,Run
+accounts.anim.idle,Idle
+accounts.model,Model
+accounts.cape,cape
+accounts.refresh,Refresh account data
+accounts.refreshed,Account data refreshed
+skins.library,Skin library
+skins.upload,Upload skin (.png)
+skins.empty,Upload 64x64 or 64x32 PNG files to build your own library.
+skins.preview,3D preview
+skins.apply,Apply to Minecraft account
+skins.applied,Skin applied to your Minecraft account
+skins.msOnly,Select a Microsoft account
+browse.clearTags,Clear tags
+missing.title,Files to download manually
+missing.intro,Some files of “{name}” could not be downloaded automatically. The rest is installed – fill the gaps from another source or download them in your browser.
+missing.progress,Detected {done} of {total}
+missing.allDone,All files were found and added to the profile.
+missing.download,Open page
+missing.hint,Downloaded .jar files in your Downloads folder are detected automatically and copied to mods/.
+common.close,Close
+browse.zipHint,Import from a .zip file (CurseForge) – drop the file on the window or paste its path
+browse.zipImport,Import
+missing.fromModrinth,Install missing from Modrinth
+missing.modrinthResult,Downloaded from Modrinth: {found}. Left for manual download: {left}.
+missing.fromCurseforge,Install missing from CurseForge
+missing.curseforgeResult,Downloaded from CurseForge: {found}. Left for manual download: {left}.
+theme.title,Interface theme
+theme.dark,Dark
+theme.neutral,Neutral gray
+theme.light,Light
+theme.create,Create custom theme
+theme.edit,Edit theme
+theme.delete,Delete theme
+theme.export,Export theme (.json)
+theme.import,Import theme (.json)
+theme.openExports,Open exports folder
+theme.confirmDelete,Delete theme “{name}”?
+theme.name,Theme name
+theme.namePlaceholder,My theme
+theme.base,Base theme
+theme.color.bg,Main background
+theme.color.panel,Cards & surfaces
+theme.color.sidebar,Sidebar
+theme.color.border,Borders
+theme.color.accent,Accent
+theme.color.text,Primary text
+theme.color.muted,Secondary text
+theme.liveHint,Changes apply to the whole launcher instantly; “Cancel” restores the previous theme.
+theme.exported,Saved: {path}
+theme.imported,Imported theme “{name}”
+theme.importFailed,Could not import the theme
+locale.exportTitle,Community translations
+locale.import,Import translation (.json / .csv)
+locale.hint,"Each language is a CSV file in custom/locales/ with two columns: key,value (UTF-8). Edit the file and press “Reload translations from disk” – no restart needed. Missing keys fall back to English."
+locale.exported,Saved: {path}
+locale.importFailed,Could not read the translation
+locale.code,Language code (e.g. de)
+locale.name,Language name
+locale.stats,Translated {done} of {total} phrases
+locale.unknown,Ignored {n} unknown keys
+locale.save,Save language
+locale.badCode,"Language code: 2–12 characters (a–z, 0–9, - _)"
+locale.saved,Added language “{name}” ({code}) – it is now in the language list.
+queue.title,Task queue
+queue.queued,Queued
+queue.waiting,+{n} queued
+queue.installingGame,Installing game: {name}
+folders.root,Settings (settings.json) and accounts (accounts.json)
+folders.instances,Isolated player profiles and modpacks – one folder per profile
+folders.runtime,"Shared game files: assets/, libraries/, versions/, natives/ and java/ (Temurin runtimes)"
+folders.custom,"Your resources: themes/, locales/ (translations), skins/ (skin library)"
+folders.cache,Cache and temporary files (safe to clear)
+folders.exports,"Exported logs, themes and translation templates"
+common.add,Add
+global.title,Global Minecraft settings
+global.hint,Defaults for all profiles. A profile can use them or override them with its own values in its settings.
+global.ramMin,Minimum memory (Xms)
+global.window,Game window
+global.fullscreen,Fullscreen
+global.resolution,Window resolution (w × h)
+global.resolutionHint,Empty or 0 = the game's default resolution.
+global.useGlobal,Use global settings
+global.current,Global: RAM {min}–{ram} GB (change it in Settings → Java & performance).
+fav.title,Favorites
+fav.open,Favorites
+fav.add,Add to favorites
+fav.addShort,Add to favorites
+fav.addTitle,Add to favorites: {name}
+fav.added,Added to favorites: {name}
+fav.mcVersions,Supported Minecraft versions
+fav.allVersions,all versions
+fav.loaders,Supported loaders
+fav.anyLoader,any
+fav.loadersHintMod,Pick at least one loader this mod works with.
+fav.loadersHintPack,Shaders and resource packs usually don't depend on the loader – keep “any”.
+fav.kind.mod,Mods
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Resource packs
+fav.forInstance,"Profile “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Only those matching this profile
+fav.empty,No favorites in this category.
+fav.edit,Edit versions and loaders
+fav.remove,Remove from favorites
+fav.apply,Apply matching favorites ({n})
+fav.result,"Added: {copied}, skipped (already exist): {skipped}, failed: {failed}."
+fav.withNew,"Include matching favorites (mods, shaders, resource packs) in the new profile"
+pack.tabItems,Items
+pack.tabPacks,Packs
+pack.new,New pack
+pack.name,Pack name
+pack.namePlaceholder,e.g. Performance & QoL
+pack.items,Contents ({n} selected)
+pack.none,You have no packs yet.
+pack.count,{n} items
+pack.pickInstance,Pick a profile…
+pack.addToInstance,Add pack to instance
+pack.createInstance,Create instance from this pack
+pack.createTitle,Instance from pack: {name}
+pack.create,Create instance ({n} items)
+pack.empty,The pack is empty.
+pack.compatible,Compatible
+pack.universal,Universal / Shader / Resource Pack
+pack.unsupported,Not supported for this version — will be skipped
+pack.skipped,skipped
+upd.title,Mod updates
+upd.check,Check for mod updates
+upd.globalButton,Mod updates
+upd.profiles,Profiles to check
+upd.all,All
+upd.none,None
+upd.noModded,No modded profiles (Fabric/Forge/NeoForge).
+upd.upToDate,All mods are up to date.
+upd.found,Updates available: {n}
+upd.disabled,disabled
+upd.updateSelected,Update selected ({n})
+upd.queued,Updates were added to the task queue – watch progress in the side panel.
+upd.task,Mod updates: {name} ({n})
+splash.loading,Initializing…
+splash.ready,Ready
+upd.short,Updates
+inst.running,Running
+inst.updates,{n} updates
+inst.modsN,{n} mods
+inst.never,never
+settings.section.updates,Updates
+settings.section.notifications,Notifications
+settings.section.about,About
+about.title,About Octopus Launcher
+about.tagline,"A lightweight, open-source Minecraft launcher with isolated profiles."
+about.author,Author
+about.license,License
+about.stack,Stack
+about.platform,System
+about.repo,GitHub repository
+about.report,Report a bug
+about.dirs,Data folders
+upd.l.title,Launcher updates
+upd.l.installed,Installed version
+upd.l.lastCheck,Last checked
+upd.l.never,never
+upd.l.auto,Check for updates automatically on startup
+upd.l.checkNow,Check for updates now
+upd.l.available,A new version is available: {v}
+upd.l.download,Go to download
+upd.l.upToDate,You have the latest version ({v}) in the selected channel.
+upd.l.noReleases,No releases in the {channel} channel.
+notif.title,Notifications
+notif.empty,No notifications.
+notif.markRead,Mark all as read
+notif.clear,Clear all
+notif.now,just now
+notif.minAgo,{n} min ago
+notif.hAgo,{n} h ago
+notif.dAgo,{n} d ago
+notif.show,Show
+notif.openConsole,Open console
+notif.launcherUpdate,Octopus Launcher update available: {v}
+notif.modUpdates,{n} mod updates in “{name}”
+notif.taskDone,Finished: {title}
+notif.taskFailed,Task failed: {title}
+notif.launchFailed,Could not launch the game
+notif.gameCrashed,The game exited with code {code}
+notif.settingsTitle,Notification categories
+notif.settingsHint,Choose what the launcher tells you about (bell in the title bar).
+notif.cat.launcherUpdate,Octopus Launcher updates
+notif.cat.modUpdates,Available mod updates in profiles
+notif.cat.downloads,Finished queue tasks and downloads
+notif.cat.errors,Launch errors and game crashes
+notif.system,System notifications
+notif.systemToggle,Also show native system notifications
+notif.systemHint,Requires system permission; applies to the categories enabled above.
+nav.about,About
+common.next,Next
+locale.openFolder,Open translations folder (custom/locales/)
+locale.exportTemplate,Export CSV template
+locale.reload,Reload translations from disk
+locale.reloaded,Translations reloaded ({n} languages).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Official releases in the x.x.x format – tested and recommended for most players.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – internal test builds (x.x.x-notr) plus newer Release versions; may be unstable.

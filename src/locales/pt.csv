@@ -1,0 +1,476 @@
+key,value
+_name,Português
+common.cancel,Cancelar
+common.clear,Limpar
+common.download,Baixar
+common.loading,Carregando…
+common.loadMore,Carregar mais
+common.remove,Remover
+common.save,Salvar
+common.search,Pesquisar…
+window.minimize,Minimizar
+window.maximize,Maximizar
+window.restore,Restaurar
+window.close,Fechar
+nav.instances,Instâncias
+nav.browse,Navegador de conteúdo
+nav.settings,Configurações
+nav.console,Console
+top.noInstance,Nenhuma instância ativa
+top.preparing,Preparando…
+top.running,Jogo em execução
+top.ready,Pronto para jogar
+app.gameExited,O jogo foi encerrado (código de saída: {code})
+play.play,JOGAR
+play.playBig,JOGAR
+play.preparing,PREPARANDO…
+play.preparingShort,Preparando…
+play.stop,PARAR
+play.stopBig,PARAR
+inst.title,Instâncias
+inst.count,"{n} instância(s) · cada uma com sua própria pasta, mods e mundos"
+inst.new,Nova instância
+inst.emptyTitle,Você ainda não tem instâncias
+inst.emptyText,"Crie uma instância Vanilla, Fabric, Forge ou NeoForge, ou instale um modpack pronto pelo navegador de conteúdo."
+inst.createFirst,Crie sua primeira instância
+inst.mods,Mods
+inst.playtime,Tempo de jogo
+new.title,Nova instância
+new.name,Nome
+new.namePlaceholder,ex.: Vanilla 1.21
+new.mcVersion,Versão do Minecraft
+new.choose,Escolher…
+new.change,Alterar
+new.loader,Loader
+new.colorIcon,Cor e ícone
+new.create,Criar instância
+picker.title,Escolher versão do Minecraft
+picker.release,Estáveis
+picker.snapshot,Snapshots
+picker.old,Antigas
+picker.all,Todas
+picker.error,Não foi possível carregar a lista de versões: {error}
+console.title,Console
+console.clear,Limpar
+console.empty,Os registros do launcher e do jogo aparecerão aqui.
+list.enabled,{on}/{total} ativados
+list.noMods,Esta instância não oferece suporte a mods
+list.disable,Desativar
+list.enable,Ativar
+list.remove,Remover
+list.empty.mods,Nenhum mod instalado
+list.empty.shaderpacks,Nenhum shader
+list.empty.resourcepacks,Nenhum pacote de recursos
+list.empty.saves,Nenhum mundo – eles aparecerão após o primeiro salvamento
+java.launcher,launcher
+java.system,sistema
+detail.allInstances,Todas as instâncias
+detail.modsCount,{n} mods
+detail.tab.overview,Visão geral
+detail.tab.mods,Mods
+detail.tab.shaders,Shaders
+detail.tab.packs,Pacotes de recursos
+detail.tab.saves,Mundos
+detail.addMods,+ Adicionar mods
+detail.addShaders,+ Adicionar shaders
+detail.addPacks,+ Adicionar pacotes de recursos
+detail.launchSettings,Configurações de inicialização
+detail.name,Nome da instância
+detail.ram,Memória (RAM)
+detail.javaAuto,Padrão / automático
+detail.info,Informações e ações
+detail.created,Criada em
+detail.lastPlayed,Última vez jogado
+detail.dir,Pasta
+detail.openFolder,Abrir pasta
+detail.duplicate,Duplicar
+detail.confirmDelete,Excluir mesmo?
+detail.delete,Excluir instância
+kind.mod,Mods
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Pacotes de recursos
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Mais populares
+sort.newest,Mais recentes
+sort.updated,Atualizados recentemente
+sort.relevance,Relevância
+browse.source,Fonte
+browse.targetInstance,Instância de destino
+browse.packCreatesInstance,Um modpack cria uma nova instância com a versão do MC e o loader corretos.
+browse.noInstances,Sem instâncias
+browse.sort,Ordenar
+browse.categories,Categorias
+browse.catsModrinthOnly,A filtragem por categorias funciona apenas no Modrinth.
+browse.search,Pesquisar {kind}…
+browse.searching,Pesquisando…
+browse.noResults,Nenhum resultado
+browse.noInstance,Primeiro crie uma instância na aba Instâncias.
+browse.vanillaNoMods,"A instância “{name}” usa o loader Vanilla – mods exigem uma instância Fabric, Forge ou NeoForge."
+browse.needCfKey,Sem chave de API do CurseForge – informe-a em Configurações → Integrações e API.
+cat.optimization,Otimização
+cat.technology,Tecnologia
+cat.adventure,Aventura
+cat.magic,Magia
+cat.decoration,Decoração
+cat.equipment,Equipamento
+cat.mobs,Mobs
+cat.worldgen,Geração de mundo
+cat.storage,Armazenamento
+cat.food,Comida
+cat.utility,Utilidades
+cat.library,Bibliotecas
+cat.lightweight,Leve
+cat.quests,Missões
+cat.combat,Combate
+cat.multiplayer,Multijogador
+cat.kitchen-sink,Tudo em um
+cat.realistic,Realista
+cat.semi-realistic,Semirrealista
+cat.vanilla-like,Estilo Vanilla
+cat.cartoon,Desenho animado
+cat.fantasy,Fantasia
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Minimalista
+cat.themed,Temático
+cat.tweaks,Ajustes
+project.back,Voltar
+project.openInBrowser,Abrir no navegador
+project.tab.overview,Visão geral
+project.tab.gallery,Galeria
+project.tab.versions,Versões
+project.downloads,Downloads
+project.downloadsShort,downloads
+project.followers,Seguidores
+project.published,Publicado
+project.updated,Atualizado
+project.license,Licença
+project.loaders,Loaders
+project.noDescription,Sem descrição.
+project.noGallery,Este projeto não tem galeria.
+project.noVersions,Nenhuma versão para os filtros selecionados.
+project.noChangelog,Sem registro de alterações.
+project.targetInstance,Instalar em
+project.newInstance,Nova instância
+project.mcVersion,Versão do Minecraft
+project.allVersions,Todas
+project.loader,Loader
+project.allLoaders,Todos
+project.changelog,Registro de alterações
+project.hideChangelog,Ocultar
+project.install,Instalar
+project.createInstance,Criar instância
+project.installed,Instalado
+project.installedDeps,Instalado (+{n} dependências)
+project.instanceCreated,Instância criada
+project.incompatible,Não compatível com a instância selecionada
+project.noGameVersion,Esta versão não informa uma versão compatível do Minecraft.
+project.noLoader,Esta versão não oferece suporte a nenhum loader que possamos instalar (Fabric / Forge / NeoForge).
+project.type.release,Estável
+project.type.beta,Beta
+project.type.alpha,Alfa
+account.title,Conta
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Nome de usuário
+account.useOffline,Usar conta offline
+account.signedIn,Conectado
+account.loginFailed,Falha ao entrar
+account.loginBrowser,Entrar pelo site da Microsoft
+account.reloginBrowser,Entrar novamente pelo site da Microsoft
+account.loginDevice,Entrar com código de dispositivo
+account.methodsHint,A página de login da Microsoft abre no seu navegador padrão. Use o código de dispositivo se preferir digitar um código manualmente.
+account.browserWaiting,Conclua o login no seu navegador…
+account.browserHint,O launcher captura a resposta automaticamente (callback local em 127.0.0.1).
+account.deviceEnter,Abra a página e digite o código:
+account.open,Abrir {host}
+account.deviceWaiting,Aguardando aprovação…
+account.logout,Sair
+account.useThis,Usar esta conta
+settings.title,Configurações
+settings.section.general,Geral e aparência
+settings.section.java,Java e desempenho
+settings.section.integrations,Integrações e API
+settings.section.diagnostics,Diagnóstico
+settings.gen.language,Idioma
+settings.gen.interfaceLanguage,Idioma da interface
+settings.gen.auto,Automático (sistema)
+settings.gen.languageHint,Ativo: {lang}. Idiomas extras (★) são carregados de arquivos *.csv ou *.json em custom/locales/.
+settings.gen.dataDir,Diretório de dados
+settings.gen.dataDirPath,Caminho
+settings.gen.openFolder,Abrir pasta
+settings.gen.behavior,Comportamento do launcher
+settings.gen.afterLaunch,Após iniciar o jogo
+settings.gen.afterConsole,Ir para o console
+settings.gen.afterNothing,Não fazer nada
+settings.gen.afterMinimize,Minimizar o launcher
+settings.gen.channel,Canal de atualização
+settings.java.runtimes,Ambientes Java
+settings.java.runtimesHint,Ambientes Eclipse Temurin próprios e isolados – o Java do seu sistema não é alterado. Um Java ausente é baixado automaticamente ao iniciar o jogo.
+settings.java.downloading,Baixando
+settings.java.extracting,Extraindo
+settings.java.notInstalled,Eclipse Temurin (JRE) – não baixado
+settings.java.detected,Javas do sistema detectados
+settings.java.none,Nenhum Java encontrado no sistema.
+settings.java.default,Java padrão
+settings.java.auto,Automático (recomendado)
+settings.java.customPath,…ou informe um caminho personalizado para o java
+settings.perf.ram,Memória padrão (RAM)
+settings.perf.ramHint,Disponível neste sistema: até {max} GB. Cada instância pode substituir este valor.
+settings.perf.jvm,Argumentos da JVM
+settings.perf.jvmArgs,Argumentos extras
+settings.perf.jvmHint,Adicionados a cada inicialização do jogo (separados por espaços).
+settings.perf.preset.aikar,Flags de GC (leves)
+settings.perf.preset.shenandoah,GC Shenandoah
+settings.perf.preset.zgc,ZGC
+settings.int.account,Conta Microsoft
+settings.int.notSignedIn,Não conectado
+settings.int.signInHint,Entre para jogar com uma conta premium
+settings.int.active,Ativa
+settings.int.manage,Gerenciar conta…
+settings.int.keys,Chaves de API
+settings.int.cfKey,Chave de API do CurseForge (opcional)
+settings.int.azure,AZURE_CLIENT_ID personalizado (opcional)
+settings.int.azureHint,Opcional. Vazio = ID de cliente integrado do launcher. Um app Azure próprio deve ser um cliente público com redirecionamento http://localhost e “permitir fluxos de cliente público” ativado.
+settings.int.cache,Cache
+settings.int.cacheHint,Remove o manifesto de versões e cache/tmp (pacotes e instaladores baixados); os marcadores de loaders em cache/loaders são mantidos. Jogos e bibliotecas baixados (runtime/) e perfis (instances/) não são afetados.
+settings.int.clearCache,Limpar cache
+settings.int.cacheCleared,Cache limpo ({size} liberados).
+settings.diag.about,Sobre
+settings.diag.version,Versão
+settings.diag.system,Sistema
+settings.diag.channel,Canal
+settings.diag.exportHint,"A exportação cria um .zip com o console do launcher, informações do sistema, configurações (sem chaves) e registros do jogo."
+settings.diag.export,Exportar registros (.zip)
+settings.diag.openExports,Abrir pasta de exportações
+settings.diag.exported,Salvo: {path}
+nav.expand,Expandir painel
+nav.collapse,Recolher painel
+account.switch,Trocar de conta
+inst.menu,Mais ações
+inst.settings,Configurações da instância
+icon.title,Ícone da instância
+icon.upload,Enviar imagem…
+icon.remove,Remover imagem
+account.none,Sem conta
+accounts.title,Contas e skins
+accounts.subtitle,"Várias contas Microsoft e offline, pré-visualização 3D e biblioteca de skins"
+accounts.add,Adicionar outra conta
+accounts.addOffline,Adicionar conta offline
+accounts.list,Contas
+accounts.empty,Ainda não há contas – adicione uma para jogar.
+accounts.active,Ativa
+accounts.setActive,Definir como ativa
+accounts.remove,Remover
+accounts.confirmRemove,Remover a conta {name} do launcher?
+accounts.preview,Pré-visualização 3D
+accounts.noSkin,Nenhuma skin para exibir
+accounts.offlineNoSkin,Contas offline não têm skin – escolha uma da biblioteca para pré-visualizar
+accounts.anim.walk,Andar
+accounts.anim.run,Correr
+accounts.anim.idle,Parado
+accounts.model,Modelo
+accounts.cape,capa
+accounts.refresh,Atualizar dados da conta
+accounts.refreshed,Dados da conta atualizados
+skins.library,Biblioteca de skins
+skins.upload,Enviar skin (.png)
+skins.empty,Envie arquivos PNG de 64x64 ou 64x32 para montar sua própria biblioteca.
+skins.preview,Pré-visualização 3D
+skins.apply,Aplicar à conta do Minecraft
+skins.applied,Skin aplicada à sua conta do Minecraft
+skins.msOnly,Selecione uma conta Microsoft
+browse.clearTags,Limpar tags
+missing.title,Arquivos para baixar manualmente
+missing.intro,Alguns arquivos de “{name}” não puderam ser baixados automaticamente. O restante foi instalado – preencha as lacunas com outra fonte ou baixe-os no navegador.
+missing.progress,{done} de {total} detectados
+missing.allDone,Todos os arquivos foram encontrados e adicionados ao perfil.
+missing.download,Abrir página
+missing.hint,Arquivos .jar baixados na sua pasta Downloads são detectados automaticamente e copiados para mods/.
+common.close,Fechar
+browse.zipHint,Importar de um arquivo .zip (CurseForge) – solte o arquivo na janela ou cole o caminho
+browse.zipImport,Importar
+missing.fromModrinth,Instalar os ausentes pelo Modrinth
+missing.modrinthResult,Baixados do Modrinth: {found}. Restantes para download manual: {left}.
+missing.fromCurseforge,Instalar os ausentes pelo CurseForge
+missing.curseforgeResult,Baixados do CurseForge: {found}. Restantes para download manual: {left}.
+theme.title,Tema da interface
+theme.dark,Escuro
+theme.neutral,Cinza neutro
+theme.light,Claro
+theme.create,Criar tema personalizado
+theme.edit,Editar tema
+theme.delete,Excluir tema
+theme.export,Exportar tema (.json)
+theme.import,Importar tema (.json)
+theme.openExports,Abrir pasta de exportações
+theme.confirmDelete,Excluir o tema “{name}”?
+theme.name,Nome do tema
+theme.namePlaceholder,Meu tema
+theme.base,Tema base
+theme.color.bg,Fundo principal
+theme.color.panel,Cartões e superfícies
+theme.color.sidebar,Barra lateral
+theme.color.border,Bordas
+theme.color.accent,Destaque
+theme.color.text,Texto principal
+theme.color.muted,Texto secundário
+theme.liveHint,As alterações são aplicadas na hora a todo o launcher; “Cancelar” restaura o tema anterior.
+theme.exported,Salvo: {path}
+theme.imported,Tema “{name}” importado
+theme.importFailed,Não foi possível importar o tema
+locale.exportTitle,Traduções da comunidade
+locale.import,Importar tradução (.json / .csv)
+locale.hint,"Cada idioma é um arquivo CSV em custom/locales/ com duas colunas: key,value (UTF-8). Edite o arquivo e clique em “Recarregar traduções do disco” – sem reiniciar. Chaves ausentes são completadas com inglês."
+locale.exported,Salvo: {path}
+locale.importFailed,Não foi possível ler a tradução
+locale.code,Código do idioma (ex.: de)
+locale.name,Nome do idioma
+locale.stats,Traduzidas {done} de {total} frases
+locale.unknown,{n} chaves desconhecidas ignoradas
+locale.save,Salvar idioma
+locale.badCode,"Código do idioma: 2–12 caracteres (a–z, 0–9, - _)"
+locale.saved,Idioma “{name}” ({code}) adicionado – ele já está na lista de idiomas.
+queue.title,Fila de tarefas
+queue.queued,Na fila
+queue.waiting,+{n} na fila
+queue.installingGame,Instalando o jogo: {name}
+folders.root,Configurações (settings.json) e contas (accounts.json)
+folders.instances,Perfis de jogador isolados e modpacks – uma pasta por perfil
+folders.runtime,"Arquivos de jogo compartilhados: assets/, libraries/, versions/, natives/ e java/ (ambientes Temurin)"
+folders.custom,"Seus recursos: themes/, locales/ (traduções), skins/ (biblioteca de skins)"
+folders.cache,Cache e arquivos temporários (podem ser apagados com segurança)
+folders.exports,"Registros, temas e modelos de tradução exportados"
+common.add,Adicionar
+global.title,Configurações globais do Minecraft
+global.hint,Padrões para todos os perfis. Um perfil pode usá-los ou substituí-los por valores próprios em suas configurações.
+global.ramMin,Memória mínima (Xms)
+global.window,Janela do jogo
+global.fullscreen,Tela cheia
+global.resolution,Resolução da janela (l × a)
+global.resolutionHint,Vazio ou 0 = resolução padrão do jogo.
+global.useGlobal,Usar configurações globais
+global.current,Global: RAM {min}–{ram} GB (altere em Configurações → Java e desempenho).
+fav.title,Favoritos
+fav.open,Favoritos
+fav.add,Adicionar aos favoritos
+fav.addShort,Adicionar aos favoritos
+fav.addTitle,Adicionar aos favoritos: {name}
+fav.added,Adicionado aos favoritos: {name}
+fav.mcVersions,Versões do Minecraft compatíveis
+fav.allVersions,todas as versões
+fav.loaders,Loaders compatíveis
+fav.anyLoader,qualquer
+fav.loadersHintMod,Escolha pelo menos um loader com o qual este mod funciona.
+fav.loadersHintPack,Shaders e pacotes de recursos geralmente não dependem do loader – deixe “qualquer”.
+fav.kind.mod,Mods
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Pacotes de recursos
+fav.forInstance,"Perfil “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Apenas os que combinam com este perfil
+fav.empty,Nenhum favorito nesta categoria.
+fav.edit,Editar versões e loaders
+fav.remove,Remover dos favoritos
+fav.apply,Aplicar favoritos compatíveis ({n})
+fav.result,"Adicionados: {copied}, ignorados (já existem): {skipped}, com falha: {failed}."
+fav.withNew,"Incluir os favoritos compatíveis (mods, shaders, pacotes de recursos) no novo perfil"
+pack.tabItems,Itens
+pack.tabPacks,Conjuntos
+pack.new,Novo conjunto
+pack.name,Nome do conjunto
+pack.namePlaceholder,ex.: Desempenho e QoL
+pack.items,Conteúdo ({n} selecionados)
+pack.none,Você ainda não tem conjuntos.
+pack.count,{n} itens
+pack.pickInstance,Escolha um perfil…
+pack.addToInstance,Adicionar conjunto à instância
+pack.createInstance,Criar instância a partir deste conjunto
+pack.createTitle,Instância a partir do conjunto: {name}
+pack.create,Criar instância ({n} itens)
+pack.empty,O conjunto está vazio.
+pack.compatible,Compatível
+pack.universal,Universal / Shader / Pacote de recursos
+pack.unsupported,Não suportado nesta versão — será ignorado
+pack.skipped,ignorado
+upd.title,Atualizações de mods
+upd.check,Verificar atualizações de mods
+upd.globalButton,Atualizações de mods
+upd.profiles,Perfis a verificar
+upd.all,Todos
+upd.none,Nenhum
+upd.noModded,Nenhum perfil com mods (Fabric/Forge/NeoForge).
+upd.upToDate,Todos os mods estão atualizados.
+upd.found,Atualizações disponíveis: {n}
+upd.disabled,desativado
+upd.updateSelected,Atualizar selecionados ({n})
+upd.queued,As atualizações foram adicionadas à fila de tarefas – acompanhe o progresso no painel lateral.
+upd.task,Atualizações de mods: {name} ({n})
+splash.loading,Inicializando…
+splash.ready,Pronto
+upd.short,Atualizações
+inst.running,Em execução
+inst.updates,{n} atualizações
+inst.modsN,{n} mods
+inst.never,nunca
+settings.section.updates,Atualizações
+settings.section.notifications,Notificações
+settings.section.about,Sobre
+about.title,Sobre o Octopus Launcher
+about.tagline,"Um launcher de Minecraft leve e de código aberto, com perfis isolados."
+about.author,Autor
+about.license,Licença
+about.stack,Tecnologias
+about.platform,Sistema
+about.repo,Repositório no GitHub
+about.report,Relatar um erro
+about.dirs,Pastas de dados
+upd.l.title,Atualizações do launcher
+upd.l.installed,Versão instalada
+upd.l.lastCheck,Última verificação
+upd.l.never,nunca
+upd.l.auto,Verificar atualizações automaticamente ao iniciar
+upd.l.checkNow,Verificar atualizações agora
+upd.l.available,Há uma nova versão disponível: {v}
+upd.l.download,Ir para o download
+upd.l.upToDate,Você tem a versão mais recente ({v}) no canal selecionado.
+upd.l.noReleases,Nenhuma versão no canal {channel}.
+notif.title,Notificações
+notif.empty,Nenhuma notificação.
+notif.markRead,Marcar tudo como lido
+notif.clear,Limpar tudo
+notif.now,agora mesmo
+notif.minAgo,há {n} min
+notif.hAgo,há {n} h
+notif.dAgo,há {n} d
+notif.show,Mostrar
+notif.openConsole,Abrir console
+notif.launcherUpdate,Atualização do Octopus Launcher disponível: {v}
+notif.modUpdates,{n} atualizações de mods em “{name}”
+notif.taskDone,Concluído: {title}
+notif.taskFailed,Falha na tarefa: {title}
+notif.launchFailed,Não foi possível iniciar o jogo
+notif.gameCrashed,O jogo foi encerrado com o código {code}
+notif.settingsTitle,Categorias de notificações
+notif.settingsHint,Escolha sobre o que o launcher deve avisar (sino na barra lateral).
+notif.cat.launcherUpdate,Atualizações do Octopus Launcher
+notif.cat.modUpdates,Atualizações de mods disponíveis nos perfis
+notif.cat.downloads,Tarefas e downloads da fila concluídos
+notif.cat.errors,Erros de inicialização e travamentos do jogo
+notif.system,Notificações do sistema
+notif.systemToggle,Mostrar também notificações nativas do sistema
+notif.systemHint,Requer permissão do sistema; vale para as categorias ativadas acima.
+nav.about,Sobre
+common.next,Avançar
+locale.openFolder,Abrir pasta de traduções (custom/locales/)
+locale.exportTemplate,Exportar modelo CSV
+locale.reload,Recarregar traduções do disco
+locale.reloaded,Traduções recarregadas ({n} idiomas).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Versões oficiais no formato x.x.x – testadas e recomendadas para a maioria dos jogadores.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – versões de teste internas (x.x.x-notr) e versões Release mais novas; pode ser instável.

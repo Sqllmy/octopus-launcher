@@ -1,0 +1,413 @@
+import { invoke } from "@tauri-apps/api/core";
+
+export interface VersionEntry {
+  id: string;
+  type: "release" | "snapshot" | "old_beta" | "old_alpha" | string;
+  releaseTime: string;
+}
+
+export type Loader = "vanilla" | "fabric" | "forge" | "neoforge";
+export type ModSource = "modrinth" | "curseforge" | "ftb";
+export type ContentKind = "mod" | "modpack" | "shader" | "resourcepack";
+export type DirKind = "mods" | "shaderpacks" | "resourcepacks" | "saves";
+export type Sort = "downloads" | "newest" | "updated" | "relevance";
+
+export interface Instance {
+  id: string;
+  name: string;
+  mcVersion: string;
+  loader: Loader;
+  loaderVersion?: string | null;
+  color: string;
+  icon: string;
+  ramGb: number | null;
+  javaPath: string | null;
+  /** Nadpisania ustawień globalnych (null = wartość globalna). */
+  ramMinGb?: number | null;
+  jvmArgs?: string | null;
+  windowWidth?: number | null;
+  windowHeight?: number | null;
+  fullscreen?: boolean | null;
+  created: number;
+  playtimeSecs: number;
+  lastPlayed: number;
+  modsCount?: number;
+  iconData?: string | null;
+}
+
+export interface NewInstance {
+  name: string;
+  mcVersion: string;
+  loader: Loader;
+  color: string;
+  icon: string;
+}
+
+export interface Settings {
+  username: string;
+  ramGb: number;
+  ramMinGb: number;
+  windowWidth: number;
+  windowHeight: number;
+  fullscreen: boolean;
+  javaPath: string | null;
+  accountType: "offline" | "microsoft";
+  azureClientId: string;
+  curseforgeKey: string;
+  selectedInstance: string | null;
+  language: string;
+  theme: string;
+  jvmArgs: string;
+  launchBehavior: "console" | "nothing" | "minimize";
+  updateChannel: "release" | "notr";
+  autoCheckUpdates: boolean;
+  lastUpdateCheck: number;
+  notifyLauncherUpdate: boolean;
+  notifyModUpdates: boolean;
+  notifyDownloads: boolean;
+  notifyErrors: boolean;
+  systemNotifications: boolean;
+}
+
+export interface JavaInstall {
+  path: string;
+  major: number;
+  version: string;
+  managed: boolean;
+}
+
+export interface LogLine {
+  source: "launcher" | "game" | "error";
+  message: string;
+}
+
+export interface Progress {
+  stage: string;
+  done: number;
+  total: number;
+  bytesDone: number;
+  bytesTotal: number;
+}
+
+export interface JavaProgress {
+  major: number;
+  stage: "download" | "extract" | "done" | "error";
+  done: number;
+  total: number;
+}
+
+export interface ModHit {
+  source: ModSource;
+  projectId: string;
+  title: string;
+  description: string;
+  iconUrl: string | null;
+  downloads: number;
+  author: string;
+}
+
+export interface InstallResult {
+  installed: string[];
+  skipped: string[];
+}
+
+export interface ContentFile {
+  file: string;
+  size: number;
+  enabled: boolean;
+  isDir: boolean;
+}
+
+export interface DeviceCode {
+  user_code: string;
+  device_code: string;
+  verification_uri: string;
+  expires_in: number;
+  interval: number;
+}
+
+export interface AccountView {
+  id: string;
+  kind: "microsoft" | "offline";
+  username: string;
+  uuid: string;
+  skinUrl?: string | null;
+  skinVariant?: "classic" | "slim" | null;
+  capeUrl?: string | null;
+  active: boolean;
+}
+
+export interface SkinItem {
+  id: string;
+  name: string;
+  model: "classic" | "slim";
+  dataUrl: string;
+}
+
+export interface GalleryItem {
+  url: string;
+  title: string | null;
+  description: string | null;
+}
+
+export interface ProjectDetail {
+  source: ModSource;
+  projectId: string;
+  title: string;
+  summary: string;
+  body: string;
+  bodyFormat: "markdown" | "html";
+  iconUrl: string | null;
+  author: string;
+  downloads: number;
+  followers: number | null;
+  updated: string;
+  published: string;
+  categories: string[];
+  loaders: string[];
+  gameVersions: string[];
+  gallery: GalleryItem[];
+  externalUrl: string;
+  license: string | null;
+  links: { name: string; url: string }[];
+}
+
+export interface ProjectVersion {
+  id: string;
+  name: string;
+  versionNumber: string;
+  versionType: "release" | "beta" | "alpha" | string;
+  gameVersions: string[];
+  loaders: string[];
+  datePublished: string;
+  downloads: number;
+  filename: string | null;
+  size: number | null;
+}
+
+export interface Changelog {
+  format: "markdown" | "html";
+  text: string;
+}
+
+export interface AppInfo {
+  version: string;
+  os: string;
+  arch: string;
+  dataDir: string;
+  authors: string;
+  license: string;
+  repository: string;
+  tauriVersion: string;
+  instancesDir: string;
+  runtimeDir: string;
+  customDir: string;
+}
+
+export interface ReleaseInfo {
+  tag: string;
+  name: string;
+  url: string;
+  notes: string;
+  prerelease: boolean;
+  publishedAt: string;
+}
+export interface UpdateCheck {
+  current: string;
+  channel: string;
+  latest: ReleaseInfo | null;
+  updateAvailable: boolean;
+  checkedAt: number;
+}
+export const checkLauncherUpdate = (channel: string) => invoke<UpdateCheck>("check_launcher_update", { channel });
+
+export interface LocaleFile {
+  code: string;
+  content: string;
+  format: string;
+}
+
+export interface MsLogin {
+  ok: boolean;
+  username: string | null;
+  uuid: string | null;
+  error: string | null;
+}
+
+export const getVersions = () => invoke<VersionEntry[]>("get_versions");
+export const loadSettings = () => invoke<Settings>("load_settings");
+export const saveSettings = (settings: Settings) => invoke<void>("save_settings", { settings });
+export const systemMemoryGb = () => invoke<number>("system_memory_gb");
+export const offlineUuid = (name: string) => invoke<string>("offline_uuid", { name });
+export const openUrl = (url: string) => invoke<void>("open_url", { url });
+export const openInstanceDir = (id: string) => invoke<void>("open_instance_dir", { id });
+
+export const detectJava = () => invoke<JavaInstall[]>("detect_java");
+export const installJava = (major: number) => invoke<void>("install_java", { major });
+export const removeJava = (major: number) => invoke<void>("remove_java", { major });
+
+export const listInstances = () => invoke<Instance[]>("list_instances");
+export const createInstance = (n: NewInstance) => invoke<Instance>("create_instance", { new: n });
+export const updateInstance = (instance: Instance) => invoke<void>("update_instance", { instance });
+export const deleteInstance = (id: string) => invoke<void>("delete_instance", { id });
+
+export const duplicateInstance = (id: string) => invoke<Instance>("duplicate_instance", { id });
+export const listContent = (id: string, kind: DirKind) => invoke<ContentFile[]>("list_content", { id, kind });
+export const toggleContent = (id: string, kind: DirKind, file: string) =>
+  invoke<string>("toggle_content", { id, kind, file });
+export const removeContent = (id: string, kind: DirKind, file: string) =>
+  invoke<void>("remove_content", { id, kind, file });
+export const searchContent = (
+  source: ModSource,
+  kind: ContentKind,
+  query: string,
+  mcVersion: string,
+  loader: Loader | "",
+  categories: string[],
+  sort: Sort,
+  offset = 0,
+  limit = 24,
+) => invoke<ModHit[]>("search_content", { source, kind, query, mcVersion, loader, categories, sort, offset, limit });
+export const installContent = (
+  source: ModSource,
+  kind: ContentKind,
+  instanceId: string,
+  projectId: string,
+  versionId?: string,
+) => invoke<InstallResult>("install_content", { source, kind, instanceId, projectId, versionId: versionId ?? null });
+export const installModpack = (source: ModSource, projectId: string, versionId?: string, iconUrl?: string | null) =>
+  invoke<Instance>("install_modpack", { source, projectId, versionId: versionId ?? null, iconUrl: iconUrl ?? null });
+export const setInstanceIcon = (id: string, dataUrl: string) => invoke<void>("set_instance_icon", { id, dataUrl });
+export const clearInstanceIcon = (id: string) => invoke<void>("clear_instance_icon", { id });
+export const getProject = (source: ModSource, kind: ContentKind, projectId: string) =>
+  invoke<ProjectDetail>("get_project", { source, kind, projectId });
+export const getProjectVersions = (
+  source: ModSource,
+  kind: ContentKind,
+  projectId: string,
+  mcVersion: string,
+  loader: string,
+  offset = 0,
+) => invoke<ProjectVersion[]>("get_project_versions", { source, kind, projectId, mcVersion, loader, offset });
+export const getChangelog = (source: ModSource, projectId: string, versionId: string) =>
+  invoke<Changelog>("get_changelog", { source, projectId, versionId });
+
+export const accountsList = () => invoke<AccountView[]>("accounts_list");
+export const accountSetActive = (id: string) => invoke<void>("account_set_active", { id });
+export const accountRemove = (id: string) => invoke<void>("account_remove", { id });
+export const accountAddOffline = (name: string) => invoke<AccountView>("account_add_offline", { name });
+export const accountRefresh = (id: string) => invoke<AccountView>("account_refresh", { id });
+export const skinLibrary = () => invoke<SkinItem[]>("skin_library");
+export const skinAdd = (name: string, model: string, dataUrl: string) => invoke<SkinItem>("skin_add", { name, model, dataUrl });
+export const skinUpdate = (id: string, name: string, model: string) => invoke<void>("skin_update", { id, name, model });
+export const skinDelete = (id: string) => invoke<void>("skin_delete", { id });
+export const skinApply = (accountId: string, skinId: string) => invoke<AccountView>("skin_apply", { accountId, skinId });
+export const msBegin = () => invoke<DeviceCode>("ms_begin");
+export const msBeginBrowser = () => invoke<void>("ms_begin_browser");
+export const msCancel = () => invoke<void>("ms_cancel");
+export const msSkin = (url?: string | null) => invoke<string | null>("ms_skin", { url: url ?? null });
+
+export const listLocales = () => invoke<LocaleFile[]>("list_locales");
+export const appInfo = () => invoke<AppInfo>("app_info");
+export const openDataDir = (sub = "") => invoke<void>("open_data_dir", { sub });
+export const clearCache = () => invoke<number>("clear_cache");
+export const exportLogs = (lines: string[]) => invoke<string>("export_logs", { lines });
+
+export const play = (settings: Settings, instanceId: string) => invoke<void>("play", { settings, instanceId });
+export const stopGame = () => invoke<void>("stop_game");
+
+export interface MissingFile {
+  modId: number;
+  fileId: number;
+  fileName: string;
+  url: string;
+  modName: string;
+  origin?: "curseforge" | "modrinth";
+  relPath?: string | null;
+}
+export const missingFiles = (id: string, scan: boolean) => invoke<MissingFile[]>("missing_files", { id, scan });
+export const installModpackZip = (path: string) => invoke<Instance>("install_modpack_zip", { path });
+export const missingFromModrinth = (id: string) => invoke<MissingFile[]>("missing_from_modrinth", { id });
+export const missingFromCurseforge = (id: string) => invoke<MissingFile[]>("missing_from_curseforge", { id });
+export const cfBuiltin = () => invoke<boolean>("cf_builtin");
+
+export interface ThemeFile {
+  id: string;
+  json: string;
+}
+export const listThemes = () => invoke<ThemeFile[]>("list_themes");
+export const saveTheme = (id: string, json: string) => invoke<void>("save_theme", { id, json });
+export const deleteTheme = (id: string) => invoke<void>("delete_theme", { id });
+export const saveLocale = (code: string, content: string) => invoke<void>("save_locale", { code, content });
+export const syncLocales = () => invoke<void>("sync_locales");
+export const writeExport = (filename: string, content: string) => invoke<string>("write_export", { filename, content });
+
+export interface Favorite {
+  id: string;
+  kind: "mod" | "shader" | "resourcepack";
+  name: string;
+  file?: string | null;
+  source: "modrinth" | "curseforge" | "local";
+  projectId?: string | null;
+  iconUrl?: string | null;
+  mcVersions: string[];
+  loaders: string[];
+  added: number;
+}
+export interface ApplyResult {
+  copied: string[];
+  installed: string[];
+  skipped: string[];
+  failed: string[];
+}
+export const favoritesList = () => invoke<Favorite[]>("favorites_list");
+export const favoriteAddFile = (instanceId: string, kind: string, file: string, name: string, mcVersions: string[], loaders: string[]) =>
+  invoke<Favorite>("favorite_add_file", { instanceId, kind, file, name, mcVersions, loaders });
+export const favoriteAddProject = (source: string, kind: string, projectId: string, name: string, iconUrl: string | null, mcVersions: string[], loaders: string[]) =>
+  invoke<Favorite>("favorite_add_project", { source, kind, projectId, name, iconUrl, mcVersions, loaders });
+export const favoriteUpdate = (id: string, name: string, mcVersions: string[], loaders: string[]) => invoke<void>("favorite_update", { id, name, mcVersions, loaders });
+export const favoriteRemove = (id: string) => invoke<void>("favorite_remove", { id });
+export const favoritesApply = (instanceId: string, kinds?: string[]) => invoke<ApplyResult>("favorites_apply", { instanceId, kinds: kinds ?? null });
+
+export interface FavPack {
+  id: string;
+  name: string;
+  items: string[];
+  created: number;
+}
+export interface PackItem {
+  favId: string;
+  name: string;
+  kind: "mod" | "shader" | "resourcepack";
+  status: "compatible" | "universal" | "unsupported";
+}
+export const favPacksList = () => invoke<FavPack[]>("fav_packs_list");
+export const favPackSave = (id: string | null, name: string, items: string[]) => invoke<FavPack>("fav_pack_save", { id, name, items });
+export const favPackRemove = (id: string) => invoke<void>("fav_pack_remove", { id });
+export const favPackPreview = (packId: string, mcVersion: string, loader: string) => invoke<PackItem[]>("fav_pack_preview", { packId, mcVersion, loader });
+export const favPackApply = (packId: string, instanceId: string) => invoke<ApplyResult>("fav_pack_apply", { packId, instanceId });
+export const favPackCreateInstance = (packId: string, n: NewInstance) => invoke<{ instance: Instance; result: ApplyResult }>("fav_pack_create_instance", { packId, new: n });
+
+export interface ModUpdate {
+  file: string;
+  name: string;
+  source: "modrinth" | "curseforge";
+  projectId: string;
+  currentVersion: string;
+  newVersion: string;
+  newFile: string;
+  url: string;
+  sha1: string | null;
+  size: number | null;
+  enabled: boolean;
+}
+export interface InstanceUpdates {
+  instanceId: string;
+  instanceName: string;
+  checked: number;
+  updates: ModUpdate[];
+  error: string | null;
+}
+export const checkModUpdates = (instanceIds: string[]) => invoke<InstanceUpdates[]>("check_mod_updates", { instanceIds });
+export const applyModUpdates = (instanceId: string, updates: ModUpdate[]) =>
+  invoke<{ updated: string[]; failed: string[] }>("apply_mod_updates", { instanceId, updates });

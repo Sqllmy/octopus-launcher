@@ -1,0 +1,1010 @@
+mod auth;
+mod config;
+mod events;
+mod desktop;
+mod favorites;
+mod launcher_update;
+mod locales;
+mod updates;
+mod ftb;
+mod installer;
+mod instances;
+mod java;
+mod launch;
+mod meta;
+mod mods;
+mod paths;
+mod projects;
+mod runtimes;
+mod skins;
+mod versions;
+
+use std::process::{Child, Command};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
+
+use anyhow::{anyhow, Context};
+use auth::microsoft::{DeviceCode, MicrosoftAuth};
+use auth::store::{self, AccountView};
+use auth::AuthProvider;
+use config::Settings;
+use events::log;
+use instances::{Instance, NewInstance};
+use tauri::{AppHandle, State};
+
+#[derive(Clone)]
+struct AppState {
+    client: reqwest::Client,
+    /// true podczas instalacji i działania gry.
+    busy: Arc<AtomicBool>,
+    child: Arc<Mutex<Option<Child>>>,
+    /// Numer bieżącej próby logowania przez przeglądarkę (zmiana = anulowanie poprzedniej).
+    ms_gen: Arc<AtomicU64>,
+}
+
+fn err(e: anyhow::Error) -> String {
+    format!("{e:#}")
+}
+
+// ---------- wersje / ustawienia / system ----------
+
+#[tauri::command]
+async fn get_versions(state: State<'_, AppState>) -> Result<Vec<versions::VersionEntry>, String> {
+    versions::fetch(&state.client).await.map_err(err)
+}
+
+#[tauri::command]
+fn load_settings() -> Settings {
+    config::load()
+}
+
+#[tauri::command]
+fn save_settings(settings: Settings) -> Result<(), String> {
+    config::save(&settings).map_err(err)
+}
+
+#[tauri::command]
+fn system_memory_gb() -> u32 {
+    let mut sys = sysinfo::System::new();
+    sys.refresh_memory();
+    (sys.total_memory() / (1024 * 1024 * 1024)) as u32
+}
+
+#[tauri::command]
+fn offline_uuid(name: String) -> String {
+    auth::offline_uuid(name.trim())
+}
+
+fn open_with_system(target: &str) -> anyhow::Result<()> {
+    let mut cmd = if cfg!(windows) {
+        let mut c = Command::new("explorer");
+        c.arg(target);
+        c
+    } else if cfg!(target_os = "macos") {
+        let mut c = Command::new("open");
+        c.arg(target);
+        c
+    } else {
+        let mut c = Command::new("xdg-open");
+        c.arg(target);
+        c
+    };
+    cmd.spawn().context("nie udało się otworzyć")?;
+    Ok(())
+}
+
+/// Otwiera w przeglądarce wyłącznie adresy https (np. strona kodu urządzenia Microsoft).
+#[tauri::command]
+fn open_url(url: String) -> Result<(), String> {
+    if !url.starts_with("https://") {
+        return Err("Dozwolone są tylko adresy https".into());
+    }
+    open_with_system(&url).map_err(err)
+}
+
+#[tauri::command]
+fn open_instance_dir(id: String) -> Result<(), String> {
+    let d = instances::dir(&id).map_err(err)?;
+    open_with_system(&d.to_string_lossy()).map_err(err)
+}
+
+// ---------- Java ----------
+
+#[tauri::command]
+async fn detect_java() -> Result<Vec<java::JavaInstall>, String> {
+    tauri::async_runtime::spawn_blocking(java::detect)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn install_java(app: AppHandle, state: State<'_, AppState>, major: u32) -> Result<(), String> {
+    match runtimes::install(&app, &state.client, major).await {
+        Ok(()) => Ok(()),
+        Err(e) => {
+            events::java_progress(&app, major, "error", 0, 0);
+            Err(err(e))
+        }
+    }
+}
+
+#[tauri::command]
+fn remove_java(major: u32) -> Result<(), String> {
+    runtimes::remove(major).map_err(err)
+}
+
+// ---------- instancje i mody ----------
+
+#[derive(serde::Serialize)]
+struct InstanceView {
+    #[serde(flatten)]
+    inst: Instance,
+    #[serde(rename = "modsCount")]
+    mods_count: usize,
+    #[serde(rename = "iconData")]
+    icon_data: Option<String>,
+}
+
+#[tauri::command]
+fn list_instances() -> Vec<InstanceView> {
+    instances::list()
+        .into_iter()
+        .map(|inst| InstanceView { mods_count: mods::count_mods(&inst.id), icon_data: instances::icon_data(&inst.id), inst })
+        .collect()
+}
+
+#[tauri::command]
+fn duplicate_instance(id: String) -> Result<Instance, String> {
+    instances::duplicate(&id).map_err(err)
+}
+
+#[tauri::command]
+fn create_instance(new: NewInstance) -> Result<Instance, String> {
+    instances::create(new).map_err(err)
+}
+
+#[tauri::command]
+fn update_instance(instance: Instance) -> Result<(), String> {
+    instances::save(&instance).map_err(err)
+}
+
+#[tauri::command]
+fn delete_instance(id: String) -> Result<(), String> {
+    instances::delete(&id).map_err(err)
+}
+
+#[tauri::command]
+fn list_content(id: String, kind: String) -> Result<Vec<mods::ContentFile>, String> {
+    mods::list_content(&id, &kind).map_err(err)
+}
+
+#[tauri::command]
+fn toggle_content(id: String, kind: String, file: String) -> Result<String, String> {
+    mods::toggle_content(&id, &kind, &file).map_err(err)
+}
+
+#[tauri::command]
+fn remove_content(id: String, kind: String, file: String) -> Result<(), String> {
+    mods::remove_content(&id, &kind, &file).map_err(err)
+}
+
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+async fn search_content(
+    state: State<'_, AppState>,
+    source: String,
+    kind: String,
+    query: String,
+    mc_version: String,
+    loader: String,
+    categories: Vec<String>,
+    sort: String,
+    offset: u32,
+    limit: Option<u32>,
+) -> Result<Vec<mods::ModHit>, String> {
+    let limit = limit.unwrap_or(24).clamp(12, 100);
+    mods::search(&state.client, &source, &kind, &query, &mc_version, &loader, &categories, &sort, offset, limit)
+        .await
+        .map_err(err)
+}
+
+#[tauri::command]
+async fn install_content(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    source: String,
+    kind: String,
+    instance_id: String,
+    project_id: String,
+    version_id: Option<String>,
+) -> Result<mods::InstallResult, String> {
+    let inst = instances::get(&instance_id).map_err(err)?;
+    let r = mods::install_content(&state.client, &source, &kind, &inst, &project_id, version_id.as_deref())
+        .await
+        .map_err(err)?;
+    log(&app, "launcher", format!("{} ({}): zainstalowano {}", kind, inst.name, r.installed.join(", ")));
+    for s in &r.skipped {
+        log(&app, "launcher", format!("⚠ pominięto zależność: {s}"));
+    }
+    Ok(r)
+}
+
+#[tauri::command]
+async fn install_modpack(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    source: String,
+    project_id: String,
+    version_id: Option<String>,
+    icon_url: Option<String>,
+) -> Result<Instance, String> {
+    let inst = mods::install_modpack(&app, &state.client, &source, &project_id, version_id.as_deref())
+        .await
+        .map_err(err)?;
+    if let Some(url) = icon_url.filter(|u| u.starts_with("https://")) {
+        // Ikona paczki zapisywana lokalnie (best effort), by karta działała offline.
+        if let Ok(resp) = state.client.get(&url).send().await {
+            if let Ok(bytes) = resp.bytes().await {
+                let _ = instances::set_icon_bytes(&inst.id, &bytes);
+            }
+        }
+    }
+    // Loader (i resztę plików gry) doinstalowujemy w tle, żeby pierwszy start był szybki.
+    let (app2, st) = (app.clone(), state.inner().clone());
+    let inst2 = inst.clone();
+    tauri::async_runtime::spawn(async move { prepare_instance(&app2, &st, &inst2).await });
+    Ok(inst)
+}
+
+/// Instalacja modpacka CurseForge z lokalnego pliku `.zip` (manifest.json + overrides/).
+#[tauri::command]
+async fn install_modpack_zip(app: AppHandle, state: State<'_, AppState>, path: String) -> Result<Instance, String> {
+    let p = std::path::PathBuf::from(&path);
+    if !p.is_file() || p.extension().and_then(|e| e.to_str()).map(|e| e.eq_ignore_ascii_case("zip")) != Some(true) {
+        return Err("Wskaż plik .zip z modpackiem CurseForge".into());
+    }
+    let inst = mods::install_curseforge_zip(&app, &state.client, &p).await.map_err(err)?;
+    let (app2, st) = (app.clone(), state.inner().clone());
+    let inst2 = inst.clone();
+    tauri::async_runtime::spawn(async move { prepare_instance(&app2, &st, &inst2).await });
+    Ok(inst)
+}
+
+/// Pliki modpacka do ręcznego pobrania; przy okazji wykrywa już pobrane w katalogu Pobrane.
+#[tauri::command]
+fn missing_files(id: String, scan: bool) -> Result<Vec<mods::MissingFile>, String> {
+    if scan { mods::scan_downloads(&id) } else { Ok(mods::read_missing(&id)) }.map_err(err)
+}
+
+/// Dopełnia brakujące mody modpacka CurseForge z Modrinth; zwraca to, czego nie znaleziono.
+#[tauri::command]
+async fn missing_from_modrinth(app: AppHandle, state: State<'_, AppState>, id: String) -> Result<Vec<mods::MissingFile>, String> {
+    mods::fill_from_modrinth(&app, &state.client, &id).await.map_err(err)
+}
+
+/// Dopełnia brakujące pliki paczki (np. z Modrinth) z CurseForge; zwraca to, czego nie znaleziono.
+#[tauri::command]
+async fn missing_from_curseforge(app: AppHandle, state: State<'_, AppState>, id: String) -> Result<Vec<mods::MissingFile>, String> {
+    mods::fill_from_curseforge(&app, &state.client, &id).await.map_err(err)
+}
+
+#[tauri::command]
+fn favorites_list() -> Vec<favorites::Favorite> {
+    favorites::list()
+}
+
+#[tauri::command]
+fn favorite_add_file(instance_id: String, kind: String, file: String, name: String, mc_versions: Vec<String>, loaders: Vec<String>) -> Result<favorites::Favorite, String> {
+    favorites::add_from_file(&instance_id, &kind, &file, &name, mc_versions, loaders).map_err(err)
+}
+
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+fn favorite_add_project(source: String, kind: String, project_id: String, name: String, icon_url: Option<String>, mc_versions: Vec<String>, loaders: Vec<String>) -> Result<favorites::Favorite, String> {
+    favorites::add_project(&source, &kind, &project_id, &name, icon_url, mc_versions, loaders).map_err(err)
+}
+
+#[tauri::command]
+fn favorite_update(id: String, name: String, mc_versions: Vec<String>, loaders: Vec<String>) -> Result<(), String> {
+    favorites::update(&id, &name, mc_versions, loaders).map_err(err)
+}
+
+#[tauri::command]
+fn favorite_remove(id: String) -> Result<(), String> {
+    favorites::remove(&id).map_err(err)
+}
+
+/// Stosuje pasujące ulubione do instancji (bez nadpisywania istniejących plików).
+#[tauri::command]
+async fn favorites_apply(app: AppHandle, state: State<'_, AppState>, instance_id: String, kinds: Option<Vec<String>>) -> Result<favorites::ApplyResult, String> {
+    let r = favorites::apply(&state.client, &instance_id, kinds.as_deref()).await.map_err(err)?;
+    log(&app, "launcher", format!("Ulubione: skopiowano {}, zainstalowano {}, pominięto {}, błędy {}", r.copied.len(), r.installed.len(), r.skipped.len(), r.failed.len()));
+    Ok(r)
+}
+
+#[tauri::command]
+fn fav_packs_list() -> Vec<favorites::FavPack> {
+    favorites::list_packs()
+}
+
+#[tauri::command]
+fn fav_pack_save(id: Option<String>, name: String, items: Vec<String>) -> Result<favorites::FavPack, String> {
+    favorites::save_pack(id, &name, items).map_err(err)
+}
+
+#[tauri::command]
+fn fav_pack_remove(id: String) -> Result<(), String> {
+    favorites::remove_pack(&id).map_err(err)
+}
+
+#[tauri::command]
+fn fav_pack_preview(pack_id: String, mc_version: String, loader: String) -> Result<Vec<favorites::PackItem>, String> {
+    favorites::preview_pack(&pack_id, &mc_version, &loader).map_err(err)
+}
+
+#[tauri::command]
+async fn fav_pack_apply(app: AppHandle, state: State<'_, AppState>, pack_id: String, instance_id: String) -> Result<favorites::ApplyResult, String> {
+    let r = favorites::apply_pack(&state.client, &instance_id, &pack_id).await.map_err(err)?;
+    log(&app, "launcher", format!("Zestaw: dodano {}, pominięto {}, błędy {}", r.copied.len() + r.installed.len(), r.skipped.len(), r.failed.len()));
+    Ok(r)
+}
+
+#[derive(serde::Serialize)]
+struct PackInstance {
+    instance: instances::Instance,
+    result: favorites::ApplyResult,
+}
+
+#[tauri::command]
+async fn fav_pack_create_instance(state: State<'_, AppState>, pack_id: String, new: instances::NewInstance) -> Result<PackInstance, String> {
+    let (instance, result) = favorites::create_from_pack(&state.client, &pack_id, new).await.map_err(err)?;
+    Ok(PackInstance { instance, result })
+}
+
+/// Sprawdza aktualizacje modów w podanych instancjach (po kolei).
+#[tauri::command]
+async fn check_mod_updates(state: State<'_, AppState>, instance_ids: Vec<String>) -> Result<Vec<updates::InstanceUpdates>, String> {
+    let mut out = vec![];
+    for id in instance_ids {
+        out.push(updates::check_instance(&state.client, &id).await);
+    }
+    Ok(out)
+}
+
+#[tauri::command]
+async fn apply_mod_updates(app: AppHandle, state: State<'_, AppState>, instance_id: String, updates: Vec<updates::ModUpdate>) -> Result<updates::UpdateResult, String> {
+    let r = updates::apply(&state.client, &instance_id, updates).await.map_err(err)?;
+    log(&app, "launcher", format!("Aktualizacje modów: zaktualizowano {}, błędy {}", r.updated.len(), r.failed.len()));
+    Ok(r)
+}
+
+#[tauri::command]
+async fn check_launcher_update(state: State<'_, AppState>, channel: String) -> Result<launcher_update::UpdateCheck, String> {
+    launcher_update::check(&state.client, &channel).await.map_err(err)
+}
+
+#[tauri::command]
+fn cf_builtin() -> bool {
+    mods::builtin_cf_key().is_some()
+}
+
+/// Pobiera wersję Minecrafta, loader (Fabric/Forge/NeoForge) i zasoby dla instancji.
+async fn prepare_instance(app: &AppHandle, st: &AppState, inst: &Instance) {
+    if st.busy.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
+        return; // trwa instalacja/gra – loader doinstaluje się przy starcie
+    }
+    let res = async {
+        let game_dir = instances::dir(&inst.id)?;
+        let entry = versions::fetch(&st.client)
+            .await?
+            .into_iter()
+            .find(|v| v.id == inst.mc_version)
+            .ok_or_else(|| anyhow!("Nieznana wersja: {}", inst.mc_version))?;
+        let manual = inst.java_path.clone().or_else(|| config::load().java_path);
+        log(app, "launcher", format!("Przygotowuję profil „{}” (Minecraft {} + {})…", inst.name, inst.mc_version, inst.loader));
+        installer::install(app, &st.client, &entry, &inst.loader, inst.loader_version.as_deref(), &game_dir, manual.as_deref())
+            .await?;
+        anyhow::Ok(())
+    }
+    .await;
+    st.busy.store(false, Ordering::SeqCst);
+    match res {
+        Ok(()) => log(app, "launcher", format!("Profil „{}” jest gotowy do gry.", inst.name)),
+        Err(e) => log(app, "error", format!("Nie udało się przygotować profilu „{}”: {e:#} (zostanie ponowiona przy starcie gry)", inst.name)),
+    }
+}
+
+// ---------- strony projektów ----------
+
+#[tauri::command]
+async fn get_project(
+    state: State<'_, AppState>,
+    source: String,
+    kind: String,
+    project_id: String,
+) -> Result<projects::ProjectDetail, String> {
+    projects::detail(&state.client, &source, &kind, &project_id).await.map_err(err)
+}
+
+#[tauri::command]
+async fn get_project_versions(
+    state: State<'_, AppState>,
+    source: String,
+    kind: String,
+    project_id: String,
+    mc_version: String,
+    loader: String,
+    offset: usize,
+) -> Result<Vec<projects::ProjectVersion>, String> {
+    projects::versions(&state.client, &source, &kind, &project_id, &mc_version, &loader, offset)
+        .await
+        .map_err(err)
+}
+
+#[tauri::command]
+async fn get_changelog(
+    state: State<'_, AppState>,
+    source: String,
+    project_id: String,
+    version_id: String,
+) -> Result<projects::Changelog, String> {
+    projects::changelog(&state.client, &source, &project_id, &version_id).await.map_err(err)
+}
+
+/// Ustawia własną ikonę profilu z data URL (PNG/JPG/WebP, maks. 2 MB).
+#[tauri::command]
+fn set_instance_icon(id: String, data_url: String) -> Result<(), String> {
+    use base64::Engine;
+    let b64 = data_url.split_once(",").map(|x| x.1).ok_or("Niepoprawne dane ikony")?;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|e| e.to_string())?;
+    instances::set_icon_bytes(&id, &bytes).map_err(err)
+}
+
+#[tauri::command]
+fn clear_instance_icon(id: String) -> Result<(), String> {
+    instances::clear_icon(&id).map_err(err)
+}
+
+// ---------- konto Microsoft ----------
+
+#[tauri::command]
+fn accounts_list() -> Vec<AccountView> {
+    store::list()
+}
+
+#[tauri::command]
+fn account_set_active(id: String) -> Result<(), String> {
+    store::set_active(&id).map_err(err)
+}
+
+#[tauri::command]
+fn account_remove(id: String) -> Result<(), String> {
+    store::remove(&id).map_err(err)
+}
+
+#[tauri::command]
+fn account_add_offline(name: String) -> Result<AccountView, String> {
+    store::add_offline(&name).map_err(err)
+}
+
+/// Odświeża token i dane profilu (skin/peleryna) konta Microsoft.
+#[tauri::command]
+async fn account_refresh(state: State<'_, AppState>, id: String) -> Result<AccountView, String> {
+    let cfg = config::load();
+    let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
+    Ok(ms.refresh_account(&id, false).await.map_err(err)?.1)
+}
+
+// ---------- biblioteka skinów ----------
+
+#[tauri::command]
+fn skin_library() -> Vec<skins::SkinItem> {
+    skins::list()
+}
+
+#[tauri::command]
+fn skin_add(name: String, model: String, data_url: String) -> Result<skins::SkinItem, String> {
+    skins::add(&name, &model, &data_url).map_err(err)
+}
+
+#[tauri::command]
+fn skin_update(id: String, name: String, model: String) -> Result<(), String> {
+    skins::update(&id, &name, &model).map_err(err)
+}
+
+#[tauri::command]
+fn skin_delete(id: String) -> Result<(), String> {
+    skins::delete(&id).map_err(err)
+}
+
+/// Wysyła skina z biblioteki na konto Microsoft (API Mojang) i zwraca odświeżone konto.
+#[tauri::command]
+async fn skin_apply(state: State<'_, AppState>, account_id: String, skin_id: String) -> Result<AccountView, String> {
+    let (png, model) = skins::read_png(&skin_id).map_err(err)?;
+    let cfg = config::load();
+    let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
+    ms.upload_skin(&account_id, &model, png).await.map_err(err)
+}
+
+/// Zwraca kod urządzenia do wyświetlenia; wynik logowania przychodzi eventem `ms-login`.
+#[tauri::command]
+async fn ms_begin(app: AppHandle, state: State<'_, AppState>) -> Result<DeviceCode, String> {
+    let cfg = config::load();
+    let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
+    let dc = ms.request_device_code().await.map_err(err)?;
+
+    let dc2 = dc.clone();
+    tauri::async_runtime::spawn(async move {
+        let ev = match ms.complete_device_login(&dc2).await {
+            Ok(s) => events::MsLogin { ok: true, username: Some(s.username), uuid: Some(s.uuid), error: None },
+            Err(e) => events::MsLogin { ok: false, username: None, uuid: None, error: Some(err(e)) },
+        };
+        events::ms_login(&app, ev);
+    });
+    Ok(dc)
+}
+
+/// Logowanie przez stronę Microsoft w przeglądarce (lokalny callback na 127.0.0.1).
+/// Otwiera przeglądarkę; wynik przychodzi eventem `ms-login`.
+#[tauri::command]
+async fn ms_begin_browser(app: AppHandle, state: State<'_, AppState>) -> Result<(), String> {
+    let cfg = config::load();
+    let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
+    let login = ms.prepare_browser_login().map_err(err)?;
+    let my_gen = state.ms_gen.fetch_add(1, Ordering::SeqCst) + 1;
+    open_with_system(&login.url).map_err(err)?;
+
+    let generation = state.ms_gen.clone();
+    tauri::async_runtime::spawn(async move {
+        let res = ms.complete_browser_login(login, generation.clone(), my_gen).await;
+        if generation.load(Ordering::SeqCst) != my_gen {
+            return; // anulowane lub zastąpione nową próbą
+        }
+        let ev = match res {
+            Ok(s) => events::MsLogin { ok: true, username: Some(s.username), uuid: Some(s.uuid), error: None },
+            Err(e) => events::MsLogin { ok: false, username: None, uuid: None, error: Some(err(e)) },
+        };
+        events::ms_login(&app, ev);
+    });
+    Ok(())
+}
+
+#[tauri::command]
+fn ms_cancel(state: State<'_, AppState>) {
+    state.ms_gen.fetch_add(1, Ordering::SeqCst);
+}
+
+/// Tekstura skina zalogowanego konta jako data URL (UI wycina z niej głowę).
+#[tauri::command]
+async fn ms_skin(state: State<'_, AppState>, url: Option<String>) -> Result<Option<String>, String> {
+    let Some(url) = url else {
+        return Ok(None);
+    };
+    Ok(auth::microsoft::skin_data_url(&state.client, &url).await.ok())
+}
+
+// ---------- tłumaczenia, dane, diagnostyka ----------
+
+/// Pliki tłumaczeń z `custom/locales/` (`*.csv`, `*.json`).
+#[tauri::command]
+fn list_locales() -> Vec<locales::LocaleFile> {
+    locales::list()
+}
+
+/// Dopisuje brakujące klucze wbudowanych języków do plików na dysku (bez nadpisywania edycji).
+#[tauri::command]
+fn sync_locales() {
+    locales::sync();
+}
+
+fn safe_slug(s: &str, max: usize) -> Result<String, String> {
+    let ok = !s.is_empty() && s.len() <= max && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+    if ok { Ok(s.to_string()) } else { Err("Niepoprawny identyfikator".into()) }
+}
+
+/// Zapisuje tłumaczenie do `custom/locales/<kod>.csv` (kolumny `key,value`).
+#[tauri::command]
+fn save_locale(code: String, content: String) -> Result<(), String> {
+    let code = safe_slug(&code, 12)?;
+    if content.len() > 2 * 1024 * 1024 || locales::parse_dict(&content).is_empty() {
+        return Err("Niepoprawne tłumaczenie".into());
+    }
+    let dir = paths::locales_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    std::fs::write(dir.join(format!("{code}.csv")), content).map_err(|e| e.to_string())
+}
+
+#[derive(serde::Serialize)]
+struct ThemeFile {
+    id: String,
+    json: String,
+}
+
+/// Własne motywy: `<dane>/themes/*.json`.
+#[tauri::command]
+fn list_themes() -> Vec<ThemeFile> {
+    let dir = paths::themes_dir();
+    let mut out = vec![];
+    for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+        let p = e.path();
+        if p.extension().and_then(|x| x.to_str()) != Some("json") {
+            continue;
+        }
+        let Some(id) = p.file_stem().and_then(|s| s.to_str()).map(String::from) else { continue };
+        if let Ok(json) = std::fs::read_to_string(&p) {
+            if json.len() < 64 * 1024 && serde_json::from_str::<serde_json::Value>(&json).is_ok() {
+                out.push(ThemeFile { id, json });
+            }
+        }
+    }
+    out
+}
+
+#[tauri::command]
+fn save_theme(id: String, json: String) -> Result<(), String> {
+    let id = safe_slug(&id, 48)?;
+    let v: serde_json::Value = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    if !v.is_object() || json.len() > 64 * 1024 {
+        return Err("Niepoprawny plik motywu".into());
+    }
+    let dir = paths::themes_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    std::fs::write(dir.join(format!("{id}.json")), serde_json::to_vec_pretty(&v).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn delete_theme(id: String) -> Result<(), String> {
+    let id = safe_slug(&id, 48)?;
+    let _ = std::fs::remove_file(paths::themes_dir().join(format!("{id}.json")));
+    Ok(())
+}
+
+/// Zapisuje wyeksportowany plik (motyw, szablon tłumaczenia) w `<dane>/exports/` i zwraca ścieżkę.
+#[tauri::command]
+fn write_export(filename: String, content: String) -> Result<String, String> {
+    let name: String = filename.chars().map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' }).collect();
+    if name.is_empty() || name.starts_with('.') || content.len() > 4 * 1024 * 1024 {
+        return Err("Niepoprawna nazwa lub rozmiar pliku".into());
+    }
+    let dir = paths::exports_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let p = dir.join(name);
+    std::fs::write(&p, content).map_err(|e| e.to_string())?;
+    Ok(p.to_string_lossy().into_owned())
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct AppInfo {
+    version: String,
+    authors: String,
+    license: String,
+    repository: String,
+    tauri_version: String,
+    instances_dir: String,
+    runtime_dir: String,
+    custom_dir: String,
+    os: String,
+    arch: String,
+    data_dir: String,
+}
+
+#[tauri::command]
+fn app_info() -> AppInfo {
+    AppInfo {
+        version: env!("CARGO_PKG_VERSION").into(),
+        authors: env!("CARGO_PKG_AUTHORS").into(),
+        license: env!("CARGO_PKG_LICENSE").into(),
+        repository: env!("CARGO_PKG_REPOSITORY").into(),
+        tauri_version: tauri::VERSION.into(),
+        instances_dir: paths::instances_dir().to_string_lossy().into_owned(),
+        runtime_dir: paths::runtime_dir().to_string_lossy().into_owned(),
+        custom_dir: paths::custom_dir().to_string_lossy().into_owned(),
+        os: std::env::consts::OS.into(),
+        arch: std::env::consts::ARCH.into(),
+        data_dir: paths::root().to_string_lossy().into_owned(),
+    }
+}
+
+/// Otwiera katalog danych (lub jego podkatalog z białej listy).
+#[tauri::command]
+fn open_data_dir(sub: String) -> Result<(), String> {
+    let dir = match sub.as_str() {
+        "" => paths::root(),
+        "exports" => paths::exports_dir(),
+        "locales" => paths::locales_dir(),
+        "custom" => paths::custom_dir(),
+        "favorites" => paths::favorites_dir(),
+        "themes" => paths::themes_dir(),
+        "runtime" => paths::runtime_dir(),
+        "instances" => paths::instances_dir(),
+        "cache" => paths::cache_dir(),
+        _ => return Err("Niedozwolony katalog".into()),
+    };
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    open_with_system(&dir.to_string_lossy()).map_err(err)
+}
+
+fn dir_size(p: &std::path::Path) -> u64 {
+    std::fs::read_dir(p)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| match e.metadata() {
+            Ok(m) if m.is_dir() => dir_size(&e.path()),
+            Ok(m) => m.len(),
+            _ => 0,
+        })
+        .sum()
+}
+
+/// Czyści cache: manifest wersji i pliki tymczasowe (pobrane paczki, instalatory). Zwraca zwolnione bajty.
+#[tauri::command]
+fn clear_cache(state: State<'_, AppState>) -> Result<u64, String> {
+    if state.busy.load(Ordering::SeqCst) {
+        return Err("Trwa instalacja lub gra – spróbuj później".into());
+    }
+    let tmp = paths::tmp_dir();
+    let manifest = paths::manifest_cache();
+    let freed = dir_size(&tmp) + std::fs::metadata(&manifest).map(|m| m.len()).unwrap_or(0);
+    let _ = std::fs::remove_dir_all(&tmp);
+    let _ = std::fs::remove_file(&manifest);
+    Ok(freed)
+}
+
+/// Eksport logów do `<dane>/exports/octopus-logs-<czas>.zip`; zwraca ścieżkę pliku.
+#[tauri::command]
+fn export_logs(lines: Vec<String>) -> Result<String, String> {
+    use std::io::Write;
+    use zip::write::SimpleFileOptions;
+
+    let run = || -> anyhow::Result<String> {
+        let dir = paths::exports_dir();
+        std::fs::create_dir_all(&dir)?;
+        let ts = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+        let path = dir.join(format!("octopus-logs-{ts}.zip"));
+        let mut zip = zip::ZipWriter::new(std::fs::File::create(&path)?);
+        let opts = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+
+        zip.start_file("launcher-console.log", opts)?;
+        zip.write_all(lines.join("
+").as_bytes())?;
+
+        let info = app_info();
+        zip.start_file("system.txt", opts)?;
+        write!(zip, "Octopus Launcher {}
+OS: {} ({})
+Dane: {}
+", info.version, info.os, info.arch, info.data_dir)?;
+        for j in java::detect() {
+            writeln!(zip, "Java {} ({}) – {}", j.major, j.version, j.path)?;
+        }
+
+        // Ustawienia bez sekretów.
+        let mut st = serde_json::to_value(config::load())?;
+        for k in ["curseforgeKey", "azureClientId"] {
+            st[k] = serde_json::Value::String(if st[k].as_str().is_some_and(|s| !s.is_empty()) { "***".into() } else { String::new() });
+        }
+        zip.start_file("settings.json", opts)?;
+        zip.write_all(serde_json::to_string_pretty(&st)?.as_bytes())?;
+
+        for inst in instances::list() {
+            let d = instances::dir(&inst.id)?;
+            let latest = d.join("logs").join("latest.log");
+            if let Ok(bytes) = std::fs::read(&latest) {
+                zip.start_file(format!("instances/{}/latest.log", inst.id), opts)?;
+                zip.write_all(&bytes)?;
+            }
+        }
+        zip.finish()?;
+        Ok(path.to_string_lossy().into_owned())
+    };
+    run().map_err(err)
+}
+
+// ---------- gra ----------
+
+#[tauri::command]
+async fn play(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    settings: Settings,
+    instance_id: String,
+) -> Result<(), String> {
+    let st = state.inner().clone();
+    if st
+        .busy
+        .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+        .is_err()
+    {
+        return Err("Trwa instalacja lub gra jest już uruchomiona".into());
+    }
+    match play_inner(&app, &st, settings, &instance_id).await {
+        Ok(()) => Ok(()),
+        Err(e) => {
+            st.busy.store(false, Ordering::SeqCst);
+            let msg = err(e);
+            log(&app, "error", &msg);
+            Err(msg)
+        }
+    }
+}
+
+async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance_id: &str) -> anyhow::Result<()> {
+    config::save(&settings)?;
+    let inst = instances::get(instance_id)?;
+    let game_dir = instances::dir(&inst.id)?;
+
+    let acc = store::active().ok_or_else(|| anyhow!("Brak aktywnego konta – dodaj konto w zakładce Konta i Skiny"))?;
+    let provider: Box<dyn AuthProvider> = if acc.kind == "microsoft" {
+        log(app, "launcher", "Logowanie Microsoft…");
+        Box::new(MicrosoftAuth::new(st.client.clone(), &settings.azure_client_id)?.for_account(&acc.id))
+    } else {
+        Box::new(auth::OfflineAuth::new(&acc.username)?)
+    };
+    let session = provider.login().await?;
+    log(
+        app,
+        "launcher",
+        format!("Gracz: {} ({}) · profil „{}”", session.username, session.uuid, inst.name),
+    );
+
+    let entry = versions::fetch(&st.client)
+        .await?
+        .into_iter()
+        .find(|v| v.id == inst.mc_version)
+        .ok_or_else(|| anyhow!("Nieznana wersja: {}", inst.mc_version))?;
+
+    let manual = inst
+        .java_path
+        .clone()
+        .filter(|p| !p.trim().is_empty())
+        .or_else(|| settings.java_path.clone());
+    let meta = installer::install(
+        app,
+        &st.client,
+        &entry,
+        &inst.loader,
+        inst.loader_version.as_deref(),
+        &game_dir,
+        manual.as_deref(),
+    )
+    .await?;
+
+    let required = meta.java_version.as_ref().map_or(8, |j| j.major_version);
+    let (java, warnings) = java::resolve_auto(app, &st.client, manual.as_deref(), required).await?;
+    for w in &warnings {
+        log(app, "launcher", format!("⚠ {w}"));
+    }
+    log(
+        app,
+        "launcher",
+        format!("Java {} ({}) – wymagana: {required}", java.major, java.path),
+    );
+
+    let cmd = launch::build(&launch::Params {
+        meta: &meta,
+        session: &session,
+        java: &java.path,
+        ram_gb: inst.ram_gb.unwrap_or(settings.ram_gb).max(1),
+        ram_min_gb: inst.ram_min_gb.unwrap_or(settings.ram_min_gb),
+        width: inst.window_width.unwrap_or(settings.window_width),
+        height: inst.window_height.unwrap_or(settings.window_height),
+        fullscreen: inst.fullscreen.unwrap_or(settings.fullscreen),
+        extra_jvm: inst.jvm_args.as_deref().unwrap_or(&settings.jvm_args),
+        game_dir: &game_dir,
+    })
+    .context("budowa polecenia startowego")?;
+    launch::spawn(app, cmd, st.child.clone(), st.busy.clone(), inst.id.clone())?;
+    log(app, "launcher", format!("Uruchomiono Minecrafta {}", meta.id));
+    Ok(())
+}
+
+#[tauri::command]
+fn stop_game(state: State<'_, AppState>) -> Result<(), String> {
+    if let Some(c) = state.child.lock().unwrap().as_mut() {
+        c.kill().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    paths::migrate(); // stary, rozproszony układ katalogów → instances/ runtime/ custom/ cache/
+    locales::sync(); // custom/locales/*.csv: brakujące pliki i klucze (bez nadpisywania edycji)
+    let client = reqwest::Client::builder()
+        .user_agent(concat!("octopus-launcher/", env!("CARGO_PKG_VERSION")))
+        .build()
+        .expect("klient HTTP");
+
+    tauri::Builder::default()
+        .plugin(tauri_plugin_notification::init())
+        .manage(AppState {
+            client,
+            busy: Arc::new(AtomicBool::new(false)),
+            child: Arc::new(Mutex::new(None)),
+            ms_gen: Arc::new(AtomicU64::new(0)),
+        })
+        .invoke_handler(tauri::generate_handler![
+            get_versions,
+            load_settings,
+            save_settings,
+            system_memory_gb,
+            offline_uuid,
+            open_url,
+            open_instance_dir,
+            detect_java,
+            install_java,
+            remove_java,
+            list_instances,
+            duplicate_instance,
+            create_instance,
+            update_instance,
+            delete_instance,
+            list_content,
+            toggle_content,
+            remove_content,
+            search_content,
+            install_content,
+            install_modpack,
+            install_modpack_zip,
+            missing_files,
+            cf_builtin,
+            check_launcher_update,
+            fav_packs_list,
+            fav_pack_save,
+            fav_pack_remove,
+            fav_pack_preview,
+            fav_pack_apply,
+            fav_pack_create_instance,
+            check_mod_updates,
+            apply_mod_updates,
+            favorites_list,
+            favorite_add_file,
+            favorite_add_project,
+            favorite_update,
+            favorite_remove,
+            favorites_apply,
+            missing_from_modrinth,
+            missing_from_curseforge,
+            set_instance_icon,
+            clear_instance_icon,
+            get_project,
+            get_project_versions,
+            get_changelog,
+            ms_begin,
+            accounts_list,
+            account_set_active,
+            account_remove,
+            account_add_offline,
+            account_refresh,
+            skin_library,
+            skin_add,
+            skin_update,
+            skin_delete,
+            skin_apply,
+            ms_begin_browser,
+            ms_cancel,
+            ms_skin,
+            list_locales,
+            sync_locales,
+            save_locale,
+            list_themes,
+            save_theme,
+            delete_theme,
+            write_export,
+            app_info,
+            open_data_dir,
+            clear_cache,
+            export_logs,
+            play,
+            stop_game
+        ])
+        .setup(|app| {
+            // Linux/Wayland: ikona i plik .desktop (StartupWMClass = identyfikator okna Tauri)
+            desktop::install_desktop_entry(&app.config().identifier);
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+        .expect("błąd uruchamiania aplikacji Tauri");
+}
