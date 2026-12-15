@@ -93,6 +93,7 @@ jobs:
       - run: npm ci --ignore-scripts
 
       - name: Sprawdź klucz podpisu aktualizacji
+        shell: bash # składnia bash także na runnerze Windows (domyślnie PowerShell)
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         run: |
