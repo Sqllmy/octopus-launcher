@@ -1,4 +1,4 @@
-//! Magazyn kont (`accounts.json`): dowolna liczba kont Microsoft i Offline, jedno aktywne.
+//! Magazyn kont (`accounts.json`): dowolna liczba kont Microsoft (z licencją Minecrafta), jedno aktywne.
 //! Refresh tokeny Microsoftu trafiają do systemowego magazynu poświadczeń (Secret Service, Keychain,
 //! Credential Manager); gdy ten jest niedostępny, zapisywane są w pliku z trybem 0600. Nigdy nie trafiają do UI.
 
@@ -36,7 +36,7 @@ fn secret_del(id: &str) {
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub struct Account {
     pub id: String,
-    /// "microsoft" | "offline"
+    /// Zawsze "microsoft" (stare wpisy innych typów są usuwane przy odczycie).
     pub kind: String,
     pub username: String,
     pub uuid: String,
@@ -74,7 +74,13 @@ pub struct AccountView {
 fn read() -> Store {
     if let Ok(b) = std::fs::read(paths::accounts_file()) {
         if let Ok(mut s) = serde_json::from_slice::<Store>(&b) {
-            let mut legacy = false;
+            // konta offline nie są już obsługiwane – usuwamy je z magazynu
+            let before = s.accounts.len();
+            s.accounts.retain(|a| a.kind == "microsoft");
+            let mut legacy = s.accounts.len() != before;
+            if s.active.as_ref().is_some_and(|id| !s.accounts.iter().any(|a| &a.id == id)) {
+                s.active = s.accounts.first().map(|a| a.id.clone());
+            }
             for a in s.accounts.iter_mut().filter(|a| a.kind == "microsoft") {
                 if a.refresh_token.is_some() {
                     legacy = true; // token jawnym tekstem w pliku – przenieś do magazynu
@@ -95,10 +101,9 @@ fn read() -> Store {
     st
 }
 
-/// Jednorazowa migracja ze starego `auth.json` (jedno konto Microsoft) i ustawień (nick offline).
+/// Jednorazowa migracja ze starego `auth.json` (jedno konto Microsoft).
 fn migrate() -> Store {
     let mut st = Store::default();
-    let cfg = crate::config::load();
     #[derive(Deserialize)]
     struct Old {
         username: String,
@@ -118,33 +123,9 @@ fn migrate() -> Store {
             skin_url: o.skin_url,
             ..Default::default()
         });
-        if cfg.account_type == "microsoft" {
-            st.active = Some(format!("ms-{}", o.uuid));
-        }
     }
-    let name = cfg.username.trim();
-    if !name.is_empty() && super::offline::valid_name(name) {
-        let acc = offline_account(name);
-        if st.active.is_none() {
-            st.active = Some(acc.id.clone());
-        }
-        st.accounts.push(acc);
-    }
-    if st.active.is_none() {
-        st.active = st.accounts.first().map(|a| a.id.clone());
-    }
+    st.active = st.accounts.first().map(|a| a.id.clone());
     st
-}
-
-fn offline_account(name: &str) -> Account {
-    let slug: String = name.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
-    Account {
-        id: format!("off-{}", slug.to_lowercase()),
-        kind: "offline".into(),
-        username: name.to_string(),
-        uuid: super::offline_uuid(name),
-        ..Default::default()
-    }
 }
 
 fn write(st: &Store) -> Result<()> {
@@ -212,14 +193,6 @@ pub fn upsert(mut acc: Account, make_active: bool) -> Result<AccountView> {
     }
     write(&st)?;
     Ok(view(&st, &acc))
-}
-
-pub fn add_offline(name: &str) -> Result<AccountView> {
-    let name = name.trim();
-    if !super::offline::valid_name(name) {
-        bail!("Nick musi mieć 3–16 znaków: litery, cyfry lub _");
-    }
-    upsert(offline_account(name), true)
 }
 
 pub fn set_active(id: &str) -> Result<()> {

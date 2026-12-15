@@ -33,14 +33,15 @@ use std::process::{Child, Command};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
-use anyhow::{anyhow, Context};
-use auth::microsoft::{DeviceCode, MicrosoftAuth};
+use anyhow::{anyhow, bail, Context};
+use auth::microsoft::MicrosoftAuth;
 use auth::store::{self, AccountView};
 use auth::AuthProvider;
 use config::Settings;
 use events::log;
 use instances::{Instance, NewInstance};
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Emitter, State};
+use tauri_plugin_updater::UpdaterExt;
 
 #[derive(Clone)]
 struct AppState {
@@ -157,11 +158,6 @@ fn system_memory_gb() -> u32 {
     let mut sys = sysinfo::System::new();
     sys.refresh_memory();
     (sys.total_memory() / (1024 * 1024 * 1024)) as u32
-}
-
-#[tauri::command]
-fn offline_uuid(name: String) -> String {
-    auth::offline_uuid(name.trim())
 }
 
 fn open_with_system(target: &str) -> anyhow::Result<()> {
@@ -476,6 +472,64 @@ async fn check_launcher_update(state: State<'_, AppState>, channel: String) -> R
     launcher_update::check(&state.client, &channel).await.map_err(err)
 }
 
+#[derive(serde::Serialize, Clone)]
+#[serde(rename_all = "camelCase")]
+struct UpdaterProgress {
+    downloaded: u64,
+    total: Option<u64>,
+    /// "downloading" | "installing"
+    stage: &'static str,
+}
+
+/// Pobiera i instaluje najnowsze wydanie z wybranego kanału (podpisane pliki z `latest.json`).
+/// Postęp przychodzi eventem `updater-progress`; po sukcesie UI wywołuje `app_restart`.
+#[tauri::command]
+async fn install_launcher_update(app: AppHandle, state: State<'_, AppState>, channel: String) -> Result<String, String> {
+    if state.busy.load(Ordering::SeqCst) {
+        return Err("Poczekaj na zakończenie instalacji lub zamknij grę przed aktualizacją launchera".into());
+    }
+    let check = launcher_update::check(&state.client, &channel).await.map_err(err)?;
+    let Some(latest) = check.latest.filter(|_| check.update_available) else {
+        return Err("Masz już najnowszą wersję launchera".into());
+    };
+    let url = launcher_update::manifest_url(&latest.tag).map_err(err)?;
+    let url: url::Url = url.parse().map_err(|e| format!("{e}"))?;
+    let updater = app
+        .updater_builder()
+        .endpoints(vec![url])
+        .map_err(|e| format!("{e}"))?
+        .build()
+        .map_err(|e| format!("{e}"))?;
+    let update = updater
+        .check()
+        .await
+        .map_err(|e| format!("To wydanie nie udostępnia automatycznej aktualizacji ({e}). Pobierz instalator ze strony wydania."))?
+        .ok_or_else(|| "To wydanie nie udostępnia pliku aktualizacji dla tego systemu".to_string())?;
+
+    let mut downloaded: u64 = 0;
+    let app2 = app.clone();
+    let app3 = app.clone();
+    update
+        .download_and_install(
+            move |chunk, total| {
+                downloaded += chunk as u64;
+                let _ = app2.emit("updater-progress", UpdaterProgress { downloaded, total, stage: "downloading" });
+            },
+            move || {
+                let _ = app3.emit("updater-progress", UpdaterProgress { downloaded: 0, total: None, stage: "installing" });
+            },
+        )
+        .await
+        .map_err(|e| format!("Aktualizacja nie powiodła się: {e}"))?;
+    Ok(latest.tag)
+}
+
+/// Uruchamia launcher ponownie (po zainstalowaniu aktualizacji).
+#[tauri::command]
+fn app_restart(app: AppHandle) {
+    app.restart();
+}
+
 // ---------- zrzuty ekranu i logi ----------
 
 #[tauri::command]
@@ -673,11 +727,6 @@ fn account_remove(id: String) -> Result<(), String> {
     store::remove(&id).map_err(err)
 }
 
-#[tauri::command]
-fn account_add_offline(name: String) -> Result<AccountView, String> {
-    store::add_offline(&name).map_err(err)
-}
-
 /// Odświeża token i dane profilu (skin/peleryna) konta Microsoft.
 #[tauri::command]
 async fn account_refresh(state: State<'_, AppState>, id: String) -> Result<AccountView, String> {
@@ -720,24 +769,6 @@ async fn skin_apply(state: State<'_, AppState>, account_id: String, skin_id: Str
     let cfg = config::load();
     let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
     ms.upload_skin(&account_id, &model, png).await.map_err(err)
-}
-
-/// Zwraca kod urządzenia do wyświetlenia; wynik logowania przychodzi eventem `ms-login`.
-#[tauri::command]
-async fn ms_begin(app: AppHandle, state: State<'_, AppState>) -> Result<DeviceCode, String> {
-    let cfg = config::load();
-    let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
-    let dc = ms.request_device_code().await.map_err(err)?;
-
-    let dc2 = dc.clone();
-    tauri::async_runtime::spawn(async move {
-        let ev = match ms.complete_device_login(&dc2).await {
-            Ok(s) => events::MsLogin { ok: true, username: Some(s.username), uuid: Some(s.uuid), error: None },
-            Err(e) => events::MsLogin { ok: false, username: None, uuid: None, error: Some(err(e)) },
-        };
-        events::ms_login(&app, ev);
-    });
-    Ok(dc)
 }
 
 /// Logowanie przez stronę Microsoft w przeglądarce (lokalny callback na 127.0.0.1).
@@ -1044,12 +1075,12 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
     let game_dir = instances::dir(&inst.id)?;
 
     let acc = store::active().ok_or_else(|| anyhow!("Brak aktywnego konta – dodaj konto w zakładce Konta i Skiny"))?;
-    let provider: Box<dyn AuthProvider> = if acc.kind == "microsoft" {
-        log(app, "launcher", "Logowanie Microsoft…");
-        Box::new(MicrosoftAuth::new(st.client.clone(), &settings.azure_client_id)?.for_account(&acc.id))
-    } else {
-        Box::new(auth::OfflineAuth::new(&acc.username)?)
-    };
+    if acc.kind != "microsoft" {
+        bail!("Do uruchomienia gry wymagane jest konto Microsoft z licencją Minecrafta Java Edition");
+    }
+    log(app, "launcher", "Logowanie Microsoft…");
+    let provider: Box<dyn AuthProvider> =
+        Box::new(MicrosoftAuth::new(st.client.clone(), &settings.azure_client_id)?.for_account(&acc.id));
     let session = provider.login().await?;
     log(
         app,
@@ -1124,6 +1155,8 @@ pub fn run() {
 
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(AppState {
             client,
             busy: Arc::new(AtomicBool::new(false)),
@@ -1135,7 +1168,6 @@ pub fn run() {
             load_settings,
             save_settings,
             system_memory_gb,
-            offline_uuid,
             open_url,
             open_instance_dir,
             detect_java,
@@ -1156,6 +1188,8 @@ pub fn run() {
             missing_files,
             cf_builtin,
             check_launcher_update,
+            install_launcher_update,
+            app_restart,
             get_roadmap,
             is_notr_build,
             octohub_search,
@@ -1195,11 +1229,9 @@ pub fn run() {
             get_project,
             get_project_versions,
             get_changelog,
-            ms_begin,
             accounts_list,
             account_set_active,
             account_remove,
-            account_add_offline,
             account_refresh,
             skin_library,
             skin_add,

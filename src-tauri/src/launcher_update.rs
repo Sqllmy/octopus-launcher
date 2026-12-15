@@ -98,6 +98,17 @@ pub fn pick(releases: &Value, channel: &str) -> Option<ReleaseInfo> {
         })
 }
 
+/// Adres `latest.json` wydania o danym tagu (manifest aktualizatora Tauri).
+pub fn manifest_url(tag: &str) -> Result<String> {
+    let path = REPOSITORY.trim_end_matches('/').strip_prefix("https://github.com/");
+    match path {
+        Some(p) if p.split('/').count() == 2 && !tag.is_empty() && !tag.contains(['/', '?', '#', ' ']) => {
+            Ok(format!("https://github.com/{p}/releases/download/{tag}/latest.json"))
+        }
+        _ => bail!("Nieprawidłowy adres repozytorium lub tag wydania"),
+    }
+}
+
 fn api_url() -> Result<String> {
     let path = REPOSITORY.trim_end_matches('/').strip_prefix("https://github.com/");
     match path {
@@ -135,6 +146,13 @@ pub async fn check(client: &reqwest::Client, channel: &str) -> Result<UpdateChec
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn manifest_url_for_tag() {
+        assert!(manifest_url("v0.1.0-notr.9").unwrap().ends_with("/releases/download/v0.1.0-notr.9/latest.json"));
+        assert!(manifest_url("../x").is_err());
+        assert!(manifest_url("").is_err());
+    }
 
     #[test]
     fn semver_ordering() {

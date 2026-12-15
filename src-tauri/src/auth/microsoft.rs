@@ -1,5 +1,6 @@
-//! Logowanie Microsoft: OAuth2 (Authorization Code + PKCE przez przeglądarkę albo Device Code)
-//! → Xbox Live → XSTS → Minecraft Services.
+//! Logowanie Microsoft (jedyna obsługiwana metoda): OAuth2 Authorization Code + PKCE w domyślnej
+//! przeglądarce systemu (lokalny callback na 127.0.0.1) → Xbox Live → XSTS → Minecraft Services
+//! → weryfikacja licencji Minecraft Java (`entitlements/mcstore`).
 //!
 //! Wymaga własnej aplikacji Azure (publiczny klient, włączone „allow public client flows”)
 //! i jej `AZURE_CLIENT_ID` (Ustawienia). Uwaga: Mojang wymaga zatwierdzenia nowych
@@ -19,13 +20,11 @@ use sha2::{Digest, Sha256};
 use anyhow::{anyhow, bail, Context, Result};
 use async_trait::async_trait;
 use reqwest::StatusCode;
-use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 use super::{AuthProvider, Session};
 use super::store::{self, Account, AccountView};
 
-pub const DEVICE_CODE_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode";
 /// Domyślny publiczny identyfikator klienta Azure (aplikacja Prism Launcher – otwartoźródłowy
 /// launcher; obsługuje Device Code i przekierowanie `http://localhost`). Ustawienie
 /// „własny AZURE_CLIENT_ID” jedynie go nadpisuje. Docelowo zarejestruj własną aplikację Azure.
@@ -35,23 +34,9 @@ pub const TOKEN_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/
 pub const XBL_URL: &str = "https://user.auth.xboxlive.com/user/authenticate";
 pub const XSTS_URL: &str = "https://xsts.auth.xboxlive.com/xsts/authorize";
 pub const MC_LOGIN_URL: &str = "https://api.minecraftservices.com/authentication/login_with_xbox";
+pub const MC_ENTITLEMENTS_URL: &str = "https://api.minecraftservices.com/entitlements/mcstore";
 pub const MC_PROFILE_URL: &str = "https://api.minecraftservices.com/minecraft/profile";
 pub const SCOPE: &str = "XboxLive.signin offline_access";
-
-fn default_interval() -> u64 {
-    5
-}
-
-/// Odpowiedź na żądanie kodu urządzenia – trafia do UI.
-#[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct DeviceCode {
-    pub user_code: String,
-    pub device_code: String,
-    pub verification_uri: String,
-    pub expires_in: u64,
-    #[serde(default = "default_interval")]
-    pub interval: u64,
-}
 
 /// Dane profilu Minecraft pobrane z `minecraft/profile`.
 pub struct McProfile {
@@ -73,6 +58,17 @@ fn tokens_from(v: &Value) -> Option<OAuthTokens> {
         access_token: v["access_token"].as_str()?.to_string(),
         refresh_token: v["refresh_token"].as_str()?.to_string(),
     })
+}
+
+/// Komunikat dla konta Microsoft bez licencji Minecraft Java Edition.
+pub const NO_LICENSE: &str =
+    "To konto Microsoft nie posiada Minecrafta: Java Edition. Zaloguj się na konto z zakupioną grą (minecraft.net) albo wykup licencję.";
+
+/// Czy odpowiedź `entitlements/mcstore` zawiera licencję na Minecrafta Java (zakup lub Game Pass).
+pub(crate) fn owns_minecraft(ent: &Value) -> bool {
+    ent["items"]
+        .as_array()
+        .is_some_and(|a| a.iter().any(|i| matches!(i["name"].as_str(), Some("product_minecraft") | Some("game_minecraft"))))
 }
 
 fn dashed(id: &str) -> String {
@@ -166,6 +162,11 @@ fn wait_for_code(listener: TcpListener, state: &str, generation: &AtomicU64, my_
         let req = String::from_utf8_lossy(&buf[..n]).into_owned();
         let target = req.lines().next().and_then(|l| l.split_whitespace().nth(1)).unwrap_or("/");
         let query = target.split_once('?').map(|x| x.1).unwrap_or("");
+        let path = target.split_once('?').map(|x| x.0).unwrap_or(target);
+        if path != "/" && path != "/callback" {
+            respond(&mut stream, "404 Not Found", "404", "");
+            continue;
+        }
         let code = query_param(query, "code");
         let error = query_param(query, "error");
         if code.is_none() && error.is_none() {
@@ -184,8 +185,8 @@ fn wait_for_code(listener: TcpListener, state: &str, generation: &AtomicU64, my_
         respond(
             &mut stream,
             "200 OK",
-            "Octopus Launcher",
-            "Zalogowano – możesz zamknąć tę kartę i wrócić do launchera.<br>Signed in – you can close this tab and return to the launcher.",
+            "Login successful",
+            "You can close this tab and return to Octopus Launcher.<br>Zalogowano – możesz zamknąć tę kartę i wrócić do launchera.",
         );
         return code.ok_or_else(|| anyhow!("Brak kodu autoryzacji w odpowiedzi"));
     }
@@ -230,56 +231,9 @@ impl MicrosoftAuth {
         self
     }
 
-    /// Krok 1: prosi o kod urządzenia (do wyświetlenia użytkownikowi).
-    pub async fn request_device_code(&self) -> Result<DeviceCode> {
-        let resp = self
-            .http
-            .post(DEVICE_CODE_URL)
-            .form(&[("client_id", self.client_id.as_str()), ("scope", SCOPE)])
-            .send()
-            .await?;
-        let ok = resp.status().is_success();
-        let v: Value = resp.json().await?;
-        if !ok {
-            bail!(
-                "Microsoft: {}",
-                v["error_description"].as_str().unwrap_or("nie udało się uzyskać kodu urządzenia")
-            );
-        }
-        Ok(serde_json::from_value(v)?)
-    }
-
     async fn token_request(&self, form: &[(&str, &str)]) -> Result<Value> {
         // Błędy typu authorization_pending przychodzą jako HTTP 400 z JSON-em – nie traktujemy ich jako awarii.
         Ok(self.http.post(TOKEN_URL).form(form).send().await?.json().await?)
-    }
-
-    /// Krok 2: odpytuje endpoint tokenów, aż użytkownik zatwierdzi kod.
-    async fn poll_device_code(&self, dc: &DeviceCode) -> Result<OAuthTokens> {
-        let mut interval = dc.interval.max(1);
-        let deadline = Instant::now() + Duration::from_secs(dc.expires_in);
-        loop {
-            tokio::time::sleep(Duration::from_secs(interval)).await;
-            if Instant::now() > deadline {
-                bail!("Kod urządzenia wygasł – spróbuj ponownie");
-            }
-            let v = self
-                .token_request(&[
-                    ("grant_type", "urn:ietf:params:oauth:grant-type:device_code"),
-                    ("client_id", self.client_id.as_str()),
-                    ("device_code", dc.device_code.as_str()),
-                ])
-                .await?;
-            if let Some(t) = tokens_from(&v) {
-                return Ok(t);
-            }
-            match v["error"].as_str() {
-                Some("authorization_pending") => {}
-                Some("slow_down") => interval += 5,
-                Some(e) => bail!("{e}: {}", v["error_description"].as_str().unwrap_or("")),
-                None => bail!("Nieoczekiwana odpowiedź Microsoft"),
-            }
-        }
     }
 
     async fn refresh(&self, refresh_token: &str) -> Result<OAuthTokens> {
@@ -363,10 +317,20 @@ impl MicrosoftAuth {
         }
         let mc_token = mc["access_token"].as_str().ok_or_else(|| anyhow!("Brak tokenu Minecraft"))?.to_string();
 
-        // Profil (404 = brak licencji Minecraft Java)
+        // Licencja: konto musi posiadać Minecrafta Java Edition (także przez Game Pass)
+        let resp = self.http.get(MC_ENTITLEMENTS_URL).bearer_auth(&mc_token).send().await?;
+        if !resp.status().is_success() {
+            bail!("Nie udało się zweryfikować licencji Minecrafta (HTTP {})", resp.status());
+        }
+        let ent: Value = resp.json().await.unwrap_or(Value::Null);
+        if !owns_minecraft(&ent) {
+            bail!("{NO_LICENSE}");
+        }
+
+        // Profil (404 = brak utworzonego profilu / licencji)
         let resp = self.http.get(MC_PROFILE_URL).bearer_auth(&mc_token).send().await?;
         if resp.status() == StatusCode::NOT_FOUND {
-            bail!("To konto nie posiada Minecrafta Java Edition");
+            bail!("{NO_LICENSE}");
         }
         let profile: Value = resp.error_for_status().context("profil Minecraft")?.json().await?;
         let id = profile["id"].as_str().ok_or_else(|| anyhow!("Brak UUID w profilu"))?;
@@ -501,12 +465,6 @@ impl MicrosoftAuth {
         })?;
         Ok(self.finish(tokens, true).await?.0)
     }
-
-    /// Pełne logowanie interaktywne po otrzymaniu kodu urządzenia.
-    pub async fn complete_device_login(&self, dc: &DeviceCode) -> Result<Session> {
-        let tokens = self.poll_device_code(dc).await?;
-        Ok(self.finish(tokens, true).await?.0)
-    }
 }
 
 #[async_trait]
@@ -525,6 +483,15 @@ impl AuthProvider for MicrosoftAuth {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detects_minecraft_ownership() {
+        let yes: Value = serde_json::json!({"items":[{"name":"product_minecraft"},{"name":"game_minecraft"}]});
+        let gp: Value = serde_json::json!({"items":[{"name":"game_minecraft"}]});
+        let no: Value = serde_json::json!({"items":[]});
+        assert!(owns_minecraft(&yes) && owns_minecraft(&gp));
+        assert!(!owns_minecraft(&no) && !owns_minecraft(&Value::Null));
+    }
 
     #[test]
     fn decodes_query() {
@@ -552,7 +519,7 @@ mod tests {
             let mut favicon = TcpStream::connect(("127.0.0.1", port)).unwrap();
             favicon.write_all(b"GET /favicon.ico HTTP/1.1\r\n\r\n").unwrap();
             let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
-            write!(s, "GET /?code=XYZ&state={state} HTTP/1.1\r\nHost: localhost\r\n\r\n").unwrap();
+            write!(s, "GET /callback?code=XYZ&state={state} HTTP/1.1\r\nHost: localhost\r\n\r\n").unwrap();
             let mut out = String::new();
             s.read_to_string(&mut out).unwrap();
             out

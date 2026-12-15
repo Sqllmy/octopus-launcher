@@ -175,21 +175,15 @@ project.type.release,リリース
 project.type.beta,ベータ
 project.type.alpha,アルファ
 account.title,アカウント
-account.offline,オフライン
 account.offlineShort,OFF
-account.nick,ユーザー名
 account.useOffline,オフラインアカウントを使用
 account.signedIn,サインイン済み
 account.loginFailed,サインインに失敗しました
 account.loginBrowser,Microsoft の Web サイトでサインイン
 account.reloginBrowser,Microsoft の Web サイトで再サインイン
-account.loginDevice,デバイスコードでサインイン
-account.methodsHint,Microsoft のサインインページが既定のブラウザーで開きます。コードを手入力したい場合はデバイスコードを使用してください。
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Only accounts that own Minecraft: Java Edition can be added.
 account.browserWaiting,ブラウザーでサインインを完了してください…
 account.browserHint,ランチャーが応答を自動的に取得します（127.0.0.1 のローカルコールバック）。
-account.deviceEnter,ページを開いてコードを入力してください:
-account.open,{host} を開く
-account.deviceWaiting,承認を待っています…
 account.logout,サインアウト
 account.useThis,このアカウントを使用
 settings.title,設定
@@ -261,7 +255,6 @@ account.none,アカウントなし
 accounts.title,アカウントとスキン
 accounts.subtitle,複数の Microsoft／オフラインアカウント、3D プレビュー、スキンライブラリ
 accounts.add,別のアカウントを追加
-accounts.addOffline,オフラインアカウントを追加
 accounts.list,アカウント
 accounts.empty,アカウントがまだありません。プレイするには追加してください。
 accounts.active,使用中
@@ -270,7 +263,6 @@ accounts.remove,削除
 accounts.confirmRemove,アカウント {name} をランチャーから削除しますか？
 accounts.preview,3D プレビュー
 accounts.noSkin,表示するスキンがありません
-accounts.offlineNoSkin,オフラインアカウントにはスキンがありません。ライブラリからスキンを選んでプレビューしてください
 accounts.anim.walk,歩く
 accounts.anim.run,走る
 accounts.anim.idle,待機
@@ -579,7 +571,6 @@ profile.current,Current
 profile.empty,Nothing recorded yet.
 profile.classic,Classic
 profile.slim,Slim
-profile.offline,Offline accounts have no skin or name history.
 profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
 nav.news,News
 nav.new,New
@@ -647,7 +638,6 @@ wiz.storage.hint,The folder is created if missing. Existing instances are not mo
 wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
-wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
 nav.octohub,OctoHub
 hub.betaTitle,Experimental feature (BETA)
 hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
@@ -682,3 +672,9 @@ project.allScreenshots,All {n} screenshots
 project.allChannels,All channels
 project.versionSearch,Search versions…
 project.noVersionsMatch,No versions match the filters
+upd.l.installRestart,Update and restart
+upd.l.downloading,Downloading…
+upd.l.installing,Installing…
+upd.l.restarting,Restarting…
+upd.l.later,Later
+wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.

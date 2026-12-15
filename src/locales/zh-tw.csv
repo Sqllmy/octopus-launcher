@@ -176,21 +176,15 @@ project.type.release,正式版
 project.type.beta,測試版 (Beta)
 project.type.alpha,內測版 (Alpha)
 account.title,帳戶
-account.offline,離線
 account.offlineShort,離線
-account.nick,使用者名稱
 account.useOffline,使用離線帳戶
 account.signedIn,已登入
 account.loginFailed,登入失敗
 account.loginBrowser,透過 Microsoft 網站登入
 account.reloginBrowser,重新透過 Microsoft 網站登入
-account.loginDevice,使用裝置代碼登入
-account.methodsHint,Microsoft 登入頁面將在預設瀏覽器中開啟。若您偏好手動輸入代碼，請使用裝置代碼。
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Only accounts that own Minecraft: Java Edition can be added.
 account.browserWaiting,請在瀏覽器中完成登入…
 account.browserHint,啟動器將自動擷取回應（本機 127.0.0.1 回呼）。
-account.deviceEnter,開啟頁面並輸入以下代碼：
-account.open,開啟 {host}
-account.deviceWaiting,等待核准中…
 account.logout,登出
 account.useThis,使用此帳戶
 settings.title,設定
@@ -262,7 +256,6 @@ account.none,無帳戶
 accounts.title,帳戶與外觀 (Skin)
 accounts.subtitle,多重 Microsoft 與離線帳戶管理、3D 預覽以及外觀庫
 accounts.add,新增其他帳戶
-accounts.addOffline,新增離線帳戶
 accounts.list,帳戶
 accounts.empty,尚無帳戶 – 新增一個帳戶即可開始遊玩。
 accounts.active,作用中
@@ -271,7 +264,6 @@ accounts.remove,移除
 accounts.confirmRemove,確定要從啟動器中移除帳戶 {name} 嗎？
 accounts.preview,3D 預覽
 accounts.noSkin,沒有可顯示的外觀
-accounts.offlineNoSkin,離線帳戶沒有外觀 – 請從外觀庫中選擇一款外觀進行預覽
 accounts.anim.walk,行走
 accounts.anim.run,奔跑
 accounts.anim.idle,站立
@@ -580,7 +572,6 @@ profile.current,Current
 profile.empty,Nothing recorded yet.
 profile.classic,Classic
 profile.slim,Slim
-profile.offline,Offline accounts have no skin or name history.
 profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
 nav.news,News
 nav.new,New
@@ -648,7 +639,6 @@ wiz.storage.hint,The folder is created if missing. Existing instances are not mo
 wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
-wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
 nav.octohub,OctoHub
 hub.betaTitle,Experimental feature (BETA)
 hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
@@ -683,3 +673,9 @@ project.allScreenshots,All {n} screenshots
 project.allChannels,All channels
 project.versionSearch,Search versions…
 project.noVersionsMatch,No versions match the filters
+upd.l.installRestart,Update and restart
+upd.l.downloading,Downloading…
+upd.l.installing,Installing…
+upd.l.restarting,Restarting…
+upd.l.later,Later
+wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.

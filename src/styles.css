@@ -1222,3 +1222,12 @@ button.src-badge.on { background: var(--hover); box-shadow: 0 0 0 1px currentCol
 .gallery-strip .shot img { aspect-ratio: 16 / 9; }
 .ver-channels { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; }
 .ver-search { flex: 1 1 200px; min-width: 0; max-width: 320px; margin-left: auto; }
+
+/* ---------- samoaktualizacja launchera ---------- */
+.self-update { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.self-update.compact { margin: 0; flex-direction: row; align-items: center; gap: 14px; flex-wrap: wrap; }
+.upd-progress { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+.upd-progress i { display: block; height: 4px; border-radius: 4px; background: var(--accent); transition: width 0.2s; }
+.upd-progress i.indeterminate { opacity: 0.5; animation: pulse 1.2s ease-in-out infinite; }
+.update-banner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 20px 8px; padding: 8px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.update-banner .ghost { margin-left: auto; }

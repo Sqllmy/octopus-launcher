@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Octopus Launcher",
-  "version": "0.1.0-notr.6",
+  "version": "0.1.0-notr.9",
   "identifier": "com.sqllmy.octopuslauncher",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -28,7 +28,9 @@
       "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob: asset: http://asset.localhost; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https: ws://localhost:*; object-src 'none'; base-uri 'none'",
       "assetProtocol": {
         "enable": true,
-        "scope": ["$DATA/mc-launcher/instances/*/screenshots/*"]
+        "scope": [
+          "$DATA/mc-launcher/instances/*/screenshots/*"
+        ]
       }
     }
   },
@@ -48,6 +50,15 @@
       "nsis",
       "deb",
       "appimage"
-    ]
+    ],
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDYxNUQ1NEZCMkNDRDVEMzEKUldReFhjMHMrMVJkWVIzdHo5dWp2NVBWbWJrK1FDSkR0bThxcjFFVUVFVXp3eFFCQjlwSithcTUK",
+      "endpoints": [
+        "https://github.com/Sqllmy/octopus-launcher/releases/latest/download/latest.json"
+      ]
+    }
   }
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, FolderOpen } from "lucide-react";
 import { listen } from "@tauri-apps/api/event";
 import * as api from "../api";
-import type { AccountView, DeviceCode, JavaInstall, JavaProgress, MsLogin, Settings } from "../api";
+import type { AccountView, JavaInstall, JavaProgress, MsLogin, Settings } from "../api";
 import { useTranslation } from "../i18n";
 import { BASE_COLORS, BUILTIN_THEMES, type CustomTheme } from "../theme";
 import logo from "../assets/Octopus_logo.png";
@@ -63,8 +63,7 @@ export default function Onboarding({
 }) {
   const { t, languages, setLanguage, preference, lang } = useTranslation();
   const [step, setStep] = useState(0);
-  const [wait, setWait] = useState<null | "browser" | "device">(null);
-  const [code, setCode] = useState<DeviceCode | null>(null);
+  const [wait, setWait] = useState<null | "browser">(null);
   const [error, setError] = useState<string | null>(null);
   const [dataDir, setDataDir] = useState("");
   const [instDir, setInstDir] = useState("");
@@ -81,7 +80,6 @@ export default function Onboarding({
   useEffect(() => {
     const un = listen<MsLogin>("ms-login", async (e) => {
       setWait(null);
-      setCode(null);
       if (e.payload.ok) {
         setError(null);
         onAccounts(await api.accountsList());
@@ -105,22 +103,9 @@ export default function Onboarding({
       setWait(null);
     }
   };
-  const beginDevice = async () => {
-    setError(null);
-    setWait("device");
-    try {
-      const dc = await api.msBegin();
-      setCode(dc);
-      api.openUrl(dc.verification_uri).catch(() => {});
-    } catch (e) {
-      setError(String(e));
-      setWait(null);
-    }
-  };
   const cancel = () => {
     api.msCancel().catch(() => {});
     setWait(null);
-    setCode(null);
   };
 
   const pickLanguage = (code: string) => {
@@ -231,25 +216,13 @@ export default function Onboarding({
                       <button className="ghost" onClick={cancel}>{t("common.cancel")}</button>
                     </div>
                   )}
-                  {code && (
-                    <div className="device">
-                      <span className="muted">{t("account.deviceEnter")}</span>
-                      <div className="device-code">{code.user_code}</div>
-                      <button className="primary" onClick={() => api.openUrl(code.verification_uri)}>
-                        {t("account.open", { host: code.verification_uri.replace("https://", "") })}
-                      </button>
-                      <span className="muted small"><span className="spinner sm" /> {t("account.deviceWaiting")}</span>
-                      <button className="ghost" onClick={cancel}>{t("common.cancel")}</button>
-                    </div>
-                  )}
                   {!wait && (
                     <div className="login-methods">
                       <button className="primary" onClick={beginBrowser}>{t("account.loginBrowser")}</button>
-                      <button className="ghost" onClick={beginDevice}>{t("account.loginDevice")}</button>
                       <small className="muted">{t("account.methodsHint")}</small>
                     </div>
                   )}
-                  <small className="muted">{t("wiz.account.skipHint")}</small>
+                  <small className="muted">{t("wiz.account.required")}</small>
                 </>
               )}
               {error && <div className="err">{error}</div>}
@@ -376,7 +349,7 @@ export default function Onboarding({
             <button className="ghost" onClick={() => setStep(step - 1)}><ChevronLeft size={16} className="ic" />{t("wiz.back")}</button>
           )}
           {step < STEPS.length - 1 ? (
-            <button className="primary" onClick={() => setStep(step + 1)}>
+            <button className="primary" disabled={id === "account" && !ms} onClick={() => setStep(step + 1)}>
               {t("wiz.next")}<ChevronRight size={16} className="ic" />
             </button>
           ) : (

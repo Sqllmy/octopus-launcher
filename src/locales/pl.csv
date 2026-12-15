@@ -175,21 +175,15 @@ project.type.release,Release
 project.type.beta,Beta
 project.type.alpha,Alpha
 account.title,Konto
-account.offline,Offline
 account.offlineShort,OFF
-account.nick,Nick
 account.useOffline,Użyj konta offline
 account.signedIn,Zalogowano
 account.loginFailed,Logowanie nie powiodło się
 account.loginBrowser,Zaloguj przez stronę Microsoft
 account.reloginBrowser,Zaloguj ponownie przez stronę Microsoft
-account.loginDevice,Zaloguj kodem urządzenia
-account.methodsHint,"Strona Microsoft otworzy się w domyślnej przeglądarce. Kod urządzenia przydaje się, gdy wolisz przepisać kod ręcznie."
+account.methodsHint,Strona logowania Microsoft otworzy się w domyślnej przeglądarce. Można dodać wyłącznie konta posiadające Minecraft: Java Edition.
 account.browserWaiting,Dokończ logowanie w przeglądarce…
 account.browserHint,Launcher automatycznie przechwyci odpowiedź (lokalny callback 127.0.0.1).
-account.deviceEnter,Wejdź na stronę i wpisz kod:
-account.open,Otwórz {host}
-account.deviceWaiting,Czekam na zatwierdzenie…
 account.logout,Wyloguj
 account.useThis,Użyj tego konta
 settings.title,Ustawienia
@@ -261,7 +255,6 @@ account.none,Brak konta
 accounts.title,Konta i Skiny
 accounts.subtitle,"Wiele kont Microsoft i Offline, podgląd 3D i biblioteka skinów"
 accounts.add,Dodaj kolejne konto
-accounts.addOffline,Dodaj konto offline
 accounts.list,Konta
 accounts.empty,"Brak kont – dodaj pierwsze, aby grać."
 accounts.active,Aktywne
@@ -270,7 +263,6 @@ accounts.remove,Usuń
 accounts.confirmRemove,Usunąć konto {name} z launchera?
 accounts.preview,Podgląd 3D
 accounts.noSkin,Brak skina do wyświetlenia
-accounts.offlineNoSkin,"Konta offline nie mają skina – wybierz skin z biblioteki, aby go obejrzeć"
 accounts.anim.walk,Chód
 accounts.anim.run,Bieg
 accounts.anim.idle,Bezruch
@@ -579,7 +571,6 @@ profile.current,Aktualny
 profile.empty,Nic jeszcze nie zapisano.
 profile.classic,Klasyczny
 profile.slim,Slim
-profile.offline,Konta offline nie mają historii skinów ani nicków.
 profile.note,Historia zapisuje się lokalnie przy każdym logowaniu tego konta; Mojang nie udostępnia już starszych zmian nicku.
 nav.news,Aktualności
 nav.new,Nowe
@@ -647,7 +638,6 @@ wiz.storage.hint,"Katalog zostanie utworzony, jeśli nie istnieje. Istniejące i
 wiz.java.title,Java
 wiz.java.text,Minecraft potrzebuje Javy. Pobierz środowisko zarządzane przez launcher lub użyj znalezionego w systemie.
 wiz.java.hint,"Zostaw automatyczny wybór, a launcher dobierze odpowiednią Javę do każdej wersji gry."
-wiz.account.skipHint,Logowanie jest opcjonalne – możesz zrobić to później z paska bocznego.
 nav.octohub,OctoHub
 hub.betaTitle,Funkcja eksperymentalna (BETA)
 hub.betaText,OctoHub to funkcja testowa. Stabilność pobierania i instalacji paczek nie jest gwarantowana.
@@ -682,3 +672,9 @@ project.allScreenshots,Wszystkie zrzuty ({n})
 project.allChannels,Wszystkie kanały
 project.versionSearch,Szukaj wersji…
 project.noVersionsMatch,Brak wersji dla wybranych filtrów
+upd.l.installRestart,Zaktualizuj i uruchom ponownie
+upd.l.downloading,Pobieranie…
+upd.l.installing,Instalowanie…
+upd.l.restarting,Uruchamianie ponownie…
+upd.l.later,Później
+wiz.account.required,"Aby kontynuować, wymagane jest konto Microsoft z grą Minecraft: Java Edition."

@@ -175,21 +175,15 @@ project.type.release,Σταθερή
 project.type.beta,Beta
 project.type.alpha,Alpha
 account.title,Λογαριασμός
-account.offline,Εκτός σύνδεσης
 account.offlineShort,OFF
-account.nick,Όνομα χρήστη
 account.useOffline,Χρήση λογαριασμού εκτός σύνδεσης
 account.signedIn,Συνδεδεμένος
 account.loginFailed,Η σύνδεση απέτυχε
 account.loginBrowser,Σύνδεση μέσω του ιστότοπου της Microsoft
 account.reloginBrowser,Νέα σύνδεση μέσω του ιστότοπου της Microsoft
-account.loginDevice,Σύνδεση με κωδικό συσκευής
-account.methodsHint,Η σελίδα σύνδεσης της Microsoft ανοίγει στον προεπιλεγμένο περιηγητή. Χρησιμοποίησε τον κωδικό συσκευής αν προτιμάς να πληκτρολογήσεις κωδικό χειροκίνητα.
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Only accounts that own Minecraft: Java Edition can be added.
 account.browserWaiting,Ολοκλήρωσε τη σύνδεση στον περιηγητή σου…
 account.browserHint,Το launcher καταγράφει αυτόματα την απάντηση (τοπικό callback στο 127.0.0.1).
-account.deviceEnter,Άνοιξε τη σελίδα και πληκτρολόγησε τον κωδικό:
-account.open,Άνοιγμα {host}
-account.deviceWaiting,Αναμονή έγκρισης…
 account.logout,Αποσύνδεση
 account.useThis,Χρήση αυτού του λογαριασμού
 settings.title,Ρυθμίσεις
@@ -261,7 +255,6 @@ account.none,Κανένας λογαριασμός
 accounts.title,Λογαριασμοί και skins
 accounts.subtitle,"Πολλοί λογαριασμοί Microsoft και εκτός σύνδεσης, 3D προεπισκόπηση και βιβλιοθήκη skins"
 accounts.add,Προσθήκη άλλου λογαριασμού
-accounts.addOffline,Προσθήκη λογαριασμού εκτός σύνδεσης
 accounts.list,Λογαριασμοί
 accounts.empty,Δεν υπάρχουν ακόμη λογαριασμοί – πρόσθεσε έναν για να παίξεις.
 accounts.active,Ενεργός
@@ -270,7 +263,6 @@ accounts.remove,Αφαίρεση
 accounts.confirmRemove,Να αφαιρεθεί ο λογαριασμός {name} από το launcher;
 accounts.preview,3D προεπισκόπηση
 accounts.noSkin,Δεν υπάρχει skin για εμφάνιση
-accounts.offlineNoSkin,Οι λογαριασμοί εκτός σύνδεσης δεν έχουν skin – διάλεξε ένα από τη βιβλιοθήκη για προεπισκόπηση
 accounts.anim.walk,Περπάτημα
 accounts.anim.run,Τρέξιμο
 accounts.anim.idle,Ηρεμία
@@ -579,7 +571,6 @@ profile.current,Current
 profile.empty,Nothing recorded yet.
 profile.classic,Classic
 profile.slim,Slim
-profile.offline,Offline accounts have no skin or name history.
 profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
 nav.news,News
 nav.new,New
@@ -647,7 +638,6 @@ wiz.storage.hint,The folder is created if missing. Existing instances are not mo
 wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
-wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
 nav.octohub,OctoHub
 hub.betaTitle,Experimental feature (BETA)
 hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
@@ -682,3 +672,9 @@ project.allScreenshots,All {n} screenshots
 project.allChannels,All channels
 project.versionSearch,Search versions…
 project.noVersionsMatch,No versions match the filters
+upd.l.installRestart,Update and restart
+upd.l.downloading,Downloading…
+upd.l.installing,Installing…
+upd.l.restarting,Restarting…
+upd.l.later,Later
+wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.

@@ -8,8 +8,6 @@ use crate::paths;
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
-    /// Nick w trybie offline.
-    pub username: String,
     /// Domyślny RAM (instancja może go nadpisać).
     pub ram_gb: u32,
     /// Minimalna pamięć (-Xms) w GB.
@@ -20,9 +18,7 @@ pub struct Settings {
     pub fullscreen: bool,
     /// Domyślna Java; `None` = autodetekcja.
     pub java_path: Option<String>,
-    /// "offline" | "microsoft"
-    pub account_type: String,
-    /// Identyfikator aplikacji Azure (Device Code flow).
+    /// Identyfikator aplikacji Azure (logowanie OAuth2 PKCE).
     pub azure_client_id: String,
     /// Opcjonalny klucz API CurseForge.
     pub curseforge_key: String,
@@ -58,14 +54,12 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            username: "Player".into(),
             ram_gb: 4,
             ram_min_gb: 1,
             window_width: 0,
             window_height: 0,
             fullscreen: false,
             java_path: None,
-            account_type: "offline".into(),
             azure_client_id: String::new(),
             curseforge_key: String::new(),
             selected_instance: None,

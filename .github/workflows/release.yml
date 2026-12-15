@@ -92,11 +92,20 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
+      - name: Sprawdź klucz podpisu aktualizacji
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::error::Brak sekretu TAURI_SIGNING_PRIVATE_KEY – wymagany do podpisania aktualizacji (zob. docs/updater.md)"
+            exit 1
+          fi
+
       - uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          # opcjonalny hak podpisywania (aktualizacje Tauri); bez sekretu krok działa jak dotychczas
+          # klucz prywatny do podpisania aktualizacji (zob. docs/updater.md)
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
@@ -105,6 +114,9 @@ jobs:
           releaseBody: ${{ needs.notes.outputs.body }}
           releaseDraft: false
           prerelease: ${{ contains(github.ref_name, '-notr') }}
+          # pliki aktualizatora (.sig) i latest.json dołączane do wydania
+          includeUpdaterJson: true
+          updaterJsonPreferNsis: true
 
   checksums:
     name: sumy kontrolne

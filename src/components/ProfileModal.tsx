@@ -34,7 +34,6 @@ export default function ProfileModal({ account, onClose }: { account: AccountVie
           </button>
         )}
       </div>
-      {!isMs && <div className="notice">{t("profile.offline")}</div>}
       {error && <div className="err">{error}</div>}
       {isMs && h && (
         <div className="pf-cols">

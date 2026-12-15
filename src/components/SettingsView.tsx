@@ -364,8 +364,8 @@ export default function SettingsView({
                     <b>{account ? account.username : t("settings.int.notSignedIn")}</b>
                     <small className="muted mono">{account ? account.uuid : t("settings.int.signInHint")}</small>
                   </div>
-                  <span className={`badge ${account?.kind === "microsoft" ? "ok" : ""}`}>
-                    {account?.kind === "microsoft" ? t("settings.int.active") : t("account.offline")}
+                  <span className={`badge ${account ? "ok" : ""}`}>
+                    {account ? t("settings.int.active") : t("settings.int.notSignedIn")}
                   </span>
                 </div>
                 <button className="ghost" onClick={onManageAccount}>

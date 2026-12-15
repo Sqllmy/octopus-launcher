@@ -176,21 +176,15 @@ project.type.release,Release
 project.type.beta,Beta
 project.type.alpha,Alpha
 account.title,Fiók
-account.offline,Offline
 account.offlineShort,OFF
-account.nick,Felhasználónév
 account.useOffline,Offline fiók használata
 account.signedIn,Bejelentkezve
 account.loginFailed,Sikertelen bejelentkezés
 account.loginBrowser,Bejelentkezés Microsoft weboldalon
 account.reloginBrowser,Újbóli bejelentkezés Microsoft weboldalon
-account.loginDevice,Bejelentkezés eszközkóddal
-account.methodsHint,"A Microsoft bejelentkezési oldal az alapértelmezett böngészőben nyílik meg. Használd az eszközkódot, ha inkább kézzel írnád be a kódot."
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Only accounts that own Minecraft: Java Edition can be added.
 account.browserWaiting,Fejezd be a bejelentkezést a böngészőben…
 account.browserHint,Az indító automatikusan fogadja a választ (helyi 127.0.0.1 visszahívás).
-account.deviceEnter,"Nyisd meg az oldalt, és írd be a kódot:"
-account.open,{host} megnyitása
-account.deviceWaiting,Várakozás a jóváhagyásra…
 account.logout,Kijelentkezés
 account.useThis,Fiók használata
 settings.title,Beállítások
@@ -262,7 +256,6 @@ account.none,Nincs fiók
 accounts.title,Fiókok és skinek
 accounts.subtitle,"Több Microsoft- és offline fiók, 3D előnézet és skinkönyvtár"
 accounts.add,Újabb fiók hozzáadása
-accounts.addOffline,Offline fiók hozzáadása
 accounts.list,Fiókok
 accounts.empty,Még nincsenek fiókok – adj hozzá egyet a játékhoz.
 accounts.active,Aktív
@@ -271,7 +264,6 @@ accounts.remove,Eltávolítás
 accounts.confirmRemove,Eltávolítod a(z) {name} fiókot az indítóból?
 accounts.preview,3D előnézet
 accounts.noSkin,Nincs megjeleníthető skin
-accounts.offlineNoSkin,Az offline fiókoknak nincs skinjük – válassz egyet a könyvtárból az előnézethez
 accounts.anim.walk,Séta
 accounts.anim.run,Futás
 accounts.anim.idle,Tétlen
@@ -580,7 +572,6 @@ profile.current,Current
 profile.empty,Nothing recorded yet.
 profile.classic,Classic
 profile.slim,Slim
-profile.offline,Offline accounts have no skin or name history.
 profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
 nav.news,News
 nav.new,New
@@ -648,7 +639,6 @@ wiz.storage.hint,The folder is created if missing. Existing instances are not mo
 wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
-wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
 nav.octohub,OctoHub
 hub.betaTitle,Experimental feature (BETA)
 hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
@@ -683,3 +673,9 @@ project.allScreenshots,All {n} screenshots
 project.allChannels,All channels
 project.versionSearch,Search versions…
 project.noVersionsMatch,No versions match the filters
+upd.l.installRestart,Update and restart
+upd.l.downloading,Downloading…
+upd.l.installing,Installing…
+upd.l.restarting,Restarting…
+upd.l.later,Later
+wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.

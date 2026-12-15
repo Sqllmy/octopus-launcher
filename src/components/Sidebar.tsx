@@ -79,7 +79,7 @@ export default function Sidebar({
       return !c;
     });
   const isMs = account?.kind === "microsoft";
-  const status = !account ? t("account.none") : isMs ? "Microsoft" : t("account.offline");
+  const status = !account ? t("account.none") : "Microsoft";
 
   return (
     <nav className={`sidebar ${collapsed ? "collapsed" : ""}`}>

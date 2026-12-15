@@ -16,6 +16,7 @@ import { QueueProvider } from "./queue";
 import MissingFilesModal from "./components/MissingFilesModal";
 import InstanceDetail from "./components/InstanceDetail";
 import AboutView from "./components/AboutView";
+import { UpdateBanner } from "./components/UpdatesPanel";
 import InstancesView from "./components/InstancesView";
 import LogConsole from "./components/LogConsole";
 import NewInstanceModal from "./components/NewInstanceModal";
@@ -209,8 +210,6 @@ export default function App() {
     return () => clearTimeout(t);
   }, [settings]);
 
-  // podgląd offline UUID
-
   const onSplashLeaving = useCallback(() => setEntered(true), []);
   const onSplashDone = useCallback(() => setSplash(false), []);
 
@@ -376,6 +375,7 @@ export default function App() {
       <div className={`app ${entered ? "entered" : ""}`}>
         <div className="main">
           <TopBar phase={phase} progress={progress} />
+          <UpdateBanner u={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} settings={settings} />
           <div className="workspace">
             <div className="view" key={tab}>
               {tab === "instances" && (

@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Circle, History, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import { listen } from "@tauri-apps/api/event";
 import * as api from "../api";
-import type { AccountView, DeviceCode, MsLogin, SkinItem } from "../api";
+import type { AccountView, MsLogin, SkinItem } from "../api";
 import { useTranslation } from "../i18n";
 import { useAccountSkin } from "../useAccountSkin";
 import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
 import SkinViewer, { type Anim } from "./SkinViewer";
 
-type Wait = null | "browser" | "device";
+type Wait = null | "browser";
 type Model = "classic" | "slim";
 
 function readFile(f: File): Promise<string> {
@@ -25,9 +25,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
   const { t } = useTranslation();
   const [sel, setSel] = useState<string | null>(accounts.find((a) => a.active)?.id ?? accounts[0]?.id ?? null);
   const [adding, setAdding] = useState(false);
-  const [nick, setNick] = useState("");
   const [wait, setWait] = useState<Wait>(null);
-  const [code, setCode] = useState<DeviceCode | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   const [flash, setFlash] = useState<string | null>(null); // krótki stan „zrobione” na przycisku
@@ -60,7 +58,6 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
   useEffect(() => {
     const un = listen<MsLogin>("ms-login", async (e) => {
       setWait(null);
-      setCode(null);
       if (e.payload.ok) {
         setError(null);
         setAdding(false);
@@ -112,31 +109,10 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
       setWait(null);
     }
   };
-  const beginDevice = async () => {
-    setError(null);
-    setWait("device");
-    try {
-      const dc = await api.msBegin();
-      setCode(dc);
-      api.openUrl(dc.verification_uri).catch(() => {});
-    } catch (e) {
-      setError(String(e));
-      setWait(null);
-    }
-  };
   const cancel = () => {
     api.msCancel().catch(() => {});
     setWait(null);
-    setCode(null);
   };
-
-  const addOffline = () =>
-    run(async () => {
-      const a = await api.accountAddOffline(nick);
-      setNick("");
-      setAdding(false);
-      await reload(a.id);
-    });
 
   const addSkin = async (f: File) =>
     run(async () => {
@@ -218,33 +194,11 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
                   <button className="ghost" onClick={cancel}>{t("common.cancel")}</button>
                 </div>
               )}
-              {code && (
-                <div className="device">
-                  <span className="muted">{t("account.deviceEnter")}</span>
-                  <div className="device-code">{code.user_code}</div>
-                  <button className="primary" onClick={() => api.openUrl(code.verification_uri)}>
-                    {t("account.open", { host: code.verification_uri.replace("https://", "") })}
-                  </button>
-                  <span className="muted small"><span className="spinner sm" /> {t("account.deviceWaiting")}</span>
-                  <button className="ghost" onClick={cancel}>{t("common.cancel")}</button>
-                </div>
-              )}
               {!wait && (
                 <div className="login-methods">
                   <button className="primary" onClick={beginBrowser}>{t("account.loginBrowser")}</button>
-                  <button className="ghost" onClick={beginDevice}>{t("account.loginDevice")}</button>
                 </div>
               )}
-            </div>
-            <div className="form">
-              <b>{t("account.offline")}</b>
-              <label className="field">
-                <span>{t("account.nick")}</span>
-                <input value={nick} maxLength={16} spellCheck={false} onChange={(e) => setNick(e.target.value)} onKeyDown={(e) => e.key === "Enter" && /^[A-Za-z0-9_]{3,16}$/.test(nick) && addOffline()} />
-              </label>
-              <button className="primary" disabled={busy || !/^[A-Za-z0-9_]{3,16}$/.test(nick)} onClick={addOffline}>
-                {t("accounts.addOffline")}
-              </button>
             </div>
           </div>
         </section>
@@ -272,7 +226,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
                   <SkinHead account={a} name={a.username} size={40} />
                   <div className="acct-text">
                     <b>{a.username}</b>
-                    <small className={a.kind === "microsoft" ? "ms" : "muted"}><Circle size={8} fill="currentColor" className="ic" />{a.kind === "microsoft" ? "Microsoft" : t("account.offline")}</small>
+                    <small className="ms"><Circle size={8} fill="currentColor" className="ic" />Microsoft</small>
                   </div>
                   {a.active ? (
                     <span className="badge ok">{t("accounts.active")}</span>
@@ -367,7 +321,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
             <SkinViewer skin={shownSkin} model={shownModel} cape={shownCape} anim={anim} />
             {!shownSkin && (
               <div className="skin-empty muted">
-                {loadingSkin ? <span className="spinner" /> : account?.kind === "offline" ? t("accounts.offlineNoSkin") : t("accounts.noSkin")}
+                {loadingSkin ? <span className="spinner" /> : t("accounts.noSkin")}
               </div>
             )}
           </div>

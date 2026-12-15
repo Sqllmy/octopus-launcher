@@ -45,14 +45,12 @@ export interface NewInstance {
 }
 
 export interface Settings {
-  username: string;
   ramGb: number;
   ramMinGb: number;
   windowWidth: number;
   windowHeight: number;
   fullscreen: boolean;
   javaPath: string | null;
-  accountType: "offline" | "microsoft";
   azureClientId: string;
   curseforgeKey: string;
   selectedInstance: string | null;
@@ -128,17 +126,9 @@ export interface ContentFile {
   isDir: boolean;
 }
 
-export interface DeviceCode {
-  user_code: string;
-  device_code: string;
-  verification_uri: string;
-  expires_in: number;
-  interval: number;
-}
-
 export interface AccountView {
   id: string;
-  kind: "microsoft" | "offline";
+  kind: "microsoft";
   username: string;
   uuid: string;
   skinUrl?: string | null;
@@ -229,6 +219,13 @@ export interface UpdateCheck {
   updateAvailable: boolean;
   checkedAt: number;
 }
+export interface UpdaterProgress {
+  downloaded: number;
+  total: number | null;
+  stage: "downloading" | "installing";
+}
+export const installLauncherUpdate = (channel: string) => invoke<string>("install_launcher_update", { channel });
+export const appRestart = () => invoke<void>("app_restart");
 export const checkLauncherUpdate = (channel: string) => invoke<UpdateCheck>("check_launcher_update", { channel });
 
 export interface RoadmapCard {
@@ -333,7 +330,6 @@ export const getVersions = () => invoke<VersionEntry[]>("get_versions");
 export const loadSettings = () => invoke<Settings>("load_settings");
 export const saveSettings = (settings: Settings) => invoke<void>("save_settings", { settings });
 export const systemMemoryGb = () => invoke<number>("system_memory_gb");
-export const offlineUuid = (name: string) => invoke<string>("offline_uuid", { name });
 export const openUrl = async (url: string) => {
   try {
     await invoke<void>("open_url", { url });
@@ -399,7 +395,6 @@ export const getChangelog = (source: ModSource, projectId: string, versionId: st
 export const accountsList = () => invoke<AccountView[]>("accounts_list");
 export const accountSetActive = (id: string) => invoke<void>("account_set_active", { id });
 export const accountRemove = (id: string) => invoke<void>("account_remove", { id });
-export const accountAddOffline = (name: string) => invoke<AccountView>("account_add_offline", { name });
 export const accountRefresh = (id: string) => invoke<AccountView>("account_refresh", { id });
 export const skinLibrary = () => invoke<SkinItem[]>("skin_library");
 export const skinAdd = (name: string, model: string, dataUrl: string) => invoke<SkinItem>("skin_add", { name, model, dataUrl });
@@ -407,7 +402,6 @@ export const skinAddPath = (path: string) => invoke<SkinItem>("skin_add_path", {
 export const skinUpdate = (id: string, name: string, model: string) => invoke<void>("skin_update", { id, name, model });
 export const skinDelete = (id: string) => invoke<void>("skin_delete", { id });
 export const skinApply = (accountId: string, skinId: string) => invoke<AccountView>("skin_apply", { accountId, skinId });
-export const msBegin = () => invoke<DeviceCode>("ms_begin");
 export const msBeginBrowser = () => invoke<void>("ms_begin_browser");
 export const msCancel = () => invoke<void>("ms_cancel");
 export interface ProfileHistory {

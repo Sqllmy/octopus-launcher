@@ -176,21 +176,15 @@ project.type.release,Release
 project.type.beta,Beta
 project.type.alpha,Alpha
 account.title,Tài khoản
-account.offline,Ngoại tuyến
 account.offlineShort,OFF
-account.nick,Tên người dùng
 account.useOffline,Dùng tài khoản ngoại tuyến
 account.signedIn,Đã đăng nhập
 account.loginFailed,Đăng nhập thất bại
 account.loginBrowser,Đăng nhập qua trang web Microsoft
 account.reloginBrowser,Đăng nhập lại qua trang web Microsoft
-account.loginDevice,Đăng nhập bằng mã thiết bị
-account.methodsHint,Trang đăng nhập Microsoft sẽ mở trong trình duyệt mặc định của bạn. Hãy dùng mã thiết bị nếu bạn muốn nhập mã thủ công.
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Only accounts that own Minecraft: Java Edition can be added.
 account.browserWaiting,Hoàn tất đăng nhập trong trình duyệt của bạn…
 account.browserHint,Trình khởi chạy tự động nhận phản hồi (gọi lại cục bộ 127.0.0.1).
-account.deviceEnter,Mở trang web và nhập mã:
-account.open,Mở {host}
-account.deviceWaiting,Đang chờ phê duyệt…
 account.logout,Đăng xuất
 account.useThis,Dùng tài khoản này
 settings.title,Cài đặt
@@ -262,7 +256,6 @@ account.none,Không có tài khoản
 accounts.title,Tài khoản & Trang phục (Skin)
 accounts.subtitle,"Nhiều tài khoản Microsoft và ngoại tuyến, xem trước 3D và thư viện trang phục"
 accounts.add,Thêm tài khoản khác
-accounts.addOffline,Thêm tài khoản ngoại tuyến
 accounts.list,Tài khoản
 accounts.empty,Chưa có tài khoản nào – hãy thêm một tài khoản để chơi.
 accounts.active,Đang hoạt động
@@ -271,7 +264,6 @@ accounts.remove,Gỡ bỏ
 accounts.confirmRemove,Gỡ bỏ tài khoản {name} khỏi trình khởi chạy?
 accounts.preview,Xem trước 3D
 accounts.noSkin,Không có trang phục để hiển thị
-accounts.offlineNoSkin,Tài khoản ngoại tuyến không có trang phục – hãy chọn một trang phục từ thư viện để xem trước
 accounts.anim.walk,Đi bộ
 accounts.anim.run,Chạy
 accounts.anim.idle,Đứng yên
@@ -580,7 +572,6 @@ profile.current,Current
 profile.empty,Nothing recorded yet.
 profile.classic,Classic
 profile.slim,Slim
-profile.offline,Offline accounts have no skin or name history.
 profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
 nav.news,News
 nav.new,New
@@ -648,7 +639,6 @@ wiz.storage.hint,The folder is created if missing. Existing instances are not mo
 wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
-wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
 nav.octohub,OctoHub
 hub.betaTitle,Experimental feature (BETA)
 hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
@@ -683,3 +673,9 @@ project.allScreenshots,All {n} screenshots
 project.allChannels,All channels
 project.versionSearch,Search versions…
 project.noVersionsMatch,No versions match the filters
+upd.l.installRestart,Update and restart
+upd.l.downloading,Downloading…
+upd.l.installing,Installing…
+upd.l.restarting,Restarting…
+upd.l.later,Later
+wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.

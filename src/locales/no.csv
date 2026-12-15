@@ -176,21 +176,15 @@ project.type.release,Utgivelse
 project.type.beta,Beta
 project.type.alpha,Alpha
 account.title,Konto
-account.offline,Frakoblet
 account.offlineShort,AV
-account.nick,Brukernavn
 account.useOffline,Bruk frakoblet konto
 account.signedIn,Logget inn
 account.loginFailed,Innlogging mislyktes
 account.loginBrowser,Logg inn via Microsofts nettsted
 account.reloginBrowser,Logg inn på nytt via Microsofts nettsted
-account.loginDevice,Logg inn med enhetskode
-account.methodsHint,Microsoft-innloggingssiden åpnes i standardnettleseren din. Bruk enhetskoden hvis du foretrekker å skrive inn en kode manuelt.
+account.methodsHint,The Microsoft sign-in page opens in your default browser. Only accounts that own Minecraft: Java Edition can be added.
 account.browserWaiting,Fullfør innloggingen i nettleseren din…
 account.browserHint,Launcheren fanger opp svaret automatisk (lokal 127.0.0.1-tilbakekobling).
-account.deviceEnter,Åpne siden og skriv inn koden:
-account.open,Åpne {host}
-account.deviceWaiting,Venter på godkjenning…
 account.logout,Logg ut
 account.useThis,Bruk denne kontoen
 settings.title,Innstillinger
@@ -262,7 +256,6 @@ account.none,Ingen konto
 accounts.title,Kontoer og skins
 accounts.subtitle,"Flere Microsoft- og frakoblede kontoer, 3D-forhåndsvisning og skin-bibliotek"
 accounts.add,Legg til en konto til
-accounts.addOffline,Legg til frakoblet konto
 accounts.list,Kontoer
 accounts.empty,Ingen kontoer ennå – legg til en for å spille.
 accounts.active,Aktiv
@@ -271,7 +264,6 @@ accounts.remove,Fjern
 accounts.confirmRemove,Fjerne kontoen {name} fra launcheren?
 accounts.preview,3D-forhåndsvisning
 accounts.noSkin,Ingen skin å vise
-accounts.offlineNoSkin,Frakoblede kontoer har ingen skin – velg en skin fra biblioteket for å forhåndsvise den
 accounts.anim.walk,Gå
 accounts.anim.run,Løp
 accounts.anim.idle,Stille
@@ -580,7 +572,6 @@ profile.current,Current
 profile.empty,Nothing recorded yet.
 profile.classic,Classic
 profile.slim,Slim
-profile.offline,Offline accounts have no skin or name history.
 profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
 nav.news,News
 nav.new,New
@@ -648,7 +639,6 @@ wiz.storage.hint,The folder is created if missing. Existing instances are not mo
 wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
-wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
 nav.octohub,OctoHub
 hub.betaTitle,Experimental feature (BETA)
 hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
@@ -683,3 +673,9 @@ project.allScreenshots,All {n} screenshots
 project.allChannels,All channels
 project.versionSearch,Search versions…
 project.noVersionsMatch,No versions match the filters
+upd.l.installRestart,Update and restart
+upd.l.downloading,Downloading…
+upd.l.installing,Installing…
+upd.l.restarting,Restarting…
+upd.l.later,Later
+wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.
