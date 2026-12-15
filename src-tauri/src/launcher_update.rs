@@ -93,7 +93,7 @@ pub fn pick(releases: &Value, channel: &str) -> Option<ReleaseInfo> {
         .filter_map(|r| {
             let tag = r["tag_name"].as_str()?.to_string();
             parse(&tag)?;
-            in_channel(channel, &tag, r["prerelease"].as_bool() == Some(true)).then(|| (tag, r))
+            in_channel(channel, &tag, r["prerelease"].as_bool() == Some(true)).then_some((tag, r))
         })
         .max_by(|a, b| cmp_versions(&a.0, &b.0))
         .map(|(tag, r)| ReleaseInfo {

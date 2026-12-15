@@ -5,7 +5,7 @@ import { Download, RefreshCw, RotateCw } from "lucide-react";
 import * as api from "../api";
 import type { AppInfo, Settings, UpdateCheck, UpdaterProgress } from "../api";
 import { useTranslation } from "../i18n";
-import { fmtDate, fmtSize } from "../util";
+import { fmtDate, fmtSize, versionLabel } from "../util";
 
 type Phase = "idle" | "downloading" | "installing" | "ready" | "error";
 
@@ -129,7 +129,7 @@ export default function UpdatesPanel({ settings, info, u, onChange }: { settings
       <h3>{t("upd.l.title")}</h3>
       <dl className="facts">
         <dt>{t("upd.l.installed")}</dt>
-        <dd className="mono">{info?.version ?? "…"}</dd>
+        <dd className="mono">{info ? versionLabel(info.version) : "…"}</dd>
         <dt>{t("upd.l.lastCheck")}</dt>
         <dd>{settings.lastUpdateCheck ? fmtDate(settings.lastUpdateCheck, lang) + " " + new Date(settings.lastUpdateCheck * 1000).toLocaleTimeString(lang) : t("upd.l.never")}</dd>
       </dl>

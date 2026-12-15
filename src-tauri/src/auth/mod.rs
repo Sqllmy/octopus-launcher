@@ -15,6 +15,9 @@ pub struct Session {
     pub access_token: String,
     /// Zawsze "msa" (konto Microsoft).
     pub user_type: String,
+    /// true, gdy sesja pochodzi z pamięciowego cache (awaria sieci/autoryzacji przy odświeżaniu).
+    #[serde(skip)]
+    pub from_cache: bool,
 }
 
 #[async_trait]

@@ -112,7 +112,7 @@ fn extract(app: &AppHandle, major: u32, archive: &Path, tmp: &Path) -> Result<()
             }
             entry.unpack_in(tmp)?;
             count += 1;
-            if count % 150 == 0 {
+            if count.is_multiple_of(150) {
                 java_progress(app, major, "extract", count, 0);
             }
         }
@@ -133,6 +133,8 @@ pub async fn install(app: &AppHandle, client: &reqwest::Client, major: u32) -> R
     crate::net::check_url(&pkg.link)?;
     let mut resp = client.get(&pkg.link).send().await?.error_for_status().context("pobieranie Javy")?;
     let total = resp.content_length().unwrap_or(pkg.size);
+    // archiwum + rozpakowana Java ≈ 3× rozmiar pobierania
+    crate::fsutil::ensure_free_space(&root, total.saturating_mul(3))?;
     let limit = pkg.size.max(1).saturating_mul(2).min(1024 * 1024 * 1024);
     let mut file = tokio::fs::OpenOptions::new().write(true).create_new(true).open(&archive).await?;
     let mut hasher = Sha256::new();

@@ -110,3 +110,51 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 }
+
+/// Wolne miejsce (bajty) na dysku, na którym leży `path` (najbliższy istniejący katalog nadrzędny).
+pub fn free_space(path: &Path) -> Option<u64> {
+    let mut p = path.to_path_buf();
+    while !p.exists() {
+        p = p.parent()?.to_path_buf();
+    }
+    let p = p.canonicalize().ok()?;
+    let disks = sysinfo::Disks::new_with_refreshed_list();
+    disks
+        .list()
+        .iter()
+        .filter(|d| p.starts_with(d.mount_point()))
+        .max_by_key(|d| d.mount_point().as_os_str().len())
+        .map(|d| d.available_space())
+}
+
+/// Odmawia dużego pobierania, gdy brakuje miejsca (rozmiar + 256 MB zapasu). Gdy miejsca nie da się
+/// ustalić, nie blokuje (lepszy błąd zapisu niż fałszywy alarm).
+pub fn ensure_free_space(path: &Path, needed: u64) -> anyhow::Result<()> {
+    const MARGIN: u64 = 256 * 1024 * 1024;
+    if let Some(free) = free_space(path) {
+        let need = needed.saturating_add(MARGIN);
+        if free < need {
+            anyhow::bail!(
+                "Za mało wolnego miejsca na dysku: potrzeba ok. {} MB, dostępne {} MB",
+                need / 1_048_576,
+                free / 1_048_576
+            );
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod space_tests {
+    use super::*;
+
+    #[test]
+    fn rejects_impossible_size_and_accepts_tiny() {
+        let tmp = std::env::temp_dir();
+        if free_space(&tmp).is_none() {
+            return; // środowisko bez listy dysków (np. kontener) – nic do sprawdzenia
+        }
+        assert!(ensure_free_space(&tmp.join("nie-istnieje/x"), u64::MAX / 2).is_err());
+        assert!(ensure_free_space(&tmp, 1).is_ok());
+    }
+}

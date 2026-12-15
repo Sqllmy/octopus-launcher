@@ -226,7 +226,7 @@ impl VersionMeta {
     pub fn active_libraries(&self) -> Vec<LibEntry> {
         let mut out = Vec::new();
         for lib in &self.libraries {
-            if !lib.rules.as_deref().map_or(true, rules_allow) || lib.clientreq == Some(false) {
+            if !lib.rules.as_deref().is_none_or(rules_allow) || lib.clientreq == Some(false) {
                 continue;
             }
             match &lib.downloads {

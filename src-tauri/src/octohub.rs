@@ -13,7 +13,7 @@ const TIMEOUT: Duration = Duration::from_secs(15);
 
 /// Czy podana wersja to kompilacja testowa `notr` (np. `0.1.0-notr.6`).
 pub fn is_notr_version(v: &str) -> bool {
-    v.split(|c: char| c == '-' || c == '+').skip(1).any(|p| p == "notr" || p.starts_with("notr.") || p == "nightly")
+    v.split(['-', '+']).skip(1).any(|p| p == "notr" || p.starts_with("notr.") || p == "nightly")
 }
 
 pub fn is_notr() -> bool {
@@ -120,7 +120,7 @@ pub fn merge(per_source: Vec<Vec<ModHit>>, sort: &str) -> Vec<HubItem> {
         }
     }
     if sort == "downloads" {
-        items.sort_by(|a, b| b.downloads.cmp(&a.downloads));
+        items.sort_by_key(|i| std::cmp::Reverse(i.downloads));
     } else {
         // przeplatanie wg pozycji w źródle, przy remisie wygrywa wyższy priorytet
         items.sort_by_key(|it| (it.rank, SOURCES.iter().position(|s| *s == it.primary.source).unwrap_or(9)));

@@ -91,3 +91,8 @@ export function cmpMcDesc(a: string, b: string): number {
   }
   return 0;
 }
+
+/** Etykieta wersji w UI: pełne wydanie (bez przyrostka) dostaje dopisek „Stable”. */
+export function versionLabel(v: string): string {
+  return v && !/[-+]/.test(v) ? `${v} Stable` : v;
+}

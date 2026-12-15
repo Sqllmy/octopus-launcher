@@ -26,8 +26,9 @@ Zmiana klucza publicznego uniemożliwia aktualizację z już zainstalowanych wer
 ## Wydanie
 
 Workflow `release.yml` po wypchnięciu tagu `v*` buduje instalatory, podpisuje je i dołącza do wydania pliki
-`*.sig` oraz `latest.json`. Build kończy się błędem, gdy brakuje `TAURI_SIGNING_PRIVATE_KEY`.
-Wydania `-notr*` są oznaczane jako prerelease; launcher wskazuje `latest.json` konkretnego tagu, więc kanał
+`*.sig` oraz `latest.json`. Wydanie powstaje jako **szkic** i jest publikowane (job `publish`) dopiero po
+zbudowaniu wszystkich platform i wygenerowaniu sum kontrolnych. Build kończy się błędem, gdy brakuje `TAURI_SIGNING_PRIVATE_KEY`.
+Stabilne wydanie to tag `v0.1.0` (bez przyrostka; „Stable” tylko w nazwie wydania). Wydania `-notr*` i `-nightly*` są oznaczane jako prerelease; launcher wskazuje `latest.json` konkretnego tagu, więc kanał
 `notr` działa mimo że GitHub pomija prerelease w `releases/latest`.
 
 Aktualizacja jest możliwa dla instalatora NSIS (Windows) i AppImage (Linux); pakiet `.deb` trzeba zaktualizować

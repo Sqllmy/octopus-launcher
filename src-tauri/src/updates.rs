@@ -47,13 +47,14 @@ pub struct UpdateResult {
 }
 
 /// MurmurHash2 (seed 1) bez białych znaków – fingerprint używany przez CurseForge.
+#[allow(unknown_lints, clippy::chunks_exact_to_as_chunks)] // `as_chunks` wymaga nowszego Rusta niż minimalny
 fn murmur2(data: &[u8]) -> u32 {
     const M: u32 = 0x5bd1_e995;
     let b: Vec<u8> = data.iter().copied().filter(|c| !matches!(c, 9 | 10 | 13 | 32)).collect();
     let mut h: u32 = 1 ^ (b.len() as u32);
     let mut chunks = b.chunks_exact(4);
     for c in &mut chunks {
-        let mut k = u32::from_le_bytes([c[0], c[1], c[2], c[3]]);
+        let mut k = u32::from_le_bytes(c.try_into().expect("fragment 4 bajtów"));
         k = k.wrapping_mul(M);
         k ^= k >> 24;
         k = k.wrapping_mul(M);

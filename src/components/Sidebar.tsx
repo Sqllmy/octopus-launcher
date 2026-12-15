@@ -5,6 +5,7 @@ import type { ProgressView } from "./TopBar";
 import logo from "../assets/Octopus_logo.png";
 import type { AccountView } from "../api";
 import { useTranslation } from "../i18n";
+import { versionLabel } from "../util";
 import NotificationBell from "./NotificationBell";
 import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
@@ -88,7 +89,7 @@ export default function Sidebar({
         {!collapsed && (
           <div className="brand-text">
             <span className="brand-name">Octopus Launcher</span>
-            <button className="side-ver" onClick={onAbout} title={t("about.title")}>v{version}</button>
+            <button className="side-ver" onClick={onAbout} title={t("about.title")}>v{versionLabel(version)}</button>
           </div>
         )}
       </div>

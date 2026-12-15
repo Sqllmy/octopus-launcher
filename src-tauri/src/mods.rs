@@ -165,7 +165,7 @@ pub fn list_content(id: &str, kind: &str) -> Result<Vec<ContentFile>> {
             })
         })
         .collect();
-    out.sort_by(|a, b| a.file.to_lowercase().cmp(&b.file.to_lowercase()));
+    out.sort_by_key(|a| a.file.to_lowercase());
     Ok(out)
 }
 
@@ -257,7 +257,7 @@ pub(crate) fn mr_hit_matches(h: &Value, kind: &str, mc: &str, loader: &str) -> b
         let in_display = has("display_categories", loader);
         let in_loaders = has("loaders", loader);
         let known = [in_cats, in_display, in_loaders];
-        if known.iter().any(|k| k.is_some()) && !known.iter().any(|k| *k == Some(true)) {
+        if known.iter().any(|k| k.is_some()) && !known.contains(&Some(true)) {
             return false;
         }
     }
@@ -997,10 +997,7 @@ pub fn scan_downloads(inst_id: &str) -> Result<Vec<MissingFile>> {
             **n == safe
                 || (n.starts_with(&format!("{stem} (")) && n.ends_with(&format!(").{ext}")))
         });
-        match found {
-            Some(n) if copy_into(&dl.join(n), &m.target(&root, &safe)) => false,
-            _ => true,
-        }
+        !matches!(found, Some(n) if copy_into(&dl.join(n), &m.target(&root, &safe)))
     });
     write_missing(inst_id, &list)?;
     Ok(list)

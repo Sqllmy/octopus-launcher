@@ -46,6 +46,8 @@ pub struct McProfile {
     pub skin_url: Option<String>,
     pub skin_variant: Option<String>,
     pub cape_url: Option<String>,
+    /// Ważność tokenu Minecraft w sekundach (domyślnie 24 h).
+    pub expires_in: u64,
 }
 
 struct OAuthTokens {
@@ -212,6 +214,54 @@ pub async fn skin_data_url(http: &reqwest::Client, url: &str) -> Result<String> 
     Ok(format!("data:image/png;base64,{}", STANDARD.encode(bytes)))
 }
 
+/// Pamięciowy cache sesji Minecraft (tylko w RAM, nigdy na dysku): pozwala uruchomić grę, gdy odświeżenie
+/// tokenu chwilowo zawodzi (sieć, serwery Microsoft/Xbox). Ważny najwyżej ~24 h.
+fn session_cache() -> &'static std::sync::Mutex<std::collections::HashMap<String, (Instant, Session)>> {
+    static C: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, (Instant, Session)>>> = std::sync::OnceLock::new();
+    C.get_or_init(Default::default)
+}
+
+const SESSION_MAX_TTL: Duration = Duration::from_secs(24 * 3600);
+const SESSION_MARGIN: Duration = Duration::from_secs(300);
+
+pub(crate) fn cache_put(id: &str, s: &Session, ttl: Duration) {
+    let ttl = ttl.min(SESSION_MAX_TTL).saturating_sub(SESSION_MARGIN);
+    let mut c = session_cache().lock().unwrap_or_else(|e| e.into_inner());
+    c.insert(id.to_string(), (Instant::now() + ttl, s.clone()));
+}
+
+pub(crate) fn cache_get(id: &str) -> Option<Session> {
+    let mut c = session_cache().lock().unwrap_or_else(|e| e.into_inner());
+    match c.get(id) {
+        Some((until, s)) if *until > Instant::now() => Some(Session { from_cache: true, ..s.clone() }),
+        Some(_) => {
+            c.remove(id);
+            None
+        }
+        None => None,
+    }
+}
+
+pub fn cache_forget(id: &str) {
+    session_cache().lock().unwrap_or_else(|e| e.into_inner()).remove(id);
+}
+
+/// Zamienia nieudaną odpowiedź endpointu tokenów na czytelny błąd: wygasła sesja (`invalid_grant`)
+/// odróżniona od awarii serwera, limitu zapytań i innych odmów.
+pub(crate) fn refresh_failure(status: u16, v: &Value) -> anyhow::Error {
+    let code = v["error"].as_str().unwrap_or("");
+    let desc = v["error_description"].as_str().unwrap_or("");
+    if matches!(code, "invalid_grant" | "interaction_required" | "consent_required" | "login_required") {
+        return anyhow!("Sesja Microsoft wygasła – zaloguj się ponownie");
+    }
+    match status {
+        429 => anyhow!("Microsoft ogranicza liczbę zapytań (HTTP 429) – spróbuj ponownie za chwilę"),
+        500..=599 => anyhow!("Serwery logowania Microsoft są niedostępne (HTTP {status}) – spróbuj ponownie później"),
+        _ if !code.is_empty() => anyhow!("Microsoft odrzucił odświeżenie tokenu: {code}{}", if desc.is_empty() { String::new() } else { format!(" ({})", desc.lines().next().unwrap_or("")) }),
+        _ => anyhow!("Nieoczekiwana odpowiedź logowania Microsoft (HTTP {status})"),
+    }
+}
+
 pub struct MicrosoftAuth {
     http: reqwest::Client,
     client_id: String,
@@ -231,13 +281,21 @@ impl MicrosoftAuth {
         self
     }
 
-    async fn token_request(&self, form: &[(&str, &str)]) -> Result<Value> {
-        // Błędy typu authorization_pending przychodzą jako HTTP 400 z JSON-em – nie traktujemy ich jako awarii.
-        Ok(self.http.post(TOKEN_URL).form(form).send().await?.json().await?)
+    async fn token_request(&self, form: &[(&str, &str)]) -> Result<(u16, Value)> {
+        let resp = self
+            .http
+            .post(TOKEN_URL)
+            .form(form)
+            .send()
+            .await
+            .context("Brak połączenia z serwerem logowania Microsoft")?;
+        let status = resp.status().as_u16();
+        // błędy OAuth przychodzą jako HTTP 4xx z JSON-em; nie-JSON (np. HTML przy 5xx) to pusta wartość
+        Ok((status, resp.json().await.unwrap_or(Value::Null)))
     }
 
     async fn refresh(&self, refresh_token: &str) -> Result<OAuthTokens> {
-        let v = self
+        let (status, v) = self
             .token_request(&[
                 ("grant_type", "refresh_token"),
                 ("client_id", self.client_id.as_str()),
@@ -245,12 +303,7 @@ impl MicrosoftAuth {
                 ("scope", SCOPE),
             ])
             .await?;
-        tokens_from(&v).ok_or_else(|| {
-            anyhow!(
-                "Sesja wygasła – zaloguj się ponownie ({})",
-                v["error_description"].as_str().unwrap_or("odświeżenie tokenu nie powiodło się")
-            )
-        })
+        tokens_from(&v).ok_or_else(|| refresh_failure(status, &v))
     }
 
     async fn post_json(&self, url: &str, body: Value) -> Result<(StatusCode, Value)> {
@@ -350,6 +403,7 @@ impl MicrosoftAuth {
             skin_url: skin.as_ref().and_then(|s| s["url"].as_str()).map(String::from),
             skin_variant: skin.as_ref().and_then(|s| s["variant"].as_str()).map(|v| v.to_lowercase()),
             cape_url: cape.as_ref().and_then(|s| s["url"].as_str()).map(String::from),
+            expires_in: mc["expires_in"].as_u64().filter(|n| *n > 0).unwrap_or(86_400),
         })
     }
 
@@ -371,7 +425,9 @@ impl MicrosoftAuth {
             },
             make_active,
         )?;
-        Ok((Session { username: p.name, uuid: p.uuid, access_token: p.token, user_type: "msa".into() }, view))
+        let session = Session { username: p.name, uuid: p.uuid, access_token: p.token, user_type: "msa".into(), from_cache: false };
+        cache_put(&view.id, &session, Duration::from_secs(p.expires_in));
+        Ok((session, view))
     }
 
     /// Odświeża token zapisanego konta i zwraca świeży token Minecraft + zaktualizowane dane profilu.
@@ -450,7 +506,7 @@ impl MicrosoftAuth {
         let code = tauri::async_runtime::spawn_blocking(move || wait_for_code(listener, &state, &generation, my_gen))
             .await
             .map_err(|e| anyhow!("{e}"))??;
-        let v = self
+        let (_, v) = self
             .token_request(&[
                 ("grant_type", "authorization_code"),
                 ("client_id", self.client_id.as_str()),
@@ -476,13 +532,40 @@ impl AuthProvider for MicrosoftAuth {
     /// Logowanie bez interakcji: odświeża token konta wskazanego w `for_account`.
     async fn login(&self) -> Result<Session> {
         let id = self.account_id.as_deref().ok_or_else(|| anyhow!("Nie wybrano konta Microsoft"))?;
-        Ok(self.refresh_account(id, false).await?.0)
+        match self.refresh_account(id, false).await {
+            Ok((s, _)) => Ok(s),
+            // chwilowa awaria sieci/autoryzacji: użyj ważnej sesji z pamięci (gra i tak sprawdza token dopiero online)
+            Err(e) => cache_get(id).ok_or(e),
+        }
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn refresh_errors_are_distinguished() {
+        let grant = serde_json::json!({"error":"invalid_grant","error_description":"AADSTS70000 x"});
+        assert!(refresh_failure(400, &grant).to_string().contains("wygasła"));
+        assert!(refresh_failure(503, &Value::Null).to_string().contains("niedostępne"));
+        assert!(refresh_failure(429, &Value::Null).to_string().contains("429"));
+        assert!(!refresh_failure(502, &Value::Null).to_string().contains("wygasła"));
+        let other = serde_json::json!({"error":"invalid_client"});
+        assert!(refresh_failure(401, &other).to_string().contains("invalid_client"));
+    }
+
+    #[test]
+    fn session_cache_expires_and_forgets() {
+        let s = Session { username: "A".into(), uuid: "u".into(), access_token: "t".into(), user_type: "msa".into(), from_cache: false };
+        cache_put("test-acc", &s, Duration::from_secs(3600));
+        let hit = cache_get("test-acc").unwrap();
+        assert!(hit.from_cache && hit.username == "A");
+        cache_put("test-exp", &s, Duration::from_secs(10)); // krótszy niż margines → od razu nieważny
+        assert!(cache_get("test-exp").is_none());
+        cache_forget("test-acc");
+        assert!(cache_get("test-acc").is_none());
+    }
 
     #[test]
     fn detects_minecraft_ownership() {

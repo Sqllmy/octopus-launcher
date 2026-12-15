@@ -35,6 +35,10 @@ pub async fn stream_to_file(client: &reqwest::Client, url: &str, dest: &Path, sh
     if resp.content_length().is_some_and(|l| l > limit) {
         bail!("plik jest większy niż dozwolone {} MB", limit / 1_048_576);
     }
+    // duże pliki (Java, paczki, instalatory): sprawdź miejsce, zanim zaczniemy zapis
+    if let Some(len) = resp.content_length().filter(|l| *l >= 50 * 1024 * 1024) {
+        crate::fsutil::ensure_free_space(dest, len)?;
+    }
     let mut name = dest.file_name().ok_or_else(|| anyhow!("pusta nazwa pliku"))?.to_os_string();
     name.push(".part");
     let tmp = dest.with_file_name(name);

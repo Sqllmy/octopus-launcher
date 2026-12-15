@@ -3,6 +3,7 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::Duration;
 
 use anyhow::{bail, Result};
 use serde::Serialize;
@@ -31,6 +32,37 @@ fn parse_major(version: &str) -> Option<u32> {
 }
 
 /// Uruchamia `java -version` i zwraca (major, pełny napis wersji).
+/// Limit czasu pojedynczego `java -version` (zawieszony proces nie może blokować wykrywania Javy).
+const PROBE_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// Uruchamia polecenie i zwraca połączone stderr+stdout; po przekroczeniu `limit` zabija proces i zwraca `None`.
+/// Wyjście `java -version` jest małe (mieści się w buforze potoku), więc odczyt po zakończeniu nie blokuje.
+fn output_with_timeout(mut cmd: Command, limit: Duration) -> Option<String> {
+    use std::io::Read;
+    use std::process::Stdio;
+    let mut child = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().ok()?;
+    let deadline = std::time::Instant::now() + limit;
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if std::time::Instant::now() < deadline => std::thread::sleep(Duration::from_millis(25)),
+            _ => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return None;
+            }
+        }
+    }
+    let mut text = String::new();
+    if let Some(mut e) = child.stderr.take() {
+        let _ = e.read_to_string(&mut text);
+    }
+    if let Some(mut o) = child.stdout.take() {
+        let _ = o.read_to_string(&mut text);
+    }
+    Some(text)
+}
+
 pub fn probe(path: &Path) -> Option<JavaInstall> {
     // tylko istniejący plik o nazwie java/javaw; żadnej powłoki – ścieżka jest samym programem
     let stem = path.file_stem()?.to_str()?.to_ascii_lowercase();
@@ -44,9 +76,7 @@ pub fn probe(path: &Path) -> Option<JavaInstall> {
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(0x0800_0000);
     }
-    let out = cmd.output().ok()?;
-    let text = String::from_utf8_lossy(&out.stderr).into_owned()
-        + &String::from_utf8_lossy(&out.stdout);
+    let text = output_with_timeout(cmd, PROBE_TIMEOUT)?;
     let start = text.find('"')? + 1;
     let end = start + text[start..].find('"')?;
     let version = &text[start..end];
@@ -230,4 +260,22 @@ pub async fn resolve_auto(
     tauri::async_runtime::spawn_blocking(move || resolve(manual.as_deref(), required))
         .await
         .map_err(|e| anyhow::anyhow!("{e}"))?
+}
+
+#[cfg(test)]
+mod timeout_tests {
+    use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn hung_process_is_killed_after_timeout() {
+        let mut slow = Command::new("sleep");
+        slow.arg("5");
+        let t = std::time::Instant::now();
+        assert!(output_with_timeout(slow, Duration::from_millis(200)).is_none());
+        assert!(t.elapsed() < Duration::from_secs(3));
+        let mut quick = Command::new("sh");
+        quick.args(["-c", "echo ok >&2"]);
+        assert_eq!(output_with_timeout(quick, Duration::from_secs(5)).unwrap().trim(), "ok");
+    }
 }

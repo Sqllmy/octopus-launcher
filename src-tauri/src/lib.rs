@@ -501,10 +501,18 @@ struct UpdaterProgress {
 /// Postęp przychodzi eventem `updater-progress`; po sukcesie UI wywołuje `app_restart`.
 #[tauri::command]
 async fn install_launcher_update(app: AppHandle, state: State<'_, AppState>, channel: String) -> Result<String, String> {
-    if state.busy.load(Ordering::SeqCst) {
+    if state.busy.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
         return Err("Poczekaj na zakończenie instalacji lub zamknij grę przed aktualizacją launchera".into());
     }
-    let check = launcher_update::check(&state.client, &channel).await.map_err(err)?;
+    let res = install_launcher_update_inner(&app, &state, &channel).await;
+    if res.is_err() {
+        state.busy.store(false, Ordering::SeqCst); // po sukcesie aplikacja się restartuje – flaga zostaje zajęta
+    }
+    res
+}
+
+async fn install_launcher_update_inner(app: &AppHandle, state: &AppState, channel: &str) -> Result<String, String> {
+    let check = launcher_update::check(&state.client, channel).await.map_err(err)?;
     let Some(latest) = check.latest.filter(|_| check.update_available) else {
         return Err("Masz już najnowszą wersję launchera".into());
     };
@@ -1060,6 +1068,20 @@ fn export_logs(lines: Vec<String>) -> Result<String, String> {
 
 // ---------- gra ----------
 
+/// Zwalnia flagę `busy`, jeśli zadanie startu gry zostanie przerwane paniką (inaczej zostałaby zajęta na stałe).
+struct BusyGuard {
+    flag: Arc<AtomicBool>,
+    armed: bool,
+}
+
+impl Drop for BusyGuard {
+    fn drop(&mut self) {
+        if self.armed {
+            self.flag.store(false, Ordering::SeqCst);
+        }
+    }
+}
+
 #[tauri::command]
 async fn play(
     app: AppHandle,
@@ -1075,9 +1097,14 @@ async fn play(
     {
         return Err("Trwa instalacja lub gra jest już uruchomiona".into());
     }
+    let mut guard = BusyGuard { flag: st.busy.clone(), armed: true };
     match play_inner(&app, &st, settings, &instance_id).await {
-        Ok(()) => Ok(()),
+        Ok(()) => {
+            guard.armed = false; // flagę zwolni wątek-strażnik po zakończeniu gry
+            Ok(())
+        }
         Err(e) => {
+            guard.armed = false;
             st.busy.store(false, Ordering::SeqCst);
             let msg = err(e);
             log(&app, "error", &msg);
@@ -1101,6 +1128,9 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
     let provider: Box<dyn AuthProvider> =
         Box::new(MicrosoftAuth::new(st.client.clone(), &settings.azure_client_id)?.for_account(&acc.id));
     let session = provider.login().await?;
+    if session.from_cache {
+        log(app, "launcher", "Nie udało się odświeżyć logowania Microsoft – używam zapisanej w pamięci sesji (ważnej do 24 h). Gra uruchomi się, ale funkcje online mogą nie działać.");
+    }
     log(
         app,
         "launcher",
@@ -1286,4 +1316,24 @@ pub fn run() {
         })
         .run(tauri::generate_context!())
         .expect("błąd uruchamiania aplikacji Tauri");
+}
+
+#[cfg(test)]
+mod busy_tests {
+    use super::*;
+
+    #[test]
+    fn guard_releases_flag_on_unwind_but_not_when_disarmed() {
+        let flag = Arc::new(AtomicBool::new(true));
+        let f2 = flag.clone();
+        let r = std::panic::catch_unwind(move || {
+            let _g = BusyGuard { flag: f2, armed: true };
+            panic!("test");
+        });
+        assert!(r.is_err());
+        assert!(!flag.load(Ordering::SeqCst));
+        flag.store(true, Ordering::SeqCst);
+        drop(BusyGuard { flag: flag.clone(), armed: false });
+        assert!(flag.load(Ordering::SeqCst));
+    }
 }

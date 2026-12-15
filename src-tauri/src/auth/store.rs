@@ -210,6 +210,7 @@ pub fn remove(id: &str) -> Result<()> {
     let mut st = read();
     st.accounts.retain(|a| a.id != id);
     secret_del(id);
+    super::microsoft::cache_forget(id);
     if st.active.as_deref() == Some(id) {
         st.active = st.accounts.first().map(|a| a.id.clone());
     }

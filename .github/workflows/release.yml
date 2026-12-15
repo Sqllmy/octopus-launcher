@@ -59,8 +59,41 @@ jobs:
           delim="EOF_$(openssl rand -hex 8)"
           { echo "body<<$delim"; printf '%s\n' "$body"; echo "$delim"; } >> "$GITHUB_OUTPUT"
 
+  test:
+    name: testy jednostkowe
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Zależności systemowe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libdbus-1-dev pkg-config
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci --ignore-scripts
+
+      - name: Build frontendu
+        run: npm run build
+
+      - name: cargo test --lib
+        working-directory: src-tauri
+        run: cargo test --lib
+
   build:
-    needs: [audit, notes]
+    needs: [audit, notes, test]
     permissions:
       contents: write # publikacja wydania i plików instalacyjnych
     strategy:
@@ -111,9 +144,10 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: "Octopus Launcher ${{ github.ref_name }}"
+          releaseName: ${{ contains(github.ref_name, '-') && format('Octopus Launcher {0}', github.ref_name) || format('Octopus Launcher {0} Stable', github.ref_name) }}
           releaseBody: ${{ needs.notes.outputs.body }}
-          releaseDraft: false
+          # wydanie powstaje jako szkic; publikuje je dopiero job `publish` po sukcesie wszystkich platform
+          releaseDraft: true
           prerelease: ${{ contains(github.ref_name, '-notr') || contains(github.ref_name, '-nightly') }}
           # pliki aktualizatora (.sig) i latest.json dołączane do wydania
           includeUpdaterJson: true
@@ -150,3 +184,22 @@ jobs:
           files=(SHA256SUMS.txt)
           [ -f SHA256SUMS.txt.asc ] && files+=(SHA256SUMS.txt.asc)
           gh release upload "${{ github.ref_name }}" --repo "${{ github.repository }}" --clobber "${files[@]}"
+
+  publish:
+    name: publikacja wydania
+    needs: [build, checksums]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Opublikuj szkic wydania
+        run: |
+          flags=(--draft=false)
+          # tylko pełne wydania (bez przyrostka) oznaczamy jako „latest”
+          case "${{ github.ref_name }}" in
+            *-*) ;;
+            *) flags+=(--latest) ;;
+          esac
+          gh release edit "${{ github.ref_name }}" --repo "${{ github.repository }}" "${flags[@]}"
