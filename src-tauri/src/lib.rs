@@ -24,6 +24,7 @@ mod projects;
 mod roadmap;
 mod runtimes;
 mod groups;
+mod octohub;
 mod skins;
 mod window_title;
 mod versions;
@@ -522,6 +523,31 @@ async fn upload_log_to_mclogs(state: State<'_, AppState>, content: String) -> Re
     media::upload_mclogs(&state.client, &content).await.map_err(err)
 }
 
+/// Czy to kompilacja testowa `notr` (tylko wtedy dostępny jest OctoHub).
+#[tauri::command]
+fn is_notr_build() -> bool {
+    octohub::is_notr()
+}
+
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+async fn octohub_search(
+    state: State<'_, AppState>,
+    kind: String,
+    query: String,
+    mc_version: String,
+    loader: String,
+    categories: Vec<String>,
+    sort: String,
+    source: String,
+    page: u32,
+    limit: u32,
+) -> Result<octohub::HubResult, String> {
+    octohub::search(&state.client, &kind, &query, &mc_version, &loader, &categories, &sort, &source, page, limit)
+        .await
+        .map_err(err)
+}
+
 /// Grupy instancji, ulubione i notatki.
 #[tauri::command]
 fn instance_groups() -> groups::Groups {
@@ -670,6 +696,11 @@ fn skin_library() -> Vec<skins::SkinItem> {
 #[tauri::command]
 fn skin_add(name: String, model: String, data_url: String) -> Result<skins::SkinItem, String> {
     skins::add(&name, &model, &data_url).map_err(err)
+}
+
+#[tauri::command]
+fn skin_add_path(path: String) -> Result<skins::SkinItem, String> {
+    skins::add_from_path(&path).map_err(err)
 }
 
 #[tauri::command]
@@ -1126,6 +1157,8 @@ pub fn run() {
             cf_builtin,
             check_launcher_update,
             get_roadmap,
+            is_notr_build,
+            octohub_search,
             instance_groups,
             set_instances_dir,
             factory_reset,
@@ -1170,6 +1203,7 @@ pub fn run() {
             account_refresh,
             skin_library,
             skin_add,
+            skin_add_path,
             skin_update,
             skin_delete,
             skin_apply,

@@ -89,6 +89,22 @@ pub fn add(name: &str, model: &str, data_url: &str) -> Result<SkinItem> {
     item(&e).ok_or_else(|| anyhow::anyhow!("Nie udało się zapisać skina"))
 }
 
+/// Dodaje skin z pliku `.png` przeciągniętego na okno (limit 1 MB, walidacja nagłówka PNG).
+pub fn add_from_path(path: &str) -> Result<SkinItem> {
+    let p = std::path::Path::new(path);
+    if !p.extension().is_some_and(|e| e.eq_ignore_ascii_case("png")) {
+        bail!("To nie jest plik .png");
+    }
+    let md = std::fs::metadata(p)?;
+    if !md.is_file() || md.len() as usize > MAX_BYTES {
+        bail!("Plik skina jest zbyt duży (maks. 1 MB)");
+    }
+    let bytes = std::fs::read(p)?;
+    validate_png(&bytes)?;
+    let name = p.file_stem().and_then(|s| s.to_str()).unwrap_or("Skin");
+    add(name, "classic", &format!("data:image/png;base64,{}", STANDARD.encode(bytes)))
+}
+
 pub fn update(id: &str, name: &str, model: &str) -> Result<()> {
     let mut l = index();
     let e = l.iter_mut().find(|e| e.id == id).ok_or_else(|| anyhow::anyhow!("Nie znaleziono skina"))?;

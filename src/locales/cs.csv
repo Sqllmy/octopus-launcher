@@ -276,15 +276,11 @@ accounts.anim.walk,Chůze
 accounts.anim.run,Běh
 accounts.anim.idle,Nečinnost
 accounts.model,Model
-accounts.cape,plášť
 accounts.refresh,Obnovit data účtu
-accounts.refreshed,Data účtu aktualizována
 skins.library,Knihovna skinů
 skins.upload,Nahrát skin (.png)
 skins.empty,Nahrajte soubory PNG 64x64 nebo 64x32 a vytvořte si vlastní knihovnu.
 skins.preview,3D náhled
-skins.apply,Použít na účet Minecraft
-skins.applied,Skin byl použit na váš účet Minecraft
 skins.msOnly,Vyberte účet Microsoft
 browse.clearTags,Vymazat štítky
 missing.title,Soubory k ručnímu stažení
@@ -653,3 +649,37 @@ wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
 wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.
+nav.octohub,OctoHub
+hub.betaTitle,Experimental feature (BETA)
+hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
+hub.allSources,All sources
+hub.anyVersion,Any Minecraft version
+hub.anyLoader,Any loader
+hub.loaderModsOnly,Loader filter applies to mods only
+hub.activeSource,Source:
+hub.status.ok,{n} results
+hub.status.error,unavailable
+hub.status.skipped,skipped (filters)
+hub.partial,Some sources did not respond – showing results from the others.
+accounts.refreshedShort,Refreshed
+accounts.classic,Classic (4px)
+accounts.slim,Slim (3px)
+accounts.animation,Animation
+accounts.showCape,Show cape
+skins.applyShort,Apply
+skins.appliedShort,Applied
+skins.dropHere,Drop .png skins here
+skins.dropHint,Tip: drag .png files (64x64 or 64x32) onto this card.
+skins.onlyPng,Only .png skin files are supported.
+mc.search,Search version…
+mc.popular,Popular
+mc.allReleases,All releases
+mc.snapshots,Snapshots
+mc.showSnapshots,Show snapshots
+browse.noMatchFilters,Nothing matches the selected filters
+browse.noMatchHint,"No projects found for {v}. Try another version or loader, or reset the filters."
+theme.warm,Warm light
+project.allScreenshots,All {n} screenshots
+project.allChannels,All channels
+project.versionSearch,Search versions…
+project.noVersionsMatch,No versions match the filters

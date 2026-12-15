@@ -1,25 +1,19 @@
-import { useCallback, useEffect, useRef, useState, type WheelEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { CheckCircle2, Clock, Package, Puzzle, Star, X } from "lucide-react";
+import { CheckCircle2, Clock, Package, Puzzle, Star } from "lucide-react";
 import * as api from "../api";
 import type { ContentKind, Instance, ModHit, ModSource, Settings, Sort, VersionEntry } from "../api";
 import { useTranslation } from "../i18n";
-import { fmtCount, LOADER_LABEL } from "../util";
+import { LOADER_LABEL } from "../util";
 import { useQueue } from "../queue";
 import FavoriteDialog from "./FavoriteDialog";
 import ProjectView from "./ProjectView";
+import HitMeta from "./HitMeta";
 import CustomSelect from "./CustomSelect";
+import FilterBar from "./FilterBar";
 
 const KINDS: ContentKind[] = ["mod", "modpack", "shader", "resourcepack"];
-const SORTS: Sort[] = ["downloads", "newest", "updated", "relevance"];
-const LOADERS = ["fabric", "forge", "neoforge", "quilt"] as const;
 
-const CATEGORIES: Record<ContentKind, string[]> = {
-  mod: ["optimization", "technology", "adventure", "magic", "decoration", "equipment", "mobs", "worldgen", "storage", "food", "utility", "library"],
-  modpack: ["lightweight", "optimization", "adventure", "technology", "magic", "quests", "combat", "multiplayer", "kitchen-sink"],
-  shader: ["realistic", "semi-realistic", "vanilla-like", "cartoon", "fantasy"],
-  resourcepack: ["16x", "32x", "64x", "128x", "vanilla-like", "realistic", "simplistic", "themed", "tweaks"],
-};
 
 type State = { phase: "queued" } | { phase: "busy" } | { phase: "done"; text: string } | { phase: "error"; text: string };
 
@@ -51,7 +45,7 @@ export default function ContentBrowser({
   const [cats, setCats] = useState<string[]>([]);
   const [mcPick, setMcPick] = useState(""); // "" = wersja instancji
   const [loaderPick, setLoaderPick] = useState(""); // "" = loader instancji
-  const [releases, setReleases] = useState<string[]>([]);
+  const [versions, setVersions] = useState<VersionEntry[]>([]);
   const [hits, setHits] = useState<ModHit[]>([]);
   const [loading, setLoading] = useState(false);
   const [more, setMore] = useState(false);
@@ -70,7 +64,7 @@ export default function ContentBrowser({
   const [states, setStates] = useState<Record<string, State>>({});
 
   useEffect(() => {
-    api.getVersions().then((v: VersionEntry[]) => setReleases(v.filter((x) => x.type === "release").map((x) => x.id))).catch(() => {});
+    api.getVersions().then(setVersions).catch(() => {});
   }, []);
   useEffect(() => {
     api.cfBuiltin().then(setCfBuiltin).catch(() => {});
@@ -97,8 +91,8 @@ export default function ContentBrowser({
     if (source === "ftb" && !isPack) setSource("modrinth");
   }, [source, isPack]);
 
-  const mc = isPack ? "" : (mcPick || (inst?.mcVersion ?? ""));
-  const loader = kind === "mod" ? (loaderPick || (inst?.loader ?? "")) : "";
+  const mc = isPack ? mcPick : (mcPick || (inst?.mcVersion ?? ""));
+  const loader = kind === "mod" ? (loaderPick || (inst?.loader ?? "")) : isPack ? loaderPick : "";
   const filtersDirty = cats.length > 0 || !!mcPick || !!loaderPick || sort !== "downloads" || !!query;
   const resetFilters = () => {
     setCats([]);
@@ -126,6 +120,8 @@ export default function ContentBrowser({
     const live = () => requestIdRef.current === id;
     setError(null);
     setLoading(true);
+    setHits([]); // filtry zmienione: nie pokazuj starych wyników, zaczynamy od offsetu 0
+    setMore(false);
     const t = setTimeout(() => {
       run(0)
         .then((h) => live() && (setHits(h), setError(null), setLoadFailed(false), setMore(h.length >= pageRef.current)))
@@ -261,19 +257,7 @@ export default function ContentBrowser({
     };
   }, [isPack, importZip]);
 
-  // Zabezpieczenie: jeśli natywne przewijanie kółkiem nie ruszyło listy (np. zdarzenie przechwycone
-  // przez element nadrzędny w WebView), przesuwamy ją ręcznie.
-  const wheelFallback = (e: WheelEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    if (e.ctrlKey || el.scrollHeight <= el.clientHeight) return;
-    const before = el.scrollTop;
-    const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
-    requestAnimationFrame(() => {
-      if (el.scrollTop === before) el.scrollTop = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, before + dy));
-    });
-  };
 
-  const toggleCat = (id: string) => setCats((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
 
   let notice: string | null = null;
   if (!isPack && !inst) notice = t("browse.noInstance");
@@ -322,78 +306,42 @@ export default function ContentBrowser({
             </div>
           </div>
 
-          <div className="tb-row">
-            <input
-              className="search"
-              placeholder={t("browse.search", { kind: t(`kind.${kind}`).toLowerCase() })}
-              value={query}
-              disabled={blocked}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            {isPack ? (
-              <small className="muted tb-note">{t("browse.packCreatesInstance")}</small>
-            ) : (
-              <CustomSelect className="tb-select" title={t("browse.targetInstance")} value={instanceId ?? ""} onChange={(e) => onInstance(e.target.value)}>
-                {instances.length === 0 && <option value="">{t("browse.noInstances")}</option>}
-                {instances.map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.icon} {i.name} · {i.mcVersion}
-                    {kind === "mod" ? ` · ${LOADER_LABEL[i.loader]}` : ""}
-                  </option>
-                ))}
-              </CustomSelect>
-            )}
-            <CustomSelect className="tb-select" title={t("browse.sort")} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              {SORTS.map((s) => (
-                <option key={s} value={s}>
-                  {t(`sort.${s}`)}
-                </option>
-              ))}
-            </CustomSelect>
-          </div>
-
-          <div className="tb-row filter-row">
-            {!isPack && (
-              <CustomSelect className="tb-select" title={t("browse.mcVersion")} value={mcPick} onChange={(e) => setMcPick(e.target.value)}>
-                <option value="">{t("browse.mcAuto", { v: inst?.mcVersion ?? "—" })}</option>
-                {releases.map((v) => (
-                  <option key={v} value={v}>{v}</option>
-                ))}
-              </CustomSelect>
-            )}
-            {kind === "mod" && (
-              <CustomSelect className="tb-select" title={t("browse.loader")} value={loaderPick} onChange={(e) => setLoaderPick(e.target.value)}>
-                <option value="">{t("browse.loaderAuto", { v: inst ? LOADER_LABEL[inst.loader] : "—" })}</option>
-                {LOADERS.filter((l) => l !== "quilt" || source === "modrinth").map((l) => (
-                  <option key={l} value={l}>{l === "neoforge" ? "NeoForge" : l[0].toUpperCase() + l.slice(1)}</option>
-                ))}
-              </CustomSelect>
-            )}
-            {filtersDirty && (
-              <button className="ghost sm" onClick={resetFilters}>
-                <X size={13} className="ic" />{t("browse.resetFilters")}
-              </button>
-            )}
-          </div>
-
-          <div className="tb-row tags-row">
-            {catsAllowed ? (
-              <div className="tag-strip" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
-                {CATEGORIES[kind].map((c) => (
-                  <button key={c} className={`chip ${cats.includes(c) ? "on" : ""}`} onClick={() => toggleCat(c)}>
-                    {t(`cat.${c}`)}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <small className="muted">{t("browse.catsModrinthOnly")}</small>
-            )}
-            {cats.length > 0 && (
-              <button className="ghost sm" onClick={() => setCats([])}>
-                <X size={13} className="ic" />{t("browse.clearTags")}
-              </button>
-            )}
-          </div>
+          <FilterBar
+            kind={kind}
+            query={query}
+            onQuery={setQuery}
+            versions={versions}
+            mc={mcPick}
+            onMc={setMcPick}
+            mcEmptyLabel={isPack ? t("hub.anyVersion") : t("browse.mcAuto", { v: inst?.mcVersion ?? "—" })}
+            loader={loaderPick}
+            onLoader={setLoaderPick}
+            loaderEmptyLabel={isPack ? t("hub.anyLoader") : t("browse.loaderAuto", { v: inst ? LOADER_LABEL[inst.loader] : "—" })}
+            hideQuilt={source !== "modrinth"}
+            sort={sort}
+            onSort={setSort}
+            cats={cats}
+            onCats={setCats}
+            catsAllowed={catsAllowed}
+            disabled={blocked}
+            dirty={filtersDirty}
+            onReset={resetFilters}
+            extra={
+              isPack ? (
+                <small className="muted tb-note">{t("browse.packCreatesInstance")}</small>
+              ) : (
+                <CustomSelect className="tb-select" title={t("browse.targetInstance")} value={instanceId ?? ""} onChange={(e) => onInstance(e.target.value)}>
+                  {instances.length === 0 && <option value="">{t("browse.noInstances")}</option>}
+                  {instances.map((i) => (
+                    <option key={i.id} value={i.id}>
+                      {i.icon} {i.name} · {i.mcVersion}
+                      {kind === "mod" ? ` · ${LOADER_LABEL[i.loader]}` : ""}
+                    </option>
+                  ))}
+                </CustomSelect>
+              )
+            }
+          />
         </div>
 
         {isPack && (
@@ -422,7 +370,7 @@ export default function ContentBrowser({
             onClose={() => setFavHit(null)}
           />
         )}
-        <div className="results" ref={resultsRef} onWheel={wheelFallback}>
+        <div className="results" ref={resultsRef}>
           {notice && <div className="notice panel">{notice}</div>}
           {error && <div className="notice panel err">{error}</div>}
           <div className="hit-grid">
@@ -441,10 +389,9 @@ export default function ContentBrowser({
                   {h.iconUrl ? <img src={h.iconUrl} alt="" loading="lazy" /> : <div className="hit-ph">{isPack ? <Package size={26} /> : <Puzzle size={26} />}</div>}
                   <div className="hit-info">
                     <b title={h.title}>{h.title}</b>
-                    <small className="muted">
-                      {h.author} · {fmtCount(h.downloads)} {t("project.downloadsShort")}
-                    </small>
+                    <small className="muted hit-author">{h.author}</small>
                     <p>{h.description}</p>
+                    <HitMeta downloads={h.downloads} updated={h.updated} loaders={h.loaders} gameVersions={h.gameVersions} categories={h.categories} showLoaders={kind === "mod" || isPack} />
                     {st?.phase === "error" && <small className="bad-text">{st.text}</small>}
                   </div>
                   </div>
@@ -493,7 +440,12 @@ export default function ContentBrowser({
             })}
           </div>
           {loading && <div className="muted pad">{t("browse.searching")}</div>}
-          {!loading && !blocked && !error && hits.length === 0 && <div className="muted pad">{t("browse.noResults")}</div>}
+          {!loading && !blocked && !error && hits.length === 0 && (
+            <div className="empty-filter panel">
+              <b>{mc || loader ? t("browse.noMatchFilters") : t("browse.noResults")}</b>
+              {(mc || loader) && <small className="muted">{t("browse.noMatchHint", { v: [mc, loader && (loader === "neoforge" ? "NeoForge" : loader[0].toUpperCase() + loader.slice(1))].filter(Boolean).join(" + ") })}</small>}
+            </div>
+          )}
           <div ref={sentinelRef} className="scroll-sentinel" />
           {!loading && more && hits.length > 0 && (!("IntersectionObserver" in window) || loadFailed) && (
             <button className="ghost load-more" onClick={loadMore}>

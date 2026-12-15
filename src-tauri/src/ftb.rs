@@ -46,6 +46,15 @@ fn hit_of(p: &Value) -> ModHit {
         icon_url: icon_of(p),
         downloads: p["installs"].as_u64().unwrap_or(0),
         author: p["authors"][0]["name"].as_str().unwrap_or("FTB").to_string(),
+        updated: p["refreshed"].as_u64().or_else(|| p["updated"].as_u64()).map(|n| n.to_string()).unwrap_or_default(),
+        loaders: Vec::new(),
+        game_versions: Vec::new(),
+        categories: p["tags"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|t| t["name"].as_str().map(String::from))
+            .collect(),
     }
 }
 

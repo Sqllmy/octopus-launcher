@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, ArrowUpRight, CheckCircle2, ChevronRight, Clock, Download, Package, Puzzle, RefreshCw, User, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Heart, Scale, ArrowUpRight, CheckCircle2, ChevronRight, Clock, Download, Package, Puzzle, RefreshCw, User, X } from "lucide-react";
 import * as api from "../api";
 import type { Changelog, ContentKind, Instance, Loader, ModHit, ProjectDetail, ProjectVersion } from "../api";
 import { useTranslation } from "../i18n";
@@ -193,6 +193,8 @@ export default function ProjectView({
   const [vLoading, setVLoading] = useState(false);
   const [vError, setVError] = useState<string | null>(null);
   const [vMore, setVMore] = useState(false);
+  const [channel, setChannel] = useState<"" | "release" | "beta" | "alpha">("");
+  const [vQuery, setVQuery] = useState("");
   const [states, setStates] = useState<Record<string, InstState>>({});
   const [filtersReady, setFiltersReady] = useState(false);
 
@@ -243,6 +245,14 @@ export default function ProjectView({
 
   const mcOptions = useMemo(() => [...(detail?.gameVersions ?? [])].sort(cmpMc), [detail]);
   const loaderOptions = detail?.loaders.filter((l) => l !== "quilt") ?? [];
+
+  const shownVersions = useMemo(() => {
+    const q = vQuery.trim().toLowerCase();
+    return versions.filter((v) => {
+      if (channel && v.versionType !== channel) return false;
+      return !q || `${v.name} ${v.versionNumber} ${v.gameVersions.join(" ")}`.toLowerCase().includes(q);
+    });
+  }, [versions, channel, vQuery]);
 
   const compat = (v: ProjectVersion): boolean => {
     if (isPack || !targetInst) return true;
@@ -318,6 +328,8 @@ export default function ProjectView({
             <span><User size={14} className="ic" />{detail?.author || hit.author}</span>
             <span><Download size={14} className="ic" />{fmtCount(detail?.downloads ?? hit.downloads)}</span>
             {detail && <span><RefreshCw size={14} className="ic" />{t("project.updated")} {fmtIso(detail.updated, lang)}</span>}
+            {detail?.followers != null && <span><Heart size={14} className="ic" />{fmtCount(detail.followers)} {t("project.followers")}</span>}
+            {detail?.license && <span><Scale size={14} className="ic" />{detail.license}</span>}
             <span className="tag sm src">{t(`source.${hit.source}`)}</span>
           </div>
           {detail && detail.categories.length > 0 && (
@@ -355,6 +367,16 @@ export default function ProjectView({
         {detail && tab === "overview" && (
           <div className="overview-grid">
             <section className="panel pad-lg rich-wrap">
+              {detail.gallery.length > 0 && (
+                <div className="gallery-strip">
+                  {detail.gallery.slice(0, 4).map((g, i) => (
+                    <button key={g.url} className="shot" onClick={() => setLb(i)} title={g.title ?? ""}>
+                      <img src={g.url} alt={g.title ?? ""} loading="lazy" />
+                    </button>
+                  ))}
+                  {detail.gallery.length > 4 && <button className="ghost sm" onClick={() => setTab("gallery")}>{t("project.allScreenshots", { n: detail.gallery.length })}</button>}
+                </div>
+              )}
               {detail.body.trim() ? <RichText text={detail.body} format={detail.bodyFormat} /> : <span className="muted">{t("project.noDescription")}</span>}
             </section>
             <aside className="panel pad-lg side-facts">
@@ -469,9 +491,17 @@ export default function ProjectView({
               )}
             </div>
 
+            <div className="ver-channels panel">
+              {(["", "release", "beta", "alpha"] as const).map((c) => (
+                <button key={c || "all"} className={`chip ${channel === c ? "on" : ""}`} onClick={() => setChannel(c)}>
+                  {c ? t(`project.type.${c}`) : t("project.allChannels")}
+                </button>
+              ))}
+              <input className="ver-search" value={vQuery} onChange={(e) => setVQuery(e.target.value)} placeholder={t("project.versionSearch")} />
+            </div>
             {vError && <div className="notice panel err">{vError}</div>}
             <div className="ver-list">
-              {versions.map((v) => (
+              {shownVersions.map((v) => (
                 <VersionRow
                   key={v.id}
                   v={v}
@@ -489,6 +519,7 @@ export default function ProjectView({
                 <Spinner /> {t("common.loading")}
               </div>
             )}
+            {!vLoading && !vError && versions.length > 0 && shownVersions.length === 0 && <div className="muted pad">{t("project.noVersionsMatch")}</div>}
             {!vLoading && !vError && versions.length === 0 && <div className="muted pad">{t("project.noVersions")}</div>}
             {!vLoading && vMore && (
               <button className="ghost load-more" onClick={() => loadVersions(versions.length)}>

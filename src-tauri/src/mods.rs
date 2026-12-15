@@ -33,6 +33,13 @@ pub struct ModHit {
     pub icon_url: Option<String>,
     pub downloads: u64,
     pub author: String,
+    /// Data ostatniej aktualizacji (ISO-8601 lub sekundy unixowe jako tekst); pusta, gdy brak.
+    pub updated: String,
+    /// Obsługiwane loadery (małe litery: fabric, forge, neoforge, quilt).
+    pub loaders: Vec<String>,
+    /// Obsługiwane wersje Minecrafta (rosnąco wg API).
+    pub game_versions: Vec<String>,
+    pub categories: Vec<String>,
 }
 
 #[derive(Serialize)]
@@ -212,9 +219,49 @@ pub async fn search(
     match source {
         "modrinth" => modrinth_search(client, kind, query, mc, loader, categories, sort, offset, limit.min(100)).await,
         "curseforge" => curseforge_search(client, kind, query, mc, loader, sort, offset, limit.min(50)).await,
+        "ftb" if !mc.is_empty() || !loader.is_empty() => bail!("FTB nie obsługuje filtrów wersji Minecrafta i loadera"),
         "ftb" if kind == "modpack" => crate::ftb::search(client, query, sort, offset, limit as usize).await,
         _ => bail!("Nieznane źródło: {source}"),
     }
+}
+
+/// Czy dla danego typu treści filtr loadera ma sens (mody i modpacki; shadery/paczki zasobów nie mają loadera Minecrafta).
+fn loader_applies(kind: &str, loader: &str) -> bool {
+    (kind == "mod" || kind == "modpack") && !loader.is_empty() && loader != "vanilla"
+}
+
+/// Fasety wyszukiwania Modrinth: typ projektu oraz twarde ograniczenia wersji i loadera.
+pub(crate) fn mr_facets(kind: &str, mc: &str, loader: &str, categories: &[String]) -> Vec<Value> {
+    let mut facets: Vec<Value> = vec![json!([format!("project_type:{kind}")])];
+    if !mc.is_empty() {
+        facets.push(json!([format!("versions:{mc}")]));
+    }
+    if loader_applies(kind, loader) {
+        facets.push(json!([format!("categories:{loader}")]));
+    }
+    for c in categories {
+        facets.push(json!([format!("categories:{c}")]));
+    }
+    facets
+}
+
+/// Weryfikacja po pobraniu: odrzuca wyniki, których zgłoszone wersje lub loadery przeczą filtrom.
+/// Brak danych w odpowiedzi nie jest powodem odrzucenia (ufamy fasetom serwera).
+pub(crate) fn mr_hit_matches(h: &Value, kind: &str, mc: &str, loader: &str) -> bool {
+    let has = |key: &str, want: &str| h[key].as_array().map(|a| a.iter().any(|x| x.as_str() == Some(want)));
+    if !mc.is_empty() && has("versions", mc) == Some(false) {
+        return false;
+    }
+    if loader_applies(kind, loader) {
+        let in_cats = has("categories", loader);
+        let in_display = has("display_categories", loader);
+        let in_loaders = has("loaders", loader);
+        let known = [in_cats, in_display, in_loaders];
+        if known.iter().any(|k| k.is_some()) && !known.iter().any(|k| *k == Some(true)) {
+            return false;
+        }
+    }
+    true
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -229,16 +276,7 @@ async fn modrinth_search(
     offset: u32,
     limit: u32,
 ) -> Result<Vec<ModHit>> {
-    let mut facets: Vec<Value> = vec![json!([format!("project_type:{kind}")])];
-    if kind != "modpack" && !mc.is_empty() {
-        facets.push(json!([format!("versions:{mc}")]));
-    }
-    if kind == "mod" && !loader.is_empty() && loader != "vanilla" {
-        facets.push(json!([format!("categories:{loader}")]));
-    }
-    for c in categories {
-        facets.push(json!([format!("categories:{c}")]));
-    }
+    let facets = mr_facets(kind, mc, loader, categories);
     let index = match sort {
         "newest" | "updated" | "downloads" | "relevance" => sort,
         _ => "downloads",
@@ -264,6 +302,7 @@ async fn modrinth_search(
         .as_array()
         .map(|a| {
             a.iter()
+                .filter(|h| mr_hit_matches(h, kind, mc, loader))
                 .map(|h| ModHit {
                     source: "modrinth",
                     project_id: str_of(h, "project_id"),
@@ -272,10 +311,66 @@ async fn modrinth_search(
                     icon_url: h["icon_url"].as_str().filter(|s| !s.is_empty()).map(String::from),
                     downloads: h["downloads"].as_u64().unwrap_or(0),
                     author: str_of(h, "author"),
+                    updated: str_of(h, "date_modified"),
+                    loaders: mr_loaders(h),
+                    game_versions: strs(&h["versions"]),
+                    categories: strs(&h["display_categories"]).into_iter().filter(|c| !is_loader_name(c)).collect(),
                 })
                 .collect()
         })
         .unwrap_or_default())
+}
+
+fn strs(v: &Value) -> Vec<String> {
+    v.as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect()
+}
+
+fn is_loader_name(c: &str) -> bool {
+    matches!(c, "fabric" | "forge" | "neoforge" | "quilt")
+}
+
+/// Loadery trafienia Modrinth: pole `loaders` albo kategorie o nazwach loaderów.
+fn mr_loaders(h: &Value) -> Vec<String> {
+    let mut l: Vec<String> = strs(&h["loaders"]);
+    if l.is_empty() {
+        l = strs(&h["categories"]);
+    }
+    l.retain(|c| is_loader_name(c));
+    l.sort();
+    l.dedup();
+    l
+}
+
+fn cf_loaders(m: &Value) -> Vec<String> {
+    let mut l: Vec<String> = m["latestFilesIndexes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|i| i["modLoader"].as_u64())
+        .filter_map(|id| match id {
+            1 => Some("forge"),
+            4 => Some("fabric"),
+            5 => Some("quilt"),
+            6 => Some("neoforge"),
+            _ => None,
+        })
+        .map(String::from)
+        .collect();
+    l.sort();
+    l.dedup();
+    l
+}
+
+fn cf_game_versions(m: &Value) -> Vec<String> {
+    let mut v: Vec<String> = m["latestFilesIndexes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|i| i["gameVersion"].as_str().map(String::from))
+        .collect();
+    v.sort();
+    v.dedup();
+    v
 }
 
 pub(crate) async fn mr_get(client: &reqwest::Client, path: &str, query: &[(&str, String)]) -> Result<Value> {
@@ -323,6 +418,7 @@ pub(crate) fn cf_loader_id(loader: &str) -> Result<&'static str> {
     match loader {
         "forge" => Ok("1"),
         "fabric" => Ok("4"),
+        "quilt" => Ok("5"),
         "neoforge" => Ok("6"),
         _ => bail!("CurseForge: nieobsługiwany loader {loader}"),
     }
@@ -343,16 +439,9 @@ pub(crate) async fn cf_get(client: &reqwest::Client, path: &str, query: &[(&str,
     Ok(resp.error_for_status().map_err(|e| anyhow!("CurseForge: {e}"))?.json().await?)
 }
 
-async fn curseforge_search(
-    client: &reqwest::Client,
-    kind: &str,
-    query: &str,
-    mc: &str,
-    loader: &str,
-    sort: &str,
-    offset: u32,
-    limit: u32,
-) -> Result<Vec<ModHit>> {
+/// Parametry zapytania CurseForge `/mods/search` z twardymi ograniczeniami `gameVersion` i `modLoaderType`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn cf_query(kind: &str, query: &str, mc: &str, loader: &str, sort: &str, offset: u32, limit: u32) -> Result<Vec<(&'static str, String)>> {
     let mut q: Vec<(&str, String)> = vec![
         ("gameId", CF_GAME_MINECRAFT.into()),
         ("classId", cf_class(kind)?.into()),
@@ -371,17 +460,54 @@ async fn curseforge_search(
         ("pageSize", limit.to_string()),
         ("index", offset.to_string()),
     ];
-    if kind != "modpack" && !mc.is_empty() {
+    if !mc.is_empty() {
         q.push(("gameVersion", mc.to_string()));
     }
-    if kind == "mod" && loader != "vanilla" && !loader.is_empty() {
+    if loader_applies(kind, loader) {
         q.push(("modLoaderType", cf_loader_id(loader)?.into()));
     }
+    Ok(q)
+}
+
+/// Weryfikacja wyniku CurseForge po `latestFilesIndexes` (wersja gry + loader najnowszych plików).
+pub(crate) fn cf_hit_matches(m: &Value, kind: &str, mc: &str, loader: &str) -> bool {
+    let Some(idx) = m["latestFilesIndexes"].as_array().filter(|a| !a.is_empty()) else {
+        return true;
+    };
+    if !mc.is_empty() && !idx.iter().any(|i| i["gameVersion"].as_str() == Some(mc)) {
+        return false;
+    }
+    if loader_applies(kind, loader) {
+        let Ok(id) = cf_loader_id(loader) else { return false };
+        let id: u64 = id.parse().unwrap_or(0);
+        // jeśli wpisy w ogóle nie podają loadera (np. część modpacków), nie mamy podstaw do odrzucenia
+        if idx.iter().any(|i| i["modLoader"].as_u64().is_some()) {
+            return idx
+                .iter()
+                .any(|i| i["modLoader"].as_u64() == Some(id) && (mc.is_empty() || i["gameVersion"].as_str() == Some(mc)));
+        }
+    }
+    true
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn curseforge_search(
+    client: &reqwest::Client,
+    kind: &str,
+    query: &str,
+    mc: &str,
+    loader: &str,
+    sort: &str,
+    offset: u32,
+    limit: u32,
+) -> Result<Vec<ModHit>> {
+    let q = cf_query(kind, query, mc, loader, sort, offset, limit)?;
     let v = cf_get(client, "/mods/search", &q).await?;
     Ok(v["data"]
         .as_array()
         .map(|a| {
             a.iter()
+                .filter(|m| cf_hit_matches(m, kind, mc, loader))
                 .map(|m| ModHit {
                     source: "curseforge",
                     project_id: m["id"].as_u64().unwrap_or(0).to_string(),
@@ -390,6 +516,15 @@ async fn curseforge_search(
                     icon_url: m["logo"]["thumbnailUrl"].as_str().filter(|s| !s.is_empty()).map(String::from),
                     downloads: m["downloadCount"].as_f64().unwrap_or(0.0) as u64,
                     author: m["authors"][0]["name"].as_str().unwrap_or_default().to_string(),
+                    updated: str_of(m, "dateModified"),
+                    loaders: cf_loaders(m),
+                    game_versions: cf_game_versions(m),
+                    categories: m["categories"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|c| c["name"].as_str().map(String::from))
+                        .collect(),
                 })
                 .collect()
         })
@@ -1235,4 +1370,77 @@ async fn curseforge_from_zip(app: &AppHandle, client: &reqwest::Client, pack: &P
     }
     log(app, "launcher", format!("Modpack „{}” zainstalowany jako nowy profil", inst.name));
     Ok(inst)
+}
+
+#[cfg(test)]
+mod filter_tests {
+    use super::*;
+
+    fn has_facet(f: &[Value], needle: &str) -> bool {
+        f.iter().any(|v| v[0].as_str() == Some(needle))
+    }
+
+    #[test]
+    fn modrinth_query_has_version_and_loader() {
+        for kind in ["mod", "modpack"] {
+            let f = mr_facets(kind, "1.20.1", "neoforge", &[]);
+            assert!(has_facet(&f, "versions:1.20.1"), "{kind}");
+            assert!(has_facet(&f, "categories:neoforge"), "{kind}");
+        }
+        // shadery i paczki zasobów: tylko wersja
+        let f = mr_facets("shader", "1.20.1", "fabric", &[]);
+        assert!(has_facet(&f, "versions:1.20.1"));
+        assert!(!has_facet(&f, "categories:fabric"));
+        let f = mr_facets("mod", "", "", &["technology".to_string()]);
+        assert!(!f.iter().any(|v| v[0].as_str().is_some_and(|s| s.starts_with("versions:"))));
+        assert!(has_facet(&f, "categories:technology"));
+    }
+
+    #[test]
+    fn curseforge_query_has_version_and_numeric_loader() {
+        let get = |q: &[(&str, String)], k: &str| q.iter().find(|(n, _)| *n == k).map(|(_, v)| v.clone());
+        for (loader, id) in [("forge", "1"), ("fabric", "4"), ("quilt", "5"), ("neoforge", "6")] {
+            let q = cf_query("mod", "x", "1.21.1", loader, "downloads", 0, 20).unwrap();
+            assert_eq!(get(&q, "gameVersion").as_deref(), Some("1.21.1"));
+            assert_eq!(get(&q, "modLoaderType").as_deref(), Some(id));
+        }
+        // modpacki także dostają oba ograniczenia
+        let q = cf_query("modpack", "", "1.20.1", "fabric", "downloads", 40, 20).unwrap();
+        assert_eq!(get(&q, "gameVersion").as_deref(), Some("1.20.1"));
+        assert_eq!(get(&q, "modLoaderType").as_deref(), Some("4"));
+        assert_eq!(get(&q, "index").as_deref(), Some("40"));
+        // brak filtrów = brak parametrów
+        let q = cf_query("mod", "", "", "", "downloads", 0, 20).unwrap();
+        assert!(get(&q, "gameVersion").is_none() && get(&q, "modLoaderType").is_none());
+    }
+
+    #[test]
+    fn modrinth_mismatches_are_dropped() {
+        let ok = json!({"versions": ["1.20.1", "1.20.2"], "categories": ["fabric", "technology"]});
+        assert!(mr_hit_matches(&ok, "mod", "1.20.1", "fabric"));
+        assert!(!mr_hit_matches(&ok, "mod", "1.19.2", "fabric"));
+        assert!(!mr_hit_matches(&ok, "mod", "1.20.1", "neoforge"));
+        assert!(!mr_hit_matches(&ok, "modpack", "1.20.1", "forge"));
+        // shadery nie podlegają filtrowi loadera
+        assert!(mr_hit_matches(&json!({"versions": ["1.20.1"], "categories": ["iris"]}), "shader", "1.20.1", "fabric"));
+        // brak danych w odpowiedzi nie odrzuca
+        assert!(mr_hit_matches(&json!({}), "mod", "1.20.1", "fabric"));
+    }
+
+    #[test]
+    fn curseforge_mismatches_are_dropped() {
+        let m = json!({"latestFilesIndexes": [
+            {"gameVersion": "1.20.1", "modLoader": 4},
+            {"gameVersion": "1.19.2", "modLoader": 1}
+        ]});
+        assert!(cf_hit_matches(&m, "mod", "1.20.1", "fabric"));
+        assert!(!cf_hit_matches(&m, "mod", "1.20.1", "forge")); // forge tylko dla 1.19.2
+        assert!(cf_hit_matches(&m, "mod", "1.19.2", "forge"));
+        assert!(!cf_hit_matches(&m, "mod", "1.18.2", ""));
+        assert!(!cf_hit_matches(&m, "mod", "", "neoforge"));
+        // modpack bez informacji o loaderze nie jest odrzucany z powodu loadera
+        let pack = json!({"latestFilesIndexes": [{"gameVersion": "1.20.1"}]});
+        assert!(cf_hit_matches(&pack, "modpack", "1.20.1", "fabric"));
+        assert!(!cf_hit_matches(&pack, "modpack", "1.2.1", ""));
+    }
 }

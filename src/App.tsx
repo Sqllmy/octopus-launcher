@@ -5,6 +5,8 @@ import { useTranslation } from "./i18n";
 import * as api from "./api";
 import type { MissingFile, AccountView, ContentKind, Instance, JavaInstall, JavaProgress, LogLine, Progress, Settings, UpdateCheck, VersionEntry } from "./api";
 const AccountsView = lazy(() => import("./components/AccountsView"));
+import { isNotrVersion } from "./util";
+import OctoHub from "./components/OctoHub";
 import ContentBrowser from "./components/ContentBrowser";
 import { configureNotifications, notify } from "./notifications";
 import { useFeeds } from "./useFeeds";
@@ -40,6 +42,7 @@ export default function App() {
   const [updBusy, setUpdBusy] = useState(false);
   const [updErr, setUpdErr] = useState<string | null>(null);
   const [appVersion, setAppVersion] = useState("");
+  const [notr, setNotr] = useState(false);
   const [versions, setVersions] = useState<VersionEntry[]>([]);
   const [versionsError, setVersionsError] = useState<string | null>(null);
   const [javas, setJavas] = useState<JavaInstall[]>([]);
@@ -250,7 +253,8 @@ export default function App() {
     }
   }, [settings, checkLauncher]);
   useEffect(() => {
-    api.appInfo().then((i) => setAppVersion(i.version)).catch(() => {});
+    api.appInfo().then((i) => { setAppVersion(i.version); if (isNotrVersion(i.version)) setNotr(true); }).catch(() => {});
+    api.isNotrBuild().then(setNotr).catch(() => setNotr(false));
   }, []);
   useEffect(() => {
     if (!settings) return;
@@ -418,6 +422,22 @@ export default function App() {
                   )}
                 />
               )}
+              {tab === "octohub" && notr && (
+                <OctoHub
+                  instances={instances}
+                  instanceId={settings.selectedInstance}
+                  onInstance={(id) => update({ selectedInstance: id })}
+                  onInstalled={() => {
+                    setModsVersion((v) => v + 1);
+                    refreshInstances();
+                  }}
+                  onModpack={(inst) => {
+                    update({ selectedInstance: inst.id });
+                    refreshInstances();
+                    api.missingFiles(inst.id, true).then((files) => files.length > 0 && setMissing({ id: inst.id, name: inst.name, files })).catch(() => {});
+                  }}
+                />
+              )}
               {tab === "browse" && (
                 <ContentBrowser
                   instances={instances}
@@ -485,6 +505,7 @@ export default function App() {
           version={appVersion}
           progress={progress}
           badges={feedUnread}
+          notr={notr}
           installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
         />
       </div>

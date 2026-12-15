@@ -1,5 +1,5 @@
-export type BuiltinTheme = "dark" | "neutral" | "light";
-export const BUILTIN_THEMES: BuiltinTheme[] = ["dark", "neutral", "light"];
+export type BuiltinTheme = "dark" | "neutral" | "light" | "warm";
+export const BUILTIN_THEMES: BuiltinTheme[] = ["dark", "neutral", "light", "warm"];
 
 export const COLOR_KEYS = ["bg", "panel", "sidebar", "border", "accent", "text", "muted"] as const;
 export type ColorKey = (typeof COLOR_KEYS)[number];
@@ -16,6 +16,7 @@ export interface CustomTheme {
 export const BASE_COLORS: Record<BuiltinTheme, Colors> = {
   dark: { bg: "#0b0c0e", panel: "#131416", sidebar: "#131416", border: "#26272b", accent: "#e12525", text: "#eceeef", muted: "#8d9094" },
   neutral: { bg: "#232323", panel: "#2d2d2d", sidebar: "#2d2d2d", border: "#474747", accent: "#e12525", text: "#ececec", muted: "#9a9a9a" },
+  warm: { bg: "#e8e5de", panel: "#f3f1eb", sidebar: "#f3f1eb", border: "#d5d0c5", accent: "#c62828", text: "#1f1e1b", muted: "#6f6b61" },
   light: { bg: "#efefef", panel: "#fafafa", sidebar: "#ffffff", border: "#d4d4d4", accent: "#d92020", text: "#1a1a1a", muted: "#6b6b6b" },
 };
 
@@ -53,10 +54,10 @@ function setTheme(base: BuiltinTheme, vars: Record<string, string>, scheme?: str
   el.dataset.theme = base;
   for (const n of [...Object.values(VAR), ...DERIVED]) el.style.removeProperty(n);
   for (const [k, val] of Object.entries(vars)) el.style.setProperty(k, val);
-  el.style.colorScheme = scheme ?? (base === "light" ? "light" : "dark");
+  el.style.colorScheme = scheme ?? (base === "light" || base === "warm" ? "light" : "dark");
 }
 
-/** Stosuje motyw: "dark" | "neutral" | "light" | "custom:<id>" (lub podgląd roboczy `draft`). */
+/** Stosuje motyw: "dark" | "neutral" | "light" | "warm" | "custom:<id>" (lub podgląd roboczy `draft`). */
 export function applyTheme(pref: string, customs: CustomTheme[], draft?: CustomTheme | null) {
   const custom = draft ?? (pref.startsWith("custom:") ? customs.find((c) => c.id === pref.slice(7)) : undefined);
   let base: BuiltinTheme, vars: Record<string, string>, scheme: string | undefined;

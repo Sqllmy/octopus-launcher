@@ -57,3 +57,37 @@ export function fileToIconDataUrl(file: File, size = 128): Promise<string> {
     img.src = url;
   });
 }
+
+/** Czy wersja to kompilacja testowa `notr` (np. `0.1.0-notr.6`); lustro `octohub::is_notr_version`. */
+export function isNotrVersion(v: string): boolean {
+  return /-notr(\.|\+|$)/.test(v);
+}
+
+/** Czas z API: ISO-8601 albo sekundy unixowe jako tekst → Date (null, gdy brak lub błędny). */
+export function parseUpdated(v: string): Date | null {
+  if (!v) return null;
+  const d = /^\d+$/.test(v) ? new Date(Number(v) * 1000) : new Date(v);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/** Względna data („3 dni temu”) w języku interfejsu. */
+export function fmtRelative(v: string, locale?: string): string {
+  const d = parseUpdated(v);
+  if (!d) return "";
+  const diff = (d.getTime() - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const steps: [Intl.RelativeTimeFormatUnit, number][] = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+  for (const [unit, sec] of steps) if (Math.abs(diff) >= sec) return rtf.format(Math.round(diff / sec), unit);
+  return rtf.format(0, "second");
+}
+
+/** Porównanie numerów wersji Minecrafta, malejąco (1.21.4 przed 1.20.1). */
+export function cmpMcDesc(a: string, b: string): number {
+  const k = (v: string) => v.split(/[^0-9]+/).filter(Boolean).map(Number);
+  const [x, y] = [k(a), k(b)];
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (y[i] ?? 0) - (x[i] ?? 0);
+    if (d) return d;
+  }
+  return 0;
+}

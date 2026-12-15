@@ -109,6 +109,11 @@ export interface ModHit {
   iconUrl: string | null;
   downloads: number;
   author: string;
+  /** ISO-8601 albo sekundy unixowe jako tekst; pusty, gdy brak. */
+  updated: string;
+  loaders: string[];
+  gameVersions: string[];
+  categories: string[];
 }
 
 export interface InstallResult {
@@ -398,6 +403,7 @@ export const accountAddOffline = (name: string) => invoke<AccountView>("account_
 export const accountRefresh = (id: string) => invoke<AccountView>("account_refresh", { id });
 export const skinLibrary = () => invoke<SkinItem[]>("skin_library");
 export const skinAdd = (name: string, model: string, dataUrl: string) => invoke<SkinItem>("skin_add", { name, model, dataUrl });
+export const skinAddPath = (path: string) => invoke<SkinItem>("skin_add_path", { path });
 export const skinUpdate = (id: string, name: string, model: string) => invoke<void>("skin_update", { id, name, model });
 export const skinDelete = (id: string) => invoke<void>("skin_delete", { id });
 export const skinApply = (accountId: string, skinId: string) => invoke<AccountView>("skin_apply", { accountId, skinId });
@@ -535,3 +541,34 @@ export const instanceGroupsSet = (groups: InstanceGroups) => invoke<InstanceGrou
 
 export const setInstancesDir = (path: string) => invoke<string>("set_instances_dir", { path });
 export const factoryReset = (deleteInstances: boolean) => invoke<Settings>("factory_reset", { deleteInstances });
+
+// ---------- OctoHub (tylko kompilacje notr) ----------
+export interface HubItem {
+  key: string;
+  title: string;
+  author: string;
+  description: string;
+  iconUrl: string | null;
+  downloads: number;
+  sources: ModSource[];
+  primary: ModHit;
+  variants: ModHit[];
+}
+export interface HubStatus {
+  source: ModSource;
+  state: "ok" | "error" | "skipped";
+  message: string | null;
+  count: number;
+}
+export const isNotrBuild = () => invoke<boolean>("is_notr_build");
+export const octohubSearch = (
+  kind: ContentKind,
+  query: string,
+  mcVersion: string,
+  loader: string,
+  categories: string[],
+  sort: Sort,
+  source: string,
+  page: number,
+  limit: number,
+) => invoke<{ items: HubItem[]; statuses: HubStatus[] }>("octohub_search", { kind, query, mcVersion, loader, categories, sort, source, page, limit });

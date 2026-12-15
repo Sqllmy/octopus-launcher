@@ -46,7 +46,7 @@ pub struct Settings {
     pub notify_errors: bool,
     /// Dodatkowo natywne powiadomienia systemowe.
     pub system_notifications: bool,
-    /// Motyw interfejsu: "dark" | "neutral" | "light" | "custom:<id>".
+    /// Motyw interfejsu: "dark" | "neutral" | "light" | "warm" | "custom:<id>".
     pub theme: String,
     /// Czy obowiązkowa konfiguracja początkowa została ukończona.
     #[serde(alias = "onboardingCompleted")]

@@ -1,3 +1,4 @@
+import RichText from "./RichText";
 import { Download, RefreshCw } from "lucide-react";
 import * as api from "../api";
 import type { AppInfo, Settings, UpdateCheck } from "../api";
@@ -23,7 +24,11 @@ export function UpdateResult({ u, settings }: { u: UpdateState; settings: Settin
   return r.updateAvailable ? (
     <div className="notice">
       <b>{t("upd.l.available", { v: r.latest.tag })}</b>
-      {r.latest.notes && <p className="muted small">{r.latest.notes.slice(0, 280)}{r.latest.notes.length > 280 ? "…" : ""}</p>}
+      {r.latest.notes && (
+        <div className="release-notes">
+          <RichText text={r.latest.notes.replace(/^\s*#{1,3}\s*\[?v?\d[^\n]*\n/, "").trim()} format="markdown" />
+        </div>
+      )}
       <button className="primary sm" onClick={() => api.openUrl(r.latest!.url).catch(() => {})}>
         <Download size={14} className="ic" />{t("upd.l.download")}
       </button>

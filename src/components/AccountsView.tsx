@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Circle, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
+import { Check, Circle, History, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import { listen } from "@tauri-apps/api/event";
 import * as api from "../api";
 import type { AccountView, DeviceCode, MsLogin, SkinItem } from "../api";
 import { useTranslation } from "../i18n";
 import { useAccountSkin } from "../useAccountSkin";
+import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
 import SkinViewer, { type Anim } from "./SkinViewer";
 
@@ -28,7 +29,13 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
   const [wait, setWait] = useState<Wait>(null);
   const [code, setCode] = useState<DeviceCode | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
+  const [flash, setFlash] = useState<string | null>(null); // krótki stan „zrobione” na przycisku
+  const [histFor, setHistFor] = useState<AccountView | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [modelOverride, setModelOverride] = useState<Model | null>(null);
+  const [showCape, setShowCape] = useState(true);
+  const libRef = useRef<HTMLElement>(null);
   const [busy, setBusy] = useState(false);
 
   const [library, setLibrary] = useState<SkinItem[]>([]);
@@ -72,14 +79,24 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
 
   const tex = useAccountSkin(account, refreshNonce);
 
+  const say = (ok: boolean, text: string) => setToast({ ok, text });
+  const done = (key: string) => {
+    setFlash(key);
+    window.setTimeout(() => setFlash((f) => (f === key ? null : f)), 2200);
+  };
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 4500);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+  useEffect(() => setModelOverride(null), [sel, previewId]);
+
   const run = async (fn: () => Promise<void>) => {
-    setError(null);
-    setInfo(null);
     setBusy(true);
     try {
       await fn();
     } catch (e) {
-      setError(String(e));
+      say(false, String(e));
     } finally {
       setBusy(false);
     }
@@ -128,6 +145,36 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
       setLibrary((l) => [...l, item]);
       setPreviewId(item.id);
     });
+  const addSkinPath = (path: string) =>
+    run(async () => {
+      const item = await api.skinAddPath(path);
+      setLibrary((l) => [...l, item]);
+      setPreviewId(item.id);
+    });
+
+  // przeciąganie plików .png na kartę biblioteki (zdarzenia okna Tauri) + zapasowo DOM
+  useEffect(() => {
+    const inside = (pos?: { x: number; y: number }) => {
+      const r = libRef.current?.getBoundingClientRect();
+      if (!r || !pos) return false;
+      const d = window.devicePixelRatio || 1;
+      const x = pos.x / d, y = pos.y / d;
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    };
+    const offs = [
+      listen<{ position?: { x: number; y: number } }>("tauri://drag-over", (e) => setDragging(inside(e.payload.position))),
+      listen("tauri://drag-leave", () => setDragging(false)),
+      listen<{ paths: string[]; position?: { x: number; y: number } }>("tauri://drag-drop", (e) => {
+        setDragging(false);
+        if (!inside(e.payload.position)) return;
+        const pngs = (e.payload.paths ?? []).filter((p) => /\.png$/i.test(p));
+        if (pngs.length === 0) return say(false, t("skins.onlyPng"));
+        pngs.slice(0, 10).forEach((p) => addSkinPath(p));
+      }),
+    ];
+    return () => offs.forEach((o) => o.then((f) => f()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const patchSkin = (id: string, name: string, model: Model) => {
     setLibrary((l) => l.map((s) => (s.id === id ? { ...s, name, model } : s)));
@@ -135,9 +182,15 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
   };
 
   const shownSkin = preview ? preview.dataUrl : tex.data;
-  const shownModel: Model = preview ? preview.model : (tex.variant ?? account?.skinVariant ?? "classic");
-  const shownCape = preview ? null : tex.cape;
+  const baseModel: Model = preview ? preview.model : (tex.variant ?? account?.skinVariant ?? "classic");
+  const shownModel: Model = modelOverride ?? baseModel;
+  const shownCape = preview || !showCape ? null : tex.cape;
   const loadingSkin = !preview && tex.status === "loading";
+  const setModel = (m: Model) => {
+    if (preview) patchSkin(preview.id, preview.name, m);
+    else setModelOverride(m === baseModel ? null : m);
+  };
+  const canApply = account?.kind === "microsoft";
 
   return (
     <div className="page accounts-page">
@@ -151,12 +204,10 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
         </button>
       </div>
 
-      {error && <div className="err">{error}</div>}
-      {info && <div className="notice glass">{info}</div>}
-
       {adding && (
         <section className="panel pad-lg add-account">
           <h3>{t("accounts.add")}</h3>
+          {error && <div className="err">{error}</div>}
           <div className="add-cols">
             <div className="form">
               <b>Microsoft</b>
@@ -199,41 +250,118 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
         </section>
       )}
 
-      <div className="accounts-layout">
-        <section className="panel pad-lg">
-          <h3>{t("accounts.list")} ({accounts.length})</h3>
-          {accounts.length === 0 && <p className="muted">{t("accounts.empty")}</p>}
-          <div className="acct-list">
-            {accounts.map((a) => (
-              <div key={a.id} className={`acct-row ${sel === a.id ? "sel" : ""}`} onClick={() => { setSel(a.id); setPreviewId(null); }}>
-                <SkinHead account={a} name={a.username} size={40} />
-                <div className="acct-text">
-                  <b>{a.username}</b>
-                  <small className={a.kind === "microsoft" ? "ms" : "muted"}><Circle size={8} fill="currentColor" className="ic" />{a.kind === "microsoft" ? "Microsoft" : t("account.offline")}</small>
-                </div>
-                {a.active ? (
-                  <span className="badge ok">{t("accounts.active")}</span>
-                ) : (
-                  <button className="ghost sm" onClick={(e) => { e.stopPropagation(); api.accountSetActive(a.id).then(() => reload()); }}>
-                    {t("accounts.setActive")}
-                  </button>
-                )}
+      <div className="acc-grid">
+        <div className="acc-left">
+          <section className="panel pad-lg acc-card">
+            <div className="section-head tight">
+              <h3>{t("accounts.list")} ({accounts.length})</h3>
+              {account?.kind === "microsoft" && (
                 <button
-                  className="ghost sm danger"
-                  title={t("accounts.remove")}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (confirm(t("accounts.confirmRemove", { name: a.username }))) api.accountRemove(a.id).then(() => reload(accounts.find((x) => x.id !== a.id)?.id));
-                  }}
+                  className={`ghost sm ${flash === "refresh" ? "flash-ok" : ""}`}
+                  disabled={busy}
+                  onClick={() => run(async () => { await api.accountRefresh(account.id); await reload(account.id); setRefreshNonce((n) => n + 1); done("refresh"); })}
                 >
-                  <X size={14} />
+                  {flash === "refresh" ? <><Check size={14} className="ic" />{t("accounts.refreshedShort")}</> : <><RefreshCw size={14} className={`ic ${busy ? "spin-ic" : ""}`} />{t("accounts.refresh")}</>}
                 </button>
-              </div>
-            ))}
-          </div>
-        </section>
+              )}
+            </div>
+            {accounts.length === 0 && <p className="muted">{t("accounts.empty")}</p>}
+            <div className="acct-list">
+              {accounts.map((a) => (
+                <div key={a.id} className={`acct-row ${sel === a.id ? "sel" : ""}`} onClick={() => { setSel(a.id); setPreviewId(null); }}>
+                  <SkinHead account={a} name={a.username} size={40} />
+                  <div className="acct-text">
+                    <b>{a.username}</b>
+                    <small className={a.kind === "microsoft" ? "ms" : "muted"}><Circle size={8} fill="currentColor" className="ic" />{a.kind === "microsoft" ? "Microsoft" : t("account.offline")}</small>
+                  </div>
+                  {a.active ? (
+                    <span className="badge ok">{t("accounts.active")}</span>
+                  ) : (
+                    <button className="ghost sm" onClick={(e) => { e.stopPropagation(); api.accountSetActive(a.id).then(() => reload()); }}>
+                      {t("accounts.setActive")}
+                    </button>
+                  )}
+                  {a.kind === "microsoft" && (
+                    <button className="ghost sm icon-only" title={t("profile.open")} aria-label={t("profile.open")} onClick={(e) => { e.stopPropagation(); setHistFor(a); }}>
+                      <History size={14} />
+                    </button>
+                  )}
+                  <button
+                    className="ghost sm danger icon-only"
+                    title={t("accounts.remove")}
+                    aria-label={t("accounts.remove")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (confirm(t("accounts.confirmRemove", { name: a.username }))) api.accountRemove(a.id).then(() => reload(accounts.find((x) => x.id !== a.id)?.id));
+                    }}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
 
-        <section className="panel pad-lg skin-panel">
+          <section ref={libRef} className={`panel pad-lg acc-card acc-lib ${dragging ? "drop" : ""}`}>
+            <div className="section-head tight">
+              <h3>{t("skins.library")} ({library.length})</h3>
+              <button className="ghost" onClick={() => fileRef.current?.click()}><Upload size={14} className="ic" />{t("skins.upload")}</button>
+              <input ref={fileRef} type="file" accept="image/png" multiple hidden onChange={(e) => { const fs = Array.from(e.target.files ?? []); e.target.value = ""; fs.slice(0, 10).forEach(addSkin); }} />
+            </div>
+            {library.length === 0 ? (
+              <div className="skin-drop-empty muted">
+                <Upload size={22} />
+                <span>{t("skins.empty")}</span>
+                <small>{t("skins.dropHint")}</small>
+              </div>
+            ) : (
+              <div className="skin-grid">
+                {library.map((s) => (
+                  <div key={s.id} className={`skin-card ${previewId === s.id ? "sel" : ""}`}>
+                    <button className="skin-thumb" onClick={() => setPreviewId(previewId === s.id ? null : s.id)} title={t("skins.preview")}>
+                      <img src={s.dataUrl} alt="" draggable={false} />
+                    </button>
+                    <input className="skin-name" value={s.name} maxLength={40} onChange={(e) => setLibrary((l) => l.map((x) => (x.id === s.id ? { ...x, name: e.target.value } : x)))} onBlur={(e) => patchSkin(s.id, e.target.value, s.model)} />
+                    <div className="btn-row">
+                      <button
+                        className={`primary sm ${flash === `apply:${s.id}` ? "done" : ""}`}
+                        disabled={busy || !canApply}
+                        title={canApply ? "" : t("skins.msOnly")}
+                        onClick={() =>
+                          account &&
+                          run(async () => {
+                            await api.skinApply(account.id, s.id);
+                            setPreviewId(null);
+                            await reload(account.id);
+                            setRefreshNonce((n) => n + 1);
+                            done(`apply:${s.id}`);
+                          })
+                        }
+                      >
+                        {flash === `apply:${s.id}` ? <><Check size={14} className="ic" />{t("skins.appliedShort")}</> : t("skins.applyShort")}
+                      </button>
+                      <button
+                        className="ghost sm danger icon-only"
+                        title={t("common.remove")}
+                        aria-label={t("common.remove")}
+                        onClick={() => {
+                          api.skinDelete(s.id).catch(() => {});
+                          setLibrary((l) => l.filter((x) => x.id !== s.id));
+                          if (previewId === s.id) setPreviewId(null);
+                        }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {dragging && <div className="drop-overlay"><Upload size={26} />{t("skins.dropHere")}</div>}
+          </section>
+        </div>
+
+        <section className="panel pad-lg skin-panel acc-right">
           <h3>{t("accounts.preview")}{account ? ` · ${preview ? preview.name : account.username}` : ""}</h3>
           <div className="skin-stage">
             <SkinViewer skin={shownSkin} model={shownModel} cape={shownCape} anim={anim} />
@@ -243,78 +371,29 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
               </div>
             )}
           </div>
-          <div className="seg">
-            {(["walk", "run", "idle"] as Anim[]).map((a) => (
-              <button key={a} className={anim === a ? "on" : ""} onClick={() => setAnim(a)}>{t(`accounts.anim.${a}`)}</button>
-            ))}
+          <div className="studio-controls">
+            <div className="seg" role="group" aria-label={t("accounts.model")}>
+              {(["classic", "slim"] as Model[]).map((m) => (
+                <button key={m} className={shownModel === m ? "on" : ""} onClick={() => setModel(m)}>{m === "slim" ? t("accounts.slim") : t("accounts.classic")}</button>
+              ))}
+            </div>
+            <div className="seg" role="group" aria-label={t("accounts.animation")}>
+              {(["walk", "run", "idle"] as Anim[]).map((a) => (
+                <button key={a} className={anim === a ? "on" : ""} onClick={() => setAnim(a)}>{t(`accounts.anim.${a}`)}</button>
+              ))}
+            </div>
+            {!preview && tex.cape && (
+              <label className="check">
+                <input type="checkbox" checked={showCape} onChange={(e) => setShowCape(e.target.checked)} />
+                {t("accounts.showCape")}
+              </label>
+            )}
           </div>
-          <small className="muted">
-            {t("accounts.model")}: {shownModel === "slim" ? "Slim (3px)" : "Classic (4px)"}
-            {shownCape ? ` · ${t("accounts.cape")}` : ""}
-          </small>
-          {account?.kind === "microsoft" && (
-            <button className="ghost sm" disabled={busy} onClick={() => run(async () => { await api.accountRefresh(account.id); await reload(account.id); setRefreshNonce((n) => n + 1); setInfo(t("accounts.refreshed")); })}>
-              <RefreshCw size={14} className="ic" />{t("accounts.refresh")}
-            </button>
-          )}
         </section>
       </div>
 
-      <section className="panel pad-lg">
-        <div className="section-head tight">
-          <h3>{t("skins.library")} ({library.length})</h3>
-          <button className="ghost" onClick={() => fileRef.current?.click()}><Upload size={14} className="ic" />{t("skins.upload")}</button>
-          <input ref={fileRef} type="file" accept="image/png" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) addSkin(f); }} />
-        </div>
-        {library.length === 0 ? (
-          <p className="muted">{t("skins.empty")}</p>
-        ) : (
-          <div className="skin-grid">
-            {library.map((s) => (
-              <div key={s.id} className={`skin-card ${previewId === s.id ? "sel" : ""}`}>
-                <button className="skin-thumb" onClick={() => setPreviewId(previewId === s.id ? null : s.id)} title={t("skins.preview")}>
-                  <img src={s.dataUrl} alt="" draggable={false} />
-                </button>
-                <input className="skin-name" value={s.name} maxLength={40} onChange={(e) => setLibrary((l) => l.map((x) => (x.id === s.id ? { ...x, name: e.target.value } : x)))} onBlur={(e) => patchSkin(s.id, e.target.value, s.model)} />
-                <div className="seg">
-                  {(["classic", "slim"] as Model[]).map((m) => (
-                    <button key={m} className={s.model === m ? "on" : ""} onClick={() => patchSkin(s.id, s.name, m)}>{m === "slim" ? "Slim" : "Classic"}</button>
-                  ))}
-                </div>
-                <div className="btn-row">
-                  <button
-                    className="primary sm"
-                    disabled={busy || account?.kind !== "microsoft"}
-                    title={account?.kind === "microsoft" ? "" : t("skins.msOnly")}
-                    onClick={() =>
-                      account &&
-                      run(async () => {
-                        await api.skinApply(account.id, s.id);
-                        setRefreshNonce((n) => n + 1);
-                        setPreviewId(null);
-                        await reload(account.id);
-                        setInfo(t("skins.applied"));
-                      })
-                    }
-                  >
-                    {t("skins.apply")}
-                  </button>
-                  <button
-                    className="ghost sm danger"
-                    onClick={() => {
-                      api.skinDelete(s.id).catch(() => {});
-                      setLibrary((l) => l.filter((x) => x.id !== s.id));
-                      if (previewId === s.id) setPreviewId(null);
-                    }}
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+      {toast && <div className={`toast ${toast.ok ? "ok" : "err"}`} role="status">{toast.text}</div>}
+      {histFor && <ProfileModal account={histFor} onClose={() => setHistFor(null)} />}
     </div>
   );
 }

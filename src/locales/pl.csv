@@ -275,15 +275,11 @@ accounts.anim.walk,Chód
 accounts.anim.run,Bieg
 accounts.anim.idle,Bezruch
 accounts.model,Model
-accounts.cape,peleryna
 accounts.refresh,Odśwież dane konta
-accounts.refreshed,Dane konta odświeżone
 skins.library,Biblioteka skinów
 skins.upload,Wgraj skin (.png)
 skins.empty,"Wgraj pliki PNG 64x64 lub 64x32, aby zbudować własną bibliotekę."
 skins.preview,Podgląd 3D
-skins.apply,Zastosuj na koncie Minecraft
-skins.applied,Skin zastosowany na koncie Minecraft
 skins.msOnly,Wybierz konto Microsoft
 browse.clearTags,Wyczyść tagi
 missing.title,Pliki do ręcznego pobrania
@@ -652,3 +648,37 @@ wiz.java.title,Java
 wiz.java.text,Minecraft potrzebuje Javy. Pobierz środowisko zarządzane przez launcher lub użyj znalezionego w systemie.
 wiz.java.hint,"Zostaw automatyczny wybór, a launcher dobierze odpowiednią Javę do każdej wersji gry."
 wiz.account.skipHint,Logowanie jest opcjonalne – możesz zrobić to później z paska bocznego.
+nav.octohub,OctoHub
+hub.betaTitle,Funkcja eksperymentalna (BETA)
+hub.betaText,OctoHub to funkcja testowa. Stabilność pobierania i instalacji paczek nie jest gwarantowana.
+hub.allSources,Wszystkie źródła
+hub.anyVersion,Dowolna wersja Minecrafta
+hub.anyLoader,Dowolny loader
+hub.loaderModsOnly,Filtr loadera dotyczy tylko modów i modpacków
+hub.activeSource,Źródło:
+hub.status.ok,{n} wyników
+hub.status.error,niedostępne
+hub.status.skipped,pominięte (filtry)
+hub.partial,Część źródeł nie odpowiedziała – widzisz wyniki z pozostałych.
+accounts.refreshedShort,Odświeżono
+accounts.classic,Classic (4px)
+accounts.slim,Slim (3px)
+accounts.animation,Animacja
+accounts.showCape,Pokaż pelerynę
+skins.applyShort,Zastosuj
+skins.appliedShort,Zastosowano
+skins.dropHere,Upuść tutaj skiny .png
+skins.dropHint,Wskazówka: przeciągnij pliki .png (64x64 lub 64x32) na tę kartę.
+skins.onlyPng,Obsługiwane są tylko pliki skinów .png.
+mc.search,Szukaj wersji…
+mc.popular,Popularne
+mc.allReleases,Wszystkie wydania
+mc.snapshots,Snapshoty
+mc.showSnapshots,Pokaż snapshoty
+browse.noMatchFilters,Brak wyników dla wybranych filtrów
+browse.noMatchHint,Nie znaleziono projektów dla {v}. Spróbuj innej wersji lub loadera albo zresetuj filtry.
+theme.warm,Ciepły jasny
+project.allScreenshots,Wszystkie zrzuty ({n})
+project.allChannels,Wszystkie kanały
+project.versionSearch,Szukaj wersji…
+project.noVersionsMatch,Brak wersji dla wybranych filtrów
