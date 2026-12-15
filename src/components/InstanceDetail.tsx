@@ -7,15 +7,17 @@ import { fmtDate, fmtPlaytime, LOADER_LABEL } from "../util";
 import ContentList from "./ContentList";
 import IconPicker from "./IconPicker";
 import InstIcon from "./InstIcon";
+import LogsPanel from "./LogsPanel";
+import ScreenshotsPanel from "./ScreenshotsPanel";
 import ModUpdatesModal from "./ModUpdatesModal";
 import type { Phase } from "./TopBar";
 import CustomSelect from "./CustomSelect";
 
-type DTab = "overview" | "mods" | "shaders" | "packs" | "saves";
+type DTab = "overview" | "mods" | "shaders" | "packs" | "saves" | "screenshots" | "logs";
 
-const TABS: DTab[] = ["overview", "mods", "shaders", "packs", "saves"];
+const TABS: DTab[] = ["overview", "mods", "shaders", "packs", "saves", "screenshots", "logs"];
 
-const TAB_DIR: Record<Exclude<DTab, "overview">, { dir: DirKind; kind?: ContentKind; add?: string }> = {
+const TAB_DIR: Record<Exclude<DTab, "overview" | "screenshots" | "logs">, { dir: DirKind; kind?: ContentKind; add?: string }> = {
   mods: { dir: "mods", kind: "mod", add: "detail.addMods" },
   shaders: { dir: "shaderpacks", kind: "shader", add: "detail.addShaders" },
   packs: { dir: "resourcepacks", kind: "resourcepack", add: "detail.addPacks" },
@@ -252,7 +254,9 @@ export default function InstanceDetail({
           </div>
         )}
 
-        {tab !== "overview" && (
+        {tab === "screenshots" && <ScreenshotsPanel instanceId={inst.id} />}
+        {tab === "logs" && <LogsPanel instanceId={inst.id} />}
+        {tab !== "overview" && tab !== "screenshots" && tab !== "logs" && (
           <ContentList
             inst={inst}
             instanceId={inst.id}

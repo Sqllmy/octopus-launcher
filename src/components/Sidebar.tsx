@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeftRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, Images, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
 import { useQueue } from "../queue";
 import type { ProgressView } from "./TopBar";
 import logo from "../assets/Octopus_logo.png";
@@ -8,13 +8,14 @@ import { useTranslation } from "../i18n";
 import NotificationBell from "./NotificationBell";
 import SkinHead from "./SkinHead";
 
-export type Tab = "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap";
+export type Tab = "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "media";
 type NavTab = Exclude<Tab, "accounts">;
 
 const ICONS: Record<NavTab, LucideIcon> = {
   instances: Layers,
   browse: Compass,
   roadmap: Milestone,
+  media: Images,
   settings: Settings,
   console: Terminal,
   about: Info,

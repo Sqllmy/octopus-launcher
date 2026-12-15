@@ -19,6 +19,7 @@ import NewInstanceModal from "./components/NewInstanceModal";
 import SettingsView from "./components/SettingsView";
 import Sidebar, { type Tab } from "./components/Sidebar";
 import Splash from "./components/Splash";
+import MediaView from "./components/MediaView";
 import RoadmapView from "./components/RoadmapView";
 import Onboarding from "./components/Onboarding";
 import TopBar, { type Phase, type ProgressView } from "./components/TopBar";
@@ -452,6 +453,7 @@ export default function App() {
                 />
               )}
               {tab === "roadmap" && <RoadmapView />}
+              {tab === "media" && <MediaView instances={instances} />}
               {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
               {tab === "accounts" && (
                 <Suspense fallback={null}>

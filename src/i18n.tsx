@@ -31,6 +31,10 @@ function detect(codes: string[]): string {
   return codes.find((c) => c.toLowerCase() === nav) ?? codes.find((c) => nav.startsWith(c.toLowerCase())) ?? FALLBACK;
 }
 
+let currentT: (key: string, vars?: Record<string, string | number>) => string = (k) => k;
+/** Tłumaczenie poza komponentami Reacta (np. okno potwierdzenia w warstwie API). */
+export const i18nText = (key: string, vars?: Record<string, string | number>) => currentT(key, vars);
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [external, setExternal] = useState<Record<string, Dict>>({});
   const [preference, setPreference] = useState(() => localStorage.getItem(STORAGE_KEY) ?? "");
@@ -86,6 +90,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     },
     [dicts, lang],
   );
+
+  useEffect(() => {
+    currentT = t;
+  }, [t]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

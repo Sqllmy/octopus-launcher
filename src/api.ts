@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { i18nText } from "./i18n";
 
 export interface VersionEntry {
   id: string;
@@ -241,6 +242,41 @@ export interface Roadmap {
 }
 export const getRoadmap = (force = false) => invoke<Roadmap>("get_roadmap", { force });
 
+export interface Screenshot {
+  id: string;
+  filename: string;
+  filePath: string;
+  instanceId: string;
+  instanceName: string;
+  sizeBytes: number;
+  createdAt: number;
+  width: number;
+  height: number;
+}
+export interface LogFile {
+  filePath: string;
+  filename: string;
+  category: "crash" | "latest" | "archive";
+  instanceId: string;
+  instanceName: string;
+  sizeBytes: number;
+  modifiedAt: number;
+}
+export interface LogContent {
+  content: string;
+  truncated: boolean;
+  suspectedMods: string[];
+}
+export const listScreenshots = (instanceId: string | null) => invoke<Screenshot[]>("list_screenshots", { instanceId });
+export const deleteScreenshot = (filePath: string) => invoke<void>("delete_screenshot", { filePath });
+export const renameScreenshot = (filePath: string, newName: string) => invoke<string>("rename_screenshot", { filePath, newName });
+export const copyScreenshot = (filePath: string) => invoke<void>("copy_screenshot_to_clipboard", { filePath });
+export const revealInFileManager = (filePath: string) => invoke<void>("reveal_in_file_manager", { filePath });
+export const listInstanceLogs = (instanceId: string | null) => invoke<LogFile[]>("list_instance_logs", { instanceId });
+export const readInstanceLog = (filePath: string) => invoke<LogContent>("read_instance_log", { filePath });
+export const previewLogShare = (content: string) => invoke<{ content: string; redactions: number }>("preview_log_share", { content });
+export const uploadLogToMclogs = (content: string) => invoke<{ url: string; raw: string }>("upload_log_to_mclogs", { content });
+
 export interface LocaleFile {
   code: string;
   content: string;
@@ -259,7 +295,16 @@ export const loadSettings = () => invoke<Settings>("load_settings");
 export const saveSettings = (settings: Settings) => invoke<void>("save_settings", { settings });
 export const systemMemoryGb = () => invoke<number>("system_memory_gb");
 export const offlineUuid = (name: string) => invoke<string>("offline_uuid", { name });
-export const openUrl = (url: string) => invoke<void>("open_url", { url });
+export const openUrl = async (url: string) => {
+  try {
+    await invoke<void>("open_url", { url });
+  } catch (e) {
+    const m = /^confirm:(.+)$/.exec(String(e));
+    if (!m) throw e;
+    // host spoza listy zaufanych: pytamy użytkownika o zgodę
+    if (window.confirm(i18nText("link.confirm", { host: m[1] }))) await invoke<void>("open_url", { url, confirmed: true });
+  }
+};
 export const openInstanceDir = (id: string) => invoke<void>("open_instance_dir", { id });
 
 export const detectJava = () => invoke<JavaInstall[]>("detect_java");

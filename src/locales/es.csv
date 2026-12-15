@@ -515,3 +515,55 @@ roadmap.col.ideas,Ideas
 roadmap.col.planned,Planificado
 roadmap.col.inprogress,En curso
 roadmap.col.done,Hecho
+nav.media,Media & logs
+media.title,Screenshots & logs
+media.subtitle,"Screenshots, game logs and crash reports from your instances."
+media.tab.screenshots,Screenshots
+media.tab.logs,Logs
+media.allInstances,All instances
+media.instance,Instance
+detail.tab.screenshots,Screenshots
+detail.tab.logs,Logs
+shots.search,Search by name or instance…
+shots.sortNewest,Newest
+shots.sortOldest,Oldest
+shots.count,{n} screenshots
+shots.empty,No screenshots yet. Take one in game (F2) and it will appear here.
+shots.noMatch,No screenshots match your search.
+shots.copy,Copy image
+shots.copied,Image copied to clipboard
+shots.reveal,Show in folder
+shots.rename,Rename
+shots.renameTitle,Rename screenshot
+shots.name,File name
+shots.delete,Delete
+shots.confirmDelete,Click again to delete
+shots.deleted,Screenshot deleted
+shots.renamed,Screenshot renamed
+shots.dimensions,{w} × {h} px
+logs.crashes,Crash reports
+logs.games,Game logs
+logs.empty,No logs yet. They appear after the first game launch.
+logs.select,Select a file from the list.
+logs.cat.archive,Archive
+logs.suspected,Suspected mods
+logs.level.all,All
+logs.level.info,Info
+logs.level.warn,Warn
+logs.level.error,Error
+logs.problemsOnly,Errors & warnings only
+logs.search,Filter lines…
+logs.copy,Copy log
+logs.copied,Log copied to clipboard
+logs.openFile,Show file
+logs.share,Share via mclo.gs
+logs.shareConfirm,Upload
+logs.sharing,Uploading…
+logs.shared,Link copied: {url}
+logs.shareHint,The log will be uploaded to the public service mclo.gs.
+logs.lines,{shown} of {total} lines
+logs.truncated,The log is very large – showing only its last part.
+logs.noLines,No lines match the filters.
+link.confirm,This link leads to an external site ({host}). Open it in your browser?
+logs.previewTitle,Review before sharing
+logs.previewNote,"{n} sensitive items (home path, username, tokens) were masked. Last 60 lines of what will be uploaded:"

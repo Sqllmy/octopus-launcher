@@ -515,3 +515,55 @@ roadmap.col.ideas,Pomysły
 roadmap.col.planned,Planowane
 roadmap.col.inprogress,W toku
 roadmap.col.done,Zrobione
+nav.media,Media i logi
+media.title,Zrzuty ekranu i logi
+media.subtitle,"Zrzuty ekranu, logi gry i raporty awarii z Twoich instancji."
+media.tab.screenshots,Zrzuty ekranu
+media.tab.logs,Logi
+media.allInstances,Wszystkie instancje
+media.instance,Instancja
+detail.tab.screenshots,Zrzuty ekranu
+detail.tab.logs,Logi
+shots.search,Szukaj po nazwie lub instancji…
+shots.sortNewest,Najnowsze
+shots.sortOldest,Najstarsze
+shots.count,Zrzutów: {n}
+shots.empty,"Brak zrzutów ekranu. Zrób jeden w grze (F2), a pojawi się tutaj."
+shots.noMatch,Żaden zrzut nie pasuje do wyszukiwania.
+shots.copy,Kopiuj obraz
+shots.copied,Obraz skopiowany do schowka
+shots.reveal,Pokaż w folderze
+shots.rename,Zmień nazwę
+shots.renameTitle,Zmień nazwę zrzutu
+shots.name,Nazwa pliku
+shots.delete,Usuń
+shots.confirmDelete,"Kliknij ponownie, aby usunąć"
+shots.deleted,Zrzut ekranu usunięty
+shots.renamed,Zmieniono nazwę zrzutu
+shots.dimensions,{w} × {h} px
+logs.crashes,Raporty awarii
+logs.games,Logi gry
+logs.empty,Brak logów. Pojawią się po pierwszym uruchomieniu gry.
+logs.select,Wybierz plik z listy.
+logs.cat.archive,Archiwum
+logs.suspected,Podejrzane mody
+logs.level.all,Wszystko
+logs.level.info,Info
+logs.level.warn,Ostrzeżenia
+logs.level.error,Błędy
+logs.problemsOnly,Tylko błędy i ostrzeżenia
+logs.search,Filtruj linie…
+logs.copy,Kopiuj log
+logs.copied,Log skopiowany do schowka
+logs.openFile,Pokaż plik
+logs.share,Udostępnij przez mclo.gs
+logs.shareConfirm,Wyślij
+logs.sharing,Wysyłanie…
+logs.shared,Skopiowano link: {url}
+logs.shareHint,Log zostanie wysłany do publicznej usługi mclo.gs.
+logs.lines,{shown} z {total} linii
+logs.truncated,Log jest bardzo duży – pokazano tylko jego końcową część.
+logs.noLines,Żadna linia nie pasuje do filtrów.
+link.confirm,Ten odnośnik prowadzi do zewnętrznej strony ({host}). Otworzyć ją w przeglądarce?
+logs.previewTitle,Sprawdź przed udostępnieniem
+logs.previewNote,"Zamaskowano elementów wrażliwych: {n} (ścieżka domowa, nazwa użytkownika, tokeny). Ostatnie 60 linii wysyłanej treści:"
