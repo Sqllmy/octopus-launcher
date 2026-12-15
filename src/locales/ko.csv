@@ -459,10 +459,6 @@ locale.openFolder,번역 폴더 열기 (custom/locales/)
 locale.exportTemplate,CSV 템플릿 내보내기
 locale.reload,디스크에서 번역 다시 불러오기
 locale.reloaded,번역을 다시 불러왔습니다 ({n}개 언어).
-settings.gen.channel.release,정식 (Release)
-settings.gen.channelDesc.release,x.x.x 형식의 공식 릴리스 – 검증되었으며 대부분의 플레이어에게 권장됩니다.
-settings.gen.channel.notr,NotR
-settings.gen.channelDesc.notr,Not Release – 내부 테스트 빌드(x.x.x-notr) 및 최신 정식 버전으로 불안정할 수 있습니다.
 wiz.step,{total}단계 중 {n}단계
 wiz.back,뒤로
 wiz.next,다음
@@ -694,3 +690,69 @@ settings.dev.intro,Intro screen (development)
 settings.dev.introHint,Required on first launch from nightly-11. Set OCTOPUS_FORCE_INTRO=1 to enforce it in any build.
 settings.dev.introShow,Show intro now
 settings.dev.introReset,Reset intro flag
+nav.home,Home
+home.title,Home
+home.empty,No instances yet
+home.emptyHint,Create your first instance to start playing.
+home.openInstances,Go to instances
+home.continue,Continue playing
+home.lastPlayed,last played
+home.playNow,Play now
+home.play,Play
+home.stop,Stop
+home.join,Join
+home.openWorld,Open world
+home.launchInstance,Launch instance
+home.worldNeeds120,Entering a world directly requires Minecraft 1.20+. This will launch the instance normally.
+home.statPlaytime,Total playtime
+home.statInstances,Instances
+home.statMods,Mods installed
+home.statDisk,Disk usage
+home.free,{v} free
+home.quickJoin,Quick join
+home.servers,Servers
+home.worlds,Recent worlds
+home.noServers,No saved servers in this instance.
+home.noWorlds,No worlds in this instance.
+home.topInstances,Most played
+home.pinned,Pinned instances
+home.recent,Recent instances
+home.edit,Edit instance
+upd.l.installVersion,Install {v}
+upd.l.versions,Available versions
+upd.l.pickVersion,Choose a version…
+upd.l.noVersions,No versions in this channel
+upd.l.refreshList,Refresh list
+upd.l.tagLatest,Latest
+upd.l.tagPre,Pre-release
+upd.l.tagInstalled,Installed
+upd.l.downgradeNote,This is an older version than the one installed. Downgrading may cause incompatibilities with your settings and data.
+upd.l.downgradeWarn,"Downgrade from {cur} to {v}?
+
+Older versions may not understand data created by the newer one. Make a backup first. The launcher will restart."
+upd.l.testWarn,Install pre-release {v}? It may be unstable. The launcher will restart.
+settings.section.experimental,Experimental
+settings.exp.title,Experimental features
+settings.exp.warning,These features are unfinished and may change or break. Use them at your own risk.
+settings.exp.octohub,Unlock OctoHub (replaces the standard content browser)
+settings.exp.octohubHint,"When enabled, OctoHub replaces the content browser in the navigation and in the add mods/packs/shaders shortcuts, keeping the target instance, loader and Minecraft version. Applies instantly."
+settings.gen.channel.stable,Stable
+settings.gen.channelDesc.stable,Full releases only – tested and recommended for most players.
+settings.gen.channel.rc,Release Candidate (RC)
+settings.gen.channelDesc.rc,"Release candidates (-rc.*) plus Stable releases – close to final, but may still contain bugs."
+settings.gen.channel.nightly,Nightly / Dev
+settings.gen.channelDesc.nightly,"All test builds (nightly, notr), release candidates and Stable releases – may be unstable."
+home.noPlaytime,No playtime recorded yet.
+home.screenshots,Recent screenshots
+home.noShots,No screenshots yet. Press F2 in game to take one.
+home.seeAll,See all
+home.news,Latest news
+home.noNews,No news to show (or you are offline).
+home.changelogs,Latest changelogs
+home.noChangelogs,No changelogs to show (or you are offline).
+home.neverPlayed,Never played
+home.openFolder,Open instance folder
+home.qpModern,Quick Play: servers + worlds
+home.qpLegacy,Legacy: servers only
+home.qpModernTip,This Minecraft version supports joining servers and worlds directly.
+home.more,+{n} more

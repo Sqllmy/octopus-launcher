@@ -141,8 +141,8 @@ pub async fn search(
     page: u32,
     limit: u32,
 ) -> anyhow::Result<HubResult> {
-    if !is_notr() {
-        anyhow::bail!("OctoHub jest dostępny tylko w kompilacjach notr");
+    if !crate::config::load().experimental_octohub {
+        anyhow::bail!("OctoHub jest wyłączony – włącz go w Ustawienia → Eksperymentalne");
     }
     let limit = limit.clamp(1, 50);
     let offset = page * limit;

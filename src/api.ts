@@ -58,7 +58,7 @@ export interface Settings {
   theme: string;
   jvmArgs: string;
   launchBehavior: "console" | "nothing" | "minimize";
-  updateChannel: "release" | "notr";
+  updateChannel: "stable" | "rc" | "nightly";
   autoCheckUpdates: boolean;
   lastUpdateCheck: number;
   notifyLauncherUpdate: boolean;
@@ -70,6 +70,8 @@ export interface Settings {
   setupCompleted: boolean;
   /** Ekran powitalny zatwierdzony (wymagany od nightly-11). */
   introCompleted: boolean;
+  /** Eksperymentalne: OctoHub zastępuje standardową przeglądarkę treści. */
+  experimentalOctohub: boolean;
   /** Własny katalog instancji (pusty = domyślny). */
   instancesDir: string;
 }
@@ -227,9 +229,16 @@ export interface UpdaterProgress {
   stage: "downloading" | "installing";
 }
 export const introEnforced = () => invoke<boolean>("intro_enforced");
-export const installLauncherUpdate = (channel: string) => invoke<string>("install_launcher_update", { channel });
+export const installLauncherUpdate = (channel: string, tag?: string) => invoke<string>("install_launcher_update", { channel, tag: tag ?? null });
 export const appRestart = () => invoke<void>("app_restart");
-export const checkLauncherUpdate = (channel: string) => invoke<UpdateCheck>("check_launcher_update", { channel });
+export const checkLauncherUpdate = (channel: string, force = false) => invoke<UpdateCheck>("check_launcher_update", { channel, force });
+export interface ReleaseEntry extends ReleaseInfo {
+  /** Najnowsze wydanie kanału. */
+  latest: boolean;
+  /** To zainstalowana wersja. */
+  installed: boolean;
+}
+export const listLauncherReleases = (channel: string, force = false) => invoke<ReleaseEntry[]>("list_launcher_releases", { channel, force });
 
 export interface RoadmapCard {
   id: string;
@@ -421,7 +430,34 @@ export const openDataDir = (sub = "") => invoke<void>("open_data_dir", { sub });
 export const clearCache = () => invoke<number>("clear_cache");
 export const exportLogs = (lines: string[]) => invoke<string>("export_logs", { lines });
 
-export const play = (settings: Settings, instanceId: string) => invoke<void>("play", { settings, instanceId });
+export interface QuickPlay {
+  kind: "server" | "world";
+  value: string;
+}
+export const play = (settings: Settings, instanceId: string, quick?: QuickPlay) => invoke<void>("play", { settings, instanceId, quick: quick ?? null });
+
+export interface ServerEntry {
+  name: string;
+  address: string;
+  icon: string | null;
+}
+export interface WorldEntry {
+  folder: string;
+  name: string;
+  lastPlayed: number;
+  icon: string | null;
+}
+export interface DashboardExtras {
+  servers: ServerEntry[];
+  worlds: WorldEntry[];
+}
+export interface DashboardStats {
+  mods: number;
+  diskBytes: number;
+  freeBytes: number | null;
+}
+export const dashboardExtras = (instanceId: string) => invoke<DashboardExtras>("dashboard_extras", { instanceId });
+export const dashboardStats = () => invoke<DashboardStats>("dashboard_stats");
 export const stopGame = () => invoke<void>("stop_game");
 
 export interface MissingFile {

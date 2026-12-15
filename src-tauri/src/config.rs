@@ -29,7 +29,7 @@ pub struct Settings {
     pub jvm_args: String,
     /// Co zrobić po starcie gry: "console" | "nothing" | "minimize".
     pub launch_behavior: String,
-    /// "release" | "notr".
+    /// "stable" | "rc" | "nightly".
     pub update_channel: String,
     /// Sprawdzaj aktualizacje launchera przy starcie.
     pub auto_check_updates: bool,
@@ -49,6 +49,8 @@ pub struct Settings {
     pub setup_completed: bool,
     /// Czy ekran powitalny (intro) został zatwierdzony; egzekwowany od `INTRO_ENFORCED_FROM`.
     pub intro_completed: bool,
+    /// Eksperymentalne: OctoHub zastępuje standardową przeglądarkę treści.
+    pub experimental_octohub: bool,
     /// Własny katalog instancji (pusty = domyślny w katalogu danych).
     pub instances_dir: String,
 }
@@ -68,7 +70,7 @@ impl Default for Settings {
             language: String::new(),
             jvm_args: String::new(),
             launch_behavior: "console".into(),
-            update_channel: "release".into(),
+            update_channel: "stable".into(),
             auto_check_updates: true,
             last_update_check: 0,
             notify_launcher_update: true,
@@ -79,6 +81,7 @@ impl Default for Settings {
             theme: "dark".into(),
             setup_completed: false,
             intro_completed: false,
+            experimental_octohub: false,
             instances_dir: String::new(),
         }
     }
@@ -92,12 +95,8 @@ pub fn load() -> Settings {
     if legacy {
         s.setup_completed = true;
     }
-    // dawne kanały: stable → release, beta/opentest/nightly → notr
-    s.update_channel = match s.update_channel.as_str() {
-        "release" | "notr" => s.update_channel,
-        "stable" => "release".into(),
-        _ => "notr".into(),
-    };
+    // kanały: stable | rc | nightly; dawne release → stable, notr/beta/opentest → nightly
+    s.update_channel = crate::launcher_update::normalize_channel(&s.update_channel).into();
     s
 }
 

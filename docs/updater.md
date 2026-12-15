@@ -28,8 +28,27 @@ Zmiana klucza publicznego uniemożliwia aktualizację z już zainstalowanych wer
 Workflow `release.yml` po wypchnięciu tagu `v*` buduje instalatory, podpisuje je i dołącza do wydania pliki
 `*.sig` oraz `latest.json`. Wydanie powstaje jako **szkic** i jest publikowane (job `publish`) dopiero po
 zbudowaniu wszystkich platform i wygenerowaniu sum kontrolnych. Build kończy się błędem, gdy brakuje `TAURI_SIGNING_PRIVATE_KEY`.
-Stabilne wydanie to tag `v0.1.0` (bez przyrostka; „Stable” tylko w nazwie wydania). Wydania `-notr*` i `-nightly*` są oznaczane jako prerelease; launcher wskazuje `latest.json` konkretnego tagu, więc kanał
-`notr` działa mimo że GitHub pomija prerelease w `releases/latest`.
+Stabilne wydanie to tag `v0.1.0` (bez przyrostka; „Stable” tylko w nazwie wydania). Każdy tag z przyrostkiem
+(`-rc.*`, `-nightly*`, `-notr*`) jest oznaczany jako prerelease; launcher wskazuje `latest.json` konkretnego tagu,
+więc kanały z prerelease działają mimo że GitHub pomija je w `releases/latest`.
+
+## Kanały i wybór wersji
+
+| Kanał (`updateChannel`) | Wydania |
+|---|---|
+| `stable` (domyślny) | tylko pełne wydania (`vX.Y.Z`) |
+| `rc` | `-rc.*` oraz Stable |
+| `nightly` | `-nightly*`, `-notr*`, `-rc.*` oraz Stable |
+
+Dawne wartości ustawień są migrowane: `release` → `stable`, `notr` (i inne) → `nightly`. Dodatkowe metadane w
+wydaniach nie są potrzebne – kanał wynika z tagu.
+
+Ustawienia → Aktualizacje pokazują listę wydań wybranego kanału (do 30, malejąco) ze znacznikami „Najnowsza”,
+„Pre-release” i „Zainstalowana”. Instalacja wybranej wersji (komenda `install_launcher_update` z `tag`) wymaga, by tag
+należał do listy kanału; starsza wersja oznacza kontrolowany downgrade (ostrzeżenie + potwierdzenie), a updater
+akceptuje wtedy każdą wersję różną od bieżącej. Instalacja zajmuje flagę `busy` (jak aktualizacja do najnowszej).
+Odpowiedź GitHub Releases jest cache'owana w pamięci przez 5 minut (ręczne odświeżenie najwyżej co 30 s), a przy błędzie
+sieci/limicie pokazywana jest ostatnia znana lista.
 
 Aktualizacja jest możliwa dla instalatora NSIS (Windows) i AppImage (Linux); pakiet `.deb` trzeba zaktualizować
 ręcznie (launcher pokaże wtedy przycisk przejścia do strony wydania).

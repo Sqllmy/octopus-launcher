@@ -5,7 +5,6 @@ import { useTranslation } from "./i18n";
 import * as api from "./api";
 import type { MissingFile, AccountView, ContentKind, Instance, JavaInstall, JavaProgress, LogLine, Progress, Settings, UpdateCheck, VersionEntry } from "./api";
 const AccountsView = lazy(() => import("./components/AccountsView"));
-import { isNotrVersion } from "./util";
 import OctoHub from "./components/OctoHub";
 import ContentBrowser from "./components/ContentBrowser";
 import { configureNotifications, notify } from "./notifications";
@@ -29,6 +28,7 @@ import ChangelogView from "./components/ChangelogView";
 import RoadmapView from "./components/RoadmapView";
 import Onboarding from "./components/Onboarding";
 import Intro from "./components/Intro";
+import DashboardView from "./components/DashboardView";
 import TopBar, { type Phase, type ProgressView } from "./components/TopBar";
 
 const MAX_LOG = 3000;
@@ -44,7 +44,6 @@ export default function App() {
   const [updBusy, setUpdBusy] = useState(false);
   const [updErr, setUpdErr] = useState<string | null>(null);
   const [appVersion, setAppVersion] = useState("");
-  const [notr, setNotr] = useState(false);
   // intro: wymagane od nightly-11 (lub OCTOPUS_FORCE_INTRO=1); w dev można je wywołać z Ustawień
   const [introEnforced, setIntroEnforced] = useState(false);
   const [introForce, setIntroForce] = useState(false);
@@ -64,7 +63,7 @@ export default function App() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState<ProgressView | null>(null);
   const [logs, setLogs] = useState<LogLine[]>([]);
-  const [tab, setTab] = useState<Tab>("instances");
+  const [tab, setTab] = useState<Tab>("home");
   const [unread, setUnread] = useState(0);
   const [modal, setModal] = useState<"new" | null>(null);
   const [modsVersion, setModsVersion] = useState(0);
@@ -123,10 +122,20 @@ export default function App() {
     if (tabRef.current !== "console") setUnread((n) => n + 1);
   }, []);
 
+  // OctoHub (eksperymentalny) zastępuje przeglądarkę treści: wszystkie skróty „dodaj mody/paczki” trafiają tam
+  const octohubOn = !!settings?.experimentalOctohub;
+  const octohubRef = useRef(false);
+  octohubRef.current = octohubOn;
   const openTab = (t: Tab) => {
+    if (t === "browse" && octohubRef.current) t = "octohub";
+    else if (t === "octohub" && !octohubRef.current) t = "browse";
     setTab(t);
     if (t === "console") setUnread(0);
   };
+  useEffect(() => {
+    // przełączenie opcji działa od razu: widok, który znika z nawigacji, zamieniamy na jego odpowiednik
+    setTab((cur) => (octohubOn && cur === "browse" ? "octohub" : !octohubOn && cur === "octohub" ? "browse" : cur));
+  }, [octohubOn]);
   const feedUnread = useFeeds(tab, t);
   const openTabRef = useRef(openTab);
   openTabRef.current = openTab;
@@ -226,14 +235,14 @@ export default function App() {
   const update = (patch: Partial<Settings>) => setSettings((cur) => (cur ? { ...cur, ...patch } : cur));
 
   // ---- aktualizacje launchera i powiadomienia ----
-  const channelRef = useRef("release");
-  channelRef.current = settings?.updateChannel ?? "release";
+  const channelRef = useRef("stable");
+  channelRef.current = settings?.updateChannel ?? "stable";
   instancesRef.current = instances;
   const checkLauncher = useCallback(async (manual: boolean) => {
     setUpdBusy(true);
     setUpdErr(null);
     try {
-      const r = await api.checkLauncherUpdate(channelRef.current);
+      const r = await api.checkLauncherUpdate(channelRef.current, manual);
       setUpdCheck(r);
       setSettings((cur) => (cur ? { ...cur, lastUpdateCheck: r.checkedAt } : cur));
       if (r.updateAvailable && r.latest) {
@@ -262,8 +271,7 @@ export default function App() {
     }
   }, [settings, checkLauncher]);
   useEffect(() => {
-    api.appInfo().then((i) => { setAppVersion(i.version); if (isNotrVersion(i.version)) setNotr(true); }).catch(() => {});
-    api.isNotrBuild().then(setNotr).catch(() => setNotr(false));
+    api.appInfo().then((i) => setAppVersion(i.version)).catch(() => {});
   }, []);
   useEffect(() => {
     if (!settings) return;
@@ -328,7 +336,7 @@ export default function App() {
     }
   };
 
-  const onPlay = async (id: string) => {
+  const onPlay = async (id: string, quick?: api.QuickPlay) => {
     if (!settings) return;
     if (phase === "running" && playingId === id) {
       stopRequested.current = true;
@@ -342,7 +350,7 @@ export default function App() {
     setProgress(null);
     speedRef.current = { stage: "", t: 0, bytes: 0, speed: 0 };
     try {
-      await api.play({ ...settings, selectedInstance: id }, id);
+      await api.play({ ...settings, selectedInstance: id }, id, quick);
       setPhase("running");
       setProgress(null);
       if (settings.launchBehavior === "console") openTab("console");
@@ -388,6 +396,15 @@ export default function App() {
           <UpdateBanner u={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} settings={settings} />
           <div className="workspace">
             <div className="view" key={tab}>
+              {tab === "home" && (
+                <DashboardView
+                  instances={instances}
+                  playingId={playingId}
+                  running={phase === "running"}
+                  busy={phase !== "idle"}
+                  onPlay={onPlay}
+                />
+              )}
               {tab === "instances" && (
                 <InstancesView
                   instances={instances}
@@ -432,8 +449,10 @@ export default function App() {
                   )}
                 />
               )}
-              {tab === "octohub" && notr && (
+              {tab === "octohub" && octohubOn && (
                 <OctoHub
+                  kind={browseKind}
+                  onKind={setBrowseKind}
                   instances={instances}
                   instanceId={settings.selectedInstance}
                   onInstance={(id) => update({ selectedInstance: id })}
@@ -515,7 +534,7 @@ export default function App() {
           version={appVersion}
           progress={progress}
           badges={feedUnread}
-          notr={notr}
+          octohub={octohubOn}
           installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
         />
       </div>

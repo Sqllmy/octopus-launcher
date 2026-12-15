@@ -16,8 +16,89 @@ use crate::events;
 use crate::meta::{rules_allow, Arg, ArgValue, VersionMeta};
 use crate::paths;
 
+/// Żądanie szybkiego wejścia do gry: `kind` = "server" (adres `host[:port]`) albo "world" (nazwa katalogu w `saves/`).
+#[derive(serde::Deserialize, Clone, Debug)]
+pub struct QuickPlay {
+    pub kind: String,
+    pub value: String,
+}
+
+/// Czy wersja MC obsługuje natywny Quick Play (`--quickPlay*`): 1.20+ oraz snapshoty od 23w14a;
+/// nowe numery roczne (np. 26.1) też.
+pub fn supports_quick_play(mc: &str) -> bool {
+    if let Some((yy, rest)) = mc.split_once('w') {
+        // snapshot RRwTTx
+        let (Ok(y), Ok(w)) = (yy.parse::<u32>(), rest.chars().take(2).collect::<String>().parse::<u32>()) else { return false };
+        return (y, w) >= (23, 14);
+    }
+    let mut it = mc.split(['.', '-']).map(|p| p.parse::<u32>().ok());
+    match (it.next().flatten(), it.next().flatten()) {
+        (Some(1), Some(minor)) => minor >= 20,
+        (Some(major), _) => major > 1,
+        _ => false,
+    }
+}
+
+/// Rozdziela `host[:port]` (także `[IPv6]:port`) i sprawdza znaki; odrzuca adresy zaczynające się od `-`.
+pub(crate) fn parse_server_address(addr: &str) -> Result<(String, Option<u16>)> {
+    let a = addr.trim();
+    if a.is_empty() || a.len() > 260 || a.starts_with('-') || a.chars().any(|c| c.is_control() || c.is_whitespace()) {
+        anyhow::bail!("Niepoprawny adres serwera");
+    }
+    let (host, port) = if let Some(rest) = a.strip_prefix('[') {
+        let (h, tail) = rest.split_once(']').ok_or_else(|| anyhow::anyhow!("Niepoprawny adres serwera"))?;
+        (format!("[{h}]"), tail.strip_prefix(':'))
+    } else if a.matches(':').count() == 1 {
+        let (h, p) = a.split_once(':').unwrap_or((a, ""));
+        (h.to_string(), Some(p))
+    } else {
+        (a.to_string(), None)
+    };
+    if host.is_empty() || !host.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_' | ':' | '[' | ']')) {
+        anyhow::bail!("Niepoprawny adres serwera");
+    }
+    let port = match port {
+        Some(p) if !p.is_empty() => Some(p.parse::<u16>().ok().filter(|p| *p > 0).ok_or_else(|| anyhow::anyhow!("Niepoprawny port serwera"))?),
+        _ => None,
+    };
+    Ok((host, port))
+}
+
+/// Argumenty gry dla szybkiego wejścia. Świat singleplayer wymaga MC 1.20+ i istniejącego katalogu w `saves/`.
+pub fn quick_args(mc: &str, q: &QuickPlay, game_dir: &std::path::Path) -> Result<Vec<String>> {
+    let modern = supports_quick_play(mc);
+    match q.kind.as_str() {
+        "server" => {
+            let (host, port) = parse_server_address(&q.value)?;
+            if modern {
+                let addr = port.map_or(host.clone(), |p| format!("{host}:{p}"));
+                Ok(vec!["--quickPlayMultiplayer".into(), addr])
+            } else {
+                Ok(vec!["--server".into(), host, "--port".into(), port.unwrap_or(25565).to_string()])
+            }
+        }
+        "world" => {
+            if !modern {
+                anyhow::bail!("Bezpośrednie wejście na świat wymaga Minecrafta 1.20 lub nowszego");
+            }
+            let n = q.value.as_str();
+            if n.is_empty() || n == "." || n == ".." || n.len() > 255 || n.chars().any(|c| c.is_control() || matches!(c, '/' | '\\')) {
+                anyhow::bail!("Niepoprawna nazwa świata");
+            }
+            if !game_dir.join("saves").join(n).join("level.dat").is_file() {
+                anyhow::bail!("Nie znaleziono świata „{n}”");
+            }
+            Ok(vec!["--quickPlaySingleplayer".into(), n.to_string()])
+        }
+        k => anyhow::bail!("Nieznany typ szybkiego wejścia: {k}"),
+    }
+}
+
 pub struct Params<'a> {
     pub meta: &'a VersionMeta,
+    /// Wersja Minecrafta instancji (np. "1.20.1") – decyduje o składni quick play.
+    pub mc_version: &'a str,
+    pub quick: Option<&'a QuickPlay>,
     pub session: &'a Session,
     pub java: &'a str,
     pub ram_gb: u32,
@@ -137,6 +218,9 @@ pub fn build(p: &Params) -> Result<Command> {
     } else if p.width >= 320 && p.height >= 240 {
         extra_game.extend(["--width".into(), p.width.to_string(), "--height".into(), p.height.to_string()]);
     }
+    if let Some(q) = p.quick {
+        extra_game.extend(quick_args(p.mc_version, q, &game_dir)?);
+    }
     let mut cmd = Command::new(p.java);
     cmd.args(jvm.iter().map(|a| subst(a, &vars)))
         .arg(&meta.main_class)
@@ -211,4 +295,54 @@ pub fn spawn(
         events::game_exit(&app, code);
     });
     Ok(())
+}
+
+#[cfg(test)]
+mod quick_tests {
+    use super::*;
+
+    #[test]
+    fn version_support() {
+        for v in ["1.20", "1.20.1", "1.21.4", "26.1", "23w14a", "24w05b"] {
+            assert!(supports_quick_play(v), "{v}");
+        }
+        for v in ["1.19.4", "1.12.2", "1.7.10", "23w13a", "b1.7.3", ""] {
+            assert!(!supports_quick_play(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn server_args_by_version() {
+        let q = QuickPlay { kind: "server".into(), value: "mc.example.com:25570".into() };
+        let d = std::path::Path::new("/nonexistent");
+        assert_eq!(quick_args("1.20.1", &q, d).unwrap(), ["--quickPlayMultiplayer", "mc.example.com:25570"]);
+        assert_eq!(quick_args("1.19.2", &q, d).unwrap(), ["--server", "mc.example.com", "--port", "25570"]);
+        let bare = QuickPlay { kind: "server".into(), value: "play.example.org".into() };
+        assert_eq!(quick_args("1.12.2", &bare, d).unwrap(), ["--server", "play.example.org", "--port", "25565"]);
+        assert_eq!(quick_args("1.21", &bare, d).unwrap(), ["--quickPlayMultiplayer", "play.example.org"]);
+    }
+
+    #[test]
+    fn rejects_bad_input() {
+        let d = std::path::Path::new("/nonexistent");
+        for bad in ["-evil", "a b", "", "host:0", "host:99999", "ho$t"] {
+            let q = QuickPlay { kind: "server".into(), value: bad.into() };
+            assert!(quick_args("1.20.1", &q, d).is_err(), "{bad}");
+        }
+        let w = QuickPlay { kind: "world".into(), value: "../x".into() };
+        assert!(quick_args("1.20.1", &w, d).is_err());
+        let w = QuickPlay { kind: "world".into(), value: "Swiat".into() };
+        assert!(quick_args("1.19.2", &w, d).is_err()); // starsza wersja
+        assert!(quick_args("1.20.1", &w, d).is_err()); // brak katalogu
+    }
+
+    #[test]
+    fn world_ok_when_level_dat_exists() {
+        let d = std::env::temp_dir().join(format!("octo-qp-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("saves/Swiat")).unwrap();
+        std::fs::write(d.join("saves/Swiat/level.dat"), b"x").unwrap();
+        let w = QuickPlay { kind: "world".into(), value: "Swiat".into() };
+        assert_eq!(quick_args("1.20.4", &w, &d).unwrap(), ["--quickPlaySingleplayer", "Swiat"]);
+        let _ = std::fs::remove_dir_all(d);
+    }
 }

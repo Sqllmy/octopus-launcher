@@ -31,6 +31,7 @@ export function fmtCount(n: number): string {
 }
 
 export function fmtSize(bytes: number): string {
+  if (bytes >= 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024 / 1024).toFixed(1)} GB`;
   if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
@@ -92,7 +93,35 @@ export function cmpMcDesc(a: string, b: string): number {
   return 0;
 }
 
+/** Porównanie wersji SemVer (z przyrostkiem pre-release): <0, 0, >0; lustro `launcher_update::cmp_versions`. */
+export function cmpSemver(a: string, b: string): number {
+  const parse = (v: string) => {
+    const [core, pre] = v.trim().replace(/^v/, "").split("+")[0].split(/-(.*)/s);
+    return { n: core.split(".").map((x) => parseInt(x, 10) || 0), pre: pre ? pre.split(".") : [] };
+  };
+  const [x, y] = [parse(a), parse(b)];
+  for (let i = 0; i < 3; i++) if ((x.n[i] ?? 0) !== (y.n[i] ?? 0)) return (x.n[i] ?? 0) - (y.n[i] ?? 0);
+  if (!x.pre.length || !y.pre.length) return x.pre.length === y.pre.length ? 0 : x.pre.length ? -1 : 1;
+  for (let i = 0; i < Math.min(x.pre.length, y.pre.length); i++) {
+    const [p, q] = [x.pre[i], y.pre[i]];
+    const [pn, qn] = [/^\d+$/.test(p), /^\d+$/.test(q)];
+    if (pn && qn && +p !== +q) return +p - +q;
+    if (pn !== qn) return pn ? -1 : 1;
+    if (!pn && p !== q) return p < q ? -1 : 1;
+  }
+  return x.pre.length - y.pre.length;
+}
+
 /** Etykieta wersji w UI: pełne wydanie (bez przyrostka) dostaje dopisek „Stable”. */
 export function versionLabel(v: string): string {
   return v && !/[-+]/.test(v) ? `${v} Stable` : v;
+}
+
+/** Czy wersja MC obsługuje natywny Quick Play (1.20+, snapshoty od 23w14a); lustro `launch::supports_quick_play`. */
+export function supportsQuickPlay(mc: string): boolean {
+  const snap = /^(\d{2})w(\d{2})/.exec(mc);
+  if (snap) return +snap[1] > 23 || (+snap[1] === 23 && +snap[2] >= 14);
+  const m = /^(\d+)(?:\.(\d+))?/.exec(mc);
+  if (!m) return false;
+  return +m[1] === 1 ? +(m[2] ?? 0) >= 20 : +m[1] > 1;
 }

@@ -2,6 +2,12 @@
 
 Format wzorowany na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/); wersje zgodne z SemVer.
 
+## [0.1.1-rc] - 2026-12-15
+
+- Ekran główny (Start): kontynuacja gry, szybkie dołączanie do serwerów (`servers.dat`) i światów (Quick Play 1.20+), statystyki, przypięte instancje.
+- Kanały aktualizacji Stable / RC / Nightly oraz wybór konkretnej wersji z GitHub Releases (z kontrolowanym downgrade).
+- Eksperymentalne: przełącznik OctoHub zastępujący przeglądarkę treści (Ustawienia → Eksperymentalne).
+
 ## [0.1.0] "Stable" - 2026-12-15
 
 Pierwsze stabilne wydanie Octopus Launchera.

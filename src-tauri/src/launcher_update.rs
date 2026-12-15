@@ -66,13 +66,26 @@ pub fn cmp_versions(a: &str, b: &str) -> Ordering {
     })
 }
 
-/// Czy wydanie o danym tagu wchodzi w skład kanału.
-/// `release` – tylko pełne wydania `X.Y.Z`; `notr` – buildy `X.Y.Z-notr*` oraz pełne wydania.
+/// Kanały aktualizacji: `stable` (tylko pełne wydania), `rc` (+ `-rc.*`), `nightly` (+ `-nightly*` i `-notr*`).
+/// Dawne nazwy: `release` → stable, `notr` (i inne) → nightly.
+pub fn normalize_channel(c: &str) -> &'static str {
+    match c {
+        "stable" | "release" => "stable",
+        "rc" => "rc",
+        _ => "nightly",
+    }
+}
+
+/// Czy wydanie o danym tagu wchodzi w skład kanału (każdy szerszy kanał zawiera węższe).
 fn in_channel(channel: &str, tag: &str, prerelease_flag: bool) -> bool {
     let Some((_, pre)) = parse(tag) else { return false };
     let full = !prerelease_flag && pre.is_empty();
-    match channel {
-        "notr" => full || pre.first().is_some_and(|p| p.eq_ignore_ascii_case("notr") || p.to_ascii_lowercase().starts_with("nightly")),
+    let first = pre.first().map(|p| p.to_ascii_lowercase()).unwrap_or_default();
+    let is_rc = first == "rc";
+    let is_test = first.starts_with("nightly") || first == "notr";
+    match normalize_channel(channel) {
+        "nightly" => full || is_rc || is_test,
+        "rc" => full || is_rc,
         _ => full,
     }
 }
@@ -125,20 +138,53 @@ fn api_url() -> Result<String> {
     }
 }
 
-pub async fn check(client: &reqwest::Client, channel: &str) -> Result<UpdateCheck> {
-    let resp = client
-        .get(api_url()?)
-        .header("Accept", "application/vnd.github+json")
-        .header("X-GitHub-Api-Version", "2022-11-28")
-        .send()
-        .await?;
-    if resp.status() == reqwest::StatusCode::NOT_FOUND {
-        bail!("Nie znaleziono wydań w repozytorium {REPOSITORY} (brak wydań lub repozytorium jest prywatne)");
+/// Odpowiedź GitHub Releases jest cache'owana w pamięci (oszczędność limitu zapytań API).
+const CACHE_TTL: std::time::Duration = std::time::Duration::from_secs(300);
+/// Wymuszone odświeżenie jest honorowane najwyżej raz na tyle sekund.
+const FORCE_MIN_AGE: std::time::Duration = std::time::Duration::from_secs(30);
+
+fn releases_cache() -> &'static std::sync::Mutex<Option<(std::time::Instant, Value)>> {
+    static C: std::sync::OnceLock<std::sync::Mutex<Option<(std::time::Instant, Value)>>> = std::sync::OnceLock::new();
+    C.get_or_init(Default::default)
+}
+
+async fn fetch_releases(client: &reqwest::Client, force: bool) -> Result<Value> {
+    let cached = releases_cache().lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if let Some((at, v)) = &cached {
+        let age = at.elapsed();
+        if age < CACHE_TTL && !(force && age >= FORCE_MIN_AGE) {
+            return Ok(v.clone());
+        }
     }
-    if resp.status() == reqwest::StatusCode::FORBIDDEN || resp.status() == reqwest::StatusCode::TOO_MANY_REQUESTS {
-        bail!("GitHub odrzucił zapytanie (limit zapytań) – spróbuj ponownie później");
+    let fetched = async {
+        let resp = client
+            .get(api_url()?)
+            .header("Accept", "application/vnd.github+json")
+            .header("X-GitHub-Api-Version", "2022-11-28")
+            .send()
+            .await?;
+        if resp.status() == reqwest::StatusCode::NOT_FOUND {
+            bail!("Nie znaleziono wydań w repozytorium {REPOSITORY} (brak wydań lub repozytorium jest prywatne)");
+        }
+        if resp.status() == reqwest::StatusCode::FORBIDDEN || resp.status() == reqwest::StatusCode::TOO_MANY_REQUESTS {
+            bail!("GitHub odrzucił zapytanie (limit zapytań) – spróbuj ponownie później");
+        }
+        Ok(resp.error_for_status()?.json::<Value>().await?)
     }
-    let json: Value = resp.error_for_status()?.json().await?;
+    .await;
+    match fetched {
+        Ok(v) => {
+            *releases_cache().lock().unwrap_or_else(|e| e.into_inner()) = Some((std::time::Instant::now(), v.clone()));
+            Ok(v)
+        }
+        // przy błędzie sieci/limicie pokaż ostatnią znaną listę zamiast pustki
+        Err(e) => cached.map(|(_, v)| v).ok_or(e),
+    }
+}
+
+pub async fn check(client: &reqwest::Client, channel: &str, force: bool) -> Result<UpdateCheck> {
+    let channel = normalize_channel(channel);
+    let json = fetch_releases(client, force).await?;
     let latest = pick(&json, channel);
     let update_available = latest.as_ref().is_some_and(|r| cmp_versions(&r.tag, CURRENT) == Ordering::Greater);
     Ok(UpdateCheck {
@@ -148,6 +194,64 @@ pub async fn check(client: &reqwest::Client, channel: &str) -> Result<UpdateChec
         update_available,
         checked_at: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
     })
+}
+
+/// Wydanie na liście wersji wybranego kanału.
+#[derive(Serialize, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct ReleaseEntry {
+    #[serde(flatten)]
+    pub info: ReleaseInfo,
+    /// Najnowsze wydanie kanału.
+    pub latest: bool,
+    /// To właśnie zainstalowana wersja.
+    pub installed: bool,
+}
+
+const MAX_LIST: usize = 30;
+
+/// Wydania kanału (malejąco wg wersji, bez szkiców), z oznaczeniem najnowszego i zainstalowanego.
+pub fn list_from(releases: &Value, channel: &str) -> Vec<ReleaseEntry> {
+    let mut out: Vec<ReleaseInfo> = releases
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|r| r["draft"].as_bool() != Some(true))
+        .filter_map(|r| {
+            let tag = r["tag_name"].as_str()?.to_string();
+            parse(&tag)?;
+            in_channel(channel, &tag, r["prerelease"].as_bool() == Some(true)).then(|| ReleaseInfo {
+                name: r["name"].as_str().filter(|n| !n.is_empty()).unwrap_or(&tag).to_string(),
+                url: r["html_url"].as_str().unwrap_or_default().to_string(),
+                notes: String::new(),
+                prerelease: r["prerelease"].as_bool() == Some(true),
+                published_at: r["published_at"].as_str().unwrap_or_default().to_string(),
+                tag,
+            })
+        })
+        .collect();
+    out.sort_by(|a, b| cmp_versions(&b.tag, &a.tag));
+    out.truncate(MAX_LIST);
+    out.into_iter()
+        .enumerate()
+        .map(|(i, info)| {
+            let installed = cmp_versions(&info.tag, CURRENT) == Ordering::Equal;
+            ReleaseEntry { info, latest: i == 0, installed }
+        })
+        .collect()
+}
+
+pub async fn list(client: &reqwest::Client, channel: &str, force: bool) -> Result<Vec<ReleaseEntry>> {
+    Ok(list_from(&fetch_releases(client, force).await?, normalize_channel(channel)))
+}
+
+/// Czy `tag` jest dozwolonym wydaniem kanału (instalować wolno tylko wersje z listy, nie dowolny tag).
+pub async fn find_in_channel(client: &reqwest::Client, channel: &str, tag: &str) -> Result<ReleaseEntry> {
+    list(client, channel, false)
+        .await?
+        .into_iter()
+        .find(|r| r.info.tag == tag)
+        .ok_or_else(|| anyhow::anyhow!("Wersja {tag} nie należy do wybranego kanału"))
 }
 
 #[cfg(test)]
@@ -187,9 +291,31 @@ mod tests {
             {"tag_name":"v9.9.9","draft":true}
         ]);
         assert_eq!(pick(&r, "release").unwrap().tag, "v0.1.0");
+        assert_eq!(pick(&r, "stable").unwrap().tag, "v0.1.0");
         assert_eq!(pick(&r, "notr").unwrap().tag, "v0.3.0-notr.1");
         let newer = json!([{"tag_name":"v0.3.0-notr.2","prerelease":true},{"tag_name":"v0.3.0","prerelease":false}]);
-        assert_eq!(pick(&newer, "notr").unwrap().tag, "v0.3.0");
+        assert_eq!(pick(&newer, "nightly").unwrap().tag, "v0.3.0");
         assert_eq!(pick(&newer, "release").unwrap().tag, "v0.3.0");
+    }
+
+    #[test]
+    fn rc_and_nightly_channels() {
+        let r = json!([
+            {"tag_name":"v0.2.0-nightly-3","prerelease":true},
+            {"tag_name":"v0.2.0-rc.2","prerelease":true},
+            {"tag_name":"v0.2.0-rc.1","prerelease":true},
+            {"tag_name":"v0.1.0","prerelease":false},
+            {"tag_name":"v0.1.0-notr.9","prerelease":true}
+        ]);
+        let tags = |c: &str| list_from(&r, c).into_iter().map(|e| e.info.tag).collect::<Vec<_>>();
+        assert_eq!(tags("stable"), ["v0.1.0"]);
+        assert_eq!(tags("rc"), ["v0.2.0-rc.2", "v0.2.0-rc.1", "v0.1.0"]);
+        // nightly obejmuje wszystko; `nightly-3` < `rc.*` w porządku SemVer (porównanie tekstowe)
+        assert_eq!(tags("nightly").len(), 5);
+        let l = list_from(&r, "rc");
+        assert!(l[0].latest && !l[1].latest);
+        assert_eq!(normalize_channel("release"), "stable");
+        assert_eq!(normalize_channel("notr"), "nightly");
+        assert_eq!(normalize_channel("rc"), "rc");
     }
 }

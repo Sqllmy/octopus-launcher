@@ -35,10 +35,14 @@ function SourceBadges({ sources, active, onPick }: { sources: ModSource[]; activ
 export default function OctoHub({
   instances,
   instanceId,
+  kind,
+  onKind,
   onInstance,
   onInstalled,
   onModpack,
 }: {
+  kind: ContentKind;
+  onKind: (k: ContentKind) => void;
   instances: Instance[];
   instanceId: string | null;
   onInstance: (id: string) => void;
@@ -48,7 +52,7 @@ export default function OctoHub({
   const { t } = useTranslation();
   const queue = useQueue();
   const [banner, setBanner] = useState(true);
-  const [kind, setKind] = useState<ContentKind>("modpack");
+  const setKind = onKind;
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [mc, setMc] = useState("");

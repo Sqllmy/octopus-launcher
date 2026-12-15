@@ -148,7 +148,7 @@ jobs:
           releaseBody: ${{ needs.notes.outputs.body }}
           # wydanie powstaje jako szkic; publikuje je dopiero job `publish` po sukcesie wszystkich platform
           releaseDraft: true
-          prerelease: ${{ contains(github.ref_name, '-notr') || contains(github.ref_name, '-nightly') }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
           # pliki aktualizatora (.sig) i latest.json dołączane do wydania
           includeUpdaterJson: true
           updaterJsonPreferNsis: true

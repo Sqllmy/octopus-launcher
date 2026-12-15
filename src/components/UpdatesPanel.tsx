@@ -3,14 +3,15 @@ import { listen } from "@tauri-apps/api/event";
 import RichText from "./RichText";
 import { Download, RefreshCw, RotateCw } from "lucide-react";
 import * as api from "../api";
-import type { AppInfo, Settings, UpdateCheck, UpdaterProgress } from "../api";
+import type { AppInfo, ReleaseEntry, Settings, UpdateCheck, UpdaterProgress } from "../api";
 import { useTranslation } from "../i18n";
-import { fmtDate, fmtSize, versionLabel } from "../util";
+import { cmpSemver, fmtDate, fmtSize, versionLabel } from "../util";
+import CustomSelect from "./CustomSelect";
 
 type Phase = "idle" | "downloading" | "installing" | "ready" | "error";
 
 /** Przycisk „Zaktualizuj i uruchom ponownie” z postępem pobierania (downloaded / total). */
-export function InstallUpdate({ channel, url, compact }: { channel: string; url: string; compact?: boolean }) {
+export function InstallUpdate({ channel, url, compact, tag, warn }: { channel: string; url: string; compact?: boolean; tag?: string; warn?: string }) {
   const { t } = useTranslation();
   const [phase, setPhase] = useState<Phase>("idle");
   const [prog, setProg] = useState<UpdaterProgress | null>(null);
@@ -27,18 +28,19 @@ export function InstallUpdate({ channel, url, compact }: { channel: string; url:
   }, []);
 
   const start = useCallback(async () => {
+    if (warn && !confirm(warn)) return;
     setErr(null);
     setProg(null);
     setPhase("downloading");
     try {
-      await api.installLauncherUpdate(channel);
+      await api.installLauncherUpdate(channel, tag);
       setPhase("ready");
       await api.appRestart();
     } catch (e) {
       setErr(String(e));
       setPhase("error");
     }
-  }, [channel]);
+  }, [channel, tag, warn]);
 
   const pct = prog?.total ? Math.min(100, Math.round((prog.downloaded / prog.total) * 100)) : null;
   const busy = phase === "downloading" || phase === "installing";
@@ -47,7 +49,7 @@ export function InstallUpdate({ channel, url, compact }: { channel: string; url:
       <div className="btn-row">
         <button className="primary sm" disabled={busy || phase === "ready"} onClick={start}>
           {busy ? <span className="spinner sm" /> : <RotateCw size={14} className="ic" />}
-          {phase === "ready" ? t("upd.l.restarting") : phase === "installing" ? t("upd.l.installing") : busy ? t("upd.l.downloading") : t("upd.l.installRestart")}
+          {phase === "ready" ? t("upd.l.restarting") : phase === "installing" ? t("upd.l.installing") : busy ? t("upd.l.downloading") : tag ? t("upd.l.installVersion", { v: tag }) : t("upd.l.installRestart")}
         </button>
         {!busy && phase !== "ready" && (
           <button className="ghost sm" onClick={() => api.openUrl(url).catch(() => {})}>
@@ -81,7 +83,7 @@ export function UpdateBanner({ u, settings }: { u: UpdateState; settings: Settin
   );
 }
 
-export const CHANNELS = ["release", "notr"] as const;
+export const CHANNELS = ["stable", "rc", "nightly"] as const;
 
 export interface UpdateState {
   check: UpdateCheck | null;
@@ -122,6 +124,66 @@ export function CheckButton({ u }: { u: UpdateState }) {
   );
 }
 
+/** Lista wydań wybranego kanału z możliwością instalacji konkretnej wersji (także starszej – z ostrzeżeniem). */
+function VersionPicker({ channel, current }: { channel: string; current: string }) {
+  const { t } = useTranslation();
+  const [list, setList] = useState<ReleaseEntry[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [tag, setTag] = useState("");
+
+  const load = useCallback(
+    (force: boolean) => {
+      let cancelled = false;
+      setLoading(true);
+      setErr(null);
+      api
+        .listLauncherReleases(channel, force)
+        .then((l) => !cancelled && setList(l))
+        .catch((e) => !cancelled && (setList(null), setErr(String(e))))
+        .finally(() => !cancelled && setLoading(false));
+      return () => {
+        cancelled = true;
+      };
+    },
+    [channel],
+  );
+  useEffect(() => {
+    setTag("");
+    setList(null);
+    return load(false);
+  }, [load]);
+
+  const sel = list?.find((r) => r.tag === tag) ?? null;
+  const down = !!sel && cmpSemver(sel.tag, current) < 0;
+  const warn = sel ? (down ? t("upd.l.downgradeWarn", { v: sel.tag, cur: current }) : sel.prerelease ? t("upd.l.testWarn", { v: sel.tag }) : undefined) : undefined;
+  const label = (r: ReleaseEntry) => [r.tag, r.latest && t("upd.l.tagLatest"), r.prerelease && t("upd.l.tagPre"), r.installed && t("upd.l.tagInstalled")].filter(Boolean).join(" · ");
+
+  return (
+    <div className="field ver-picker">
+      <span>{t("upd.l.versions")}</span>
+      <div className="btn-row">
+        <CustomSelect value={tag} onChange={(e) => setTag(e.target.value)} disabled={loading || !list?.length}>
+          <option value="">{loading ? t("common.loading") : list?.length ? t("upd.l.pickVersion") : t("upd.l.noVersions")}</option>
+          {list?.map((r) => (
+            <option key={r.tag} value={r.tag} disabled={r.installed}>{label(r)}</option>
+          ))}
+        </CustomSelect>
+        <button className="ghost sm" disabled={loading} onClick={() => load(true)} title={t("upd.l.refreshList")}>
+          {loading ? <span className="spinner sm" /> : <RefreshCw size={14} className="ic" />}
+        </button>
+      </div>
+      {err && <div className="err small">{err}</div>}
+      {sel && !sel.installed && (
+        <>
+          {down && <div className="notice warn small">{t("upd.l.downgradeNote")}</div>}
+          <InstallUpdate key={sel.tag} channel={channel} url={sel.url} tag={sel.tag} warn={warn} />
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function UpdatesPanel({ settings, info, u, onChange }: { settings: Settings; info: AppInfo | null; u: UpdateState; onChange: (p: Partial<Settings>) => void }) {
   const { t, lang } = useTranslation();
   return (
@@ -133,17 +195,16 @@ export default function UpdatesPanel({ settings, info, u, onChange }: { settings
         <dt>{t("upd.l.lastCheck")}</dt>
         <dd>{settings.lastUpdateCheck ? fmtDate(settings.lastUpdateCheck, lang) + " " + new Date(settings.lastUpdateCheck * 1000).toLocaleTimeString(lang) : t("upd.l.never")}</dd>
       </dl>
-      <div className="field">
+      <label className="field">
         <span>{t("settings.gen.channel")}</span>
-        <div className="seg">
+        <CustomSelect value={settings.updateChannel} onChange={(e) => onChange({ updateChannel: e.target.value as Settings["updateChannel"] })}>
           {CHANNELS.map((c) => (
-            <button key={c} className={settings.updateChannel === c ? "on" : ""} onClick={() => onChange({ updateChannel: c })}>
-              {t(`settings.gen.channel.${c}`)}
-            </button>
+            <option key={c} value={c}>{t(`settings.gen.channel.${c}`)}</option>
           ))}
-        </div>
+        </CustomSelect>
         <small className="muted">{t(`settings.gen.channelDesc.${settings.updateChannel}`)}</small>
-      </div>
+      </label>
+      <VersionPicker channel={settings.updateChannel} current={info?.version ?? ""} />
       <label className="check">
         <input type="checkbox" checked={settings.autoCheckUpdates} onChange={(e) => onChange({ autoCheckUpdates: e.target.checked })} />
         {t("upd.l.auto")}

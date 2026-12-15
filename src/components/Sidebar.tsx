@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, Orbit, Images, ScrollText, Newspaper, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, LayoutDashboard, Orbit, Images, ScrollText, Newspaper, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
 import { useQueue } from "../queue";
 import type { ProgressView } from "./TopBar";
 import logo from "../assets/Octopus_logo.png";
@@ -10,10 +10,11 @@ import NotificationBell from "./NotificationBell";
 import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
 
-export type Tab = "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "changelog" | "news" | "media" | "octohub";
+export type Tab = "home" | "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "changelog" | "news" | "media" | "octohub";
 type NavTab = Exclude<Tab, "accounts">;
 
 const ICONS: Record<NavTab, LucideIcon> = {
+  home: LayoutDashboard,
   instances: Layers,
   browse: Compass,
   octohub: Orbit,
@@ -28,7 +29,7 @@ const ICONS: Record<NavTab, LucideIcon> = {
 
 /** Grupy nawigacji: rozgrywka i treści / projekt i informacje / narzędzia i ustawienia. */
 const GROUPS: { id: string; items: NavTab[] }[] = [
-  { id: "play", items: ["instances", "browse", "octohub", "media"] },
+  { id: "play", items: ["home", "instances", "browse", "octohub", "media"] },
   { id: "project", items: ["news", "roadmap", "changelog", "about"] },
   { id: "tools", items: ["console", "settings"] },
 ];
@@ -49,7 +50,7 @@ export default function Sidebar({
   progress,
   installingName,
   badges,
-  notr,
+  octohub,
 }: {
   tab: Tab;
   onTab: (t: Tab) => void;
@@ -66,8 +67,8 @@ export default function Sidebar({
   installingName: string | null;
   /** Znaczniki nieprzeczytanych wpisów przy pozycjach nawigacji. */
   badges: Partial<Record<NavTab, boolean>>;
-  /** Kompilacja testowa `notr`: tylko wtedy widoczny jest OctoHub. */
-  notr: boolean;
+  /** Eksperymentalny OctoHub włączony: zastępuje przeglądarkę treści w nawigacji. */
+  octohub: boolean;
 }) {
   const { t } = useTranslation();
   const { tasks } = useQueue();
@@ -98,7 +99,7 @@ export default function Sidebar({
         {GROUPS.map((g) => (
           <div key={g.id} className="side-group" role="group" aria-label={t(`nav.group.${g.id}`)}>
             {collapsed ? <span className="side-sep" /> : <span className="side-group-title">{t(`nav.group.${g.id}`)}</span>}
-            {g.items.filter((id) => id !== "octohub" || notr).map((id) => {
+            {g.items.filter((id) => (id !== "octohub" || octohub) && (id !== "browse" || !octohub)).map((id) => {
               const Ico = ICONS[id];
               return (
                 <button key={id} className={`side-btn ${tab === id ? "on" : ""}`} onClick={() => onTab(id)} title={t(`nav.${id}`)} aria-label={t(`nav.${id}`)}>

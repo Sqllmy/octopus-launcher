@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, Coffee, Download, Eraser, Info, Palette, FolderOpen, Package, Plug, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { Bell, Coffee, Download, Eraser, FlaskConical, Info, Palette, FolderOpen, Package, Plug, Stethoscope, X, type LucideIcon } from "lucide-react";
 import * as api from "../api";
 import type { AccountView, AppInfo, JavaInstall, JavaProgress, LogLine, Settings } from "../api";
 import { useTranslation } from "../i18n";
@@ -14,7 +14,7 @@ import NotificationSettings from "./NotificationSettings";
 import FactoryReset from "./FactoryReset";
 import UpdatesPanel, { type UpdateState } from "./UpdatesPanel";
 
-export type Section = "general" | "java" | "updates" | "notifications" | "integrations" | "diagnostics" | "about";
+export type Section = "general" | "java" | "updates" | "notifications" | "integrations" | "diagnostics" | "experimental" | "about";
 const SECTIONS: { id: Section; icon: LucideIcon }[] = [
   { id: "general", icon: Palette },
   { id: "java", icon: Coffee },
@@ -22,6 +22,7 @@ const SECTIONS: { id: Section; icon: LucideIcon }[] = [
   { id: "notifications", icon: Bell },
   { id: "integrations", icon: Plug },
   { id: "diagnostics", icon: Stethoscope },
+  { id: "experimental", icon: FlaskConical },
   { id: "about", icon: Info },
 ];
 
@@ -363,6 +364,20 @@ export default function SettingsView({
                 </div>
               </section>
             </>
+          )}
+
+          {section === "experimental" && (
+            <section className="panel pad-lg">
+              <h3>{t("settings.exp.title")}</h3>
+              <div className="notice warn small">{t("settings.exp.warning")}</div>
+              <label className="check exp-toggle">
+                <input type="checkbox" checked={settings.experimentalOctohub} onChange={(e) => onChange({ experimentalOctohub: e.target.checked })} />
+                <span>
+                  <b>{t("settings.exp.octohub")}</b>
+                  <small className="muted">{t("settings.exp.octohubHint")}</small>
+                </span>
+              </label>
+            </section>
           )}
 
           {section === "integrations" && (

@@ -1,4 +1,6 @@
 mod auth;
+mod dashboard;
+mod nbt;
 mod config;
 mod events;
 mod desktop;
@@ -484,8 +486,14 @@ fn intro_enforced() -> bool {
 }
 
 #[tauri::command]
-async fn check_launcher_update(state: State<'_, AppState>, channel: String) -> Result<launcher_update::UpdateCheck, String> {
-    launcher_update::check(&state.client, &channel).await.map_err(err)
+async fn check_launcher_update(state: State<'_, AppState>, channel: String, force: Option<bool>) -> Result<launcher_update::UpdateCheck, String> {
+    launcher_update::check(&state.client, &channel, force.unwrap_or(false)).await.map_err(err)
+}
+
+/// Lista wydań wybranego kanału (z cache'em odpowiedzi GitHub) do wyboru konkretnej wersji.
+#[tauri::command]
+async fn list_launcher_releases(state: State<'_, AppState>, channel: String, force: Option<bool>) -> Result<Vec<launcher_update::ReleaseEntry>, String> {
+    launcher_update::list(&state.client, &channel, force.unwrap_or(false)).await.map_err(err)
 }
 
 #[derive(serde::Serialize, Clone)]
@@ -500,28 +508,41 @@ struct UpdaterProgress {
 /// Pobiera i instaluje najnowsze wydanie z wybranego kanału (podpisane pliki z `latest.json`).
 /// Postęp przychodzi eventem `updater-progress`; po sukcesie UI wywołuje `app_restart`.
 #[tauri::command]
-async fn install_launcher_update(app: AppHandle, state: State<'_, AppState>, channel: String) -> Result<String, String> {
+async fn install_launcher_update(app: AppHandle, state: State<'_, AppState>, channel: String, tag: Option<String>) -> Result<String, String> {
     if state.busy.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
         return Err("Poczekaj na zakończenie instalacji lub zamknij grę przed aktualizacją launchera".into());
     }
-    let res = install_launcher_update_inner(&app, &state, &channel).await;
+    let res = install_launcher_update_inner(&app, &state, &channel, tag.as_deref()).await;
     if res.is_err() {
         state.busy.store(false, Ordering::SeqCst); // po sukcesie aplikacja się restartuje – flaga zostaje zajęta
     }
     res
 }
 
-async fn install_launcher_update_inner(app: &AppHandle, state: &AppState, channel: &str) -> Result<String, String> {
-    let check = launcher_update::check(&state.client, channel).await.map_err(err)?;
-    let Some(latest) = check.latest.filter(|_| check.update_available) else {
-        return Err("Masz już najnowszą wersję launchera".into());
+async fn install_launcher_update_inner(app: &AppHandle, state: &AppState, channel: &str, tag: Option<&str>) -> Result<String, String> {
+    // konkretna wersja (także starsza = downgrade) musi pochodzić z listy wybranego kanału
+    let target = match tag {
+        Some(t) => {
+            let e = launcher_update::find_in_channel(&state.client, channel, t).await.map_err(err)?;
+            if e.installed {
+                return Err("Ta wersja jest już zainstalowana".into());
+            }
+            e.info
+        }
+        None => {
+            let check = launcher_update::check(&state.client, channel, false).await.map_err(err)?;
+            check.latest.filter(|_| check.update_available).ok_or_else(|| "Masz już najnowszą wersję launchera".to_string())?
+        }
     };
+    let latest = target;
     let url = launcher_update::manifest_url(&latest.tag).map_err(err)?;
     let url: url::Url = url.parse().map_err(|e| format!("{e}"))?;
     let updater = app
         .updater_builder()
         .endpoints(vec![url])
         .map_err(|e| format!("{e}"))?
+        // wersję wybiera użytkownik z listy kanału: dopuszczamy także starszą (kontrolowany downgrade)
+        .version_comparator(|current, remote| remote.version != current)
         .build()
         .map_err(|e| format!("{e}"))?;
     let update = updater
@@ -1088,6 +1109,7 @@ async fn play(
     state: State<'_, AppState>,
     settings: Settings,
     instance_id: String,
+    quick: Option<launch::QuickPlay>,
 ) -> Result<(), String> {
     let st = state.inner().clone();
     if st
@@ -1098,7 +1120,7 @@ async fn play(
         return Err("Trwa instalacja lub gra jest już uruchomiona".into());
     }
     let mut guard = BusyGuard { flag: st.busy.clone(), armed: true };
-    match play_inner(&app, &st, settings, &instance_id).await {
+    match play_inner(&app, &st, settings, &instance_id, quick.as_ref()).await {
         Ok(()) => {
             guard.armed = false; // flagę zwolni wątek-strażnik po zakończeniu gry
             Ok(())
@@ -1113,7 +1135,7 @@ async fn play(
     }
 }
 
-async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance_id: &str) -> anyhow::Result<()> {
+async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance_id: &str, quick: Option<&launch::QuickPlay>) -> anyhow::Result<()> {
     validate_settings(&settings)?;
     config::save(&settings)?;
     let inst = instances::get(instance_id)?;
@@ -1172,6 +1194,8 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
 
     let cmd = launch::build(&launch::Params {
         meta: &meta,
+        mc_version: &inst.mc_version,
+        quick,
         session: &session,
         java: &java.path,
         ram_gb: inst.ram_gb.unwrap_or(settings.ram_gb).max(1),
@@ -1186,6 +1210,21 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
     launch::spawn(app, cmd, st.child.clone(), st.busy.clone(), inst.id.clone(), inst.mc_version.clone())?;
     log(app, "launcher", format!("Uruchomiono Minecrafta {}", meta.id));
     Ok(())
+}
+
+/// Serwery (`servers.dat`) i ostatnie światy (`saves/`) instancji dla ekranu głównego.
+#[tauri::command]
+async fn dashboard_extras(instance_id: String) -> Result<dashboard::Extras, String> {
+    tauri::async_runtime::spawn_blocking(move || dashboard::extras(&instance_id))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(err)
+}
+
+/// Liczba modów, zajętość i wolne miejsce na dysku instancji.
+#[tauri::command]
+async fn dashboard_stats() -> Result<dashboard::Stats, String> {
+    tauri::async_runtime::spawn_blocking(dashboard::stats).await.map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -1237,6 +1276,7 @@ pub fn run() {
             missing_files,
             cf_builtin,
             check_launcher_update,
+            list_launcher_releases,
             intro_enforced,
             install_launcher_update,
             app_restart,
@@ -1306,7 +1346,9 @@ pub fn run() {
             clear_cache,
             export_logs,
             play,
-            stop_game
+            stop_game,
+            dashboard_extras,
+            dashboard_stats
         ])
         .setup(|app| {
             paths::set_instances_override(&config::load().instances_dir);

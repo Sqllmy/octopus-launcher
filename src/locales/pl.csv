@@ -458,10 +458,6 @@ locale.openFolder,Otwórz folder tłumaczeń (custom/locales/)
 locale.exportTemplate,Eksportuj szablon CSV
 locale.reload,Przeładuj tłumaczenia z dysku
 locale.reloaded,Przeładowano tłumaczenia (języki: {n}).
-settings.gen.channel.release,Release
-settings.gen.channelDesc.release,Oficjalne wydania w formacie x.x.x – przetestowane i polecane większości graczy.
-settings.gen.channel.notr,NotR
-settings.gen.channelDesc.notr,Not Release – wewnętrzne wersje testowe (x.x.x-notr) oraz nowsze wydania Release; mogą być niestabilne.
 wiz.step,Krok {n} z {total}
 wiz.back,Wstecz
 wiz.next,Dalej
@@ -693,3 +689,69 @@ settings.dev.intro,Ekran powitalny (tryb deweloperski)
 settings.dev.introHint,"Wymagany przy pierwszym uruchomieniu od nightly-11. Ustaw OCTOPUS_FORCE_INTRO=1, aby wymusić go w dowolnej kompilacji."
 settings.dev.introShow,Pokaż intro teraz
 settings.dev.introReset,Zresetuj flagę intro
+nav.home,Start
+home.title,Start
+home.empty,Brak instancji
+home.emptyHint,"Utwórz pierwszą instancję, aby zacząć grać."
+home.openInstances,Przejdź do instancji
+home.continue,Kontynuuj grę
+home.lastPlayed,ostatnio grano
+home.playNow,Graj teraz
+home.play,Graj
+home.stop,Zatrzymaj
+home.join,Dołącz
+home.openWorld,Otwórz świat
+home.launchInstance,Uruchom instancję
+home.worldNeeds120,Bezpośrednie wejście do świata wymaga Minecrafta 1.20+. Instancja zostanie uruchomiona normalnie.
+home.statPlaytime,Łączny czas gry
+home.statInstances,Instancje
+home.statMods,Zainstalowane mody
+home.statDisk,Zajęte miejsce
+home.free,wolne: {v}
+home.quickJoin,Szybkie dołączanie
+home.servers,Serwery
+home.worlds,Ostatnie światy
+home.noServers,Brak zapisanych serwerów w tej instancji.
+home.noWorlds,Brak światów w tej instancji.
+home.topInstances,Najczęściej grane
+home.pinned,Przypięte instancje
+home.recent,Ostatnie instancje
+home.edit,Edytuj instancję
+upd.l.installVersion,Zainstaluj {v}
+upd.l.versions,Dostępne wersje
+upd.l.pickVersion,Wybierz wersję…
+upd.l.noVersions,Brak wersji w tym kanale
+upd.l.refreshList,Odśwież listę
+upd.l.tagLatest,Najnowsza
+upd.l.tagPre,Pre-release
+upd.l.tagInstalled,Zainstalowana
+upd.l.downgradeNote,To starsza wersja niż zainstalowana. Obniżenie wersji może powodować niezgodności z ustawieniami i danymi.
+upd.l.downgradeWarn,"Obniżyć wersję z {cur} do {v}?
+
+Starsze wersje mogą nie rozumieć danych utworzonych przez nowszą. Najpierw zrób kopię zapasową. Launcher zostanie uruchomiony ponownie."
+upd.l.testWarn,Zainstalować wersję przedpremierową {v}? Może być niestabilna. Launcher zostanie uruchomiony ponownie.
+settings.section.experimental,Eksperymentalne
+settings.exp.title,Funkcje eksperymentalne
+settings.exp.warning,Te funkcje są niedokończone i mogą się zmieniać lub nie działać. Używasz ich na własne ryzyko.
+settings.exp.octohub,Odblokuj OctoHub (zastępuje standardową przeglądarkę treści)
+settings.exp.octohubHint,"Po włączeniu OctoHub zastępuje przeglądarkę treści w nawigacji oraz w skrótach dodawania modów/paczek/shaderów, zachowując docelową instancję, loader i wersję Minecrafta. Działa od razu."
+settings.gen.channel.stable,Stable
+settings.gen.channelDesc.stable,Tylko pełne wydania – przetestowane i polecane większości graczy.
+settings.gen.channel.rc,Release Candidate (RC)
+settings.gen.channelDesc.rc,"Kandydaci na wydanie (-rc.*) oraz wydania Stable – bliskie finału, ale mogą zawierać błędy."
+settings.gen.channel.nightly,Nightly / Dev
+settings.gen.channelDesc.nightly,"Wszystkie wersje testowe (nightly, notr), kandydaci RC i wydania Stable – mogą być niestabilne."
+home.noPlaytime,Brak zapisanego czasu gry.
+home.screenshots,Ostatnie zrzuty ekranu
+home.noShots,"Brak zrzutów ekranu. Naciśnij F2 w grze, aby zrobić pierwszy."
+home.seeAll,Zobacz wszystkie
+home.news,Najnowsze aktualności
+home.noNews,Brak aktualności do wyświetlenia (lub brak internetu).
+home.changelogs,Najnowsze zmiany
+home.noChangelogs,Brak changelogów do wyświetlenia (lub brak internetu).
+home.neverPlayed,Jeszcze nie grano
+home.openFolder,Otwórz folder instancji
+home.qpModern,Quick Play: serwery + światy
+home.qpLegacy,Starsza wersja: tylko serwery
+home.qpModernTip,Ta wersja Minecrafta pozwala wejść bezpośrednio na serwer lub do świata.
+home.more,+{n} więcej
