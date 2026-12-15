@@ -205,6 +205,17 @@ export default function SettingsView({
                 </div>
               </section>
 
+              {import.meta.env.DEV && (
+                <section className="panel pad-lg">
+                  <h3>{t("settings.dev.intro")}</h3>
+                  <small className="muted">{t("settings.dev.introHint")}</small>
+                  <div className="btn-row">
+                    <button className="ghost" onClick={() => { onChange({ introCompleted: false }); window.dispatchEvent(new Event("octopus:intro")); }}>{t("settings.dev.introShow")}</button>
+                    <button className="ghost" onClick={() => onChange({ introCompleted: false })}>{t("settings.dev.introReset")}</button>
+                  </div>
+                </section>
+              )}
+
               <FactoryReset />
 
               <ThemeSettings theme={settings.theme} customs={customThemes} onTheme={(id) => onChange({ theme: id })} onReload={onReloadThemes} />

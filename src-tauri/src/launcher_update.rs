@@ -72,9 +72,17 @@ fn in_channel(channel: &str, tag: &str, prerelease_flag: bool) -> bool {
     let Some((_, pre)) = parse(tag) else { return false };
     let full = !prerelease_flag && pre.is_empty();
     match channel {
-        "notr" => full || (pre.first().is_some_and(|p| p.eq_ignore_ascii_case("notr"))),
+        "notr" => full || pre.first().is_some_and(|p| p.eq_ignore_ascii_case("notr") || p.to_ascii_lowercase().starts_with("nightly")),
         _ => full,
     }
+}
+
+/// Od tej wersji obowiązkowy jest ekran powitalny (intro); wcześniej tylko do testów (`OCTOPUS_FORCE_INTRO=1`).
+pub const INTRO_ENFORCED_FROM: &str = "0.1.0-nightly-11";
+
+pub fn intro_enforced() -> bool {
+    std::env::var("OCTOPUS_FORCE_INTRO").is_ok_and(|v| !v.is_empty() && v != "0")
+        || cmp_versions(CURRENT, INTRO_ENFORCED_FROM) != Ordering::Less
 }
 
 pub fn pick(releases: &Value, channel: &str) -> Option<ReleaseInfo> {
@@ -146,6 +154,14 @@ pub async fn check(client: &reqwest::Client, channel: &str) -> Result<UpdateChec
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn nightly_versions_and_intro_gate() {
+        assert_eq!(cmp_versions("0.1.0-nightly-11", "0.1.0-nightly-10-b"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.0-nightly-10-b", INTRO_ENFORCED_FROM), Ordering::Less);
+        assert!(in_channel("notr", "v0.1.0-nightly-11", true));
+        assert!(!in_channel("release", "v0.1.0-nightly-11", true));
+    }
 
     #[test]
     fn manifest_url_for_tag() {

@@ -1,7 +1,7 @@
 {
   "name": "mc-launcher",
   "private": true,
-  "version": "0.1.0-notr.9",
+  "version": "0.1.0-nightly-10-b",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -114,7 +114,7 @@ jobs:
           releaseName: "Octopus Launcher ${{ github.ref_name }}"
           releaseBody: ${{ needs.notes.outputs.body }}
           releaseDraft: false
-          prerelease: ${{ contains(github.ref_name, '-notr') }}
+          prerelease: ${{ contains(github.ref_name, '-notr') || contains(github.ref_name, '-nightly') }}
           # pliki aktualizatora (.sig) i latest.json dołączane do wydania
           includeUpdaterJson: true
           updaterJsonPreferNsis: true

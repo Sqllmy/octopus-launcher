@@ -678,3 +678,18 @@ upd.l.installing,Instalowanie…
 upd.l.restarting,Uruchamianie ponownie…
 upd.l.later,Później
 wiz.account.required,"Aby kontynuować, wymagane jest konto Microsoft z grą Minecraft: Java Edition."
+intro.title,Witaj w Octopus Launcher
+intro.subtitle,"Krótki przegląd tego, co dostajesz, zanim zaczniemy konfigurację."
+intro.f1.title,Izolowane instancje
+intro.f1.text,"Każdy profil ma własne mody, zapisy i ustawienia."
+intro.f2.title,Tylko oficjalne konta
+intro.f2.text,Logowanie kontem Microsoft z grą Minecraft: Java Edition.
+intro.f3.title,"Mody, paczki i skiny"
+intro.f3.text,"Przeglądaj Modrinth i CurseForge, zarządzaj skinami i zrzutami ekranu."
+intro.f4.title,Aktualizacje jednym kliknięciem
+intro.f4.text,Launcher aktualizuje się sam i uruchamia ponownie na Twoje polecenie.
+intro.start,Zaczynajmy
+settings.dev.intro,Ekran powitalny (tryb deweloperski)
+settings.dev.introHint,"Wymagany przy pierwszym uruchomieniu od nightly-11. Ustaw OCTOPUS_FORCE_INTRO=1, aby wymusić go w dowolnej kompilacji."
+settings.dev.introShow,Pokaż intro teraz
+settings.dev.introReset,Zresetuj flagę intro

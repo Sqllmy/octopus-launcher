@@ -1231,3 +1231,27 @@ button.src-badge.on { background: var(--hover); box-shadow: 0 0 0 1px currentCol
 .upd-progress i.indeterminate { opacity: 0.5; animation: pulse 1.2s ease-in-out infinite; }
 .update-banner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 20px 8px; padding: 8px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); }
 .update-banner .ghost { margin-left: auto; }
+
+/* ---------- intro (ekran powitalny) ---------- */
+.intro-card { width: min(760px, 100%); align-items: center; text-align: center; }
+.intro-head h1 { margin: 0 0 6px; font-size: 26px; }
+.intro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; text-align: left; }
+.intro-feat { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); min-width: 0; }
+.intro-feat p { margin: 4px 0 0; }
+.intro-ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+.intro-card .wizard-actions { width: 100%; }
+@media (max-width: 640px) { .intro-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- jasne motywy: kontrast przycisków, baner aktualizacji, karty instancji ---------- */
+[data-theme="light"] .ghost, [data-theme="warm"] .ghost { color: var(--text-2); border-color: color-mix(in srgb, var(--text) 24%, var(--border)); }
+[data-theme="light"] .ghost:hover:not(:disabled), [data-theme="warm"] .ghost:hover:not(:disabled) { color: var(--text); border-color: color-mix(in srgb, var(--text) 40%, var(--border)); }
+[data-theme="light"] .ghost:disabled, [data-theme="warm"] .ghost:disabled { opacity: 1; color: color-mix(in srgb, var(--text) 38%, var(--panel)); border-color: var(--border); background: color-mix(in srgb, var(--text) 5%, transparent); }
+[data-theme="light"] .primary:disabled, [data-theme="warm"] .primary:disabled { opacity: 1; color: color-mix(in srgb, var(--text) 42%, var(--panel)); background: color-mix(in srgb, var(--text) 12%, var(--panel)); box-shadow: none; }
+.update-banner { justify-content: flex-start; gap: 12px 16px; }
+.update-banner .ghost { margin-left: 0; flex: none; }
+.update-banner .self-update.compact { flex: 0 1 auto; }
+.im-scroll { padding-right: 10px; }
+.im-row { padding-right: 12px; gap: 8px; }
+.im-row > .im-badge, .im-row > .im-star { flex: none; }
+.im-star { width: 24px; height: 24px; padding: 0; }
+.im-row.sel .im-star { opacity: 1; }

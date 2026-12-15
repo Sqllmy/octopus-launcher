@@ -1,4 +1,4 @@
-//! OctoHub (eksperymentalny, tylko kompilacje `notr`): wspólne wyszukiwanie w Modrinth, CurseForge
+//! OctoHub (eksperymentalny, tylko kompilacje `notr` i `nightly`): wspólne wyszukiwanie w Modrinth, CurseForge
 //! i FTB z łączeniem duplikatów. Priorytet źródeł przy duplikatach: Modrinth > CurseForge > FTB.
 
 use std::time::Duration;
@@ -13,7 +13,7 @@ const TIMEOUT: Duration = Duration::from_secs(15);
 
 /// Czy podana wersja to kompilacja testowa `notr` (np. `0.1.0-notr.6`).
 pub fn is_notr_version(v: &str) -> bool {
-    v.split(|c: char| c == '-' || c == '+').skip(1).any(|p| p == "notr" || p.starts_with("notr."))
+    v.split(|c: char| c == '-' || c == '+').skip(1).any(|p| p == "notr" || p.starts_with("notr.") || p == "nightly")
 }
 
 pub fn is_notr() -> bool {
@@ -205,6 +205,7 @@ mod tests {
         assert!(is_notr_version("0.1.0-notr.6"));
         assert!(is_notr_version("1.2.3-notr"));
         assert!(is_notr_version("1.2.3-notr+build5"));
+        assert!(is_notr_version("0.1.0-nightly-10-b"));
         assert!(!is_notr_version("0.1.0"));
         assert!(!is_notr_version("0.1.0-open-test.1"));
         assert!(!is_notr_version("0.1.0-notrelease"));

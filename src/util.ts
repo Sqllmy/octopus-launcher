@@ -60,7 +60,7 @@ export function fileToIconDataUrl(file: File, size = 128): Promise<string> {
 
 /** Czy wersja to kompilacja testowa `notr` (np. `0.1.0-notr.6`); lustro `octohub::is_notr_version`. */
 export function isNotrVersion(v: string): boolean {
-  return /-notr(\.|\+|$)/.test(v);
+  return /-(notr|nightly)(\.|-|\+|$)/.test(v);
 }
 
 /** Czas z API: ISO-8601 albo sekundy unixowe jako tekst → Date (null, gdy brak lub błędny). */

@@ -28,6 +28,7 @@ import NewsView from "./components/NewsView";
 import ChangelogView from "./components/ChangelogView";
 import RoadmapView from "./components/RoadmapView";
 import Onboarding from "./components/Onboarding";
+import Intro from "./components/Intro";
 import TopBar, { type Phase, type ProgressView } from "./components/TopBar";
 
 const MAX_LOG = 3000;
@@ -44,6 +45,15 @@ export default function App() {
   const [updErr, setUpdErr] = useState<string | null>(null);
   const [appVersion, setAppVersion] = useState("");
   const [notr, setNotr] = useState(false);
+  // intro: wymagane od nightly-11 (lub OCTOPUS_FORCE_INTRO=1); w dev można je wywołać z Ustawień
+  const [introEnforced, setIntroEnforced] = useState(false);
+  const [introForce, setIntroForce] = useState(false);
+  useEffect(() => {
+    api.introEnforced().then(setIntroEnforced).catch(() => {});
+    const h = () => setIntroForce(true);
+    window.addEventListener("octopus:intro", h);
+    return () => window.removeEventListener("octopus:intro", h);
+  }, []);
   const [versions, setVersions] = useState<VersionEntry[]>([]);
   const [versionsError, setVersionsError] = useState<string | null>(null);
   const [javas, setJavas] = useState<JavaInstall[]>([]);
@@ -510,7 +520,16 @@ export default function App() {
         />
       </div>
 
-      {!settings.setupCompleted && (
+      {(introForce || (introEnforced && !settings.introCompleted)) && (
+        <Intro
+          onDone={() => {
+            setIntroForce(false);
+            update({ introCompleted: true });
+          }}
+        />
+      )}
+
+      {!settings.setupCompleted && (introEnforced ? settings.introCompleted : true) && !introForce && (
         <Onboarding
           settings={settings}
           onChange={update}

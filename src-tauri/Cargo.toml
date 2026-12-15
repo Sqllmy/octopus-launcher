@@ -1,6 +1,6 @@
 [package]
 name = "mc-launcher"
-version = "0.1.0-notr.9"
+version = "0.1.0-nightly-10-b"
 description = "Octopus Launcher – lekki launcher Minecrafta"
 authors = ["Sqllmy"]
 license = "GPL-3.0-only"

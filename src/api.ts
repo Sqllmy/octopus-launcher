@@ -68,6 +68,8 @@ export interface Settings {
   systemNotifications: boolean;
   /** Obowiązkowa konfiguracja początkowa ukończona. */
   setupCompleted: boolean;
+  /** Ekran powitalny zatwierdzony (wymagany od nightly-11). */
+  introCompleted: boolean;
   /** Własny katalog instancji (pusty = domyślny). */
   instancesDir: string;
 }
@@ -224,6 +226,7 @@ export interface UpdaterProgress {
   total: number | null;
   stage: "downloading" | "installing";
 }
+export const introEnforced = () => invoke<boolean>("intro_enforced");
 export const installLauncherUpdate = (channel: string) => invoke<string>("install_launcher_update", { channel });
 export const appRestart = () => invoke<void>("app_restart");
 export const checkLauncherUpdate = (channel: string) => invoke<UpdateCheck>("check_launcher_update", { channel });

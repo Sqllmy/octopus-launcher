@@ -678,3 +678,18 @@ upd.l.installing,Installing…
 upd.l.restarting,Restarting…
 upd.l.later,Later
 wiz.account.required,A Microsoft account that owns Minecraft: Java Edition is required to continue.
+intro.title,Welcome to Octopus Launcher
+intro.subtitle,A quick look at what you get before we set things up.
+intro.f1.title,Isolated instances
+intro.f1.text,"Every profile has its own mods, saves and settings."
+intro.f2.title,Official accounts only
+intro.f2.text,Sign in with a Microsoft account that owns Minecraft: Java Edition.
+intro.f3.title,"Mods, packs and skins"
+intro.f3.text,"Browse Modrinth and CurseForge, manage skins and screenshots."
+intro.f4.title,Updates in one click
+intro.f4.text,The launcher updates itself and restarts when you say so.
+intro.start,Get started
+settings.dev.intro,Intro screen (development)
+settings.dev.introHint,Required on first launch from nightly-11. Set OCTOPUS_FORCE_INTRO=1 to enforce it in any build.
+settings.dev.introShow,Show intro now
+settings.dev.introReset,Reset intro flag

@@ -477,6 +477,12 @@ async fn apply_mod_updates(app: AppHandle, state: State<'_, AppState>, instance_
     Ok(r)
 }
 
+/// Czy bieżąca kompilacja wymaga zatwierdzenia ekranu powitalnego (nightly-11+ lub `OCTOPUS_FORCE_INTRO=1`).
+#[tauri::command]
+fn intro_enforced() -> bool {
+    launcher_update::intro_enforced()
+}
+
 #[tauri::command]
 async fn check_launcher_update(state: State<'_, AppState>, channel: String) -> Result<launcher_update::UpdateCheck, String> {
     launcher_update::check(&state.client, &channel).await.map_err(err)
@@ -1201,6 +1207,7 @@ pub fn run() {
             missing_files,
             cf_builtin,
             check_launcher_update,
+            intro_enforced,
             install_launcher_update,
             app_restart,
             get_roadmap,

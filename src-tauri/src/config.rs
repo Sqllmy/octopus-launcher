@@ -47,6 +47,8 @@ pub struct Settings {
     /// Czy obowiązkowa konfiguracja początkowa została ukończona.
     #[serde(alias = "onboardingCompleted")]
     pub setup_completed: bool,
+    /// Czy ekran powitalny (intro) został zatwierdzony; egzekwowany od `INTRO_ENFORCED_FROM`.
+    pub intro_completed: bool,
     /// Własny katalog instancji (pusty = domyślny w katalogu danych).
     pub instances_dir: String,
 }
@@ -76,6 +78,7 @@ impl Default for Settings {
             system_notifications: false,
             theme: "dark".into(),
             setup_completed: false,
+            intro_completed: false,
             instances_dir: String::new(),
         }
     }
