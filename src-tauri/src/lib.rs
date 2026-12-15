@@ -160,11 +160,21 @@ fn system_memory_gb() -> u32 {
     (sys.total_memory() / (1024 * 1024 * 1024)) as u32
 }
 
+/// Otwiera adres http(s) w domyślnej przeglądarce albo plik/katalog w menedżerze plików.
+/// Na Windows `explorer <url>` zamiast przeglądarki otwiera Eksplorator plików, więc adresy URL
+/// przekazujemy do `url.dll,FileProtocolHandler` (domyślna aplikacja protokołu http/https).
 fn open_with_system(target: &str) -> anyhow::Result<()> {
+    let is_url = target.starts_with("https://") || target.starts_with("http://");
     let mut cmd = if cfg!(windows) {
-        let mut c = Command::new("explorer");
-        c.arg(target);
-        c
+        if is_url {
+            let mut c = Command::new("rundll32");
+            c.arg("url.dll,FileProtocolHandler").arg(target);
+            c
+        } else {
+            let mut c = Command::new("explorer");
+            c.arg(target);
+            c
+        }
     } else if cfg!(target_os = "macos") {
         let mut c = Command::new("open");
         c.arg(target);
@@ -778,6 +788,9 @@ async fn ms_begin_browser(app: AppHandle, state: State<'_, AppState>) -> Result<
     let cfg = config::load();
     let ms = MicrosoftAuth::new(state.client.clone(), &cfg.azure_client_id).map_err(err)?;
     let login = ms.prepare_browser_login().map_err(err)?;
+    if !login.url.starts_with("https://login.microsoftonline.com/") {
+        return Err("Nieprawidłowy adres logowania Microsoft".into());
+    }
     let my_gen = state.ms_gen.fetch_add(1, Ordering::SeqCst) + 1;
     open_with_system(&login.url).map_err(err)?;
 
