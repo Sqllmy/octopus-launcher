@@ -20,7 +20,7 @@ import NewInstanceModal from "./components/NewInstanceModal";
 import SettingsView from "./components/SettingsView";
 import Sidebar, { type Tab } from "./components/Sidebar";
 import Splash from "./components/Splash";
-import MediaView from "./components/MediaView";
+import MediaView, { type MediaPreset } from "./components/MediaView";
 import NewsView from "./components/NewsView";
 import ChangelogView from "./components/ChangelogView";
 import RoadmapView from "./components/RoadmapView";
@@ -35,6 +35,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [instances, setInstances] = useState<Instance[]>([]);
   const [settingsSection, setSettingsSection] = useState<Section>("general");
+  const [mediaPreset, setMediaPreset] = useState<MediaPreset | null>(null);
   const [updCheck, setUpdCheck] = useState<UpdateCheck | null>(null);
   const [updBusy, setUpdBusy] = useState(false);
   const [updErr, setUpdErr] = useState<string | null>(null);
@@ -53,7 +54,6 @@ export default function App() {
   const [unread, setUnread] = useState(0);
   const [modal, setModal] = useState<"new" | null>(null);
   const [modsVersion, setModsVersion] = useState(0);
-  const [detailId, setDetailId] = useState<string | null>(null);
   const [browseKind, setBrowseKind] = useState<ContentKind>("mod");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [customThemes, setCustomThemes] = useState<CustomTheme[]>([]);
@@ -111,7 +111,6 @@ export default function App() {
 
   const openTab = (t: Tab) => {
     setTab(t);
-    if (t === "instances") setDetailId(null);
     if (t === "console") setUnread(0);
   };
   const feedUnread = useFeeds(tab, t);
@@ -274,9 +273,13 @@ export default function App() {
       if (target.startsWith("settings:")) {
         setSettingsSection(target.slice(9) as Section);
         openTabRef.current("settings");
+      } else if (target.startsWith("media:")) {
+        const [, instanceId, kind] = target.split(":");
+        setMediaPreset({ instanceId, tab: kind === "screenshots" ? "screenshots" : "logs", n: Date.now() });
+        openTabRef.current("media");
       } else if (target.startsWith("instance:")) {
         openTabRef.current("instances");
-        setDetailId(target.slice(9));
+        update({ selectedInstance: target.slice(9) });
       } else openTabRef.current(target as Tab);
     };
     window.addEventListener("octopus:nav", h);
@@ -297,7 +300,6 @@ export default function App() {
       await api.deleteInstance(id);
       const rest = instances.filter((i) => i.id !== id);
       setInstances(rest);
-      setDetailId(null);
       update({ selectedInstance: rest[0]?.id ?? null });
     } catch (e) {
       addLog({ source: "error", message: String(e) });
@@ -352,7 +354,6 @@ export default function App() {
   const accountOk = !!account;
   const canPlay = (id: string) =>
     accountOk && (phase === "idle" || (phase === "running" && playingId === id));
-  const detail = instances.find((i) => i.id === detailId) ?? null;
   const selected = instances.find((i) => i.id === settings.selectedInstance) ?? null;
   const playing = instances.find((i) => i.id === playingId) ?? null;
   const accountName = account?.username ?? "—";
@@ -372,48 +373,49 @@ export default function App() {
         <div className="main">
           <TopBar phase={phase} progress={progress} />
           <div className="workspace">
-            <div className="view" key={`${tab}-${detailId ?? ""}`}>
-              {tab === "instances" && !detail && (
+            <div className="view" key={tab}>
+              {tab === "instances" && (
                 <InstancesView
                   instances={instances}
+                  selectedId={settings.selectedInstance}
                   playingId={playingId}
                   phase={phase}
-                  accountOk={accountOk}
-                  onOpen={(id) => {
-                    update({ selectedInstance: id });
-                    setDetailId(id);
-                  }}
+                  onSelect={(id) => update({ selectedInstance: id })}
                   onNew={() => setModal("new")}
                   onRefresh={refreshInstances}
                   updCounts={updCounts}
                   onUpdCount={setUpdCount}
-                  onPlay={onPlay}
-                  onDelete={removeInstance}
-                />
-              )}
-              {tab === "instances" && detail && (
-                <InstanceDetail
-                  inst={detail}
-                  settings={settings}
-                  javas={javas}
-                  maxRam={maxRam}
-                  phase={phase}
-                  active={playingId === detail.id}
-                  canPlay={canPlay(detail.id)}
-                  refreshKey={modsVersion}
-                  onBack={() => setDetailId(null)}
-                  onPlay={() => onPlay(detail.id)}
-                  onChange={changeInstance}
-                  onDelete={() => removeInstance(detail.id)}
-                  onDuplicate={() => duplicate(detail.id)}
-                  onAdd={(kind) => {
-                    update({ selectedInstance: detail.id });
-                    setBrowseKind(kind);
-                    openTab("browse");
-                  }}
-                  onChanged={refreshInstances}
-                  updCount={updCounts[detail.id]}
-                  onUpdCount={setUpdCount}
+                  renderDetail={(inst, g) => (
+                    <InstanceDetail
+                      key={inst.id}
+                      inst={inst}
+                      settings={settings}
+                      javas={javas}
+                      maxRam={maxRam}
+                      phase={phase}
+                      active={playingId === inst.id}
+                      canPlay={canPlay(inst.id)}
+                      refreshKey={modsVersion}
+                      starred={g.data.starred.includes(inst.id)}
+                      note={g.data.notes[inst.id] ?? ""}
+                      onStar={() =>
+                        g.update((d) => ({ ...d, starred: d.starred.includes(inst.id) ? d.starred.filter((x) => x !== inst.id) : [...d.starred, inst.id] }))
+                      }
+                      onNote={(n) => g.update((d) => ({ ...d, notes: { ...d.notes, [inst.id]: n } }), 600)}
+                      onPlay={() => onPlay(inst.id)}
+                      onChange={changeInstance}
+                      onDelete={() => removeInstance(inst.id)}
+                      onDuplicate={() => duplicate(inst.id)}
+                      onAdd={(kind) => {
+                        update({ selectedInstance: inst.id });
+                        setBrowseKind(kind);
+                        openTab("browse");
+                      }}
+                      onChanged={refreshInstances}
+                      updCount={updCounts[inst.id]}
+                      onUpdCount={setUpdCount}
+                    />
+                  )}
                 />
               )}
               {tab === "browse" && (
@@ -459,7 +461,7 @@ export default function App() {
               {tab === "roadmap" && <RoadmapView />}
               {tab === "changelog" && <ChangelogView />}
               {tab === "news" && <NewsView />}
-              {tab === "media" && <MediaView instances={instances} />}
+              {tab === "media" && <MediaView instances={instances} preset={mediaPreset} />}
               {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
               {tab === "accounts" && (
                 <Suspense fallback={null}>
@@ -487,7 +489,7 @@ export default function App() {
         />
       </div>
 
-      {!settings.onboardingCompleted && (
+      {!settings.setupCompleted && (
         <Onboarding
           settings={settings}
           onChange={update}
@@ -496,6 +498,11 @@ export default function App() {
           maxRam={maxRam}
           totalRam={totalRam}
           customThemes={customThemes}
+          javas={javas}
+          javaProgress={javaProgress}
+          onInstallJava={(m) => api.installJava(m).catch((e) => addLog({ source: "error", message: `Java ${m}: ${String(e)}` }))}
+          onRemoveJava={(m) => api.removeJava(m).then(refreshJavas)}
+          onInstancesDirChanged={refreshInstances}
           onFinish={() => {}}
         />
       )}

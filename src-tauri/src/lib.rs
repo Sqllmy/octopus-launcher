@@ -23,7 +23,9 @@ mod paths;
 mod projects;
 mod roadmap;
 mod runtimes;
+mod groups;
 mod skins;
+mod window_title;
 mod versions;
 
 use std::process::{Child, Command};
@@ -67,6 +69,7 @@ fn load_settings() -> Settings {
 
 fn validate_settings(s: &Settings) -> anyhow::Result<()> {
     validate::java_path(s.java_path.as_deref().unwrap_or(""))?;
+    validate::instances_dir(&s.instances_dir)?;
     validate::jvm_args(&s.jvm_args)
 }
 
@@ -78,7 +81,74 @@ fn validate_instance(i: &instances::Instance) -> anyhow::Result<()> {
 #[tauri::command]
 fn save_settings(settings: Settings) -> Result<(), String> {
     validate_settings(&settings).map_err(err)?;
-    config::save(&settings).map_err(err)
+    config::save(&settings).map_err(err)?;
+    paths::set_instances_override(&settings.instances_dir);
+    Ok(())
+}
+
+/// Sprawdza i tworzy własny katalog instancji, po czym od razu go używa. Istniejących instancji nie przenosi.
+#[tauri::command]
+fn set_instances_dir(state: State<'_, AppState>, path: String) -> Result<String, String> {
+    if state.busy.load(Ordering::SeqCst) {
+        return Err("Poczekaj na zakończenie instalacji lub gry".into());
+    }
+    validate::instances_dir(&path).map_err(err)?;
+    let p = path.trim();
+    if !p.is_empty() {
+        std::fs::create_dir_all(p).map_err(|e| format!("Nie można utworzyć katalogu: {e}"))?;
+        let probe = std::path::Path::new(p).join(".octopus-write-test");
+        std::fs::write(&probe, b"").map_err(|e| format!("Brak zapisu w katalogu: {e}"))?;
+        let _ = std::fs::remove_file(probe);
+    }
+    paths::set_instances_override(p);
+    Ok(paths::instances_dir().to_string_lossy().into_owned())
+}
+
+fn rm_path(p: std::path::PathBuf, dir: bool, failed: &mut Vec<String>) {
+    let r = if dir { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
+    if let Err(e) = r {
+        if e.kind() != std::io::ErrorKind::NotFound {
+            failed.push(format!("{}: {e}", p.display()));
+        }
+    }
+}
+
+/// Przywraca launcher do stanu fabrycznego. Instancje są usuwane tylko przy `delete_instances`.
+/// Zachowane zostają zasoby użytkownika (`custom/`: motywy, tłumaczenia, biblioteka skinów) i pobrane
+/// pliki środowiska gry (`runtime/`).
+#[tauri::command]
+fn factory_reset(state: State<'_, AppState>, delete_instances: bool) -> Result<config::Settings, String> {
+    if state.busy.load(Ordering::SeqCst) {
+        return Err("Poczekaj na zakończenie instalacji lub gry".into());
+    }
+    let mut failed: Vec<String> = Vec::new();
+    // konta i tokeny (także wpisy w systemowym magazynie sekretów)
+    for a in auth::store::list() {
+        if let Err(e) = auth::store::remove(&a.id) {
+            failed.push(format!("konto {}: {e}", a.username));
+        }
+    }
+    rm_path(paths::accounts_file(), false, &mut failed);
+    rm_path(paths::auth_file(), false, &mut failed);
+    rm_path(paths::root().join("instance-groups.json"), false, &mut failed);
+    rm_path(paths::root().join("feed-seen.json"), false, &mut failed);
+    rm_path(paths::root().join("history"), true, &mut failed);
+    rm_path(paths::cache_dir(), true, &mut failed);
+    if delete_instances {
+        let base = paths::instances_dir();
+        for i in instances::list() {
+            if let Ok(d) = instances::dir(&i.id) {
+                rm_path(d, true, &mut failed);
+            }
+        }
+        let _ = std::fs::remove_dir(&base); // tylko gdy pusty
+    }
+    paths::set_instances_override("");
+    rm_path(paths::settings_file(), false, &mut failed);
+    if !failed.is_empty() {
+        return Err(format!("Nie wszystko udało się usunąć: {}", failed.join("; ")));
+    }
+    Ok(config::Settings::default())
 }
 
 #[tauri::command]
@@ -452,6 +522,17 @@ async fn upload_log_to_mclogs(state: State<'_, AppState>, content: String) -> Re
     media::upload_mclogs(&state.client, &content).await.map_err(err)
 }
 
+/// Grupy instancji, ulubione i notatki.
+#[tauri::command]
+fn instance_groups() -> groups::Groups {
+    groups::get()
+}
+
+#[tauri::command]
+fn instance_groups_set(groups: groups::Groups) -> Result<groups::Groups, String> {
+    groups::set(groups).map_err(err)
+}
+
 #[tauri::command]
 fn feed_seen() -> roadmap::Seen {
     roadmap::seen()
@@ -669,8 +750,8 @@ async fn ms_skin(state: State<'_, AppState>, url: Option<String>) -> Result<Opti
 
 /// Skin gracza z oficjalnego API Mojang (UUID) z lokalnym cache; `None`, gdy niedostępny.
 #[tauri::command]
-async fn profile_skin(state: State<'_, AppState>, uuid: String) -> Result<Option<history::SkinTex>, String> {
-    history::skin_for(&state.client, &uuid).await.map_err(err)
+async fn profile_skin(state: State<'_, AppState>, uuid: String, force: Option<bool>) -> Result<Option<history::SkinTex>, String> {
+    history::skin_for(&state.client, &uuid, force.unwrap_or(false)).await.map_err(err)
 }
 
 /// Zapisana lokalnie historia nicków i skinów konta.
@@ -991,7 +1072,7 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
         game_dir: &game_dir,
     })
     .context("budowa polecenia startowego")?;
-    launch::spawn(app, cmd, st.child.clone(), st.busy.clone(), inst.id.clone())?;
+    launch::spawn(app, cmd, st.child.clone(), st.busy.clone(), inst.id.clone(), inst.mc_version.clone())?;
     log(app, "launcher", format!("Uruchomiono Minecrafta {}", meta.id));
     Ok(())
 }
@@ -1045,6 +1126,10 @@ pub fn run() {
             cf_builtin,
             check_launcher_update,
             get_roadmap,
+            instance_groups,
+            set_instances_dir,
+            factory_reset,
+            instance_groups_set,
             feed_seen,
             feed_mark_seen,
             list_screenshots,
@@ -1108,6 +1193,7 @@ pub fn run() {
             stop_game
         ])
         .setup(|app| {
+            paths::set_instances_override(&config::load().instances_dir);
             // Linux/Wayland: ikona i plik .desktop (StartupWMClass = identyfikator okna Tauri)
             desktop::install_desktop_entry(&app.config().identifier);
             Ok(())

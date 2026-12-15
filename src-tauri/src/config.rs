@@ -48,8 +48,11 @@ pub struct Settings {
     pub system_notifications: bool,
     /// Motyw interfejsu: "dark" | "neutral" | "light" | "custom:<id>".
     pub theme: String,
-    /// Czy kreator pierwszego uruchomienia został ukończony (lub pominięty).
-    pub onboarding_completed: bool,
+    /// Czy obowiązkowa konfiguracja początkowa została ukończona.
+    #[serde(alias = "onboardingCompleted")]
+    pub setup_completed: bool,
+    /// Własny katalog instancji (pusty = domyślny w katalogu danych).
+    pub instances_dir: String,
 }
 
 impl Default for Settings {
@@ -78,7 +81,8 @@ impl Default for Settings {
             notify_errors: true,
             system_notifications: false,
             theme: "dark".into(),
-            onboarding_completed: false,
+            setup_completed: false,
+            instances_dir: String::new(),
         }
     }
 }
@@ -86,10 +90,10 @@ impl Default for Settings {
 pub fn load() -> Settings {
     let raw: Option<serde_json::Value> = std::fs::read(paths::settings_file()).ok().and_then(|b| serde_json::from_slice(&b).ok());
     // ustawienia sprzed kreatora (brak pola) oznaczają istniejącą instalację – nie pokazujemy go ponownie
-    let legacy = raw.as_ref().is_some_and(|v| v.get("onboardingCompleted").is_none());
+    let legacy = raw.as_ref().is_some_and(|v| v.get("onboardingCompleted").is_none() && v.get("setupCompleted").is_none());
     let mut s: Settings = raw.and_then(|v| serde_json::from_value(v).ok()).unwrap_or_default();
     if legacy {
-        s.onboarding_completed = true;
+        s.setup_completed = true;
     }
     // dawne kanały: stable → release, beta/opentest/nightly → notr
     s.update_channel = match s.update_channel.as_str() {

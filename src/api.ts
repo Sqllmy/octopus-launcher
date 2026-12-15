@@ -68,7 +68,10 @@ export interface Settings {
   notifyDownloads: boolean;
   notifyErrors: boolean;
   systemNotifications: boolean;
-  onboardingCompleted: boolean;
+  /** Obowiązkowa konfiguracja początkowa ukończona. */
+  setupCompleted: boolean;
+  /** Własny katalog instancji (pusty = domyślny). */
+  instancesDir: string;
 }
 
 export interface JavaInstall {
@@ -358,7 +361,7 @@ export const searchContent = (
   kind: ContentKind,
   query: string,
   mcVersion: string,
-  loader: Loader | "",
+  loader: string,
   categories: string[],
   sort: Sort,
   offset = 0,
@@ -405,7 +408,7 @@ export interface ProfileHistory {
   names: { name: string; seen: number }[];
   skins: { hash: string; variant: string; seen: number; dataUrl: string | null }[];
 }
-export const profileSkin = (uuid: string) => invoke<{ dataUrl: string; variant: string; cached: boolean } | null>("profile_skin", { uuid });
+export const profileSkin = (uuid: string, force = false) => invoke<{ dataUrl: string; variant: string; cached: boolean } | null>("profile_skin", { uuid, force });
 export const profileHistory = (uuid: string) => invoke<ProfileHistory>("profile_history", { uuid });
 export const msSkin = (url?: string | null) => invoke<string | null>("ms_skin", { url: url ?? null });
 
@@ -513,3 +516,22 @@ export interface InstanceUpdates {
 export const checkModUpdates = (instanceIds: string[]) => invoke<InstanceUpdates[]>("check_mod_updates", { instanceIds });
 export const applyModUpdates = (instanceId: string, updates: ModUpdate[]) =>
   invoke<{ updated: string[]; failed: string[] }>("apply_mod_updates", { instanceId, updates });
+
+// ---------- grupy instancji ----------
+export interface InstanceGroup {
+  id: string;
+  name: string;
+  collapsed: boolean;
+}
+export interface InstanceGroups {
+  groups: InstanceGroup[];
+  assign: Record<string, string>;
+  starred: string[];
+  notes: Record<string, string>;
+  collapsedBuiltin: string[];
+}
+export const instanceGroups = () => invoke<InstanceGroups>("instance_groups");
+export const instanceGroupsSet = (groups: InstanceGroups) => invoke<InstanceGroups>("instance_groups_set", { groups });
+
+export const setInstancesDir = (path: string) => invoke<string>("set_instances_dir", { path });
+export const factoryReset = (deleteInstances: boolean) => invoke<Settings>("factory_reset", { deleteInstances });

@@ -2,15 +2,16 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, FolderOpen } from "lucide-react";
 import { listen } from "@tauri-apps/api/event";
 import * as api from "../api";
-import type { AccountView, DeviceCode, MsLogin, Settings } from "../api";
+import type { AccountView, DeviceCode, JavaInstall, JavaProgress, MsLogin, Settings } from "../api";
 import { useTranslation } from "../i18n";
 import { BASE_COLORS, BUILTIN_THEMES, type CustomTheme } from "../theme";
 import logo from "../assets/Octopus_logo.png";
 import CustomSelect from "./CustomSelect";
+import { RUNTIMES, RuntimeRow } from "./SettingsView";
 import SkinHead from "./SkinHead";
 import { CHANNELS } from "./UpdatesPanel";
 
-const STEPS = ["welcome", "theme", "account", "perf", "summary"] as const;
+const STEPS = ["welcome", "theme", "account", "storage", "perf", "java", "summary"] as const;
 
 /** Rekomendowany limit RAM dla gry na podstawie pamięci systemu. */
 export function recommendedRam(totalGb: number): number {
@@ -39,6 +40,11 @@ export default function Onboarding({
   maxRam,
   totalRam,
   customThemes,
+  javas,
+  javaProgress,
+  onInstallJava,
+  onRemoveJava,
+  onInstancesDirChanged,
   onFinish,
 }: {
   settings: Settings;
@@ -48,6 +54,11 @@ export default function Onboarding({
   maxRam: number;
   totalRam: number;
   customThemes: CustomTheme[];
+  javas: JavaInstall[];
+  javaProgress: Record<number, JavaProgress>;
+  onInstallJava: (major: number) => void;
+  onRemoveJava: (major: number) => void;
+  onInstancesDirChanged: () => void;
   onFinish: () => void;
 }) {
   const { t, languages, setLanguage, preference, lang } = useTranslation();
@@ -56,12 +67,15 @@ export default function Onboarding({
   const [code, setCode] = useState<DeviceCode | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dataDir, setDataDir] = useState("");
+  const [instDir, setInstDir] = useState("");
+  const [instDirMsg, setInstDirMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const rec = Math.min(recommendedRam(totalRam), maxRam);
   const ms = accounts.find((a) => a.kind === "microsoft" && a.active) ?? accounts.find((a) => a.kind === "microsoft") ?? null;
   const id = STEPS[step];
 
   useEffect(() => {
-    api.appInfo().then((i) => setDataDir(i.dataDir)).catch(() => {});
+    api.appInfo().then((i) => { setDataDir(i.dataDir); setInstDir(settings.instancesDir || i.instancesDir); }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -121,8 +135,31 @@ export default function Onboarding({
   const langName = languages.find((l) => l.code === lang)?.name ?? lang;
 
   const finish = () => {
-    onChange({ onboardingCompleted: true });
+    onChange({ setupCompleted: true });
     onFinish();
+  };
+  const applyInstDir = async () => {
+    setInstDirMsg(null);
+    try {
+      const dir = await api.setInstancesDir(instDir);
+      setInstDir(dir);
+      onChange({ instancesDir: instDir.trim() });
+      onInstancesDirChanged();
+      setInstDirMsg({ ok: true, text: t("wiz.storage.applied") });
+    } catch (e) {
+      setInstDirMsg({ ok: false, text: String(e) });
+    }
+  };
+  const resetInstDir = async () => {
+    try {
+      const dir = await api.setInstancesDir("");
+      setInstDir(dir);
+      onChange({ instancesDir: "" });
+      onInstancesDirChanged();
+      setInstDirMsg({ ok: true, text: t("wiz.storage.applied") });
+    } catch (e) {
+      setInstDirMsg({ ok: false, text: String(e) });
+    }
   };
   const ram = Math.min(settings.ramGb, maxRam);
 
@@ -219,6 +256,31 @@ export default function Onboarding({
             </>
           )}
 
+          {id === "storage" && (
+            <>
+              <h1>{t("wiz.storage.title")}</h1>
+              <p className="muted">{t("wiz.storage.text")}</p>
+              <div className="field">
+                <span>{t("wiz.perf.dataDir")}</span>
+                <div className="path-row">
+                  <code>{dataDir || "…"}</code>
+                  <button className="ghost sm" onClick={() => api.openDataDir("").catch(() => {})}><FolderOpen size={14} className="ic" />{t("settings.gen.openFolder")}</button>
+                </div>
+                <small className="muted">{t("wiz.perf.dataDirHint")}</small>
+              </div>
+              <div className="field">
+                <span>{t("wiz.storage.instancesDir")}</span>
+                <input value={instDir} spellCheck={false} placeholder="/home/…/instances" onChange={(e) => { setInstDir(e.target.value); setInstDirMsg(null); }} />
+                <div className="btn-row">
+                  <button className="primary sm" disabled={!instDir.trim()} onClick={applyInstDir}>{t("wiz.storage.apply")}</button>
+                  {settings.instancesDir && <button className="ghost sm" onClick={resetInstDir}>{t("wiz.storage.useDefault")}</button>}
+                </div>
+                <small className="muted">{t("wiz.storage.hint")}</small>
+                {instDirMsg && <small className={instDirMsg.ok ? "accent" : "bad-text"}>{instDirMsg.text}</small>}
+              </div>
+            </>
+          )}
+
           {id === "perf" && (
             <>
               <h1>{t("wiz.perf.title")}</h1>
@@ -242,14 +304,6 @@ export default function Onboarding({
                 </div>
               </div>
               <div className="field">
-                <span>{t("wiz.perf.dataDir")}</span>
-                <div className="path-row">
-                  <code>{dataDir || "…"}</code>
-                  <button className="ghost sm" onClick={() => api.openDataDir("").catch(() => {})}><FolderOpen size={14} className="ic" />{t("settings.gen.openFolder")}</button>
-                </div>
-                <small className="muted">{t("wiz.perf.dataDirHint")}</small>
-              </div>
-              <div className="field">
                 <span>{t("settings.gen.channel")}</span>
                 <div className="seg">
                   {CHANNELS.map((c) => (
@@ -260,6 +314,35 @@ export default function Onboarding({
                 </div>
                 <small className="muted">{t(`settings.gen.channelDesc.${settings.updateChannel}`)}</small>
               </div>
+            </>
+          )}
+
+          {id === "java" && (
+            <>
+              <h1>{t("wiz.java.title")}</h1>
+              <p className="muted">{t("wiz.java.text")}</p>
+              <div className="rt-list">
+                {RUNTIMES.map((m) => (
+                  <RuntimeRow key={m} major={m} installed={javas.find((j) => j.managed && j.major === m)} progress={javaProgress[m]} onInstall={() => onInstallJava(m)} onRemove={() => onRemoveJava(m)} />
+                ))}
+              </div>
+              <div className="field">
+                <span>{t("settings.java.detected")}</span>
+                {javas.filter((j) => !j.managed).length === 0 && <small className="muted">{t("settings.java.none")}</small>}
+                {javas.filter((j) => !j.managed).map((j) => (
+                  <div key={j.path} className="sys-java"><b>Java {j.major}</b><small className="muted mono">{j.path}</small></div>
+                ))}
+              </div>
+              <label className="field">
+                <span>{t("settings.java.default")}</span>
+                <CustomSelect value={javas.some((j) => j.path === settings.javaPath) ? settings.javaPath! : ""} onChange={(e) => onChange({ javaPath: e.target.value || null })}>
+                  <option value="">{t("settings.java.auto")}</option>
+                  {javas.map((j) => (
+                    <option key={j.path} value={j.path}>Java {j.major} — {j.managed ? t("java.launcher") : t("java.system")}</option>
+                  ))}
+                </CustomSelect>
+              </label>
+              <small className="muted">{t("wiz.java.hint")}</small>
             </>
           )}
 
@@ -274,8 +357,12 @@ export default function Onboarding({
                 <dd>{themeName}</dd>
                 <dt>{t("account.title")}</dt>
                 <dd>{ms ? `${ms.username} (Microsoft)` : t("wiz.summary.noAccount")}</dd>
+                <dt>{t("wiz.storage.instancesDir")}</dt>
+                <dd className="mono">{settings.instancesDir || t("wiz.storage.default")}</dd>
                 <dt>RAM</dt>
                 <dd>{ram} GB</dd>
+                <dt>Java</dt>
+                <dd>{javas.find((j) => j.path === settings.javaPath) ? `Java ${javas.find((j) => j.path === settings.javaPath)!.major}` : t("settings.java.auto")}</dd>
                 <dt>{t("settings.gen.channel")}</dt>
                 <dd>{t(`settings.gen.channel.${settings.updateChannel}`)}</dd>
               </dl>
@@ -284,14 +371,13 @@ export default function Onboarding({
         </div>
 
         <div className="wizard-actions">
-          <button className="ghost" onClick={finish}>{t("wiz.skip")}</button>
           <span className="spacer" />
           {step > 0 && (
             <button className="ghost" onClick={() => setStep(step - 1)}><ChevronLeft size={16} className="ic" />{t("wiz.back")}</button>
           )}
           {step < STEPS.length - 1 ? (
             <button className="primary" onClick={() => setStep(step + 1)}>
-              {id === "account" && !ms ? t("wiz.account.skip") : t("wiz.next")}<ChevronRight size={16} className="ic" />
+              {t("wiz.next")}<ChevronRight size={16} className="ic" />
             </button>
           ) : (
             <button className="primary" onClick={finish}>{t("wiz.finish")}</button>

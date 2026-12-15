@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Instance } from "../api";
 import { useTranslation } from "../i18n";
 import CustomSelect from "./CustomSelect";
@@ -6,10 +6,17 @@ import LogsPanel from "./LogsPanel";
 import ScreenshotsPanel from "./ScreenshotsPanel";
 
 /** Widok globalny: zrzuty ekranu i logi ze wszystkich profili z filtrem profilu. */
-export default function MediaView({ instances }: { instances: Instance[] }) {
+export type MediaPreset = { instanceId: string; tab: "screenshots" | "logs"; n: number };
+
+export default function MediaView({ instances, preset }: { instances: Instance[]; preset?: MediaPreset | null }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<"screenshots" | "logs">("screenshots");
   const [instanceId, setInstanceId] = useState("");
+  useEffect(() => {
+    if (!preset) return;
+    setTab(preset.tab);
+    setInstanceId(preset.instanceId);
+  }, [preset]);
   const id = instanceId && instances.some((i) => i.id === instanceId) ? instanceId : null;
   return (
     <div className="page media-page">

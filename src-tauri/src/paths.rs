@@ -16,8 +16,19 @@ pub fn root() -> PathBuf {
     dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("mc-launcher")
 }
 
+fn instances_override() -> &'static std::sync::RwLock<Option<PathBuf>> {
+    static O: std::sync::OnceLock<std::sync::RwLock<Option<PathBuf>>> = std::sync::OnceLock::new();
+    O.get_or_init(|| std::sync::RwLock::new(None))
+}
+
+/// Ustawia własny katalog instancji (pusty = domyślny `<root>/instances`).
+pub fn set_instances_override(dir: &str) {
+    let v = dir.trim();
+    *instances_override().write().unwrap_or_else(|e| e.into_inner()) = if v.is_empty() { None } else { Some(PathBuf::from(v)) };
+}
+
 pub fn instances_dir() -> PathBuf {
-    root().join("instances")
+    instances_override().read().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_else(|| root().join("instances"))
 }
 pub fn runtime_dir() -> PathBuf {
     root().join("runtime")

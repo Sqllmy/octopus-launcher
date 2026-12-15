@@ -30,6 +30,7 @@ export default function TitleBar() {
         <img src={logo} alt="" draggable={false} />
         <span>Octopus Launcher</span>
       </div>
+      <div id="titlebar-status" className="tb-status" />
       <div className="tb-controls">
         <button className="tb-btn" onClick={() => win().minimize()} title={t("window.minimize")} aria-label={t("window.minimize")}>
           <Minus size={15} />

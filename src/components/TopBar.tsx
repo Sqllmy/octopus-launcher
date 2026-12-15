@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Progress } from "../api";
 import { useTranslation } from "../i18n";
 
@@ -24,8 +26,22 @@ export default function TopBar({
         ? Math.round((progress.done / progress.total) * 100)
         : 0;
 
+  // Stan „Gotowy / Gra działa” trafia do paska tytułu; osobny pasek pojawia się tylko podczas instalacji.
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById("titlebar-status")), []);
+
+  if (phase !== "installing") {
+    const pill = (
+      <div className="status-pill" role="status">
+        <span className={`led ${phase === "running" ? "on" : ""}`} />
+        {phase === "running" ? t("top.running") : t("top.ready")}
+      </div>
+    );
+    return slot ? createPortal(pill, slot) : null;
+  }
+
   return (
-    <header className="topbar stagger" style={{ ["--i" as string]: 1 }}>
+    <header className="topbar">
       {phase === "installing" ? (
         <div className="status-box">
           <div className="status-row">

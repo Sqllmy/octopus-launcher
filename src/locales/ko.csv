@@ -478,7 +478,6 @@ settings.gen.channelDesc.notr,Not Release – 내부 테스트 빌드(x.x.x-notr
 wiz.step,{total}단계 중 {n}단계
 wiz.back,뒤로
 wiz.next,다음
-wiz.skip,설정 건너뛰기
 wiz.finish,완료 및 시작
 wiz.welcome.title,Octopus Launcher에 오신 것을 환영합니다
 wiz.welcome.text,몇 가지 기본 사항을 설정해 보겠습니다. 나중에 설정에서 모든 항목을 변경할 수 있습니다.
@@ -487,8 +486,6 @@ wiz.theme.text,테마가 즉시 적용됩니다.
 wiz.account.title,Microsoft 계정
 wiz.account.text,플레이하려면 Microsoft 계정으로 로그인하세요. 공식 Microsoft 계정만 지원됩니다.
 wiz.account.signedAs,{name}(으)로 로그인됨
-wiz.account.skipHint,이 단계를 건너뛰고 나중에 사이드바에서 로그인할 수 있습니다.
-wiz.account.skip,지금은 건너뛰기
 wiz.perf.title,성능 및 업데이트
 wiz.perf.text,Minecraft의 기본 메모리와 업데이트 채널을 선택하세요.
 wiz.perf.recommended,이 시스템 권장 사양: {n} GB (감지된 RAM: {total} GB).
@@ -523,8 +520,6 @@ media.tab.screenshots,Screenshots
 media.tab.logs,Logs
 media.allInstances,All instances
 media.instance,Instance
-detail.tab.screenshots,Screenshots
-detail.tab.logs,Logs
 shots.search,Search by name or instance…
 shots.sortNewest,Newest
 shots.sortOldest,Oldest
@@ -598,3 +593,63 @@ news.subtitle,Project announcements from the board.
 news.empty,No news yet.
 notif.newChangelog,New release notes: {title}
 notif.newNews,News: {title}
+grp.favorites,Favorites
+grp.ungrouped,Ungrouped
+grp.newName,New group
+grp.search,Search instances…
+grp.newInstance,New instance
+grp.newGroup,Create group
+grp.expandAll,Expand all groups
+grp.collapseAll,Collapse all groups
+grp.noMatch,No instances match your search.
+grp.dropHere,Drop instances here
+grp.groupMenu,Group options
+grp.star,Add to favorites
+grp.unstar,Remove from favorites
+grp.moveTo,Move to group
+grp.rename,Rename group
+grp.delete,Delete group (instances stay)
+detail.summary,Summary
+detail.loader,Loader
+detail.javaCustom,Custom
+detail.ramShort,Memory
+detail.noLogs,No logs yet
+detail.lastCrash,Last crash report
+detail.lastLog,Last log
+detail.openLogs,Open logs
+detail.notes,Notes
+detail.notesHint,Your notes about this instance…
+detail.tab.settings,Settings
+browse.mcVersion,Minecraft version
+browse.mcAuto,MC version: instance ({v})
+browse.loader,Mod loader
+browse.loaderAuto,Loader: instance ({v})
+browse.resetFilters,Reset filters
+detail.viewError,View last error
+reset.title,Factory reset
+reset.hint,"Resets launcher settings, accounts and caches and starts the setup again."
+reset.button,Factory reset…
+reset.warning,This cannot be undone. The following will be removed:
+reset.item.settings,Launcher settings and preferences
+reset.item.accounts,Signed-in accounts and stored tokens
+reset.item.groups,"Instance groups, favorites and notes"
+reset.item.cache,Caches and name/skin history
+reset.kept,"Kept: your themes, translations, skin library and downloaded game runtime files."
+reset.deleteInstances,Also delete all instances
+reset.deleteOff,"Instances, worlds and modpacks stay on disk."
+reset.deleteOn,"All instances including worlds, mods and screenshots will be permanently deleted!"
+reset.typeToConfirm,Type “{word}” to confirm
+reset.word,RESET
+reset.confirm,Reset launcher
+wiz.storage.title,Storage
+wiz.storage.text,Choose where the launcher keeps your instances.
+wiz.storage.instancesDir,Instances folder
+wiz.storage.apply,Apply folder
+wiz.storage.useDefault,Use default
+wiz.storage.applied,Folder set.
+wiz.storage.default,Default
+wiz.storage.hint,The folder is created if missing. Existing instances are not moved.
+wiz.java.title,Java
+wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
+wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
+wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.

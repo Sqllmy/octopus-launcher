@@ -478,7 +478,6 @@ settings.gen.channelDesc.notr,Not Release – 內部測試建置 (x.x.x-notr) �
 wiz.step,第 {n} 步，共 {total} 步
 wiz.back,上一步
 wiz.next,下一步
-wiz.skip,略過設定
 wiz.finish,完成並開始
 wiz.welcome.title,歡迎使用 Octopus Launcher
 wiz.welcome.text,讓我們先完成幾項基本設定。您之後隨時可以在「設定」中修改所有內容。
@@ -487,8 +486,6 @@ wiz.theme.text,主題將立即套用。
 wiz.account.title,Microsoft 帳戶
 wiz.account.text,登入您的 Microsoft 帳戶以開始遊玩。僅支援官方 Microsoft 帳戶。
 wiz.account.signedAs,已登入為 {name}
-wiz.account.skipHint,您可以略過此步驟，稍後從側邊欄登入。
-wiz.account.skip,暫時略過
 wiz.perf.title,效能與更新
 wiz.perf.text,選擇 Minecraft 的預設記憶體大小與更新通道。
 wiz.perf.recommended,此系統建議值：{n} GB（偵測到 {total} GB 記憶體）。
@@ -523,8 +520,6 @@ media.tab.screenshots,Screenshots
 media.tab.logs,Logs
 media.allInstances,All instances
 media.instance,Instance
-detail.tab.screenshots,Screenshots
-detail.tab.logs,Logs
 shots.search,Search by name or instance…
 shots.sortNewest,Newest
 shots.sortOldest,Oldest
@@ -598,3 +593,63 @@ news.subtitle,Project announcements from the board.
 news.empty,No news yet.
 notif.newChangelog,New release notes: {title}
 notif.newNews,News: {title}
+grp.favorites,Favorites
+grp.ungrouped,Ungrouped
+grp.newName,New group
+grp.search,Search instances…
+grp.newInstance,New instance
+grp.newGroup,Create group
+grp.expandAll,Expand all groups
+grp.collapseAll,Collapse all groups
+grp.noMatch,No instances match your search.
+grp.dropHere,Drop instances here
+grp.groupMenu,Group options
+grp.star,Add to favorites
+grp.unstar,Remove from favorites
+grp.moveTo,Move to group
+grp.rename,Rename group
+grp.delete,Delete group (instances stay)
+detail.summary,Summary
+detail.loader,Loader
+detail.javaCustom,Custom
+detail.ramShort,Memory
+detail.noLogs,No logs yet
+detail.lastCrash,Last crash report
+detail.lastLog,Last log
+detail.openLogs,Open logs
+detail.notes,Notes
+detail.notesHint,Your notes about this instance…
+detail.tab.settings,Settings
+browse.mcVersion,Minecraft version
+browse.mcAuto,MC version: instance ({v})
+browse.loader,Mod loader
+browse.loaderAuto,Loader: instance ({v})
+browse.resetFilters,Reset filters
+detail.viewError,View last error
+reset.title,Factory reset
+reset.hint,"Resets launcher settings, accounts and caches and starts the setup again."
+reset.button,Factory reset…
+reset.warning,This cannot be undone. The following will be removed:
+reset.item.settings,Launcher settings and preferences
+reset.item.accounts,Signed-in accounts and stored tokens
+reset.item.groups,"Instance groups, favorites and notes"
+reset.item.cache,Caches and name/skin history
+reset.kept,"Kept: your themes, translations, skin library and downloaded game runtime files."
+reset.deleteInstances,Also delete all instances
+reset.deleteOff,"Instances, worlds and modpacks stay on disk."
+reset.deleteOn,"All instances including worlds, mods and screenshots will be permanently deleted!"
+reset.typeToConfirm,Type “{word}” to confirm
+reset.word,RESET
+reset.confirm,Reset launcher
+wiz.storage.title,Storage
+wiz.storage.text,Choose where the launcher keeps your instances.
+wiz.storage.instancesDir,Instances folder
+wiz.storage.apply,Apply folder
+wiz.storage.useDefault,Use default
+wiz.storage.applied,Folder set.
+wiz.storage.default,Default
+wiz.storage.hint,The folder is created if missing. Existing instances are not moved.
+wiz.java.title,Java
+wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
+wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
+wiz.account.skipHint,Signing in is optional – you can also do it later from the sidebar.

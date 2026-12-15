@@ -42,6 +42,12 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 keyring = { version = "3", features = ["sync-secret-service", "crypto-rust", "apple-native", "windows-native"] }
 arboard = { version = "3", default-features = false, features = ["image-data", "wayland-data-control"] }
 
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+x11rb = { version = "0.13", default-features = false }
+
 [profile.release]
 lto = true
 codegen-units = 1

@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import * as api from "../api";
 import type { AccountView, DeviceCode, MsLogin, SkinItem } from "../api";
 import { useTranslation } from "../i18n";
+import { useAccountSkin } from "../useAccountSkin";
 import SkinHead from "./SkinHead";
 import SkinViewer, { type Anim } from "./SkinViewer";
 
@@ -33,8 +34,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
   const [library, setLibrary] = useState<SkinItem[]>([]);
   const [previewId, setPreviewId] = useState<string | null>(null); // skin z biblioteki w podglądzie
   const [anim, setAnim] = useState<Anim>("walk");
-  const [skinData, setSkinData] = useState<string | null>(null);
-  const [capeData, setCapeData] = useState<string | null>(null);
+  const [refreshNonce, setRefreshNonce] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const account = accounts.find((a) => a.id === sel) ?? null;
@@ -70,25 +70,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // tekstury wybranego konta
-  const skinUrl = account?.skinUrl;
-  const capeUrl = account?.capeUrl;
-  useEffect(() => {
-    let off = false;
-    setSkinData(null);
-    if (skinUrl) api.msSkin(skinUrl).then((d) => !off && setSkinData(d)).catch(() => {});
-    return () => {
-      off = true;
-    };
-  }, [skinUrl]);
-  useEffect(() => {
-    let off = false;
-    setCapeData(null);
-    if (capeUrl) api.msSkin(capeUrl).then((d) => !off && setCapeData(d)).catch(() => {});
-    return () => {
-      off = true;
-    };
-  }, [capeUrl]);
+  const tex = useAccountSkin(account, refreshNonce);
 
   const run = async (fn: () => Promise<void>) => {
     setError(null);
@@ -152,9 +134,10 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
     api.skinUpdate(id, name, model).catch(() => {});
   };
 
-  const shownSkin = preview ? preview.dataUrl : skinData;
-  const shownModel: Model = preview ? preview.model : (account?.skinVariant ?? "classic");
-  const shownCape = preview ? null : capeData;
+  const shownSkin = preview ? preview.dataUrl : tex.data;
+  const shownModel: Model = preview ? preview.model : (tex.variant ?? account?.skinVariant ?? "classic");
+  const shownCape = preview ? null : tex.cape;
+  const loadingSkin = !preview && tex.status === "loading";
 
   return (
     <div className="page accounts-page">
@@ -254,7 +237,11 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
           <h3>{t("accounts.preview")}{account ? ` · ${preview ? preview.name : account.username}` : ""}</h3>
           <div className="skin-stage">
             <SkinViewer skin={shownSkin} model={shownModel} cape={shownCape} anim={anim} />
-            {!shownSkin && <div className="skin-empty muted">{account?.kind === "offline" ? t("accounts.offlineNoSkin") : t("accounts.noSkin")}</div>}
+            {!shownSkin && (
+              <div className="skin-empty muted">
+                {loadingSkin ? <span className="spinner" /> : account?.kind === "offline" ? t("accounts.offlineNoSkin") : t("accounts.noSkin")}
+              </div>
+            )}
           </div>
           <div className="seg">
             {(["walk", "run", "idle"] as Anim[]).map((a) => (
@@ -266,7 +253,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
             {shownCape ? ` · ${t("accounts.cape")}` : ""}
           </small>
           {account?.kind === "microsoft" && (
-            <button className="ghost sm" disabled={busy} onClick={() => run(async () => { await api.accountRefresh(account.id); await reload(account.id); setInfo(t("accounts.refreshed")); })}>
+            <button className="ghost sm" disabled={busy} onClick={() => run(async () => { await api.accountRefresh(account.id); await reload(account.id); setRefreshNonce((n) => n + 1); setInfo(t("accounts.refreshed")); })}>
               <RefreshCw size={14} className="ic" />{t("accounts.refresh")}
             </button>
           )}
@@ -303,6 +290,7 @@ export default function AccountsView({ accounts, onAccounts }: { accounts: Accou
                       account &&
                       run(async () => {
                         await api.skinApply(account.id, s.id);
+                        setRefreshNonce((n) => n + 1);
                         setPreviewId(null);
                         await reload(account.id);
                         setInfo(t("skins.applied"));

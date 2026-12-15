@@ -477,7 +477,6 @@ settings.gen.channelDesc.notr,Not Release – wewnętrzne wersje testowe (x.x.x-
 wiz.step,Krok {n} z {total}
 wiz.back,Wstecz
 wiz.next,Dalej
-wiz.skip,Pomiń konfigurację
 wiz.finish,Zakończ i rozpocznij
 wiz.welcome.title,Witaj w Octopus Launcher
 wiz.welcome.text,Ustawmy kilka podstaw. Wszystko możesz zmienić później w Ustawieniach.
@@ -486,8 +485,6 @@ wiz.theme.text,Motyw jest stosowany od razu.
 wiz.account.title,Konto Microsoft
 wiz.account.text,"Zaloguj się kontem Microsoft, aby grać. Obsługiwane są wyłącznie oficjalne konta Microsoft."
 wiz.account.signedAs,Zalogowano jako {name}
-wiz.account.skipHint,Możesz pominąć ten krok i zalogować się później z paska bocznego.
-wiz.account.skip,Pomiń na razie
 wiz.perf.title,Wydajność i aktualizacje
 wiz.perf.text,Wybierz domyślną pamięć dla Minecrafta oraz kanał aktualizacji.
 wiz.perf.recommended,Zalecane dla tego systemu: {n} GB (wykryto {total} GB RAM).
@@ -522,8 +519,6 @@ media.tab.screenshots,Zrzuty ekranu
 media.tab.logs,Logi
 media.allInstances,Wszystkie instancje
 media.instance,Instancja
-detail.tab.screenshots,Zrzuty ekranu
-detail.tab.logs,Logi
 shots.search,Szukaj po nazwie lub instancji…
 shots.sortNewest,Najnowsze
 shots.sortOldest,Najstarsze
@@ -597,3 +592,63 @@ news.subtitle,Ogłoszenia projektu z tablicy.
 news.empty,Brak aktualności.
 notif.newChangelog,Nowe notatki do wydania: {title}
 notif.newNews,Aktualność: {title}
+grp.favorites,Ulubione
+grp.ungrouped,Bez grupy
+grp.newName,Nowa grupa
+grp.search,Szukaj instancji…
+grp.newInstance,Nowa instancja
+grp.newGroup,Utwórz grupę
+grp.expandAll,Rozwiń wszystkie grupy
+grp.collapseAll,Zwiń wszystkie grupy
+grp.noMatch,Brak instancji pasujących do wyszukiwania.
+grp.dropHere,Upuść tu instancje
+grp.groupMenu,Opcje grupy
+grp.star,Dodaj do ulubionych
+grp.unstar,Usuń z ulubionych
+grp.moveTo,Przenieś do grupy
+grp.rename,Zmień nazwę grupy
+grp.delete,Usuń grupę (instancje zostają)
+detail.summary,Podsumowanie
+detail.loader,Loader
+detail.javaCustom,Własna
+detail.ramShort,Pamięć
+detail.noLogs,Brak logów
+detail.lastCrash,Ostatni raport awarii
+detail.lastLog,Ostatni log
+detail.openLogs,Otwórz logi
+detail.notes,Notatki
+detail.notesHint,Twoje notatki o tej instancji…
+detail.tab.settings,Ustawienia
+browse.mcVersion,Wersja Minecrafta
+browse.mcAuto,Wersja MC: z instancji ({v})
+browse.loader,Loader modów
+browse.loaderAuto,Loader: z instancji ({v})
+browse.resetFilters,Resetuj filtry
+detail.viewError,Zobacz ostatni błąd
+reset.title,Przywracanie ustawień fabrycznych
+reset.hint,"Resetuje ustawienia launchera, konta i pamięć podręczną i uruchamia konfigurację od nowa."
+reset.button,Przywróć ustawienia fabryczne…
+reset.warning,Tej operacji nie można cofnąć. Zostanie usunięte:
+reset.item.settings,Ustawienia i preferencje launchera
+reset.item.accounts,Zalogowane konta i zapisane tokeny
+reset.item.groups,"Grupy instancji, ulubione i notatki"
+reset.item.cache,Pamięć podręczna oraz historia nicków i skinów
+reset.kept,"Zostaje: motywy, tłumaczenia, biblioteka skinów i pobrane pliki środowiska gry."
+reset.deleteInstances,Usuń także wszystkie instancje
+reset.deleteOff,"Instancje, światy i modpacki zostaną na dysku."
+reset.deleteOn,"Wszystkie instancje wraz ze światami, modami i zrzutami zostaną trwale usunięte!"
+reset.typeToConfirm,"Wpisz „{word}”, aby potwierdzić"
+reset.word,RESET
+reset.confirm,Zresetuj launcher
+wiz.storage.title,Pliki i katalogi
+wiz.storage.text,"Wybierz, gdzie launcher ma trzymać Twoje instancje."
+wiz.storage.instancesDir,Katalog instancji
+wiz.storage.apply,Zastosuj katalog
+wiz.storage.useDefault,Użyj domyślnego
+wiz.storage.applied,Katalog ustawiony.
+wiz.storage.default,Domyślny
+wiz.storage.hint,"Katalog zostanie utworzony, jeśli nie istnieje. Istniejące instancje nie są przenoszone."
+wiz.java.title,Java
+wiz.java.text,Minecraft potrzebuje Javy. Pobierz środowisko zarządzane przez launcher lub użyj znalezionego w systemie.
+wiz.java.hint,"Zostaw automatyczny wybór, a launcher dobierze odpowiednią Javę do każdej wersji gry."
+wiz.account.skipHint,Logowanie jest opcjonalne – możesz zrobić to później z paska bocznego.

@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type WheelEvent } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { CheckCircle2, Clock, Package, Puzzle, Star, X } from "lucide-react";
 import * as api from "../api";
-import type { ContentKind, Instance, ModHit, ModSource, Settings, Sort } from "../api";
+import type { ContentKind, Instance, ModHit, ModSource, Settings, Sort, VersionEntry } from "../api";
 import { useTranslation } from "../i18n";
 import { fmtCount, LOADER_LABEL } from "../util";
 import { useQueue } from "../queue";
@@ -12,6 +12,7 @@ import CustomSelect from "./CustomSelect";
 
 const KINDS: ContentKind[] = ["mod", "modpack", "shader", "resourcepack"];
 const SORTS: Sort[] = ["downloads", "newest", "updated", "relevance"];
+const LOADERS = ["fabric", "forge", "neoforge", "quilt"] as const;
 
 const CATEGORIES: Record<ContentKind, string[]> = {
   mod: ["optimization", "technology", "adventure", "magic", "decoration", "equipment", "mobs", "worldgen", "storage", "food", "utility", "library"],
@@ -48,6 +49,9 @@ export default function ContentBrowser({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("downloads");
   const [cats, setCats] = useState<string[]>([]);
+  const [mcPick, setMcPick] = useState(""); // "" = wersja instancji
+  const [loaderPick, setLoaderPick] = useState(""); // "" = loader instancji
+  const [releases, setReleases] = useState<string[]>([]);
   const [hits, setHits] = useState<ModHit[]>([]);
   const [loading, setLoading] = useState(false);
   const [more, setMore] = useState(false);
@@ -66,6 +70,9 @@ export default function ContentBrowser({
   const [states, setStates] = useState<Record<string, State>>({});
 
   useEffect(() => {
+    api.getVersions().then((v: VersionEntry[]) => setReleases(v.filter((x) => x.type === "release").map((x) => x.id))).catch(() => {});
+  }, []);
+  useEffect(() => {
     api.cfBuiltin().then(setCfBuiltin).catch(() => {});
   }, []);
   const cfOk = cfBuiltin || !!settings.curseforgeKey.trim();
@@ -81,6 +88,7 @@ export default function ContentBrowser({
 
   useEffect(() => {
     setCats([]);
+    setLoaderPick("");
     setHits([]);
     setMore(false);
     setError(null);
@@ -89,8 +97,16 @@ export default function ContentBrowser({
     if (source === "ftb" && !isPack) setSource("modrinth");
   }, [source, isPack]);
 
-  const mc = isPack ? "" : (inst?.mcVersion ?? "");
-  const loader = kind === "mod" ? (inst?.loader ?? "") : "";
+  const mc = isPack ? "" : (mcPick || (inst?.mcVersion ?? ""));
+  const loader = kind === "mod" ? (loaderPick || (inst?.loader ?? "")) : "";
+  const filtersDirty = cats.length > 0 || !!mcPick || !!loaderPick || sort !== "downloads" || !!query;
+  const resetFilters = () => {
+    setCats([]);
+    setMcPick("");
+    setLoaderPick("");
+    setSort("downloads");
+    setQuery("");
+  };
 
   const run = useCallback(
     (offset: number) => api.searchContent(source, kind, query, mc, loader, catsAllowed ? cats : [], sort, offset, pageRef.current),
@@ -245,6 +261,18 @@ export default function ContentBrowser({
     };
   }, [isPack, importZip]);
 
+  // Zabezpieczenie: jeśli natywne przewijanie kółkiem nie ruszyło listy (np. zdarzenie przechwycone
+  // przez element nadrzędny w WebView), przesuwamy ją ręcznie.
+  const wheelFallback = (e: WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    if (e.ctrlKey || el.scrollHeight <= el.clientHeight) return;
+    const before = el.scrollTop;
+    const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    requestAnimationFrame(() => {
+      if (el.scrollTop === before) el.scrollTop = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, before + dy));
+    });
+  };
+
   const toggleCat = (id: string) => setCats((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
 
   let notice: string | null = null;
@@ -324,9 +352,33 @@ export default function ContentBrowser({
             </CustomSelect>
           </div>
 
+          <div className="tb-row filter-row">
+            {!isPack && (
+              <CustomSelect className="tb-select" title={t("browse.mcVersion")} value={mcPick} onChange={(e) => setMcPick(e.target.value)}>
+                <option value="">{t("browse.mcAuto", { v: inst?.mcVersion ?? "—" })}</option>
+                {releases.map((v) => (
+                  <option key={v} value={v}>{v}</option>
+                ))}
+              </CustomSelect>
+            )}
+            {kind === "mod" && (
+              <CustomSelect className="tb-select" title={t("browse.loader")} value={loaderPick} onChange={(e) => setLoaderPick(e.target.value)}>
+                <option value="">{t("browse.loaderAuto", { v: inst ? LOADER_LABEL[inst.loader] : "—" })}</option>
+                {LOADERS.filter((l) => l !== "quilt" || source === "modrinth").map((l) => (
+                  <option key={l} value={l}>{l === "neoforge" ? "NeoForge" : l[0].toUpperCase() + l.slice(1)}</option>
+                ))}
+              </CustomSelect>
+            )}
+            {filtersDirty && (
+              <button className="ghost sm" onClick={resetFilters}>
+                <X size={13} className="ic" />{t("browse.resetFilters")}
+              </button>
+            )}
+          </div>
+
           <div className="tb-row tags-row">
             {catsAllowed ? (
-              <div className="tag-strip">
+              <div className="tag-strip" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
                 {CATEGORIES[kind].map((c) => (
                   <button key={c} className={`chip ${cats.includes(c) ? "on" : ""}`} onClick={() => toggleCat(c)}>
                     {t(`cat.${c}`)}
@@ -370,7 +422,7 @@ export default function ContentBrowser({
             onClose={() => setFavHit(null)}
           />
         )}
-        <div className="results" ref={resultsRef}>
+        <div className="results" ref={resultsRef} onWheel={wheelFallback}>
           {notice && <div className="notice panel">{notice}</div>}
           {error && <div className="notice panel err">{error}</div>}
           <div className="hit-grid">

@@ -144,3 +144,31 @@ mod tests {
         assert!(is_public_ip("1.1.1.1".parse().unwrap()));
     }
 }
+
+/// Własny katalog instancji: pusty albo bezwzględna ścieżka bez `..` i bez znaków sterujących.
+pub fn instances_dir(p: &str) -> anyhow::Result<()> {
+    let p = p.trim();
+    if p.is_empty() {
+        return Ok(());
+    }
+    let path = std::path::Path::new(p);
+    if !path.is_absolute() || p.chars().any(|c| c.is_control()) || path.components().any(|c| matches!(c, std::path::Component::ParentDir)) {
+        anyhow::bail!("Katalog instancji musi być bezwzględną ścieżką bez „..”");
+    }
+    if path.parent().is_none() {
+        anyhow::bail!("Katalog instancji nie może być katalogiem głównym");
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod instances_dir_tests {
+    #[test]
+    fn instances_dir_rules() {
+        assert!(super::instances_dir("").is_ok());
+        assert!(super::instances_dir("relative/path").is_err());
+        assert!(super::instances_dir("/").is_err());
+        assert!(super::instances_dir("/home/x/../y").is_err());
+        assert!(super::instances_dir("/home/x/instances").is_ok());
+    }
+}

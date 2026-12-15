@@ -196,10 +196,10 @@ async fn fetch_current(http: &reqwest::Client, id: &str) -> Result<SkinTex> {
 
 /// Skin gracza wg oficjalnego API sesji Mojang. Świeża kopia z dysku (10 min) oszczędza limity API;
 /// przy błędzie sieci zwracana jest ostatnia znana kopia.
-pub async fn skin_for(http: &reqwest::Client, uuid: &str) -> Result<Option<SkinTex>> {
+pub async fn skin_for(http: &reqwest::Client, uuid: &str, force: bool) -> Result<Option<SkinTex>> {
     let id = plain_uuid(uuid)?;
     let disk = cached(&id);
-    if let Some((cur, tex)) = &disk {
+    if let Some((cur, tex)) = disk.as_ref().filter(|_| !force) {
         if now().saturating_sub(cur.fetched_at) < FRESH_SECS {
             return Ok(Some(SkinTex { data_url: tex.data_url.clone(), variant: tex.variant.clone(), cached: true }));
         }

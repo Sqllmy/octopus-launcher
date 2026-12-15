@@ -11,6 +11,7 @@ import type { CustomTheme } from "../theme";
 import CustomSelect from "./CustomSelect";
 import AboutPanel from "./AboutPanel";
 import NotificationSettings from "./NotificationSettings";
+import FactoryReset from "./FactoryReset";
 import UpdatesPanel, { type UpdateState } from "./UpdatesPanel";
 
 export type Section = "general" | "java" | "updates" | "notifications" | "integrations" | "diagnostics" | "about";
@@ -24,14 +25,14 @@ const SECTIONS: { id: Section; icon: LucideIcon }[] = [
   { id: "about", icon: Info },
 ];
 
-const RUNTIMES = [21, 17, 8];
+export const RUNTIMES = [21, 17, 8];
 const JVM_PRESETS = [
   { id: "aikar", args: "-XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC -XX:+AlwaysPreTouch" },
   { id: "shenandoah", args: "-XX:+UseShenandoahGC" },
   { id: "zgc", args: "-XX:+UseZGC -XX:+ZGenerational" },
 ];
 
-function RuntimeRow({
+export function RuntimeRow({
   major,
   installed,
   progress,
@@ -200,9 +201,11 @@ export default function SettingsView({
                 <h3>{t("settings.gen.onboarding")}</h3>
                 <small className="muted">{t("settings.gen.onboardingHint")}</small>
                 <div className="btn-row">
-                  <button className="ghost" onClick={() => onChange({ onboardingCompleted: false })}>{t("settings.gen.onboardingBtn")}</button>
+                  <button className="ghost" onClick={() => onChange({ setupCompleted: false })}>{t("settings.gen.onboardingBtn")}</button>
                 </div>
               </section>
+
+              <FactoryReset />
 
               <ThemeSettings theme={settings.theme} customs={customThemes} onTheme={(id) => onChange({ theme: id })} onReload={onReloadThemes} />
 

@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Read};
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -146,10 +146,11 @@ pub fn build(p: &Params) -> Result<Command> {
     Ok(cmd)
 }
 
-fn pump<R: Read + Send + 'static>(app: AppHandle, r: R, source: &'static str) {
+fn pump<R: Read + Send + 'static>(app: AppHandle, r: R, source: &'static str, mode: Arc<AtomicU8>) {
     std::thread::spawn(move || {
         for line in BufReader::new(r).split(b'\n').map_while(|l| l.ok()) {
             let text = String::from_utf8_lossy(&line).trim_end_matches('\r').to_string();
+            crate::window_title::track_line(&mode, &text);
             events::log(&app, source, text);
         }
     });
@@ -163,6 +164,7 @@ pub fn spawn(
     slot: Arc<Mutex<Option<Child>>>,
     busy: Arc<AtomicBool>,
     instance_id: String,
+    mc_version: String,
 ) -> Result<()> {
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     #[cfg(windows)]
@@ -171,12 +173,15 @@ pub fn spawn(
         cmd.creation_flags(0x0800_0000);
     }
     let mut child = cmd.spawn().context("nie udało się uruchomić Javy")?;
+    let mode = Arc::new(AtomicU8::new(crate::window_title::MODE_UNKNOWN));
+    let stop_title = Arc::new(AtomicBool::new(false));
     if let Some(out) = child.stdout.take() {
-        pump(app.clone(), out, "game");
+        pump(app.clone(), out, "game", mode.clone());
     }
     if let Some(err) = child.stderr.take() {
-        pump(app.clone(), err, "game");
+        pump(app.clone(), err, "game", mode.clone());
     }
+    crate::window_title::start(child.id(), mc_version, mode, stop_title.clone());
     *slot.lock().unwrap_or_else(|e| e.into_inner()) = Some(child);
 
     let app = app.clone();
@@ -200,6 +205,7 @@ pub fn spawn(
                 None => break None,
             }
         };
+        stop_title.store(true, Ordering::Relaxed);
         let _ = crate::instances::add_playtime(&instance_id, started.elapsed().as_secs());
         busy.store(false, Ordering::SeqCst);
         events::game_exit(&app, code);
