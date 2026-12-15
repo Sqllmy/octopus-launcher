@@ -230,6 +230,23 @@ export interface RoadmapCard {
   labels: { name: string; color: string }[];
   url: string;
 }
+export interface ChangelogEntry {
+  id: string;
+  version: string;
+  body: string;
+  labels: { name: string; color: string }[];
+  url: string;
+  list: string;
+}
+export interface NewsEntry {
+  id: string;
+  title: string;
+  body: string;
+  labels: { name: string; color: string }[];
+  url: string;
+  list: string;
+  updatedAt: string;
+}
 export interface RoadmapColumn {
   id: string;
   name: string;
@@ -238,9 +255,23 @@ export interface RoadmapColumn {
 export interface Roadmap {
   boardUrl: string;
   columns: RoadmapColumn[];
+  changelog: ChangelogEntry[];
+  news: NewsEntry[];
   fetchedAt: number;
 }
-export const getRoadmap = (force = false) => invoke<Roadmap>("get_roadmap", { force });
+const roadmapListeners = new Set<(r: Roadmap) => void>();
+/** Subskrypcja każdego pobrania danych z Trello (roadmapa, dziennik zmian, aktualności). */
+export const onRoadmap = (cb: (r: Roadmap) => void) => {
+  roadmapListeners.add(cb);
+  return () => void roadmapListeners.delete(cb);
+};
+export const getRoadmap = async (force = false) => {
+  const r = await invoke<Roadmap>("get_roadmap", { force });
+  roadmapListeners.forEach((l) => l(r));
+  return r;
+};
+export const feedSeen = () => invoke<{ changelog: string; news: string }>("feed_seen");
+export const feedMarkSeen = (kind: "changelog" | "news", id: string) => invoke<void>("feed_mark_seen", { kind, id });
 
 export interface Screenshot {
   id: string;
@@ -370,6 +401,12 @@ export const skinApply = (accountId: string, skinId: string) => invoke<AccountVi
 export const msBegin = () => invoke<DeviceCode>("ms_begin");
 export const msBeginBrowser = () => invoke<void>("ms_begin_browser");
 export const msCancel = () => invoke<void>("ms_cancel");
+export interface ProfileHistory {
+  names: { name: string; seen: number }[];
+  skins: { hash: string; variant: string; seen: number; dataUrl: string | null }[];
+}
+export const profileSkin = (uuid: string) => invoke<{ dataUrl: string; variant: string; cached: boolean } | null>("profile_skin", { uuid });
+export const profileHistory = (uuid: string) => invoke<ProfileHistory>("profile_history", { uuid });
 export const msSkin = (url?: string | null) => invoke<string | null>("ms_skin", { url: url ?? null });
 
 export const listLocales = () => invoke<LocaleFile[]>("list_locales");

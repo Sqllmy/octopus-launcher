@@ -567,3 +567,33 @@ logs.noLines,No lines match the filters.
 link.confirm,This link leads to an external site ({host}). Open it in your browser?
 logs.previewTitle,Review before sharing
 logs.previewNote,"{n} sensitive items (home path, username, tokens) were masked. Last 60 lines of what will be uploaded:"
+nav.changelog,Changelog
+changelog.title,Changelog
+changelog.subtitle,Release notes from the project board.
+changelog.latest,Latest
+changelog.empty,No release notes yet.
+card.expand,Expand
+card.collapse,Exit fullscreen
+card.openTrello,Open in Trello
+card.noDescription,No description.
+nav.group.play,Play & content
+nav.group.project,Project & info
+nav.group.tools,Tools & settings
+profile.open,Profile & history
+profile.title,Player profile
+profile.namemc,View on NameMC
+profile.names,Name history
+profile.skins,Skin history
+profile.current,Current
+profile.empty,Nothing recorded yet.
+profile.classic,Classic
+profile.slim,Slim
+profile.offline,Offline accounts have no skin or name history.
+profile.note,History is recorded locally each time this account signs in; Mojang no longer provides older name changes.
+nav.news,News
+nav.new,New
+news.title,News
+news.subtitle,Project announcements from the board.
+news.empty,No news yet.
+notif.newChangelog,New release notes: {title}
+notif.newNews,News: {title}

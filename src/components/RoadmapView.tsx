@@ -3,6 +3,7 @@ import { ExternalLink, RefreshCw } from "lucide-react";
 import * as api from "../api";
 import type { Roadmap, RoadmapCard } from "../api";
 import { useTranslation } from "../i18n";
+import CardModal, { type CardDetail } from "./CardModal";
 
 /** Znane nazwy list Trello → klucze tłumaczeń (reszta wyświetlana bez zmian). */
 const COLUMN_KEYS: Record<string, string> = {
@@ -13,14 +14,14 @@ const COLUMN_KEYS: Record<string, string> = {
 };
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
-function Card({ card }: { card: RoadmapCard }) {
-  const open = () => card.url && api.openUrl(card.url).catch(() => {});
+const PREVIEW = 220;
+
+function Card({ card, onOpen }: { card: RoadmapCard; onOpen: () => void }) {
+  const preview = card.desc.length > PREVIEW ? card.desc.slice(0, PREVIEW).trimEnd() + "…" : card.desc;
   return (
-    <article className="rm-card">
-      <h4 title={card.name}>
-        {card.url ? <button className="rm-link" onClick={open}>{card.name}</button> : card.name}
-      </h4>
-      {card.desc && <p className="rm-desc">{card.desc}</p>}
+    <article className="rm-card clickable" role="button" tabIndex={0} onClick={onOpen} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}>
+      <h4 title={card.name}>{card.name}</h4>
+      {preview && <p className="rm-desc">{preview}</p>}
       {card.labels.length > 0 && (
         <div className="rm-labels">
           {card.labels.map((l, i) => (
@@ -62,6 +63,7 @@ export default function RoadmapView() {
   const [data, setData] = useState<Roadmap | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState<CardDetail | null>(null);
 
   const load = useCallback(async (force: boolean) => {
     setLoading(true);
@@ -128,7 +130,7 @@ export default function RoadmapView() {
                     <span className="rm-count">{c.cards.length}</span>
                   </div>
                   <div className="rm-cards">
-                    {c.cards.length === 0 ? <p className="muted small rm-empty">{t("roadmap.emptyColumn")}</p> : c.cards.map((card) => <Card key={card.id} card={card} />)}
+                    {c.cards.length === 0 ? <p className="muted small rm-empty">{t("roadmap.emptyColumn")}</p> : c.cards.map((card) => <Card key={card.id} card={card} onOpen={() => setOpen({ title: card.name, status: key ? t(key) : c.name, labels: card.labels, body: card.desc, url: card.url })} />)}
                   </div>
                 </section>
               );
@@ -136,6 +138,7 @@ export default function RoadmapView() {
           </div>
         )
       )}
+      {open && <CardModal card={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }

@@ -567,3 +567,33 @@ logs.noLines,Żadna linia nie pasuje do filtrów.
 link.confirm,Ten odnośnik prowadzi do zewnętrznej strony ({host}). Otworzyć ją w przeglądarce?
 logs.previewTitle,Sprawdź przed udostępnieniem
 logs.previewNote,"Zamaskowano elementów wrażliwych: {n} (ścieżka domowa, nazwa użytkownika, tokeny). Ostatnie 60 linii wysyłanej treści:"
+nav.changelog,Dziennik zmian
+changelog.title,Dziennik zmian
+changelog.subtitle,Notatki do wydań z tablicy projektu.
+changelog.latest,Najnowsza
+changelog.empty,Brak notatek do wydań.
+card.expand,Powiększ
+card.collapse,Wyjdź z pełnego ekranu
+card.openTrello,Otwórz w Trello
+card.noDescription,Brak opisu.
+nav.group.play,Gra i treści
+nav.group.project,Projekt i informacje
+nav.group.tools,Narzędzia i ustawienia
+profile.open,Profil i historia
+profile.title,Profil gracza
+profile.namemc,Zobacz w NameMC
+profile.names,Historia nicków
+profile.skins,Historia skinów
+profile.current,Aktualny
+profile.empty,Nic jeszcze nie zapisano.
+profile.classic,Klasyczny
+profile.slim,Slim
+profile.offline,Konta offline nie mają historii skinów ani nicków.
+profile.note,Historia zapisuje się lokalnie przy każdym logowaniu tego konta; Mojang nie udostępnia już starszych zmian nicku.
+nav.news,Aktualności
+nav.new,Nowe
+news.title,Aktualności
+news.subtitle,Ogłoszenia projektu z tablicy.
+news.empty,Brak aktualności.
+notif.newChangelog,Nowe notatki do wydania: {title}
+notif.newNews,Aktualność: {title}

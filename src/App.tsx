@@ -7,6 +7,7 @@ import type { MissingFile, AccountView, ContentKind, Instance, JavaInstall, Java
 const AccountsView = lazy(() => import("./components/AccountsView"));
 import ContentBrowser from "./components/ContentBrowser";
 import { configureNotifications, notify } from "./notifications";
+import { useFeeds } from "./useFeeds";
 import type { Section } from "./components/SettingsView";
 import { applyTheme, parseTheme, type CustomTheme } from "./theme";
 import { QueueProvider } from "./queue";
@@ -20,6 +21,8 @@ import SettingsView from "./components/SettingsView";
 import Sidebar, { type Tab } from "./components/Sidebar";
 import Splash from "./components/Splash";
 import MediaView from "./components/MediaView";
+import NewsView from "./components/NewsView";
+import ChangelogView from "./components/ChangelogView";
 import RoadmapView from "./components/RoadmapView";
 import Onboarding from "./components/Onboarding";
 import TopBar, { type Phase, type ProgressView } from "./components/TopBar";
@@ -111,6 +114,7 @@ export default function App() {
     if (t === "instances") setDetailId(null);
     if (t === "console") setUnread(0);
   };
+  const feedUnread = useFeeds(tab, t);
   const openTabRef = useRef(openTab);
   openTabRef.current = openTab;
 
@@ -453,6 +457,8 @@ export default function App() {
                 />
               )}
               {tab === "roadmap" && <RoadmapView />}
+              {tab === "changelog" && <ChangelogView />}
+              {tab === "news" && <NewsView />}
               {tab === "media" && <MediaView instances={instances} />}
               {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
               {tab === "accounts" && (
@@ -476,6 +482,7 @@ export default function App() {
           onAbout={openAbout}
           version={appVersion}
           progress={progress}
+          badges={feedUnread}
           installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
         />
       </div>

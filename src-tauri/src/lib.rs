@@ -6,6 +6,7 @@ mod favorites;
 mod launcher_update;
 mod locales;
 mod fsutil;
+mod history;
 mod net;
 mod redact;
 mod validate;
@@ -452,6 +453,16 @@ async fn upload_log_to_mclogs(state: State<'_, AppState>, content: String) -> Re
 }
 
 #[tauri::command]
+fn feed_seen() -> roadmap::Seen {
+    roadmap::seen()
+}
+
+#[tauri::command]
+fn feed_mark_seen(kind: String, id: String) -> Result<(), String> {
+    roadmap::mark_seen(&kind, &id).map_err(err)
+}
+
+#[tauri::command]
 async fn get_roadmap(state: State<'_, AppState>, force: bool) -> Result<roadmap::Roadmap, String> {
     roadmap::get(&state.client, force).await.map_err(err)
 }
@@ -654,6 +665,18 @@ async fn ms_skin(state: State<'_, AppState>, url: Option<String>) -> Result<Opti
         return Ok(None);
     };
     Ok(auth::microsoft::skin_data_url(&state.client, &url).await.ok())
+}
+
+/// Skin gracza z oficjalnego API Mojang (UUID) z lokalnym cache; `None`, gdy niedostępny.
+#[tauri::command]
+async fn profile_skin(state: State<'_, AppState>, uuid: String) -> Result<Option<history::SkinTex>, String> {
+    history::skin_for(&state.client, &uuid).await.map_err(err)
+}
+
+/// Zapisana lokalnie historia nicków i skinów konta.
+#[tauri::command]
+fn profile_history(uuid: String) -> Result<history::History, String> {
+    history::history(&uuid).map_err(err)
 }
 
 // ---------- tłumaczenia, dane, diagnostyka ----------
@@ -1022,6 +1045,8 @@ pub fn run() {
             cf_builtin,
             check_launcher_update,
             get_roadmap,
+            feed_seen,
+            feed_mark_seen,
             list_screenshots,
             delete_screenshot,
             rename_screenshot,
@@ -1066,6 +1091,8 @@ pub fn run() {
             ms_begin_browser,
             ms_cancel,
             ms_skin,
+            profile_skin,
+            profile_history,
             list_locales,
             sync_locales,
             save_locale,

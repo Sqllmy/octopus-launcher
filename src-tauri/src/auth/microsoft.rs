@@ -392,6 +392,8 @@ impl MicrosoftAuth {
     /// Kończy łańcuch logowania i zapisuje konto (nowe lub zaktualizowane) w magazynie.
     async fn finish(&self, tokens: OAuthTokens, make_active: bool) -> Result<(Session, AccountView)> {
         let p = self.minecraft_session(&tokens.access_token).await?;
+        // historia nicków i skinów (błąd sieci nie może zablokować logowania)
+        let _ = crate::history::record(&self.http, &p.uuid, &p.name, p.skin_url.as_deref(), p.skin_variant.as_deref()).await;
         let view = store::upsert(
             Account {
                 id: format!("ms-{}", p.uuid),

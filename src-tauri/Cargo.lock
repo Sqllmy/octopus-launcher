@@ -2229,7 +2229,7 @@ dependencies = [
 
 [[package]]
 name = "mc-launcher"
-version = "0.1.0-notr.1"
+version = "0.1.0-notr.6"
 dependencies = [
  "anyhow",
  "arboard",

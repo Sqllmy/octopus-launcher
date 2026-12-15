@@ -1,25 +1,35 @@
 import { useState } from "react";
-import { ArrowLeftRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, Images, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, Images, ScrollText, Newspaper, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
 import { useQueue } from "../queue";
 import type { ProgressView } from "./TopBar";
 import logo from "../assets/Octopus_logo.png";
 import type { AccountView } from "../api";
 import { useTranslation } from "../i18n";
 import NotificationBell from "./NotificationBell";
+import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
 
-export type Tab = "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "media";
+export type Tab = "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "changelog" | "news" | "media";
 type NavTab = Exclude<Tab, "accounts">;
 
 const ICONS: Record<NavTab, LucideIcon> = {
   instances: Layers,
   browse: Compass,
   roadmap: Milestone,
+  changelog: ScrollText,
+  news: Newspaper,
   media: Images,
   settings: Settings,
   console: Terminal,
   about: Info,
 };
+
+/** Grupy nawigacji: rozgrywka i treści / projekt i informacje / narzędzia i ustawienia. */
+const GROUPS: { id: string; items: NavTab[] }[] = [
+  { id: "play", items: ["instances", "browse", "media"] },
+  { id: "project", items: ["news", "roadmap", "changelog", "about"] },
+  { id: "tools", items: ["console", "settings"] },
+];
 
 const COLLAPSE_KEY = "octopus.sidebarCollapsed";
 
@@ -36,6 +46,7 @@ export default function Sidebar({
   version,
   progress,
   installingName,
+  badges,
 }: {
   tab: Tab;
   onTab: (t: Tab) => void;
@@ -50,10 +61,13 @@ export default function Sidebar({
   progress: ProgressView | null;
   /** Nazwa profilu, którego gra/loader jest właśnie instalowany (przy starcie gry). */
   installingName: string | null;
+  /** Znaczniki nieprzeczytanych wpisów przy pozycjach nawigacji. */
+  badges: Partial<Record<NavTab, boolean>>;
 }) {
   const { t } = useTranslation();
   const { tasks } = useQueue();
   const [openQ, setOpenQ] = useState(false);
+  const [profile, setProfile] = useState(false);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1");
   const toggle = () =>
     setCollapsed((c) => {
@@ -76,22 +90,24 @@ export default function Sidebar({
       </div>
 
       <div className="side-tabs">
-        {(Object.keys(ICONS) as NavTab[]).map((id) => (
-          <button key={id} className={`side-btn ${tab === id ? "on" : ""}`} onClick={() => onTab(id)} title={t(`nav.${id}`)} aria-label={t(`nav.${id}`)}>
-            {(() => {
+        {GROUPS.map((g) => (
+          <div key={g.id} className="side-group" role="group" aria-label={t(`nav.group.${g.id}`)}>
+            {collapsed ? <span className="side-sep" /> : <span className="side-group-title">{t(`nav.group.${g.id}`)}</span>}
+            {g.items.map((id) => {
               const Ico = ICONS[id];
-              return <Ico size={20} strokeWidth={1.8} />;
-            })()}
-            {!collapsed && <span className="side-label">{t(`nav.${id}`)}</span>}
-            {id === "console" && (running || unread > 0) && (
-              <span className={`dot ${running ? "live" : ""}`}>{!running && unread > 0 ? (unread > 99 ? "99+" : unread) : ""}</span>
-            )}
-          </button>
+              return (
+                <button key={id} className={`side-btn ${tab === id ? "on" : ""}`} onClick={() => onTab(id)} title={t(`nav.${id}`)} aria-label={t(`nav.${id}`)}>
+                  <Ico size={20} strokeWidth={1.8} />
+                  {!collapsed && <span className="side-label">{t(`nav.${id}`)}</span>}
+                  {badges[id] && <span className="dot new" aria-label={t("nav.new")} />}
+                  {id === "console" && (running || unread > 0) && (
+                    <span className={`dot ${running ? "live" : ""}`}>{!running && unread > 0 ? (unread > 99 ? "99+" : unread) : ""}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         ))}
-        <button className="side-btn side-collapse" onClick={toggle} title={collapsed ? t("nav.expand") : t("nav.collapse")} aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
-          {collapsed ? <ChevronRight size={20} strokeWidth={1.8} /> : <ChevronLeft size={20} strokeWidth={1.8} />}
-          {!collapsed && <span className="side-label">{t("nav.collapse")}</span>}
-        </button>
       </div>
 
       {(tasks.length > 0 || installingName) && (() => {
@@ -147,19 +163,31 @@ export default function Sidebar({
           <Plus size={18} />
           {!collapsed && <span>{t("inst.new")}</span>}
         </button>
-        <button className={`acct-card-side ${tab === "accounts" ? "on" : ""}`} onClick={onAccount} title={`${accountName} · ${status}`}>
-          <SkinHead account={account} name={accountName} size={34} />
-          {!collapsed && (
-            <>
-              <span className="acct-info">
-                <b>{accountName}</b>
-                <small className={isMs ? "ms" : ""}><Circle size={8} fill="currentColor" className="ic" />{status}</small>
-              </span>
-              <span className="acct-switch" aria-label={t("account.switch")}><ArrowLeftRight size={15} /></span>
-            </>
+        <div className="acct-wrap">
+          <button className={`acct-card-side ${tab === "accounts" ? "on" : ""}`} onClick={onAccount} title={`${accountName} · ${status}`}>
+            <SkinHead account={account} name={accountName} size={34} />
+            {!collapsed && (
+              <>
+                <span className="acct-info">
+                  <b>{accountName}</b>
+                  <small className={isMs ? "ms" : ""}><Circle size={8} fill="currentColor" className="ic" />{status}</small>
+                </span>
+                <span className="acct-switch" aria-label={t("account.switch")}><ArrowLeftRight size={15} /></span>
+              </>
+            )}
+          </button>
+          {!collapsed && account && (
+            <button className="acct-hist" onClick={() => setProfile(true)} title={t("profile.open")} aria-label={t("profile.open")}>
+              <History size={16} />
+            </button>
           )}
+        </div>
+        <button className="side-btn side-collapse" onClick={toggle} title={collapsed ? t("nav.expand") : t("nav.collapse")} aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
+          {collapsed ? <ChevronRight size={20} strokeWidth={1.8} /> : <ChevronLeft size={20} strokeWidth={1.8} />}
+          {!collapsed && <span className="side-label">{t("nav.collapse")}</span>}
         </button>
       </div>
+      {profile && account && <ProfileModal account={account} onClose={() => setProfile(false)} />}
     </nav>
   );
 }

@@ -35,8 +35,32 @@ jobs:
           cargo install cargo-audit --locked
           cargo audit --file src-tauri/Cargo.lock
 
+  notes:
+    name: notatki wydania z Trello
+    runs-on: ubuntu-22.04
+    outputs:
+      body: ${{ steps.trello.outputs.body }}
+    steps:
+      - name: Pobierz opis karty wydania z listy Fixes
+        id: trello
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          fallback="Zmiany i pliki instalacyjne dla wersji ${TAG}."
+          body=""
+          if curl -fsS --max-time 30 --retry 2 -H 'Accept: application/json' https://trello.com/b/hcJs9MOt.json -o board.json; then
+            body=$(jq -r --arg tag "$TAG" '
+              def norm: ascii_downcase | sub("^\\s*v";"") | sub("\\s+$";"");
+              ([.lists[] | select((.closed|not) and (.name|ascii_downcase|contains("fixes"))) | .id]) as $ids
+              | [.cards[] | select((.closed|not) and (.idList as $l | $ids | index($l)) and ((.name|norm) == ($tag|norm)))]
+              | sort_by(.pos) | (.[0].desc // "")' board.json 2>/dev/null || true)
+          fi
+          if [ -z "$(printf '%s' "$body" | tr -d '[:space:]')" ]; then body="$fallback"; fi
+          delim="EOF_$(openssl rand -hex 8)"
+          { echo "body<<$delim"; printf '%s\n' "$body"; echo "$delim"; } >> "$GITHUB_OUTPUT"
+
   build:
-    needs: audit
+    needs: [audit, notes]
     permissions:
       contents: write # publikacja wydania i plików instalacyjnych
     strategy:
@@ -78,7 +102,7 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "Octopus Launcher ${{ github.ref_name }}"
-          releaseBody: "Zmiany i pliki instalacyjne dla wersji ${{ github.ref_name }}."
+          releaseBody: ${{ needs.notes.outputs.body }}
           releaseDraft: false
           prerelease: ${{ contains(github.ref_name, '-notr') }}
 
