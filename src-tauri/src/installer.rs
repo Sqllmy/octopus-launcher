@@ -534,7 +534,7 @@ fn extract_natives(jar: &Path, dest: &Path, exclude: &[String]) -> Result<()> {
             continue;
         }
         budget.entry()?;
-        let name = entry.name().to_string();
+        let Ok(name) = entry.name().map(|n| n.into_owned()) else { continue };
         if name.starts_with("META-INF") || exclude.iter().any(|x| name.starts_with(x.as_str())) {
             continue;
         }

@@ -602,7 +602,7 @@ fn extract_overrides(zip_path: &Path, dest: &Path, prefixes: &[String]) -> Resul
             continue;
         }
         budget.entry()?;
-        let name = e.name().to_string();
+        let Ok(name) = e.name().map(|n| n.into_owned()) else { continue };
         let Some(rest) = prefixes.iter().find_map(|p| name.strip_prefix(p.as_str())) else {
             continue;
         };
