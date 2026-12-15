@@ -1,38 +1,40 @@
 # Octopus Launcher
 
-Otwartoźródłowy launcher Minecrafta (Java Edition) zbudowany w Tauri v2, Rust i React (TypeScript, Vite).
+[English](README.md) | [Polski](README.pl.md)
 
-- Autor: Dominik Koczwara (`Sqllmy`)
-- Licencja: GNU GPL-3.0 (patrz plik `LICENSE`)
-- Repozytorium: https://github.com/Sqllmy/octopus-launcher
+Open-source Minecraft (Java Edition) launcher built with Tauri v2, Rust, and React (TypeScript, Vite).
 
-## Funkcje
+- Author: Dominik Koczwara (`Sqllmy`)
+- License: GNU GPL-3.0 (see `LICENSE`)
+- Repository: https://github.com/Sqllmy/octopus-launcher
+- Website: https://octopus.sqllmy.com
+- Roadmap: https://trello.com/b/hcJs9MOt/octopus-launcher (also available live inside the launcher)
 
-- Izolowane instancje (osobny katalog na mody, światy i ustawienia) z obsługą Vanilla, Fabric, Forge i NeoForge.
-- Wyszukiwarka modów, modpacków, shaderów i paczek zasobów z Modrinth, CurseForge i FTB.
-- Zestawy ulubionych (mody, shadery, paczki zasobów) z filtrowaniem po wersji Minecrafta i loaderze.
-- Sprawdzanie i aktualizacja modów, per instancja oraz globalnie, przez kolejkę zadań.
-- Konta Microsoft i offline, biblioteka skinów z podglądem 3D.
-- Motywy interfejsu (jasny, ciemny, neutralny, własne).
-- 8 języków (pl, en, de, es, el, tr, pt, ja) jako pliki CSV `key,value` w `custom/locales/`. Pliki można edytować; brakujące klucze są dopisywane przy starcie bez nadpisywania zmian. Dodatkowe pliki `*.csv` są wykrywane jako kolejne języki.
+## Features
 
-## Pobieranie
+- Isolated instances (separate folders for mods, worlds, and settings) with support for Vanilla, Fabric, Forge, and NeoForge.
+- Browser and installer for mods, modpacks, shaders, and resource packs from Modrinth, CurseForge, and FTB.
+- Favorite sets (mods, shaders, resource packs) with filtering by Minecraft version and loader.
+- Mod update checker and updater, both per instance and globally, via a background task queue.
+- Microsoft and offline accounts, skin library with a 3D preview.
+- Live Roadmap tab synced directly with the public Trello board.
+- UI themes (light, dark, neutral, and custom themes).
+- 31 built-in languages (`ar`, `bg`, `cs`, `da`, `de`, `el`, `en`, `es`, `fi`, `fr`, `hr`, `hu`, `id`, `it`, `ja`, `ko`, `lt`, `nl`, `no`, `pl`, `pt`, `ro`, `ru`, `sk`, `sr`, `sv`, `tr`, `uk`, `vi`, `zh-cn`, `zh-tw`) as `key,value` CSV files in `custom/locales/`. Files can be edited manually; missing keys are appended on startup without overwriting your changes. Additional `*.csv` files are automatically detected as extra languages.
 
-Wydania znajdują się w zakładce GitHub Releases. Dostępne są dwa kanały:
+## Download
 
-- `Release` – wersje `x.x.x`: stabilne wydania.
-- `NotR` (Not Release) – wersje `x.x.x-notr.x`: publiczne buildy testowe z nowymi zmianami, bez gwarancji stabilności.
+Releases are available under [GitHub Releases](https://github.com/Sqllmy/octopus-launcher/releases). Two update channels are provided:
 
-Kanał sprawdzania aktualizacji wybiera się w Ustawieniach.
+- `Release` – `x.x.x` versions: stable releases.
+- `NotR` (Not Release) – `x.x.x-notr.x` versions: public test builds with the latest changes, without stability guarantees.
 
-## Budowanie ze źródeł
+The update check channel can be selected in Settings.
 
-Wymagane: Node.js, Rust (stable) oraz zależności systemowe Tauri v2 (https://v2.tauri.app/start/prerequisites/).
+## Building from Source
 
-```
+Requirements: Node.js, Rust (stable), and Tauri v2 system prerequisites (https://v2.tauri.app/start/prerequisites/).
+
+```bash
 npm install
 npm run tauri dev
 npm run tauri build
-```
-
-Opcjonalnie klucz API CurseForge wczytywany przy budowaniu z pliku `.env` lub zmiennej środowiskowej `CURSEFORGE_API_KEY` (wzór: `.env.example`). Plik `.env` nie jest wersjonowany.
