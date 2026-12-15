@@ -171,16 +171,20 @@ pub fn spawn(
         cmd.creation_flags(0x0800_0000);
     }
     let mut child = cmd.spawn().context("nie udało się uruchomić Javy")?;
-    pump(app.clone(), child.stdout.take().unwrap(), "game");
-    pump(app.clone(), child.stderr.take().unwrap(), "game");
-    *slot.lock().unwrap() = Some(child);
+    if let Some(out) = child.stdout.take() {
+        pump(app.clone(), out, "game");
+    }
+    if let Some(err) = child.stderr.take() {
+        pump(app.clone(), err, "game");
+    }
+    *slot.lock().unwrap_or_else(|e| e.into_inner()) = Some(child);
 
     let app = app.clone();
     let started = std::time::Instant::now();
     std::thread::spawn(move || {
         let code = loop {
             std::thread::sleep(Duration::from_millis(250));
-            let mut guard = slot.lock().unwrap();
+            let mut guard = slot.lock().unwrap_or_else(|e| e.into_inner());
             match guard.as_mut() {
                 Some(c) => match c.try_wait() {
                     Ok(Some(st)) => {

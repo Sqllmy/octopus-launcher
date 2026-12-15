@@ -30,6 +30,9 @@ export function renderRich(text: string, format: "markdown" | "html"): string {
   return DOMPurify.sanitize(html, {
     FORBID_TAGS: ["style", "iframe", "form", "input", "button", "textarea", "select", "object", "embed", "link", "meta"],
     FORBID_ATTR: ["style", "srcset"],
+    ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|#|\/(?!\/)|\.{0,2}\/|[^:]*$)/i,
+    ALLOW_DATA_ATTR: false,
+    USE_PROFILES: { html: true },
   });
 }
 

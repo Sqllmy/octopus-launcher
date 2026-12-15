@@ -34,7 +34,7 @@ fn index() -> Vec<Entry> {
 
 fn save(list: &[Entry]) -> Result<()> {
     std::fs::create_dir_all(paths::skins_dir())?;
-    std::fs::write(paths::skins_dir().join("library.json"), serde_json::to_vec_pretty(list)?)?;
+    crate::fsutil::write_atomic(&paths::skins_dir().join("library.json"), serde_json::to_vec_pretty(list)?)?;
     Ok(())
 }
 

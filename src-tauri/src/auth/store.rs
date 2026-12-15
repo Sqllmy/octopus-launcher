@@ -1,7 +1,8 @@
 //! Magazyn kont (`accounts.json`): dowolna liczba kont Microsoft i Offline, jedno aktywne.
-//! Refresh tokeny Microsoftu są zapisywane jawnie (bez szyfrowania) i nigdy nie trafiają do UI.
+//! Refresh tokeny Microsoftu trafiają do systemowego magazynu poświadczeń (Secret Service, Keychain,
+//! Credential Manager); gdy ten jest niedostępny, zapisywane są w pliku z trybem 0600. Nigdy nie trafiają do UI.
 
-use std::sync::Mutex;
+use std::sync::{Mutex, MutexGuard};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{anyhow, bail, Result};
@@ -10,6 +11,27 @@ use serde::{Deserialize, Serialize};
 use crate::paths;
 
 static LOCK: Mutex<()> = Mutex::new(());
+
+const KEYRING_SERVICE: &str = "octopus-launcher";
+
+/// Blokada z odzyskiwaniem po zatruciu (panika w innym wątku nie wyłącza kont).
+fn lock() -> MutexGuard<'static, ()> {
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+fn secret_get(id: &str) -> Option<String> {
+    keyring::Entry::new(KEYRING_SERVICE, id).ok()?.get_password().ok()
+}
+
+fn secret_set(id: &str, token: &str) -> bool {
+    keyring::Entry::new(KEYRING_SERVICE, id).and_then(|e| e.set_password(token)).is_ok()
+}
+
+fn secret_del(id: &str) {
+    if let Ok(e) = keyring::Entry::new(KEYRING_SERVICE, id) {
+        let _ = e.delete_credential();
+    }
+}
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub struct Account {
@@ -51,11 +73,26 @@ pub struct AccountView {
 
 fn read() -> Store {
     if let Ok(b) = std::fs::read(paths::accounts_file()) {
-        if let Ok(s) = serde_json::from_slice(&b) {
+        if let Ok(mut s) = serde_json::from_slice::<Store>(&b) {
+            let mut legacy = false;
+            for a in s.accounts.iter_mut().filter(|a| a.kind == "microsoft") {
+                if a.refresh_token.is_some() {
+                    legacy = true; // token jawnym tekstem w pliku – przenieś do magazynu
+                } else {
+                    a.refresh_token = secret_get(&a.id);
+                }
+            }
+            if legacy {
+                let _ = write(&s);
+            }
             return s;
         }
     }
-    migrate()
+    let st = migrate();
+    if st.accounts.iter().any(|a| a.refresh_token.is_some()) && write(&st).is_ok() {
+        let _ = std::fs::remove_file(paths::auth_file()); // stary plik z tokenem jawnym tekstem
+    }
+    st
 }
 
 /// Jednorazowa migracja ze starego `auth.json` (jedno konto Microsoft) i ustawień (nick offline).
@@ -111,8 +148,17 @@ fn offline_account(name: &str) -> Account {
 }
 
 fn write(st: &Store) -> Result<()> {
-    std::fs::create_dir_all(paths::root())?;
-    std::fs::write(paths::accounts_file(), serde_json::to_vec_pretty(st)?)?;
+    // tokeny lądują w magazynie systemowym; w pliku zostają tylko, gdy magazyn jest niedostępny
+    let mut disk = st.clone();
+    for a in disk.accounts.iter_mut() {
+        if let Some(t) = a.refresh_token.as_deref() {
+            if secret_set(&a.id, t) {
+                a.refresh_token = None;
+            }
+        }
+    }
+    crate::fsutil::create_private_dir(&paths::root())?;
+    crate::fsutil::write_private(&paths::accounts_file(), serde_json::to_vec_pretty(&disk)?)?;
     Ok(())
 }
 
@@ -130,18 +176,18 @@ fn view(st: &Store, a: &Account) -> AccountView {
 }
 
 pub fn list() -> Vec<AccountView> {
-    let _g = LOCK.lock().unwrap();
+    let _g = lock();
     let st = read();
     st.accounts.iter().map(|a| view(&st, a)).collect()
 }
 
 pub fn get(id: &str) -> Result<Account> {
-    let _g = LOCK.lock().unwrap();
+    let _g = lock();
     read().accounts.into_iter().find(|a| a.id == id).ok_or_else(|| anyhow!("Nie znaleziono konta"))
 }
 
 pub fn active() -> Option<Account> {
-    let _g = LOCK.lock().unwrap();
+    let _g = lock();
     let st = read();
     let id = st.active.clone()?;
     st.accounts.into_iter().find(|a| a.id == id)
@@ -149,7 +195,7 @@ pub fn active() -> Option<Account> {
 
 /// Dodaje lub aktualizuje konto (Microsoft rozpoznawane po UUID) i ustawia je jako aktywne.
 pub fn upsert(mut acc: Account, make_active: bool) -> Result<AccountView> {
-    let _g = LOCK.lock().unwrap();
+    let _g = lock();
     let mut st = read();
     match st.accounts.iter_mut().find(|a| a.kind == acc.kind && (a.uuid == acc.uuid || a.id == acc.id)) {
         Some(existing) => {
@@ -177,7 +223,7 @@ pub fn add_offline(name: &str) -> Result<AccountView> {
 }
 
 pub fn set_active(id: &str) -> Result<()> {
-    let _g = LOCK.lock().unwrap();
+    let _g = lock();
     let mut st = read();
     if !st.accounts.iter().any(|a| a.id == id) {
         bail!("Nie znaleziono konta");
@@ -187,9 +233,10 @@ pub fn set_active(id: &str) -> Result<()> {
 }
 
 pub fn remove(id: &str) -> Result<()> {
-    let _g = LOCK.lock().unwrap();
+    let _g = lock();
     let mut st = read();
     st.accounts.retain(|a| a.id != id);
+    secret_del(id);
     if st.active.as_deref() == Some(id) {
         st.active = st.accounts.first().map(|a| a.id.clone());
     }

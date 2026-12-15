@@ -595,21 +595,21 @@ fn read_zip_text(zip_path: &Path, name: &str) -> Result<String> {
 /// Kopiuje pliki z podkatalogów `prefixes` archiwum do katalogu instancji.
 fn extract_overrides(zip_path: &Path, dest: &Path, prefixes: &[String]) -> Result<()> {
     let mut zip = zip::ZipArchive::new(std::fs::File::open(zip_path)?)?;
+    let mut budget = crate::net::Budget::new(50_000, 4 * 1024 * 1024 * 1024);
     for i in 0..zip.len() {
         let mut e = zip.by_index(i)?;
-        if e.is_dir() {
+        if e.is_dir() || e.is_symlink() {
             continue;
         }
+        budget.entry()?;
         let name = e.name().to_string();
         let Some(rest) = prefixes.iter().find_map(|p| name.strip_prefix(p.as_str())) else {
             continue;
         };
         let Ok(rel) = sanitize_rel(rest) else { continue };
-        let out = dest.join(rel);
-        if let Some(p) = out.parent() {
-            std::fs::create_dir_all(p)?;
-        }
-        std::io::copy(&mut e, &mut std::fs::File::create(out)?)?;
+        std::fs::create_dir_all(dest)?;
+        let out = crate::fsutil::safe_join_create(dest, &rel)?;
+        budget.copy(&mut e, &mut crate::fsutil::create_regular(&out)?)?;
     }
     Ok(())
 }
@@ -710,6 +710,7 @@ async fn modrinth_modpack(
             }
             let rel = sanitize_rel(f["path"].as_str().unwrap_or_default())?;
             let Some(url) = f["downloads"][0].as_str() else { continue };
+            crate::net::check_mrpack_url(url).with_context(|| format!("plik {} w paczce", rel.display()))?;
             jobs.push(Job {
                 url: url.to_string(),
                 path: root.join(rel),
@@ -837,7 +838,7 @@ fn write_missing(inst_id: &str, list: &[MissingFile]) -> Result<()> {
     if list.is_empty() {
         let _ = std::fs::remove_file(p);
     } else {
-        std::fs::write(p, serde_json::to_vec_pretty(list)?)?;
+        crate::fsutil::write_atomic(&p, serde_json::to_vec_pretty(list)?)?;
     }
     Ok(())
 }

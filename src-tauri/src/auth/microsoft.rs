@@ -187,16 +187,27 @@ fn wait_for_code(listener: TcpListener, state: &str, generation: &AtomicU64, my_
             "Octopus Launcher",
             "Zalogowano – możesz zamknąć tę kartę i wrócić do launchera.<br>Signed in – you can close this tab and return to the launcher.",
         );
-        return Ok(code.unwrap());
+        return code.ok_or_else(|| anyhow!("Brak kodu autoryzacji w odpowiedzi"));
     }
 }
 
 /// Pobiera teksturę skina i zwraca ją jako data URL (do wycięcia głowy w UI bez problemów z CORS).
 pub async fn skin_data_url(http: &reqwest::Client, url: &str) -> Result<String> {
-    if !url.starts_with("https://textures.minecraft.net/") && !url.starts_with("http://textures.minecraft.net/") {
+    if !url.starts_with("https://textures.minecraft.net/") {
         bail!("Niedozwolony adres skina");
     }
-    let bytes = http.get(url).send().await?.error_for_status()?.bytes().await?;
+    const MAX_SKIN: usize = 1024 * 1024;
+    let mut resp = http.get(url).send().await?.error_for_status()?;
+    if resp.content_length().is_some_and(|l| l > MAX_SKIN as u64) {
+        bail!("Plik skina jest zbyt duży");
+    }
+    let mut bytes = Vec::new();
+    while let Some(c) = resp.chunk().await? {
+        bytes.extend_from_slice(&c);
+        if bytes.len() > MAX_SKIN {
+            bail!("Plik skina jest zbyt duży");
+        }
+    }
     Ok(format!("data:image/png;base64,{}", STANDARD.encode(bytes)))
 }
 

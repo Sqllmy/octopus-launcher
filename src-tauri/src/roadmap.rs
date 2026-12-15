@@ -94,7 +94,7 @@ fn cache() -> &'static Mutex<Option<(Instant, Roadmap)>> {
 /// Zwraca dane z cache (do 12 min) albo pobiera je ponownie; `force` pomija cache.
 pub async fn get(client: &reqwest::Client, force: bool) -> Result<Roadmap> {
     if !force {
-        if let Some((at, r)) = cache().lock().unwrap().as_ref() {
+        if let Some((at, r)) = cache().lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
             if at.elapsed() < TTL {
                 return Ok(r.clone());
             }
@@ -109,7 +109,7 @@ pub async fn get(client: &reqwest::Client, force: bool) -> Result<Roadmap> {
         bail!("Trello: nieoczekiwany format danych");
     }
     let r = parse(&board);
-    *cache().lock().unwrap() = Some((Instant::now(), r.clone()));
+    *cache().lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), r.clone()));
     Ok(r)
 }
 

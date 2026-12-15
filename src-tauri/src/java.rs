@@ -32,6 +32,11 @@ fn parse_major(version: &str) -> Option<u32> {
 
 /// Uruchamia `java -version` i zwraca (major, pełny napis wersji).
 pub fn probe(path: &Path) -> Option<JavaInstall> {
+    // tylko istniejący plik o nazwie java/javaw; żadnej powłoki – ścieżka jest samym programem
+    let stem = path.file_stem()?.to_str()?.to_ascii_lowercase();
+    if !matches!(stem.as_str(), "java" | "javaw") || !path.is_file() || path.to_string_lossy().chars().any(|c| c.is_control()) {
+        return None;
+    }
     let mut cmd = Command::new(path);
     cmd.arg("-version");
     #[cfg(windows)]

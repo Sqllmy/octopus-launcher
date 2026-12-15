@@ -104,7 +104,7 @@ pub fn save(inst: &Instance) -> Result<()> {
     if inst.name.trim().is_empty() {
         bail!("Nazwa profilu nie może być pusta");
     }
-    std::fs::write(d.join("instance.json"), serde_json::to_vec_pretty(inst)?)?;
+    crate::fsutil::write_atomic(&d.join("instance.json"), serde_json::to_vec_pretty(inst)?)?;
     Ok(())
 }
 

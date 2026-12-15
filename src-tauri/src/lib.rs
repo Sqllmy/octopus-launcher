@@ -5,6 +5,11 @@ mod desktop;
 mod favorites;
 mod launcher_update;
 mod locales;
+mod fsutil;
+mod net;
+mod redact;
+mod validate;
+mod media;
 mod updates;
 mod ftb;
 mod installer;
@@ -59,8 +64,19 @@ fn load_settings() -> Settings {
     config::load()
 }
 
+fn validate_settings(s: &Settings) -> anyhow::Result<()> {
+    validate::java_path(s.java_path.as_deref().unwrap_or(""))?;
+    validate::jvm_args(&s.jvm_args)
+}
+
+fn validate_instance(i: &instances::Instance) -> anyhow::Result<()> {
+    validate::java_path(i.java_path.as_deref().unwrap_or(""))?;
+    validate::jvm_args(i.jvm_args.as_deref().unwrap_or(""))
+}
+
 #[tauri::command]
 fn save_settings(settings: Settings) -> Result<(), String> {
+    validate_settings(&settings).map_err(err)?;
     config::save(&settings).map_err(err)
 }
 
@@ -94,11 +110,14 @@ fn open_with_system(target: &str) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// Otwiera w przeglądarce wyłącznie adresy https (np. strona kodu urządzenia Microsoft).
+/// Otwiera w przeglądarce adresy https. Hosty spoza listy zaufanych wymagają `confirmed = true`
+/// (UI pyta użytkownika); w przeciwnym razie zwracany jest błąd `confirm:<host>`.
 #[tauri::command]
-fn open_url(url: String) -> Result<(), String> {
-    if !url.starts_with("https://") {
-        return Err("Dozwolone są tylko adresy https".into());
+fn open_url(url: String, confirmed: Option<bool>) -> Result<(), String> {
+    match validate::external_url(&url).map_err(err)? {
+        validate::UrlCheck::Trusted => {}
+        validate::UrlCheck::NeedsConfirm(host) if confirmed != Some(true) => return Err(format!("confirm:{host}")),
+        validate::UrlCheck::NeedsConfirm(_) => {}
     }
     open_with_system(&url).map_err(err)
 }
@@ -166,6 +185,7 @@ fn create_instance(new: NewInstance) -> Result<Instance, String> {
 
 #[tauri::command]
 fn update_instance(instance: Instance) -> Result<(), String> {
+    validate_instance(&instance).map_err(err)?;
     instances::save(&instance).map_err(err)
 }
 
@@ -382,6 +402,53 @@ async fn apply_mod_updates(app: AppHandle, state: State<'_, AppState>, instance_
 #[tauri::command]
 async fn check_launcher_update(state: State<'_, AppState>, channel: String) -> Result<launcher_update::UpdateCheck, String> {
     launcher_update::check(&state.client, &channel).await.map_err(err)
+}
+
+// ---------- zrzuty ekranu i logi ----------
+
+#[tauri::command]
+fn list_screenshots(instance_id: Option<String>) -> Result<Vec<media::Screenshot>, String> {
+    media::list_screenshots(instance_id.as_deref()).map_err(err)
+}
+
+#[tauri::command]
+fn delete_screenshot(file_path: String) -> Result<(), String> {
+    media::delete_screenshot(&file_path).map_err(err)
+}
+
+#[tauri::command]
+fn rename_screenshot(file_path: String, new_name: String) -> Result<String, String> {
+    media::rename_screenshot(&file_path, &new_name).map_err(err)
+}
+
+#[tauri::command]
+fn copy_screenshot_to_clipboard(file_path: String) -> Result<(), String> {
+    media::copy_to_clipboard(&file_path).map_err(err)
+}
+
+#[tauri::command]
+fn reveal_in_file_manager(file_path: String) -> Result<(), String> {
+    media::reveal(&file_path).map_err(err)
+}
+
+#[tauri::command]
+fn list_instance_logs(instance_id: Option<String>) -> Result<Vec<media::LogFile>, String> {
+    media::list_logs(instance_id.as_deref()).map_err(err)
+}
+
+#[tauri::command]
+fn read_instance_log(file_path: String) -> Result<media::LogContent, String> {
+    media::read_log(&file_path).map_err(err)
+}
+
+#[tauri::command]
+fn preview_log_share(content: String) -> media::Preview {
+    media::preview_share(&content)
+}
+
+#[tauri::command]
+async fn upload_log_to_mclogs(state: State<'_, AppState>, content: String) -> Result<media::Uploaded, String> {
+    media::upload_mclogs(&state.client, &content).await.map_err(err)
 }
 
 #[tauri::command]
@@ -617,7 +684,7 @@ fn save_locale(code: String, content: String) -> Result<(), String> {
     }
     let dir = paths::locales_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    std::fs::write(dir.join(format!("{code}.csv")), content).map_err(|e| e.to_string())
+    crate::fsutil::write_atomic(&dir.join(format!("{code}.csv")), content).map_err(|e| e.to_string())
 }
 
 #[derive(serde::Serialize)]
@@ -655,7 +722,7 @@ fn save_theme(id: String, json: String) -> Result<(), String> {
     }
     let dir = paths::themes_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    std::fs::write(dir.join(format!("{id}.json")), serde_json::to_vec_pretty(&v).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+    crate::fsutil::write_atomic(&dir.join(format!("{id}.json")), serde_json::to_vec_pretty(&v).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -675,7 +742,7 @@ fn write_export(filename: String, content: String) -> Result<String, String> {
     let dir = paths::exports_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let p = dir.join(name);
-    std::fs::write(&p, content).map_err(|e| e.to_string())?;
+    crate::fsutil::write_atomic(&p, content).map_err(|e| e.to_string())?;
     Ok(p.to_string_lossy().into_owned())
 }
 
@@ -773,17 +840,15 @@ fn export_logs(lines: Vec<String>) -> Result<String, String> {
         let opts = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
 
         zip.start_file("launcher-console.log", opts)?;
-        zip.write_all(lines.join("
-").as_bytes())?;
+        zip.write_all(redact::redact(&lines.join("
+")).text.as_bytes())?;
 
         let info = app_info();
         zip.start_file("system.txt", opts)?;
-        write!(zip, "Octopus Launcher {}
-OS: {} ({})
-Dane: {}
-", info.version, info.os, info.arch, info.data_dir)?;
+        let sys = format!("Octopus Launcher {}\nOS: {} ({})\nDane: {}\n", info.version, info.os, info.arch, info.data_dir);
+        zip.write_all(redact::redact(&sys).text.as_bytes())?;
         for j in java::detect() {
-            writeln!(zip, "Java {} ({}) – {}", j.major, j.version, j.path)?;
+            zip.write_all(redact::redact(&format!("Java {} ({}) – {}\n", j.major, j.version, j.path)).text.as_bytes())?;
         }
 
         // Ustawienia bez sekretów.
@@ -792,14 +857,14 @@ Dane: {}
             st[k] = serde_json::Value::String(if st[k].as_str().is_some_and(|s| !s.is_empty()) { "***".into() } else { String::new() });
         }
         zip.start_file("settings.json", opts)?;
-        zip.write_all(serde_json::to_string_pretty(&st)?.as_bytes())?;
+        zip.write_all(redact::redact(&serde_json::to_string_pretty(&st)?).text.as_bytes())?;
 
         for inst in instances::list() {
             let d = instances::dir(&inst.id)?;
             let latest = d.join("logs").join("latest.log");
             if let Ok(bytes) = std::fs::read(&latest) {
                 zip.start_file(format!("instances/{}/latest.log", inst.id), opts)?;
-                zip.write_all(&bytes)?;
+                zip.write_all(redact::redact(&String::from_utf8_lossy(&bytes)).text.as_bytes())?;
             }
         }
         zip.finish()?;
@@ -837,8 +902,10 @@ async fn play(
 }
 
 async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance_id: &str) -> anyhow::Result<()> {
+    validate_settings(&settings)?;
     config::save(&settings)?;
     let inst = instances::get(instance_id)?;
+    validate_instance(&inst)?;
     let game_dir = instances::dir(&inst.id)?;
 
     let acc = store::active().ok_or_else(|| anyhow!("Brak aktywnego konta – dodaj konto w zakładce Konta i Skiny"))?;
@@ -908,7 +975,7 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
 
 #[tauri::command]
 fn stop_game(state: State<'_, AppState>) -> Result<(), String> {
-    if let Some(c) = state.child.lock().unwrap().as_mut() {
+    if let Some(c) = state.child.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
         c.kill().map_err(|e| e.to_string())?;
     }
     Ok(())
@@ -918,10 +985,7 @@ fn stop_game(state: State<'_, AppState>) -> Result<(), String> {
 pub fn run() {
     paths::migrate(); // stary, rozproszony układ katalogów → instances/ runtime/ custom/ cache/
     locales::sync(); // custom/locales/*.csv: brakujące pliki i klucze (bez nadpisywania edycji)
-    let client = reqwest::Client::builder()
-        .user_agent(concat!("octopus-launcher/", env!("CARGO_PKG_VERSION")))
-        .build()
-        .expect("klient HTTP");
+    let client = net::build_client();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
@@ -958,6 +1022,15 @@ pub fn run() {
             cf_builtin,
             check_launcher_update,
             get_roadmap,
+            list_screenshots,
+            delete_screenshot,
+            rename_screenshot,
+            copy_screenshot_to_clipboard,
+            reveal_in_file_manager,
+            list_instance_logs,
+            read_instance_log,
+            preview_log_share,
+            upload_log_to_mclogs,
             fav_packs_list,
             fav_pack_save,
             fav_pack_remove,

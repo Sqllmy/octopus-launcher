@@ -101,7 +101,7 @@ pub fn load() -> Settings {
 }
 
 pub fn save(s: &Settings) -> Result<()> {
-    std::fs::create_dir_all(paths::root())?;
-    std::fs::write(paths::settings_file(), serde_json::to_vec_pretty(s)?)?;
+    crate::fsutil::create_private_dir(&paths::root())?;
+    crate::fsutil::write_private(&paths::settings_file(), serde_json::to_vec_pretty(s)?)?;
     Ok(())
 }

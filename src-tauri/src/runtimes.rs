@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::{anyhow, bail, Context, Result};
 use tauri::AppHandle;
+use sha2::{Digest, Sha256};
 use tokio::io::AsyncWriteExt;
 
 use crate::events::java_progress;
@@ -13,7 +14,14 @@ use crate::paths;
 
 pub const SUPPORTED: [u32; 3] = [8, 17, 21];
 
-fn adoptium_url(major: u32) -> String {
+struct Package {
+    link: String,
+    sha256: String,
+    size: u64,
+}
+
+/// Pobiera z API Adoptium adres archiwum JRE wraz z jego sumą SHA-256.
+async fn adoptium_package(client: &reqwest::Client, major: u32) -> Result<Package> {
     let os = if cfg!(windows) {
         "windows"
     } else if cfg!(target_os = "macos") {
@@ -22,7 +30,16 @@ fn adoptium_url(major: u32) -> String {
         "linux"
     };
     let arch = if cfg!(target_arch = "aarch64") { "aarch64" } else { "x64" };
-    format!("https://api.adoptium.net/v3/binary/latest/{major}/ga/{os}/{arch}/jre/hotspot/normal/eclipse")
+    let url = format!("https://api.adoptium.net/v3/assets/latest/{major}/hotspot?architecture={arch}&image_type=jre&os={os}&vendor=eclipse");
+    let v: serde_json::Value = client.get(url).send().await?.error_for_status().context("API Adoptium")?.json().await?;
+    let pkg = &v[0]["binary"]["package"];
+    let (link, sha256) = (pkg["link"].as_str(), pkg["checksum"].as_str());
+    match (link, sha256) {
+        (Some(l), Some(h)) if h.len() == 64 && h.chars().all(|c| c.is_ascii_hexdigit()) => {
+            Ok(Package { link: l.to_string(), sha256: h.to_string(), size: pkg["size"].as_u64().unwrap_or(0) })
+        }
+        _ => bail!("API Adoptium nie zwróciło archiwum z sumą kontrolną dla Javy {major}"),
+    }
 }
 
 pub fn runtime_dir(major: u32) -> PathBuf {
@@ -47,6 +64,7 @@ pub fn find_java(major: u32) -> Option<PathBuf> {
 fn extract(app: &AppHandle, major: u32, archive: &Path, tmp: &Path) -> Result<()> {
     let _ = std::fs::remove_dir_all(tmp);
     std::fs::create_dir_all(tmp)?;
+    let mut budget = crate::net::Budget::new(100_000, 3 * 1024 * 1024 * 1024);
 
     let mut magic = [0u8; 2];
     std::fs::File::open(archive)?.read_exact(&mut magic)?;
@@ -56,15 +74,13 @@ fn extract(app: &AppHandle, major: u32, archive: &Path, tmp: &Path) -> Result<()
         let n = zip.len();
         for i in 0..n {
             let mut e = zip.by_index(i)?;
+            budget.entry()?;
             if let Some(rel) = e.enclosed_name() {
-                let out = tmp.join(rel);
                 if e.is_dir() {
-                    std::fs::create_dir_all(&out)?;
-                } else {
-                    if let Some(p) = out.parent() {
-                        std::fs::create_dir_all(p)?;
-                    }
-                    std::io::copy(&mut e, &mut std::fs::File::create(&out)?)?;
+                    crate::fsutil::safe_join_create(tmp, &rel.join("x")).map(|_| ())?;
+                } else if !e.is_symlink() {
+                    let out = crate::fsutil::safe_join_create(tmp, &rel)?;
+                    budget.copy(&mut e, &mut crate::fsutil::create_regular(&out)?)?;
                 }
             }
             if i % 40 == 0 || i + 1 == n {
@@ -77,7 +93,24 @@ fn extract(app: &AppHandle, major: u32, archive: &Path, tmp: &Path) -> Result<()
         ar.set_preserve_permissions(true);
         let mut count = 0u64;
         for entry in ar.entries()? {
-            entry?.unpack_in(tmp)?;
+            let mut entry = entry?;
+            budget.entry()?;
+            let kind = entry.header().entry_type();
+            if kind.is_symlink() || kind.is_hard_link() {
+                // dowiązania są dozwolone tylko, jeśli ich cel pozostaje wewnątrz archiwum
+                let path = entry.path()?.into_owned();
+                let target = entry.link_name()?.map(|t| t.into_owned()).unwrap_or_default();
+                let ok = if kind.is_symlink() { crate::net::link_stays_inside(&path, &target) } else { crate::net::link_stays_inside(Path::new("x"), &target) };
+                if !ok {
+                    continue;
+                }
+            } else if kind.is_file() {
+                if entry.size() > 2 * 1024 * 1024 * 1024 {
+                    bail!("plik w archiwum jest zbyt duży");
+                }
+                budget.add(entry.size())?;
+            }
+            entry.unpack_in(tmp)?;
             count += 1;
             if count % 150 == 0 {
                 java_progress(app, major, "extract", count, 0);
@@ -95,26 +128,43 @@ pub async fn install(app: &AppHandle, client: &reqwest::Client, major: u32) -> R
     tokio::fs::create_dir_all(&root).await?;
     let archive = root.join(format!(".java-{major}.download"));
 
-    let mut resp = client
-        .get(adoptium_url(major))
-        .send()
-        .await?
-        .error_for_status()
-        .context("API Adoptium")?;
-    let total = resp.content_length().unwrap_or(0);
-    let mut file = tokio::fs::File::create(&archive).await?;
+    let pkg = adoptium_package(client, major).await?;
+    let _ = tokio::fs::remove_file(&archive).await;
+    crate::net::check_url(&pkg.link)?;
+    let mut resp = client.get(&pkg.link).send().await?.error_for_status().context("pobieranie Javy")?;
+    let total = resp.content_length().unwrap_or(pkg.size);
+    let limit = pkg.size.max(1).saturating_mul(2).min(1024 * 1024 * 1024);
+    let mut file = tokio::fs::OpenOptions::new().write(true).create_new(true).open(&archive).await?;
+    let mut hasher = Sha256::new();
     let (mut done, mut last) = (0u64, Instant::now());
     java_progress(app, major, "download", 0, total);
-    while let Some(chunk) = resp.chunk().await? {
-        file.write_all(&chunk).await?;
-        done += chunk.len() as u64;
-        if last.elapsed() >= Duration::from_millis(120) {
-            java_progress(app, major, "download", done, total);
-            last = Instant::now();
+    let res: Result<()> = async {
+        while let Some(chunk) = resp.chunk().await? {
+            done += chunk.len() as u64;
+            if done > limit {
+                bail!("archiwum Javy jest większe niż oczekiwano");
+            }
+            hasher.update(&chunk);
+            file.write_all(&chunk).await?;
+            if last.elapsed() >= Duration::from_millis(120) {
+                java_progress(app, major, "download", done, total);
+                last = Instant::now();
+            }
         }
+        file.flush().await?;
+        Ok(())
     }
-    file.flush().await?;
+    .await;
     drop(file);
+    if let Err(e) = res {
+        let _ = tokio::fs::remove_file(&archive).await;
+        return Err(e);
+    }
+    let got = hex::encode(hasher.finalize());
+    if !got.eq_ignore_ascii_case(&pkg.sha256) {
+        let _ = tokio::fs::remove_file(&archive).await;
+        bail!("Zła suma SHA-256 archiwum Javy (oczekiwano {}, jest {got})", pkg.sha256);
+    }
     java_progress(app, major, "download", done, total.max(done));
 
     let tmp = root.join(format!(".java-{major}.tmp"));

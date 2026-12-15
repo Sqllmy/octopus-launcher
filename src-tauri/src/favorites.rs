@@ -47,7 +47,7 @@ pub fn list() -> Vec<Favorite> {
 
 fn save(l: &[Favorite]) -> Result<()> {
     std::fs::create_dir_all(paths::favorites_dir())?;
-    std::fs::write(index_path(), serde_json::to_vec_pretty(l)?)?;
+    crate::fsutil::write_atomic(&index_path(), serde_json::to_vec_pretty(l)?)?;
     Ok(())
 }
 
@@ -252,7 +252,7 @@ pub async fn apply_list(client: &reqwest::Client, inst: &Instance, favs: Vec<Fav
         }
     }
     if let Ok(p) = applied_path(inst) {
-        let _ = std::fs::write(p, serde_json::to_vec_pretty(&applied)?);
+        let _ = crate::fsutil::write_atomic(&p, serde_json::to_vec_pretty(&applied)?);
     }
     Ok(res)
 }
@@ -280,7 +280,7 @@ pub fn list_packs() -> Vec<FavPack> {
 
 fn save_packs(l: &[FavPack]) -> Result<()> {
     std::fs::create_dir_all(paths::favorites_dir())?;
-    std::fs::write(packs_path(), serde_json::to_vec_pretty(l)?)?;
+    crate::fsutil::write_atomic(&packs_path(), serde_json::to_vec_pretty(l)?)?;
     Ok(())
 }
 

@@ -24,35 +24,67 @@ pub struct Job {
     pub size: Option<u64>,
 }
 
-async fn try_download(client: &reqwest::Client, job: &Job) -> Result<()> {
-    let bytes = client
-        .get(&job.url)
-        .send()
-        .await?
-        .error_for_status()?
-        .bytes()
-        .await?;
-    if let Some(expected) = &job.sha1 {
-        let got = hex::encode(Sha1::digest(&bytes));
-        if !got.eq_ignore_ascii_case(expected) {
-            bail!("zła suma SHA-1 (oczekiwano {expected}, jest {got})");
+/// Maksymalny rozmiar pojedynczego pobieranego pliku (gdy API nie podaje rozmiaru).
+const MAX_DOWNLOAD: u64 = 1024 * 1024 * 1024;
+
+/// Strumieniuje odpowiedź do pliku `.part` (bez buforowania całości w RAM), liczy SHA-1 w locie
+/// i dopiero po weryfikacji podmienia plik docelowy.
+pub async fn stream_to_file(client: &reqwest::Client, url: &str, dest: &Path, sha1: Option<&str>, limit: u64) -> Result<()> {
+    crate::net::check_url(url)?;
+    let mut resp = client.get(url).send().await?.error_for_status()?;
+    if resp.content_length().is_some_and(|l| l > limit) {
+        bail!("plik jest większy niż dozwolone {} MB", limit / 1_048_576);
+    }
+    let mut name = dest.file_name().ok_or_else(|| anyhow!("pusta nazwa pliku"))?.to_os_string();
+    name.push(".part");
+    let tmp = dest.with_file_name(name);
+    let _ = tokio::fs::remove_file(&tmp).await;
+    let res = async {
+        let mut file = tokio::fs::OpenOptions::new().write(true).create_new(true).open(&tmp).await?;
+        let mut hasher = Sha1::new();
+        let mut total = 0u64;
+        while let Some(chunk) = resp.chunk().await? {
+            total += chunk.len() as u64;
+            if total > limit {
+                bail!("plik przekracza dozwolone {} MB", limit / 1_048_576);
+            }
+            hasher.update(&chunk);
+            tokio::io::AsyncWriteExt::write_all(&mut file, &chunk).await?;
+        }
+        tokio::io::AsyncWriteExt::flush(&mut file).await?;
+        file.sync_all().await?;
+        if let Some(expected) = sha1 {
+            let got = hex::encode(hasher.finalize());
+            if !got.eq_ignore_ascii_case(expected) {
+                bail!("zła suma SHA-1 (oczekiwano {expected}, jest {got})");
+            }
+        }
+        Ok(())
+    }
+    .await;
+    match res {
+        Ok(()) => {
+            tokio::fs::rename(&tmp, dest).await?;
+            Ok(())
+        }
+        Err(e) => {
+            let _ = tokio::fs::remove_file(&tmp).await;
+            Err(e)
         }
     }
-    let mut name = job
-        .path
-        .file_name()
-        .ok_or_else(|| anyhow!("pusta nazwa pliku"))?
-        .to_os_string();
-    name.push(".part");
-    let tmp = job.path.with_file_name(name);
-    tokio::fs::write(&tmp, &bytes).await?;
-    tokio::fs::rename(&tmp, &job.path).await?;
-    Ok(())
+}
+
+async fn try_download(client: &reqwest::Client, job: &Job) -> Result<()> {
+    let limit = job.size.map_or(MAX_DOWNLOAD, |s| s.saturating_add(s / 10).saturating_add(1024 * 1024).min(MAX_DOWNLOAD));
+    stream_to_file(client, &job.url, &job.path, job.sha1.as_deref(), limit).await
 }
 
 /// Pobiera plik, pomijając go, jeśli już istnieje z właściwym rozmiarem.
 pub async fn download(client: &reqwest::Client, job: &Job) -> Result<()> {
-    if let Ok(md) = tokio::fs::metadata(&job.path).await {
+    if let Ok(md) = tokio::fs::symlink_metadata(&job.path).await {
+        if md.file_type().is_symlink() {
+            bail!("odmowa nadpisania dowiązania symbolicznego: {}", job.path.display());
+        }
         if md.is_file() && job.size.map_or(md.len() > 0, |s| s == md.len()) {
             return Ok(());
         }
@@ -70,7 +102,7 @@ pub async fn download(client: &reqwest::Client, job: &Job) -> Result<()> {
             }
         }
     }
-    Err(last.unwrap()).with_context(|| format!("pobieranie {}", job.url))
+    Err(last.unwrap_or_else(|| anyhow!("brak prób pobierania"))).with_context(|| format!("pobieranie {}", job.url))
 }
 
 pub async fn run_jobs(app: &AppHandle, client: &reqwest::Client, stage: &str, jobs: Vec<Job>) -> Result<()> {
@@ -230,7 +262,20 @@ async fn fetch_installer(client: &reqwest::Client, url: &str, name: &str) -> Res
     tokio::fs::create_dir_all(&tmp).await?;
     let jar = tmp.join(name);
     let _ = tokio::fs::remove_file(&jar).await;
-    download(client, &Job { url: url.to_string(), path: jar.clone(), sha1: None, size: None }).await?;
+    // Maven publikuje sumę SHA-1 obok każdego artefaktu – weryfikujemy instalator przed uruchomieniem.
+    let sha1 = match client.get(format!("{url}.sha1")).send().await {
+        Ok(r) if r.status().is_success() => r
+            .text()
+            .await
+            .ok()
+            .and_then(|t| t.split_whitespace().next().map(str::to_string))
+            .filter(|h| h.len() == 40 && h.chars().all(|c| c.is_ascii_hexdigit())),
+        _ => None,
+    };
+    if sha1.is_none() {
+        bail!("Nie udało się pobrać sumy kontrolnej instalatora ({name}) – przerywam z powodów bezpieczeństwa");
+    }
+    download(client, &Job { url: url.to_string(), path: jar.clone(), sha1, size: None }).await?;
     Ok(jar)
 }
 
@@ -367,7 +412,7 @@ pub async fn forge_full_version(client: &reqwest::Client, mc: &str, wanted: Opti
             return Ok(v.to_string());
         }
     }
-    let best = all.iter().max_by_key(|v| ver_key(&v[prefix.len()..])).unwrap();
+    let best = all.iter().max_by_key(|v| ver_key(&v[prefix.len()..])).ok_or_else(|| anyhow!("brak wersji loadera"))?;
     Ok(best.to_string())
 }
 
@@ -415,7 +460,7 @@ fn install_legacy_forge(jar: &Path) -> Result<String> {
 
     let vdir = paths::version_dir(&id);
     std::fs::create_dir_all(&vdir)?;
-    std::fs::write(vdir.join(format!("{id}.json")), serde_json::to_vec_pretty(&profile["versionInfo"])?)?;
+    crate::fsutil::write_atomic(&vdir.join(format!("{id}.json")), serde_json::to_vec_pretty(&profile["versionInfo"])?)?;
 
     let coord = profile["install"]["path"].as_str().ok_or_else(|| anyhow!("brak install.path"))?;
     let file = profile["install"]["filePath"].as_str().ok_or_else(|| anyhow!("brak install.filePath"))?;
@@ -424,7 +469,7 @@ fn install_legacy_forge(jar: &Path) -> Result<String> {
         std::fs::create_dir_all(p)?;
     }
     let mut entry = zip.by_name(file).with_context(|| format!("w instalatorze brak pliku {file}"))?;
-    std::io::copy(&mut entry, &mut std::fs::File::create(&dest)?)?;
+    crate::net::Budget::new(1, 1024 * 1024 * 1024).copy(&mut entry, &mut crate::fsutil::create_regular(&dest)?)?;
     Ok(id)
 }
 
@@ -482,21 +527,21 @@ async fn apply_forge(
 
 fn extract_natives(jar: &Path, dest: &Path, exclude: &[String]) -> Result<()> {
     let mut zip = zip::ZipArchive::new(std::fs::File::open(jar)?)?;
+    let mut budget = crate::net::Budget::new(5_000, 512 * 1024 * 1024);
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i)?;
-        if entry.is_dir() {
+        if entry.is_dir() || entry.is_symlink() {
             continue;
         }
+        budget.entry()?;
         let name = entry.name().to_string();
         if name.starts_with("META-INF") || exclude.iter().any(|x| name.starts_with(x.as_str())) {
             continue;
         }
         let Some(rel) = entry.enclosed_name() else { continue };
-        let out = dest.join(rel);
-        if let Some(p) = out.parent() {
-            std::fs::create_dir_all(p)?;
-        }
-        std::io::copy(&mut entry, &mut std::fs::File::create(out)?)?;
+        std::fs::create_dir_all(dest)?;
+        let out = crate::fsutil::safe_join_create(dest, &rel)?;
+        budget.copy(&mut entry, &mut crate::fsutil::create_regular(&out)?)?;
     }
     Ok(())
 }
