@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Български
+common.cancel,Отказ
+common.clear,Изчисти
+common.download,Изтегли
+common.loading,Зареждане…
+common.loadMore,Зареди още
+common.remove,Премахни
+common.save,Запази
+common.search,Търсене…
+window.minimize,Минимизирай
+window.maximize,Максимизирай
+window.restore,Възстанови
+window.close,Затвори
+nav.instances,Профили
+nav.browse,Браузър за съдържание
+nav.settings,Настройки
+nav.console,Конзола
+top.noInstance,Няма активен профил
+top.preparing,Подготовка…
+top.running,Играта работи
+top.ready,Готово за игра
+app.gameExited,Играта приключи (код за изход: {code})
+play.play,ИГРАЙ
+play.playBig,ИГРАЙ
+play.preparing,ПОДГОТОВКА…
+play.preparingShort,Подготовка…
+play.stop,СПРИ
+play.stopBig,СПРИ
+inst.title,Профили
+inst.count,"{n} профил(а) · всеки със собствена папка, модове и светове"
+inst.new,Нов профил
+inst.emptyTitle,Все още нямате профили
+inst.emptyText,"Създайте Vanilla, Fabric, Forge или NeoForge профил или инсталирайте готов модпак от браузъра за съдържание."
+inst.createFirst,Създайте първия си профил
+inst.mods,Модове
+inst.playtime,Време за игра
+new.title,Нов профил
+new.name,Име
+new.namePlaceholder,напр. Vanilla 1.21
+new.mcVersion,Версия на Minecraft
+new.choose,Избери…
+new.change,Промени
+new.loader,Loader
+new.colorIcon,Цвят и икона
+new.create,Създай профил
+picker.title,Изберете версия на Minecraft
+picker.release,Официални версии (Releases)
+picker.snapshot,Снапшоти
+picker.old,Стари версии
+picker.all,Всички
+picker.error,Неуспешно зареждане на списъка с версии: {error}
+console.title,Конзола
+console.clear,Изчисти
+console.empty,Логовете на стартера и играта ще се появят тук.
+list.enabled,{on}/{total} активирани
+list.noMods,Този профил не поддържа модове
+list.disable,Деактивирай
+list.enable,Активирай
+list.remove,Премахни
+list.empty.mods,Няма инсталирани модове
+list.empty.shaderpacks,Няма шейдъри
+list.empty.resourcepacks,Няма ресурсни пакети
+list.empty.saves,Няма светове – ще се появят след първото запазване
+java.launcher,стартер
+java.system,система
+detail.allInstances,Всички профили
+detail.modsCount,{n} мода
+detail.tab.overview,Общ преглед
+detail.tab.mods,Модове
+detail.tab.shaders,Шейдъри
+detail.tab.packs,Ресурсни пакети
+detail.tab.saves,Светове
+detail.addMods,+ Добави модове
+detail.addShaders,+ Добави шейдъри
+detail.addPacks,+ Добави ресурсни пакети
+detail.launchSettings,Настройки за стартиране
+detail.name,Име на профила
+detail.ram,Памет (RAM)
+detail.javaAuto,По подразбиране / автоматично
+detail.info,Информация и действия
+detail.created,Създаден
+detail.lastPlayed,Последно игран
+detail.dir,Папка
+detail.openFolder,Отвори папката
+detail.duplicate,Дублирай
+detail.confirmDelete,Наистина ли да се изтрие?
+detail.delete,Изтрий профила
+kind.mod,Модове
+kind.modpack,Модпакове
+kind.shader,Шейдъри
+kind.resourcepack,Ресурсни пакети
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Най-популярни
+sort.newest,Най-нови
+sort.updated,Наскоро обновени
+sort.relevance,Уместност
+browse.source,Източник
+browse.targetInstance,Целеви профил
+browse.packCreatesInstance,Модпакът създава нов профил с подходящата MC версия и loader.
+browse.noInstances,Няма профили
+browse.sort,Сортиране
+browse.categories,Категории
+browse.catsModrinthOnly,Филтрирането по категории работи само за Modrinth.
+browse.search,Търсене на {kind}…
+browse.searching,Търсене…
+browse.noResults,Няма резултати
+browse.noInstance,Първо създайте профил в раздела Профили.
+browse.vanillaNoMods,"Профилът „{name}“ използва Vanilla loader – модовете изискват Fabric, Forge или NeoForge профил."
+browse.needCfKey,Липсва CurseForge API ключ – въведете го в Настройки → Интеграции и API.
+cat.optimization,Оптимизация
+cat.technology,Технологии
+cat.adventure,Приключения
+cat.magic,Магия
+cat.decoration,Декорация
+cat.equipment,Екипировка
+cat.mobs,Същества (Mobs)
+cat.worldgen,Генериране на свят
+cat.storage,Съхранение
+cat.food,Храна
+cat.utility,Полезни инструменти
+cat.library,Библиотеки
+cat.lightweight,Олекотени
+cat.quests,Куестове
+cat.combat,Битки
+cat.multiplayer,Мултиплейър
+cat.kitchen-sink,Всичко в едно (Kitchen sink)
+cat.realistic,Реалистичен
+cat.semi-realistic,Полуреалистичен
+cat.vanilla-like,Като Vanilla
+cat.cartoon,Анимационен
+cat.fantasy,Фентъзи
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Опростен
+cat.themed,Тематичен
+cat.tweaks,Подобрения (Tweaks)
+project.back,Назад
+project.openInBrowser,Отвори в браузъра
+project.tab.overview,Общ преглед
+project.tab.gallery,Галерия
+project.tab.versions,Версии
+project.downloads,Изтегляния
+project.downloadsShort,изтегляния
+project.followers,Последователи
+project.published,Публикуван
+project.updated,Обновен
+project.license,Лиценз
+project.loaders,Loaders
+project.noDescription,Няма описание.
+project.noGallery,Този проект няма галерия.
+project.noVersions,Няма версии за избраните филтри.
+project.noChangelog,Няма списък с промени.
+project.targetInstance,Инсталирай в
+project.newInstance,Нов профил
+project.mcVersion,Версия на Minecraft
+project.allVersions,Всички
+project.loader,Loader
+project.allLoaders,Всички
+project.changelog,Списък с промени
+project.hideChangelog,Скрий
+project.install,Инсталирай
+project.createInstance,Създай профил
+project.installed,Инсталирано
+project.installedDeps,Инсталирано (+{n} зависимости)
+project.instanceCreated,Профилът е създаден
+project.incompatible,Несъвместимо с избрания профил
+project.noGameVersion,Тази версия не посочва съвместима версия на Minecraft.
+project.noLoader,"Тази версия не поддържа нито един loader, който можем да инсталираме (Fabric / Forge / NeoForge)."
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Акаунт
+account.offline,Офлайн
+account.offlineShort,OFF
+account.nick,Потребителско име
+account.useOffline,Използвай офлайн акаунт
+account.signedIn,Вписан
+account.loginFailed,Неуспешно вписване
+account.loginBrowser,Вписване през уебсайта на Microsoft
+account.reloginBrowser,Повторно вписване през уебсайта на Microsoft
+account.loginDevice,Вписване с код на устройство
+account.methodsHint,"Страницата за вписване на Microsoft ще се отвори в браузъра по подразбиране. Използвайте кода на устройство, ако предпочитате да въведете код ръчно."
+account.browserWaiting,Завършете вписването в браузъра си…
+account.browserHint,Стартерът улавя отговора автоматично (локално 127.0.0.1 обратно извикване).
+account.deviceEnter,Отворете страницата и въведете кода:
+account.open,Отвори {host}
+account.deviceWaiting,Изчакване на одобрение…
+account.logout,Излизане
+account.useThis,Използвай този акаунт
+settings.title,Настройки
+settings.section.general,Общи и външен вид
+settings.section.java,Java и производителност
+settings.section.integrations,Интеграции и API
+settings.section.diagnostics,Диагностика
+settings.gen.language,Език
+settings.gen.interfaceLanguage,Език на интерфейса
+settings.gen.auto,Автоматичен (система)
+settings.gen.languageHint,Активен: {lang}. Допълнителните езици (★) се зареждат от *.json файлове в папката locales/.
+settings.gen.dataDir,Директория с данни
+settings.gen.dataDirPath,Път
+settings.gen.openFolder,Отвори папката
+settings.gen.behavior,Поведение на стартера
+settings.gen.afterLaunch,След стартиране на играта
+settings.gen.afterConsole,Превключи към конзолата
+settings.gen.afterNothing,Не прави нищо
+settings.gen.afterMinimize,Минимизирай стартера
+settings.gen.channel,Канал за актуализации
+settings.java.runtimes,Java среди (Runtimes)
+settings.java.runtimesHint,"Собствени, изолирани Eclipse Temurin среди – системната Java остава недокосната. Липсваща Java се изтегля автоматично при стартиране на играта."
+settings.java.downloading,Изтегляне
+settings.java.extracting,Разархивиране
+settings.java.notInstalled,Eclipse Temurin (JRE) – не е изтеглена
+settings.java.detected,Открити системни Java версии
+settings.java.none,Не е намерена Java в системата.
+settings.java.default,Java по подразбиране
+settings.java.auto,Автоматично (препоръчително)
+settings.java.customPath,…или въведете собствен път до java
+settings.perf.ram,Памет по подразбиране (RAM)
+settings.perf.ramHint,Налична в тази система: до {max} GB. Всеки профил може да промени това.
+settings.perf.jvm,JVM аргументи
+settings.perf.jvmArgs,Допълнителни аргументи
+settings.perf.jvmHint,Добавят се при всяко стартиране на играта (разделени с интервал).
+settings.perf.preset.aikar,GC флагове (умерени)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Акаунт в Microsoft
+settings.int.notSignedIn,Не сте вписани
+settings.int.signInHint,"Впишете се, за да играете с премиум акаунт"
+settings.int.active,Активен
+settings.int.manage,Управление на акаунта…
+settings.int.keys,API ключове
+settings.int.cfKey,CurseForge API ключ (по избор)
+settings.int.azure,Персонализиран AZURE_CLIENT_ID (по избор)
+settings.int.azureHint,По избор. Празно = вграденият клиентски ID на стартера. Персонализираното приложение в Azure трябва да бъде публичен клиент с пренасочване http://localhost и активирана опция „allow public client flows“.
+settings.int.cache,Кеш
+settings.int.cacheHint,"Премахва манифеста на версиите и cache/tmp (изтеглени пакети, инсталатори); маркерите на loader-ите в cache/loaders се запазват. Изтеглените игри и библиотеки (runtime/) и профилите (instances/) остават непокътнати."
+settings.int.clearCache,Изчисти кеша
+settings.int.cacheCleared,Кешът е изчистен (освободени {size}).
+settings.diag.about,Относно
+settings.diag.version,Версия
+settings.diag.system,Система
+settings.diag.channel,Канал
+settings.diag.exportHint,"Експортирането създава .zip архив с конзолата на стартера, системна информация, настройки (без ключове) и логове на играта."
+settings.diag.export,Експортиране на логове (.zip)
+settings.diag.openExports,Отвори папката за експортиране
+settings.diag.exported,Запазено: {path}
+nav.expand,Разгъни панела
+nav.collapse,Свий панела
+account.switch,Смяна на акаунт
+inst.menu,Още действия
+inst.settings,Настройки на профила
+icon.title,Икона на профила
+icon.upload,Качване на изображение…
+icon.remove,Премахни изображението
+account.none,Няма акаунт
+accounts.title,Акаунти и скинове
+accounts.subtitle,"Множество Microsoft и офлайн акаунти, 3D преглед и библиотека със скинове"
+accounts.add,Добави друг акаунт
+accounts.addOffline,Добави офлайн акаунт
+accounts.list,Акаунти
+accounts.empty,"Все още няма акаунти – добавете един, за да играете."
+accounts.active,Активен
+accounts.setActive,Задай като активен
+accounts.remove,Премахни
+accounts.confirmRemove,Да се премахне ли акаунтът {name} от стартера?
+accounts.preview,3D преглед
+accounts.noSkin,Няма скин за показване
+accounts.offlineNoSkin,"Офлайн акаунтите нямат скин – изберете скин от библиотеката, за да го разгледате"
+accounts.anim.walk,Ходене
+accounts.anim.run,Бягане
+accounts.anim.idle,Покой
+accounts.model,Модел
+accounts.cape,наметало
+accounts.refresh,Обнови данните на акаунта
+accounts.refreshed,Данните на акаунта са обновени
+skins.library,Библиотека със скинове
+skins.upload,Качи скин (.png)
+skins.empty,"Качете PNG файлове с размер 64x64 или 64x32, за да създадете собствена библиотека."
+skins.preview,3D преглед
+skins.apply,Приложи към акаунта в Minecraft
+skins.applied,Скинът е приложен към вашия акаунт в Minecraft
+skins.msOnly,Изберете акаунт в Microsoft
+browse.clearTags,Изчисти етикетите
+missing.title,Файлове за ръчно изтегляне
+missing.intro,Някои файлове от „{name}“ не можаха да бъдат изтеглени автоматично. Останалото е инсталирано – попълнете липсите от друг източник или ги изтеглете в браузъра си.
+missing.progress,Открити {done} от {total}
+missing.allDone,Всички файлове бяха намерени и добавени към профила.
+missing.download,Отвори страницата
+missing.hint,Изтеглените .jar файлове в папката Изтегляния се откриват автоматично и се копират в mods/.
+common.close,Затвори
+browse.zipHint,Импортиране от .zip файл (CurseForge) – пуснете файла в прозореца или поставете пътя му
+browse.zipImport,Импортирай
+missing.fromModrinth,Инсталирай липсващите от Modrinth
+missing.modrinthResult,Изтеглени от Modrinth: {found}. Остават за ръчно изтегляне: {left}.
+missing.fromCurseforge,Инсталирай липсващите от CurseForge
+missing.curseforgeResult,Изтеглени от CurseForge: {found}. Остават за ръчно изтегляне: {left}.
+theme.title,Тема на интерфейса
+theme.dark,Тъмна
+theme.neutral,Неутрално сиво
+theme.light,Светла
+theme.create,Създай персонализирана тема
+theme.edit,Редактирай темата
+theme.delete,Изтрий темата
+theme.export,Експортирай темата (.json)
+theme.import,Импортирай тема (.json)
+theme.openExports,Отвори папката за експортиране
+theme.confirmDelete,Да се изтрие ли темата „{name}“?
+theme.name,Име на темата
+theme.namePlaceholder,Моята тема
+theme.base,Основна тема
+theme.color.bg,Основен фон
+theme.color.panel,Карти и повърхности
+theme.color.sidebar,Странична лента
+theme.color.border,Рамки
+theme.color.accent,Акцент
+theme.color.text,Основен текст
+theme.color.muted,Вторичен текст
+theme.liveHint,Промените се прилагат веднага за целия стартер; „Отказ“ възстановява предишната тема.
+theme.exported,Запазено: {path}
+theme.imported,Импортирана тема „{name}“
+theme.importFailed,Темата не можа да бъде импортирана
+locale.exportTitle,Преводи от общността
+locale.import,Импортирай превод (.json / .csv)
+locale.hint,"Всеки език е CSV файл в custom/locales/ с две колони: key,value (UTF-8). Редактирайте файла и натиснете „Презареди преводите от диска“ – не е нужно рестартиране. Липсващите ключове използват английски."
+locale.exported,Запазено: {path}
+locale.importFailed,Преводът не можа да бъде прочетен
+locale.code,Код на езика (напр. de)
+locale.name,Име на езика
+locale.stats,Преведени {done} от {total} фрази
+locale.unknown,Игнорирани {n} неизвестни ключа
+locale.save,Запази езика
+locale.badCode,"Код на езика: 2–12 знака (a–z, 0–9, - _)"
+locale.saved,Добавен е език „{name}“ ({code}) – вече е в списъка с езици.
+queue.title,Опашка със задачи
+queue.queued,На опашка
+queue.waiting,+{n} на опашка
+queue.installingGame,Инсталиране на играта: {name}
+folders.root,Настройки (settings.json) и акаунти (accounts.json)
+folders.instances,Изолирани профили на играчи и модпакове – по една папка на профил
+folders.runtime,"Споделени файлове на играта: assets/, libraries/, versions/, natives/ и java/ (Temurin среди)"
+folders.custom,"Вашите ресурси: themes/ (теми), locales/ (преводи), skins/ (библиотека със скинове)"
+folders.cache,Кеш и временни файлове (безопасни за изчистване)
+folders.exports,"Експортирани логове, теми и шаблони за превод"
+common.add,Добави
+global.title,Глобални настройки на Minecraft
+global.hint,Стойности по подразбиране за всички профили. Профилът може да ги използва или да ги замени със собствени стойности в настройките си.
+global.ramMin,Минимална памет (Xms)
+global.window,Прозорец на играта
+global.fullscreen,Цял екран
+global.resolution,Разделителна способност на прозореца (ш × в)
+global.resolutionHint,Празно или 0 = разделителната способност по подразбиране на играта.
+global.useGlobal,Използвай глобалните настройки
+global.current,Глобално: RAM {min}–{ram} GB (променете в Настройки → Java и производителност).
+fav.title,Любими
+fav.open,Любими
+fav.add,Добави в любими
+fav.addShort,Добави в любими
+fav.addTitle,Добави в любими: {name}
+fav.added,Добавено в любими: {name}
+fav.mcVersions,Поддържани версии на Minecraft
+fav.allVersions,всички версии
+fav.loaders,Поддържани loaders
+fav.anyLoader,всеки
+fav.loadersHintMod,"Изберете поне един loader, с който работи този мод."
+fav.loadersHintPack,Шейдърите и ресурсните пакети обикновено не зависят от loader-а – оставете „всеки“.
+fav.kind.mod,Модове
+fav.kind.shader,Шейдъри
+fav.kind.resourcepack,Ресурсни пакети
+fav.forInstance,"Профил „{name}“ – Minecraft {mc}, {loader}"
+fav.onlyMatching,Само съвпадащите с този профил
+fav.empty,Няма любими в тази категория.
+fav.edit,Редактирай версии и loaders
+fav.remove,Премахни от любими
+fav.apply,Приложи съвпадащите любими ({n})
+fav.result,"Добавени: {copied}, пропуснати (вече съществуват): {skipped}, неуспешни: {failed}."
+fav.withNew,"Включи съвпадащите любими (модове, шейдъри, ресурсни пакети) в новия профил"
+pack.tabItems,Елементи
+pack.tabPacks,Пакети
+pack.new,Нов пакет
+pack.name,Име на пакета
+pack.namePlaceholder,напр. Производителност и QoL
+pack.items,Съдържание ({n} избрани)
+pack.none,Все още нямате пакети.
+pack.count,{n} елемента
+pack.pickInstance,Изберете профил…
+pack.addToInstance,Добави пакета към профила
+pack.createInstance,Създай профил от този пакет
+pack.createTitle,Профил от пакет: {name}
+pack.create,Създай профил ({n} елемента)
+pack.empty,Пакетът е празен.
+pack.compatible,Съвместим
+pack.universal,Универсален / Шейдър / Ресурсен пакет
+pack.unsupported,Не се поддържа за тази версия — ще бъде пропуснато
+pack.skipped,пропуснато
+upd.title,Актуализации на модове
+upd.check,Провери за актуализации на модове
+upd.globalButton,Актуализации на модове
+upd.profiles,Профили за проверка
+upd.all,Всички
+upd.none,Нито един
+upd.noModded,Няма моднати профили (Fabric/Forge/NeoForge).
+upd.upToDate,Всички модове са актуални.
+upd.found,Налични актуализации: {n}
+upd.disabled,деактивиран
+upd.updateSelected,Актуализирай избраните ({n})
+upd.queued,Актуализациите бяха добавени в опашката със задачи – следете напредъка в страничния панел.
+upd.task,Актуализации на модове: {name} ({n})
+splash.loading,Инициализиране…
+splash.ready,Готово
+upd.short,Актуализации
+inst.running,Работи
+inst.updates,{n} актуализации
+inst.modsN,{n} мода
+inst.never,никога
+settings.section.updates,Актуализации
+settings.section.notifications,Известия
+settings.section.about,Относно
+about.title,Относно Octopus Launcher
+about.tagline,Лек Minecraft стартер с отворен код и изолирани профили.
+about.author,Автор
+about.license,Лиценз
+about.stack,Технологии
+about.platform,Система
+about.repo,GitHub хранилище
+about.report,Докладвай за грешка
+about.dirs,Папки с данни
+upd.l.title,Актуализации на стартера
+upd.l.installed,Инсталирана версия
+upd.l.lastCheck,Последна проверка
+upd.l.never,никога
+upd.l.auto,Автоматична проверка за актуализации при стартиране
+upd.l.checkNow,Провери за актуализации сега
+upd.l.available,Налична е нова версия: {v}
+upd.l.download,Към изтеглянето
+upd.l.upToDate,Имате най-новата версия ({v}) в избрания канал.
+upd.l.noReleases,Няма издания в канала {channel}.
+notif.title,Известия
+notif.empty,Няма известия.
+notif.markRead,Маркирай всички като прочетени
+notif.clear,Изчисти всички
+notif.now,току-що
+notif.minAgo,преди {n} мин
+notif.hAgo,преди {n} ч
+notif.dAgo,преди {n} д
+notif.show,Покажи
+notif.openConsole,Отвори конзолата
+notif.launcherUpdate,Налична е актуализация за Octopus Launcher: {v}
+notif.modUpdates,{n} актуализации на модове в „{name}“
+notif.taskDone,Завършено: {title}
+notif.taskFailed,Неуспешна задача: {title}
+notif.launchFailed,Играта не можа да бъде стартирана
+notif.gameCrashed,Играта приключи с код {code}
+notif.settingsTitle,Категории известия
+notif.settingsHint,Изберете за какво да ви уведомява стартерът (камбанката в заглавната лента).
+notif.cat.launcherUpdate,Актуализации на Octopus Launcher
+notif.cat.modUpdates,Налични актуализации на модове в профилите
+notif.cat.downloads,Завършени задачи от опашката и изтегляния
+notif.cat.errors,Грешки при стартиране и сривове на играта
+notif.system,Системни известия
+notif.systemToggle,Показвай и системни известия
+notif.systemHint,"Изисква системно разрешение; важи за категориите, активирани по-горе."
+nav.about,Относно
+common.next,Напред
+locale.openFolder,Отвори папката с преводи (custom/locales/)
+locale.exportTemplate,Експортирай CSV шаблон
+locale.reload,Презареди преводите от диска
+locale.reloaded,Преводите са презаредени ({n} езика).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Официални издания във формат x.x.x – тествани и препоръчани за повечето играчи.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – вътрешни тестови компилации (x.x.x-notr) плюс по-нови версии Release; може да са нестабилни.
+wiz.step,Стъпка {n} от {total}
+wiz.back,Назад
+wiz.next,Напред
+wiz.skip,Пропусни настройката
+wiz.finish,Завърши и стартирай
+wiz.welcome.title,Добре дошли в Octopus Launcher
+wiz.welcome.text,Нека настроим няколко основни неща. Можете да промените всичко по-късно в Настройки.
+wiz.theme.title,Изберете външен вид
+wiz.theme.text,Темата се прилага веднага.
+wiz.account.title,Акаунт в Microsoft
+wiz.account.text,"Впишете се с вашия акаунт в Microsoft, за да играете. Поддържат се само официални акаунти в Microsoft."
+wiz.account.signedAs,Вписан като {name}
+wiz.account.skipHint,Можете да пропуснете това и да се впишете по-късно от страничната лента.
+wiz.account.skip,Пропусни засега
+wiz.perf.title,Производителност и актуализации
+wiz.perf.text,Изберете памет по подразбиране за Minecraft и канал за актуализации.
+wiz.perf.recommended,Препоръчително за тази система: {n} GB (открити {total} GB RAM).
+wiz.perf.useRecommended,Използвай препоръката
+wiz.perf.dataDir,Папка с данни
+wiz.perf.dataDirHint,"Профилите, файловете на играта и вашите персонализирани ресурси се съхраняват тук."
+wiz.summary.title,Обобщение
+wiz.summary.text,Прегледайте избора си и завършете настройката.
+wiz.summary.noAccount,не сте вписани
+settings.gen.onboarding,Първоначална настройка
+settings.gen.onboardingHint,"Стартирайте отново съветника за настройка, за да прегледате езика, темата, акаунта, паметта и канала за актуализации."
+settings.gen.onboardingBtn,Стартирай съветника за настройка
+nav.roadmap,Пътна карта
+roadmap.title,Пътна карта
+roadmap.subtitle,Планирана и текуща работа по Octopus Launcher.
+roadmap.updated,Обновено в {time}
+roadmap.refresh,Обнови
+roadmap.openBoard,Отвори таблото
+roadmap.retry,Опитай отново
+roadmap.errorTitle,Пътната карта не можа да се зареди
+roadmap.error,Проверете интернет връзката си и опитайте отново.
+roadmap.empty,Пътната карта няма активни списъци.
+roadmap.emptyColumn,Няма карти
+roadmap.col.ideas,Идеи
+roadmap.col.planned,Планирано
+roadmap.col.inprogress,В процес
+roadmap.col.done,Готово

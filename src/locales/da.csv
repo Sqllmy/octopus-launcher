@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Dansk
+common.cancel,Annuller
+common.clear,Ryd
+common.download,Download
+common.loading,Indlæser…
+common.loadMore,Indlæs flere
+common.remove,Fjern
+common.save,Gem
+common.search,Søg…
+window.minimize,Minimer
+window.maximize,Maksimer
+window.restore,Gendan
+window.close,Luk
+nav.instances,Instanser
+nav.browse,Indholdsbrowser
+nav.settings,Indstillinger
+nav.console,Konsol
+top.noInstance,Ingen aktiv instans
+top.preparing,Forbereder…
+top.running,Spillet kører
+top.ready,Klar til at spille
+app.gameExited,Spillet afsluttede (afslutningskode: {code})
+play.play,SPIL
+play.playBig,SPIL
+play.preparing,FORBEREDER…
+play.preparingShort,Forbereder…
+play.stop,STOP
+play.stopBig,STOP
+inst.title,Instanser
+inst.count,"{n} instans(er) · hver med sin egen mappe, mods og verdener"
+inst.new,Ny instans
+inst.emptyTitle,Du har ingen instanser endnu
+inst.emptyText,"Opret en Vanilla-, Fabric-, Forge- eller NeoForge-instans, eller installer en færdig modpack fra indholdsbrowseren."
+inst.createFirst,Opret din første instans
+inst.mods,Mods
+inst.playtime,Spilletid
+new.title,Ny instans
+new.name,Navn
+new.namePlaceholder,f.eks. Vanilla 1.21
+new.mcVersion,Minecraft-version
+new.choose,Vælg…
+new.change,Skift
+new.loader,Loader
+new.colorIcon,Farve og ikon
+new.create,Opret instans
+picker.title,Vælg Minecraft-version
+picker.release,Udgivelser (Releases)
+picker.snapshot,Snapshots
+picker.old,Ældre versioner
+picker.all,Alle
+picker.error,Kunne ikke indlæse versionslisten: {error}
+console.title,Konsol
+console.clear,Ryd
+console.empty,Launcher- og spillogfiler vises her.
+list.enabled,{on}/{total} aktiveret
+list.noMods,Denne instans understøtter ikke mods
+list.disable,Deaktiver
+list.enable,Aktiver
+list.remove,Fjern
+list.empty.mods,Ingen mods installeret
+list.empty.shaderpacks,Ingen shaders
+list.empty.resourcepacks,Ingen ressourcepakker
+list.empty.saves,Ingen verdener – de vises efter første lagring
+java.launcher,launcher
+java.system,system
+detail.allInstances,Alle instanser
+detail.modsCount,{n} mods
+detail.tab.overview,Oversigt
+detail.tab.mods,Mods
+detail.tab.shaders,Shaders
+detail.tab.packs,Ressourcepakker
+detail.tab.saves,Verdener
+detail.addMods,+ Tilføj mods
+detail.addShaders,+ Tilføj shaders
+detail.addPacks,+ Tilføj ressourcepakker
+detail.launchSettings,Startindstillinger
+detail.name,Instansnavn
+detail.ram,Hukommelse (RAM)
+detail.javaAuto,Standard / automatisk
+detail.info,Info og handlinger
+detail.created,Oprettet
+detail.lastPlayed,Sidst spillet
+detail.dir,Mappe
+detail.openFolder,Åbn mappe
+detail.duplicate,Dupliker
+detail.confirmDelete,Slet virkelig?
+detail.delete,Slet instans
+kind.mod,Mods
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Ressourcepakker
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Mest populære
+sort.newest,Nyeste
+sort.updated,Senest opdateret
+sort.relevance,Relevans
+browse.source,Kilde
+browse.targetInstance,Målinstans
+browse.packCreatesInstance,En modpack opretter en ny instans med den rigtige MC-version og loader.
+browse.noInstances,Ingen instanser
+browse.sort,Sorter
+browse.categories,Kategorier
+browse.catsModrinthOnly,Kategorifiltrering fungerer kun for Modrinth.
+browse.search,Søg efter {kind}…
+browse.searching,Søger…
+browse.noResults,Ingen resultater
+browse.noInstance,Opret en instans under fanen Instanser først.
+browse.vanillaNoMods,"Instansen “{name}” bruger Vanilla-loaderen – mods kræver en Fabric-, Forge- eller NeoForge-instans."
+browse.needCfKey,Ingen CurseForge API-nøgle – indtast den i Indstillinger → Integrationer & API.
+cat.optimization,Optimering
+cat.technology,Teknologi
+cat.adventure,Eventyr
+cat.magic,Magi
+cat.decoration,Dekoration
+cat.equipment,Udstyr
+cat.mobs,Væsener (Mobs)
+cat.worldgen,Verdensgenerering
+cat.storage,Opbevaring
+cat.food,Mad
+cat.utility,Værktøjer
+cat.library,Biblioteker
+cat.lightweight,Letvægt
+cat.quests,Opgaver
+cat.combat,Kamp
+cat.multiplayer,Multiplayer
+cat.kitchen-sink,Alt-i-én (Kitchen sink)
+cat.realistic,Realistisk
+cat.semi-realistic,Semirealistisk
+cat.vanilla-like,Vanilla-lignende
+cat.cartoon,Tegneserie
+cat.fantasy,Fantasi
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Forenklet
+cat.themed,Tematisk
+cat.tweaks,Justeringer (Tweaks)
+project.back,Tilbage
+project.openInBrowser,Åbn i browser
+project.tab.overview,Oversigt
+project.tab.gallery,Galleri
+project.tab.versions,Versioner
+project.downloads,Downloads
+project.downloadsShort,downloads
+project.followers,Følgere
+project.published,Udgivet
+project.updated,Opdateret
+project.license,Licens
+project.loaders,Loaders
+project.noDescription,Ingen beskrivelse.
+project.noGallery,Dette projekt har intet galleri.
+project.noVersions,Ingen versioner for de valgte filtre.
+project.noChangelog,Ingen ændringslog.
+project.targetInstance,Installer til
+project.newInstance,Ny instans
+project.mcVersion,Minecraft-version
+project.allVersions,Alle
+project.loader,Loader
+project.allLoaders,Alle
+project.changelog,Ændringslog
+project.hideChangelog,Skjul
+project.install,Installer
+project.createInstance,Opret instans
+project.installed,Installeret
+project.installedDeps,Installeret (+{n} afhængigheder)
+project.instanceCreated,Instans oprettet
+project.incompatible,Ikke kompatibel med den valgte instans
+project.noGameVersion,Denne version angiver ingen kompatibel Minecraft-version.
+project.noLoader,"Denne version understøtter ingen loader, vi kan installere (Fabric / Forge / NeoForge)."
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Konto
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Brugernavn
+account.useOffline,Brug offlinekonto
+account.signedIn,Logget ind
+account.loginFailed,Login mislykkedes
+account.loginBrowser,Log ind via Microsofts websted
+account.reloginBrowser,Log ind igen via Microsofts websted
+account.loginDevice,Log ind med enhedskode
+account.methodsHint,"Microsofts loginside åbnes i din standardbrowser. Brug enhedskoden, hvis du foretrækker at indtaste en kode manuelt."
+account.browserWaiting,Afslut login i din browser…
+account.browserHint,Launcheren opfanger svaret automatisk (lokalt 127.0.0.1-tilbagekald).
+account.deviceEnter,Åbn siden og indtast koden:
+account.open,Åbn {host}
+account.deviceWaiting,Venter på godkendelse…
+account.logout,Log ud
+account.useThis,Brug denne konto
+settings.title,Indstillinger
+settings.section.general,Generelt & udseende
+settings.section.java,Java & ydeevne
+settings.section.integrations,Integrationer & API
+settings.section.diagnostics,Diagnostik
+settings.gen.language,Sprog
+settings.gen.interfaceLanguage,Grænsefladesprog
+settings.gen.auto,Automatisk (system)
+settings.gen.languageHint,Aktivt: {lang}. Ekstra sprog (★) indlæses fra *.json-filer i mappen locales/.
+settings.gen.dataDir,Datamappe
+settings.gen.dataDirPath,Sti
+settings.gen.openFolder,Åbn mappe
+settings.gen.behavior,Launcher-adfærd
+settings.gen.afterLaunch,Når spillet starter
+settings.gen.afterConsole,Skift til konsol
+settings.gen.afterNothing,Gør ingenting
+settings.gen.afterMinimize,Minimer launcheren
+settings.gen.channel,Opdateringskanal
+settings.java.runtimes,Java-runtimes
+settings.java.runtimesHint,"Egne, isolerede Eclipse Temurin-runtimes – dit systems Java forbliver urørt. En manglende Java downloades automatisk, når spillet starter."
+settings.java.downloading,Downloader
+settings.java.extracting,Udpakker
+settings.java.notInstalled,Eclipse Temurin (JRE) – ikke downloadet
+settings.java.detected,Fundne Java-installationer på systemet
+settings.java.none,Ingen Java fundet på systemet.
+settings.java.default,Standard-Java
+settings.java.auto,Automatisk (anbefales)
+settings.java.customPath,…eller indtast en brugerdefineret sti til java
+settings.perf.ram,Standardhukommelse (RAM)
+settings.perf.ramHint,Tilgængeligt på dette system: op til {max} GB. Hver instans kan tilsidesætte dette.
+settings.perf.jvm,JVM-argumenter
+settings.perf.jvmArgs,Ekstra argumenter
+settings.perf.jvmHint,Tilføjes ved hver spilstart (adskilt med mellemrum).
+settings.perf.preset.aikar,GC-flag (milde)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft-konto
+settings.int.notSignedIn,Ikke logget ind
+settings.int.signInHint,Log ind for at spille på en premium-konto
+settings.int.active,Aktiv
+settings.int.manage,Administrer konto…
+settings.int.keys,API-nøgler
+settings.int.cfKey,CurseForge API-nøgle (valgfri)
+settings.int.azure,Brugerdefineret AZURE_CLIENT_ID (valgfri)
+settings.int.azureHint,Valgfri. Tom = launcherens indbyggede klient-id. En brugerdefineret Azure-app skal være en offentlig klient med en http://localhost-omdirigering og “allow public client flows” aktiveret.
+settings.int.cache,Cache
+settings.int.cacheHint,"Fjerner versionsmanifestet og cache/tmp (downloadede pakker, installationsprogrammer); loadermarkeringer i cache/loaders bevares. Downloadede spil og biblioteker (runtime/) og profiler (instances/) forbliver urørte."
+settings.int.clearCache,Ryd cache
+settings.int.cacheCleared,Cache ryddet ({size} frigjort).
+settings.diag.about,Om
+settings.diag.version,Version
+settings.diag.system,System
+settings.diag.channel,Kanal
+settings.diag.exportHint,"Eksporten opretter en .zip-fil med launcherens konsol, systeminfo, indstillinger (uden nøgler) og spillogfiler."
+settings.diag.export,Eksporter logfiler (.zip)
+settings.diag.openExports,Åbn eksportmappe
+settings.diag.exported,Gemt: {path}
+nav.expand,Udvid panel
+nav.collapse,Skjul panel
+account.switch,Skift konto
+inst.menu,Flere handlinger
+inst.settings,Instansindstillinger
+icon.title,Instansikon
+icon.upload,Upload billede…
+icon.remove,Fjern billede
+account.none,Ingen konto
+accounts.title,Konti & skins
+accounts.subtitle,"Flere Microsoft- og offlinekonti, 3D-forhåndsvisning og et skinbibliotek"
+accounts.add,Tilføj endnu en konto
+accounts.addOffline,Tilføj offlinekonto
+accounts.list,Konti
+accounts.empty,Ingen konti endnu – tilføj en for at spille.
+accounts.active,Aktiv
+accounts.setActive,Angiv som aktiv
+accounts.remove,Fjern
+accounts.confirmRemove,Fjern kontoen {name} fra launcheren?
+accounts.preview,3D-forhåndsvisning
+accounts.noSkin,Intet skin at vise
+accounts.offlineNoSkin,Offlinekonti har intet skin – vælg et skin fra biblioteket for at forhåndsvise det
+accounts.anim.walk,Gå
+accounts.anim.run,Løb
+accounts.anim.idle,Inaktiv
+accounts.model,Model
+accounts.cape,kappe
+accounts.refresh,Opdater kontodata
+accounts.refreshed,Kontodata opdateret
+skins.library,Skinbibliotek
+skins.upload,Upload skin (.png)
+skins.empty,Upload PNG-filer på 64x64 eller 64x32 for at opbygge dit eget bibliotek.
+skins.preview,3D-forhåndsvisning
+skins.apply,Anvend på Minecraft-konto
+skins.applied,Skin anvendt på din Minecraft-konto
+skins.msOnly,Vælg en Microsoft-konto
+browse.clearTags,Ryd tags
+missing.title,Filer der skal downloades manuelt
+missing.intro,"Nogle filer i “{name}” kunne ikke downloades automatisk. Resten er installeret – udfyld hullerne fra en anden kilde, eller download dem i din browser."
+missing.progress,Fundet {done} af {total}
+missing.allDone,Alle filer blev fundet og tilføjet til profilen.
+missing.download,Åbn side
+missing.hint,Downloadede .jar-filer i mappen Overførsler registreres automatisk og kopieres til mods/.
+common.close,Luk
+browse.zipHint,"Importer fra en .zip-fil (CurseForge) – træk filen ind i vinduet, eller indsæt dens sti"
+browse.zipImport,Importer
+missing.fromModrinth,Installer manglende fra Modrinth
+missing.modrinthResult,Downloadet fra Modrinth: {found}. Tilbage til manuel download: {left}.
+missing.fromCurseforge,Installer manglende fra CurseForge
+missing.curseforgeResult,Downloadet fra CurseForge: {found}. Tilbage til manuel download: {left}.
+theme.title,Grænsefladetema
+theme.dark,Mørkt
+theme.neutral,Neutral grå
+theme.light,Lyst
+theme.create,Opret brugerdefineret tema
+theme.edit,Rediger tema
+theme.delete,Slet tema
+theme.export,Eksporter tema (.json)
+theme.import,Importer tema (.json)
+theme.openExports,Åbn eksportmappe
+theme.confirmDelete,Slet temaet “{name}”?
+theme.name,Temanavn
+theme.namePlaceholder,Mit tema
+theme.base,Basistema
+theme.color.bg,Hovedbaggrund
+theme.color.panel,Kort & overflader
+theme.color.sidebar,Sidebjælke
+theme.color.border,Kanter
+theme.color.accent,Accentfarve
+theme.color.text,Primær tekst
+theme.color.muted,Sekundær tekst
+theme.liveHint,Ændringer gælder for hele launcheren med det samme; “Annuller” gendanner det forrige tema.
+theme.exported,Gemt: {path}
+theme.imported,Importerede temaet “{name}”
+theme.importFailed,Kunne ikke importere temaet
+locale.exportTitle,Fællesskabsoversættelser
+locale.import,Importer oversættelse (.json / .csv)
+locale.hint,"Hvert sprog er en CSV-fil i custom/locales/ med to kolonner: key,value (UTF-8). Rediger filen, og tryk på “Genindlæs oversættelser fra disk” – ingen genstart nødvendig. Manglende nøgler falder tilbage på engelsk."
+locale.exported,Gemt: {path}
+locale.importFailed,Kunne ikke læse oversættelsen
+locale.code,Sprogkode (f.eks. de)
+locale.name,Sprognavn
+locale.stats,Oversat {done} af {total} sætninger
+locale.unknown,Ignorerede {n} ukendte nøgler
+locale.save,Gem sprog
+locale.badCode,"Sprogkode: 2–12 tegn (a–z, 0–9, - _)"
+locale.saved,Tilføjede sproget “{name}” ({code}) – det er nu på sproglisten.
+queue.title,Opgavekø
+queue.queued,I kø
+queue.waiting,+{n} i kø
+queue.installingGame,Installerer spil: {name}
+folders.root,Indstillinger (settings.json) og konti (accounts.json)
+folders.instances,Isolerede spillerprofiler og modpacks – én mappe pr. profil
+folders.runtime,"Delte spilfiler: assets/, libraries/, versions/, natives/ og java/ (Temurin-runtimes)"
+folders.custom,"Dine ressourcer: themes/ (temaer), locales/ (oversættelser), skins/ (skinbibliotek)"
+folders.cache,Cache og midlertidige filer (sikre at rydde)
+folders.exports,"Eksporterede logfiler, temaer og oversættelsesskabeloner"
+common.add,Tilføj
+global.title,Globale Minecraft-indstillinger
+global.hint,Standardværdier for alle profiler. En profil kan bruge dem eller tilsidesætte dem med sine egne værdier i sine indstillinger.
+global.ramMin,Minimumshukommelse (Xms)
+global.window,Spilvindue
+global.fullscreen,Fuld skærm
+global.resolution,Vinduesopløsning (b × h)
+global.resolutionHint,Tom eller 0 = spillets standardopløsning.
+global.useGlobal,Brug globale indstillinger
+global.current,Globalt: RAM {min}–{ram} GB (skift det i Indstillinger → Java & ydeevne).
+fav.title,Favoritter
+fav.open,Favoritter
+fav.add,Tilføj til favoritter
+fav.addShort,Tilføj til favoritter
+fav.addTitle,Tilføj til favoritter: {name}
+fav.added,Tilføjet til favoritter: {name}
+fav.mcVersions,Understøttede Minecraft-versioner
+fav.allVersions,alle versioner
+fav.loaders,Understøttede loaders
+fav.anyLoader,vilkårlig
+fav.loadersHintMod,"Vælg mindst én loader, som denne mod fungerer med."
+fav.loadersHintPack,Shaders og ressourcepakker afhænger normalt ikke af loaderen – behold “vilkårlig”.
+fav.kind.mod,Mods
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Ressourcepakker
+fav.forInstance,"Profil “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Kun dem der matcher denne profil
+fav.empty,Ingen favoritter i denne kategori.
+fav.edit,Rediger versioner og loaders
+fav.remove,Fjern fra favoritter
+fav.apply,Anvend matchende favoritter ({n})
+fav.result,"Tilføjet: {copied}, sprunget over (findes allerede): {skipped}, mislykkedes: {failed}."
+fav.withNew,"Inkluder matchende favoritter (mods, shaders, ressourcepakker) i den nye profil"
+pack.tabItems,Elementer
+pack.tabPacks,Pakker
+pack.new,Ny pakke
+pack.name,Pakkenavn
+pack.namePlaceholder,f.eks. Ydeevne & QoL
+pack.items,Indhold ({n} valgt)
+pack.none,Du har ingen pakker endnu.
+pack.count,{n} elementer
+pack.pickInstance,Vælg en profil…
+pack.addToInstance,Tilføj pakke til instans
+pack.createInstance,Opret instans fra denne pakke
+pack.createTitle,Instans fra pakke: {name}
+pack.create,Opret instans ({n} elementer)
+pack.empty,Pakken er tom.
+pack.compatible,Kompatibel
+pack.universal,Universel / Shader / Ressourcepakke
+pack.unsupported,Ikke understøttet til denne version — springes over
+pack.skipped,sprunget over
+upd.title,Mod-opdateringer
+upd.check,Søg efter mod-opdateringer
+upd.globalButton,Mod-opdateringer
+upd.profiles,Profiler der skal tjekkes
+upd.all,Alle
+upd.none,Ingen
+upd.noModded,Ingen moddade profiler (Fabric/Forge/NeoForge).
+upd.upToDate,Alle mods er opdaterede.
+upd.found,Tilgængelige opdateringer: {n}
+upd.disabled,deaktiveret
+upd.updateSelected,Opdater valgte ({n})
+upd.queued,Opdateringer blev tilføjet til opgavekøen – følg fremskridtet i sidepanelet.
+upd.task,Mod-opdateringer: {name} ({n})
+splash.loading,Initialiserer…
+splash.ready,Klar
+upd.short,Opdateringer
+inst.running,Kører
+inst.updates,{n} opdateringer
+inst.modsN,{n} mods
+inst.never,aldrig
+settings.section.updates,Opdateringer
+settings.section.notifications,Notifikationer
+settings.section.about,Om
+about.title,Om Octopus Launcher
+about.tagline,"En letvægts, open source Minecraft-launcher med isolerede profiler."
+about.author,Forfatter
+about.license,Licens
+about.stack,Teknologistak
+about.platform,System
+about.repo,GitHub-arkiv
+about.report,Rapporter en fejl
+about.dirs,Datamapper
+upd.l.title,Launcher-opdateringer
+upd.l.installed,Installeret version
+upd.l.lastCheck,Sidst tjekket
+upd.l.never,aldrig
+upd.l.auto,Tjek automatisk for opdateringer ved opstart
+upd.l.checkNow,Tjek for opdateringer nu
+upd.l.available,En ny version er tilgængelig: {v}
+upd.l.download,Gå til download
+upd.l.upToDate,Du har den seneste version ({v}) i den valgte kanal.
+upd.l.noReleases,Ingen udgivelser i kanalen {channel}.
+notif.title,Notifikationer
+notif.empty,Ingen notifikationer.
+notif.markRead,Marker alle som læst
+notif.clear,Ryd alle
+notif.now,lige nu
+notif.minAgo,{n} min. siden
+notif.hAgo,{n} t. siden
+notif.dAgo,{n} d. siden
+notif.show,Vis
+notif.openConsole,Åbn konsol
+notif.launcherUpdate,Octopus Launcher-opdatering tilgængelig: {v}
+notif.modUpdates,{n} mod-opdateringer i “{name}”
+notif.taskDone,Færdig: {title}
+notif.taskFailed,Opgave mislykkedes: {title}
+notif.launchFailed,Kunne ikke starte spillet
+notif.gameCrashed,Spillet afsluttede med kode {code}
+notif.settingsTitle,Notifikationskategorier
+notif.settingsHint,Vælg hvad launcheren giver dig besked om (klokken i titellinjen).
+notif.cat.launcherUpdate,Octopus Launcher-opdateringer
+notif.cat.modUpdates,Tilgængelige mod-opdateringer i profiler
+notif.cat.downloads,Afsluttede køopgaver og downloads
+notif.cat.errors,Startfejl og spilnedbrud
+notif.system,Systemnotifikationer
+notif.systemToggle,Vis også indbyggede systemnotifikationer
+notif.systemHint,"Kræver systemtilladelse; gælder for de kategorier, der er aktiveret ovenfor."
+nav.about,Om
+common.next,Næste
+locale.openFolder,Åbn oversættelsesmappe (custom/locales/)
+locale.exportTemplate,Eksporter CSV-skabelon
+locale.reload,Genindlæs oversættelser fra disk
+locale.reloaded,Oversættelser genindlæst ({n} sprog).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Officielle udgivelser i formatet x.x.x – testet og anbefalet til de fleste spillere.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – interne testbuilds (x.x.x-notr) plus nyere Release-versioner; kan være ustabile.
+wiz.step,Trin {n} af {total}
+wiz.back,Tilbage
+wiz.next,Næste
+wiz.skip,Spring opsætning over
+wiz.finish,Afslut og start
+wiz.welcome.title,Velkommen til Octopus Launcher
+wiz.welcome.text,Lad os indstille et par grundlæggende ting. Du kan ændre alt senere i Indstillinger.
+wiz.theme.title,Vælg et udseende
+wiz.theme.text,Temaet anvendes med det samme.
+wiz.account.title,Microsoft-konto
+wiz.account.text,Log ind med din Microsoft-konto for at spille. Kun officielle Microsoft-konti understøttes.
+wiz.account.signedAs,Logget ind som {name}
+wiz.account.skipHint,Du kan springe dette over og logge ind senere fra sidebjælken.
+wiz.account.skip,Spring over nu
+wiz.perf.title,Ydeevne og opdateringer
+wiz.perf.text,Vælg standardhukommelsen til Minecraft og opdateringskanalen.
+wiz.perf.recommended,Anbefalet til dette system: {n} GB (fundet {total} GB RAM).
+wiz.perf.useRecommended,Brug anbefaling
+wiz.perf.dataDir,Datamappe
+wiz.perf.dataDirHint,"Instanser, spilfiler og dine brugerdefinerede ressourcer gemmes her."
+wiz.summary.title,Oversigt
+wiz.summary.text,"Gennemgå dine valg, og afslut opsætningen."
+wiz.summary.noAccount,ikke logget ind
+settings.gen.onboarding,Førstegangsopsætning
+settings.gen.onboardingHint,"Kør opsætningsguiden igen for at gennemgå sprog, tema, konto, hukommelse og opdateringskanal."
+settings.gen.onboardingBtn,Kør opsætningsguide
+nav.roadmap,Køreplan
+roadmap.title,Køreplan
+roadmap.subtitle,Planlagt og igangværende arbejde på Octopus Launcher.
+roadmap.updated,Opdateret kl. {time}
+roadmap.refresh,Opdater
+roadmap.openBoard,Åbn tavlen
+roadmap.retry,Prøv igen
+roadmap.errorTitle,Køreplanen kunne ikke indlæses
+roadmap.error,"Tjek din internetforbindelse, og prøv igen."
+roadmap.empty,Køreplanen har ingen aktive lister.
+roadmap.emptyColumn,Ingen kort
+roadmap.col.ideas,Idéer
+roadmap.col.planned,Planlagt
+roadmap.col.inprogress,I gang
+roadmap.col.done,Færdig

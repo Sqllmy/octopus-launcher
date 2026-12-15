@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Українська
+common.cancel,Скасувати
+common.clear,Очистити
+common.download,Завантажити
+common.loading,Завантаження…
+common.loadMore,Завантажити ще
+common.remove,Видалити
+common.save,Зберегти
+common.search,Пошук…
+window.minimize,Згорнути
+window.maximize,Розгорнути
+window.restore,Відновити
+window.close,Закрити
+nav.instances,Збірки
+nav.browse,Огляд контенту
+nav.settings,Налаштування
+nav.console,Консоль
+top.noInstance,Немає активної збірки
+top.preparing,Підготовка…
+top.running,Гра запущена
+top.ready,Готово до гри
+app.gameExited,Гру закрито (код виходу: {code})
+play.play,ГРАТИ
+play.playBig,ГРАТИ
+play.preparing,ПІДГОТОВКА…
+play.preparingShort,Підготовка…
+play.stop,СТОП
+play.stopBig,СТОП
+inst.title,Збірки
+inst.count,"{n} збірок · у кожної власна папка, моди та світи"
+inst.new,Нова збірка
+inst.emptyTitle,У вас ще немає збірок
+inst.emptyText,"Створіть збірку Vanilla, Fabric, Forge або NeoForge чи встановіть готовий модпак із каталогу контенту."
+inst.createFirst,Створити першу збірку
+inst.mods,Моди
+inst.playtime,Час у грі
+new.title,Нова збірка
+new.name,Назва
+new.namePlaceholder,напр. Vanilla 1.21
+new.mcVersion,Версія Minecraft
+new.choose,Вибрати…
+new.change,Змінити
+new.loader,Завантажувач
+new.colorIcon,Колір та іконка
+new.create,Створити збірку
+picker.title,Виберіть версію Minecraft
+picker.release,Релізи
+picker.snapshot,Снапшоти
+picker.old,Старі версії
+picker.all,Усі
+picker.error,Не вдалося завантажити список версій: {error}
+console.title,Консоль
+console.clear,Очистити
+console.empty,Тут з’являться журнали лаунчера та гри.
+list.enabled,{on}/{total} увімкнено
+list.noMods,Ця збірка не підтримує моди
+list.disable,Вимкнути
+list.enable,Увімкнути
+list.remove,Видалити
+list.empty.mods,Моди не встановлено
+list.empty.shaderpacks,Немає шейдерів
+list.empty.resourcepacks,Немає пакетів ресурсів
+list.empty.saves,Немає світів – вони з’являться після першого збереження
+java.launcher,лаунчер
+java.system,система
+detail.allInstances,Усі збірки
+detail.modsCount,{n} модів
+detail.tab.overview,Огляд
+detail.tab.mods,Моди
+detail.tab.shaders,Шейдери
+detail.tab.packs,Пакети ресурсів
+detail.tab.saves,Світи
+detail.addMods,+ Додати моди
+detail.addShaders,+ Додати шейдери
+detail.addPacks,+ Додати пакети ресурсів
+detail.launchSettings,Параметри запуску
+detail.name,Назва збірки
+detail.ram,Пам’ять (RAM)
+detail.javaAuto,За замовчуванням / автоматично
+detail.info,Інформація та дії
+detail.created,Створено
+detail.lastPlayed,Останній запуск
+detail.dir,Папка
+detail.openFolder,Відкрити папку
+detail.duplicate,Дублювати
+detail.confirmDelete,Справді видалити?
+detail.delete,Видалити збірку
+kind.mod,Моди
+kind.modpack,Модпаки
+kind.shader,Шейдери
+kind.resourcepack,Пакети ресурсів
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Найпопулярніші
+sort.newest,Найновіші
+sort.updated,Нещодавно оновлені
+sort.relevance,За релевантністю
+browse.source,Джерело
+browse.targetInstance,Цільова збірка
+browse.packCreatesInstance,Модпак створює нову збірку з потрібною версією MC та завантажувачем.
+browse.noInstances,Немає збірок
+browse.sort,Сортування
+browse.categories,Категорії
+browse.catsModrinthOnly,Фільтрація за категоріями працює лише для Modrinth.
+browse.search,Пошук: {kind}…
+browse.searching,Пошук…
+browse.noResults,Нічого не знайдено
+browse.noInstance,Спочатку створіть збірку у вкладці «Збірки».
+browse.vanillaNoMods,"Збірка «{name}» використовує завантажувач Vanilla – для модів потрібна збірка Fabric, Forge або NeoForge."
+browse.needCfKey,Немає ключа API CurseForge – введіть його в Налаштування → Інтеграції та API.
+cat.optimization,Оптимізація
+cat.technology,Технології
+cat.adventure,Пригоди
+cat.magic,Магія
+cat.decoration,Декор
+cat.equipment,Спорядження
+cat.mobs,Моби
+cat.worldgen,Генерація світу
+cat.storage,Зберігання
+cat.food,Їжа
+cat.utility,Утиліти
+cat.library,Бібліотеки
+cat.lightweight,Легкі
+cat.quests,Квести
+cat.combat,Бій
+cat.multiplayer,Мультиплеєр
+cat.kitchen-sink,Kitchen sink
+cat.realistic,Реалістичні
+cat.semi-realistic,Напівреалістичні
+cat.vanilla-like,У стилі Vanilla
+cat.cartoon,Мультяшні
+cat.fantasy,Фентезі
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Мінімалістичні
+cat.themed,Тематичні
+cat.tweaks,Твіки
+project.back,Назад
+project.openInBrowser,Відкрити у браузері
+project.tab.overview,Огляд
+project.tab.gallery,Галерея
+project.tab.versions,Версії
+project.downloads,Завантаження
+project.downloadsShort,завантажень
+project.followers,Підписники
+project.published,Опубліковано
+project.updated,Оновлено
+project.license,Ліцензія
+project.loaders,Завантажувачі
+project.noDescription,Опис відсутній.
+project.noGallery,У цього проєкту немає галереї.
+project.noVersions,Немає версій для вибраних фільтрів.
+project.noChangelog,Список змін відсутній.
+project.targetInstance,Встановити в
+project.newInstance,Нова збірка
+project.mcVersion,Версія Minecraft
+project.allVersions,Усі версії
+project.loader,Завантажувач
+project.allLoaders,Усі
+project.changelog,Список змін
+project.hideChangelog,Сховати
+project.install,Встановити
+project.createInstance,Створити збірку
+project.installed,Встановлено
+project.installedDeps,Встановлено (+{n} залежн.)
+project.instanceCreated,Збірку створено
+project.incompatible,Несумісно з вибраною збіркою
+project.noGameVersion,У цій версії не вказано сумісну версію Minecraft.
+project.noLoader,"Ця версія не підтримує жодного завантажувача, який ми можемо встановити (Fabric / Forge / NeoForge)."
+project.type.release,Реліз
+project.type.beta,Бета
+project.type.alpha,Альфа
+account.title,Обліковий запис
+account.offline,Офлайн
+account.offlineShort,ОФФ
+account.nick,Ім’я користувача
+account.useOffline,Використовувати офлайн-акаунт
+account.signedIn,Увійшли
+account.loginFailed,Помилка входу
+account.loginBrowser,Увійти через сайт Microsoft
+account.reloginBrowser,Увійти повторно через сайт Microsoft
+account.loginDevice,Увійти за кодом пристрою
+account.methodsHint,"Сторінка входу Microsoft відкриється у браузері за замовчуванням. Використовуйте код пристрою, якщо бажаєте ввести код вручну."
+account.browserWaiting,Завершіть вхід у браузері…
+account.browserHint,Лаунчер автоматично перехоплює відповідь (локальний callback 127.0.0.1).
+account.deviceEnter,Відкрийте сторінку та введіть код:
+account.open,Відкрити {host}
+account.deviceWaiting,Очікування підтвердження…
+account.logout,Вийти
+account.useThis,Використовувати цей акаунт
+settings.title,Налаштування
+settings.section.general,Загальні та вигляд
+settings.section.java,Java та продуктивність
+settings.section.integrations,Інтеграції та API
+settings.section.diagnostics,Діагностика
+settings.gen.language,Мова
+settings.gen.interfaceLanguage,Мова інтерфейсу
+settings.gen.auto,Автоматично (системна)
+settings.gen.languageHint,Активна: {lang}. Додаткові мови (★) завантажуються з файлів *.json у папці locales/.
+settings.gen.dataDir,Папка даних
+settings.gen.dataDirPath,Шлях
+settings.gen.openFolder,Відкрити папку
+settings.gen.behavior,Поведінка лаунчера
+settings.gen.afterLaunch,Після запуску гри
+settings.gen.afterConsole,Перемкнутися на консоль
+settings.gen.afterNothing,Нічого не робити
+settings.gen.afterMinimize,Згорнути лаунчер
+settings.gen.channel,Канал оновлень
+settings.java.runtimes,Середовища Java
+settings.java.runtimesHint,Власні ізольовані середовища Eclipse Temurin – ваша системна Java залишається недоторканою. Відсутня Java завантажується автоматично під час запуску гри.
+settings.java.downloading,Завантаження
+settings.java.extracting,Розпакування
+settings.java.notInstalled,Eclipse Temurin (JRE) – не завантажено
+settings.java.detected,Виявлені версії Java в системі
+settings.java.none,Java не знайдено в системі.
+settings.java.default,Java за замовчуванням
+settings.java.auto,Автоматично (рекомендовано)
+settings.java.customPath,…або вкажіть власний шлях до java
+settings.perf.ram,Пам’ять за замовчуванням (RAM)
+settings.perf.ramHint,Доступно в системі: до {max} ГБ. Кожна збірка може перевизначити це значення.
+settings.perf.jvm,Аргументи JVM
+settings.perf.jvmArgs,Додаткові аргументи
+settings.perf.jvmHint,Додаються під час кожного запуску гри (через пробіл).
+settings.perf.preset.aikar,Прапорці GC (м’які)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Обліковий запис Microsoft
+settings.int.notSignedIn,Вхід не виконано
+settings.int.signInHint,"Увійдіть, щоб грати з ліцензійного акаунта"
+settings.int.active,Активний
+settings.int.manage,Керувати акаунтом…
+settings.int.keys,Ключі API
+settings.int.cfKey,Ключ API CurseForge (необов’язково)
+settings.int.azure,Власний AZURE_CLIENT_ID (необов’язково)
+settings.int.azureHint,Необов’язково. Порожньо = вбудований ID клієнта лаунчера. Власний застосунок Azure має бути публічним клієнтом із перенаправленням http://localhost та увімкненим параметром «allow public client flows».
+settings.int.cache,Кеш
+settings.int.cacheHint,"Видаляє маніфест версій і cache/tmp (завантажені пакети, інсталятори); маркери в cache/loaders зберігаються. Завантажені ігри, бібліотеки (runtime/) та профілі (instances/) не зачіпаються."
+settings.int.clearCache,Очистити кеш
+settings.int.cacheCleared,Кеш очищено (звільнено {size}).
+settings.diag.about,Про програму
+settings.diag.version,Версія
+settings.diag.system,Система
+settings.diag.channel,Канал
+settings.diag.exportHint,"Експорт створює .zip-архів із консоллю лаунчера, інформацією про систему, налаштуваннями (без ключів) та журналами гри."
+settings.diag.export,Експортувати логи (.zip)
+settings.diag.openExports,Відкрити папку експорту
+settings.diag.exported,Збережено: {path}
+nav.expand,Розгорнути панель
+nav.collapse,Згорнути панель
+account.switch,Змінити акаунт
+inst.menu,Більше дій
+inst.settings,Налаштування збірки
+icon.title,Іконка збірки
+icon.upload,Завантажити зображення…
+icon.remove,Видалити зображення
+account.none,Немає акаунта
+accounts.title,Акаунти та скіни
+accounts.subtitle,"Кілька акаунтів Microsoft та офлайн-акаунтів, 3D-перегляд і бібліотека скінів"
+accounts.add,Додати ще акаунт
+accounts.addOffline,Додати офлайн-акаунт
+accounts.list,Акаунти
+accounts.empty,"Акаунтів ще немає – додайте один, щоб грати."
+accounts.active,Активний
+accounts.setActive,Зробити активним
+accounts.remove,Видалити
+accounts.confirmRemove,Видалити акаунт {name} з лаунчера?
+accounts.preview,3D-перегляд
+accounts.noSkin,Немає скіна для відображення
+accounts.offlineNoSkin,Офлайн-акаунти не мають скіна – виберіть скін із бібліотеки для попереднього перегляду
+accounts.anim.walk,Ходьба
+accounts.anim.run,Біг
+accounts.anim.idle,Спокій
+accounts.model,Модель
+accounts.cape,плащ
+accounts.refresh,Оновити дані акаунта
+accounts.refreshed,Дані акаунта оновлено
+skins.library,Бібліотека скінів
+skins.upload,Завантажити скін (.png)
+skins.empty,"Завантажуйте файли PNG 64x64 або 64x32, щоб зібрати власну бібліотеку."
+skins.preview,3D-перегляд
+skins.apply,Застосувати до акаунта Minecraft
+skins.applied,Скін застосовано до вашого акаунта Minecraft
+skins.msOnly,Виберіть акаунт Microsoft
+browse.clearTags,Очистити теги
+missing.title,Файли для ручного завантаження
+missing.intro,Деякі файли «{name}» не вдалося завантажити автоматично. Решту встановлено – додайте відсутні з іншого джерела або завантажте їх у браузері.
+missing.progress,Виявлено {done} із {total}
+missing.allDone,Усі файли знайдено та додано до профілю.
+missing.download,Відкрити сторінку
+missing.hint,Завантажені файли .jar у папці «Завантаження» визначаються автоматично та копіюються в mods/.
+common.close,Закрити
+browse.zipHint,Імпорт із .zip-файлу (CurseForge) – перетягніть файл у вікно або вставте шлях до нього
+browse.zipImport,Імпортувати
+missing.fromModrinth,Встановити відсутні з Modrinth
+missing.modrinthResult,Завантажено з Modrinth: {found}. Залишилося завантажити вручну: {left}.
+missing.fromCurseforge,Встановити відсутні з CurseForge
+missing.curseforgeResult,Завантажено з CurseForge: {found}. Залишилося завантажити вручну: {left}.
+theme.title,Тема інтерфейсу
+theme.dark,Темна
+theme.neutral,Нейтрально-сіра
+theme.light,Світла
+theme.create,Створити власну тему
+theme.edit,Редагувати тему
+theme.delete,Видалити тему
+theme.export,Експортувати тему (.json)
+theme.import,Імпортувати тему (.json)
+theme.openExports,Відкрити папку експорту
+theme.confirmDelete,Видалити тему «{name}»?
+theme.name,Назва теми
+theme.namePlaceholder,Моя тема
+theme.base,Базова тема
+theme.color.bg,Основний фон
+theme.color.panel,Картки та поверхні
+theme.color.sidebar,Бічна панель
+theme.color.border,Межі
+theme.color.accent,Акцент
+theme.color.text,Основний текст
+theme.color.muted,Другорядний текст
+theme.liveHint,Зміни застосовуються до всього лаунчера миттєво; «Скасувати» повертає попередню тему.
+theme.exported,Збережено: {path}
+theme.imported,Імпортовано тему «{name}»
+theme.importFailed,Не вдалося імпортувати тему
+locale.exportTitle,Переклади спільноти
+locale.import,Імпортувати переклад (.json / .csv)
+locale.hint,"Кожна мова – це файл CSV у custom/locales/ із двома стовпцями: key,value (UTF-8). Відредагуйте файл і натисніть «Перезавантажити переклади з диска» – перезапуск не потрібен. Відсутні ключі підставляються англійською."
+locale.exported,Збережено: {path}
+locale.importFailed,Не вдалося прочитати переклад
+locale.code,Код мови (напр. uk)
+locale.name,Назва мови
+locale.stats,Перекладено {done} із {total} фраз
+locale.unknown,Проігноровано {n} невідомих ключів
+locale.save,Зберегти мову
+locale.badCode,"Код мови: 2–12 символів (a–z, 0–9, - _)"
+locale.saved,Мову «{name}» ({code}) додано – тепер вона є у списку мов.
+queue.title,Черга завдань
+queue.queued,У черзі
+queue.waiting,+{n} у черзі
+queue.installingGame,Встановлення гри: {name}
+folders.root,Налаштування (settings.json) та акаунти (accounts.json)
+folders.instances,Ізольовані профілі та модпаки – по одній папці на профіль
+folders.runtime,"Спільні файли гри: assets/, libraries/, versions/, natives/ та java/ (середовища Temurin)"
+folders.custom,"Ваші ресурси: themes/, locales/ (переклади), skins/ (бібліотека скінів)"
+folders.cache,Кеш і тимчасові файли (можна безпечно очистити)
+folders.exports,"Експортовані журнали, теми та шаблони перекладів"
+common.add,Додати
+global.title,Глобальні налаштування Minecraft
+global.hint,Значення за замовчуванням для всіх профілів. Профіль може використовувати їх або перевизначити у власних налаштуваннях.
+global.ramMin,Мінімальна пам’ять (Xms)
+global.window,Вікно гри
+global.fullscreen,На весь екран
+global.resolution,Роздільна здатність вікна (ш × в)
+global.resolutionHint,Порожньо або 0 = стандартна роздільна здатність гри.
+global.useGlobal,Використовувати глобальні налаштування
+global.current,Глобально: RAM {min}–{ram} ГБ (змінюється в Налаштування → Java та продуктивність).
+fav.title,Вибране
+fav.open,Вибране
+fav.add,Додати до вибраного
+fav.addShort,Додати до вибраного
+fav.addTitle,Додати до вибраного: {name}
+fav.added,Додано до вибраного: {name}
+fav.mcVersions,Підтримувані версії Minecraft
+fav.allVersions,усі версії
+fav.loaders,Підтримувані завантажувачі
+fav.anyLoader,будь-який
+fav.loadersHintMod,"Виберіть принаймні один завантажувач, із яким працює цей мод."
+fav.loadersHintPack,Шейдери та пакети ресурсів зазвичай не залежать від завантажувача – залиште «будь-який».
+fav.kind.mod,Моди
+fav.kind.shader,Шейдери
+fav.kind.resourcepack,Пакети ресурсів
+fav.forInstance,"Профіль «{name}» – Minecraft {mc}, {loader}"
+fav.onlyMatching,"Лише ті, що підходять для цього профілю"
+fav.empty,У цій категорії немає вибраного.
+fav.edit,Змінити версії та завантажувачі
+fav.remove,Видалити з вибраного
+fav.apply,Застосувати відповідне вибране ({n})
+fav.result,"Додано: {copied}, пропущено (вже є): {skipped}, помилок: {failed}."
+fav.withNew,"Включити відповідне вибране (моди, шейдери, пакети ресурсів) до нового профілю"
+pack.tabItems,Елементи
+pack.tabPacks,Набори
+pack.new,Новий набір
+pack.name,Назва набору
+pack.namePlaceholder,напр. Performance & QoL
+pack.items,Вміст (вибрано: {n})
+pack.none,У вас ще немає наборів.
+pack.count,{n} елементів
+pack.pickInstance,Виберіть профіль…
+pack.addToInstance,Додати набір до збірки
+pack.createInstance,Створити збірку з цього набору
+pack.createTitle,Збірка з набору: {name}
+pack.create,Створити збірку ({n} елементів)
+pack.empty,Набір порожній.
+pack.compatible,Сумісно
+pack.universal,Універсальний / Шейдер / Пакет ресурсів
+pack.unsupported,Не підтримується для цієї версії — буде пропущено
+pack.skipped,пропущено
+upd.title,Оновлення модів
+upd.check,Перевірити оновлення модів
+upd.globalButton,Оновлення модів
+upd.profiles,Профілі для перевірки
+upd.all,Усі
+upd.none,Жодного
+upd.noModded,Немає профілів із модами (Fabric/Forge/NeoForge).
+upd.upToDate,Усі моди актуальні.
+upd.found,Доступно оновлень: {n}
+upd.disabled,вимкнено
+upd.updateSelected,Оновити вибрані ({n})
+upd.queued,Оновлення додано до черги завдань – стежте за прогресом на бічній панелі.
+upd.task,Оновлення модів: {name} ({n})
+splash.loading,Ініціалізація…
+splash.ready,Готово
+upd.short,Оновлення
+inst.running,Запущено
+inst.updates,{n} оновлень
+inst.modsN,{n} модів
+inst.never,ніколи
+settings.section.updates,Оновлення
+settings.section.notifications,Сповіщення
+settings.section.about,Про програму
+about.title,Про Octopus Launcher
+about.tagline,Легкий відкритий лаунчер Minecraft з ізольованими профілями.
+about.author,Автор
+about.license,Ліцензія
+about.stack,Стек
+about.platform,Система
+about.repo,Репозиторій GitHub
+about.report,Повідомити про помилку
+about.dirs,Папки даних
+upd.l.title,Оновлення лаунчера
+upd.l.installed,Встановлена версія
+upd.l.lastCheck,Остання перевірка
+upd.l.never,ніколи
+upd.l.auto,Автоматично перевіряти оновлення під час запуску
+upd.l.checkNow,Перевірити зараз
+upd.l.available,Доступна нова версія: {v}
+upd.l.download,Перейти до завантаження
+upd.l.upToDate,У вас найновіша версія ({v}) у вибраному каналі.
+upd.l.noReleases,У каналі {channel} немає релізів.
+notif.title,Сповіщення
+notif.empty,Немає сповіщень.
+notif.markRead,Позначити всі як прочитані
+notif.clear,Очистити все
+notif.now,щойно
+notif.minAgo,{n} хв тому
+notif.hAgo,{n} год тому
+notif.dAgo,{n} дн тому
+notif.show,Показати
+notif.openConsole,Відкрити консоль
+notif.launcherUpdate,Доступне оновлення Octopus Launcher: {v}
+notif.modUpdates,{n} оновлень модів у «{name}»
+notif.taskDone,Завершено: {title}
+notif.taskFailed,Помилка завдання: {title}
+notif.launchFailed,Не вдалося запустити гру
+notif.gameCrashed,Гра завершилася з кодом {code}
+notif.settingsTitle,Категорії сповіщень
+notif.settingsHint,"Виберіть, про що має повідомляти лаунчер (дзвіночок у рядку заголовка)."
+notif.cat.launcherUpdate,Оновлення Octopus Launcher
+notif.cat.modUpdates,Доступні оновлення модів у профілях
+notif.cat.downloads,Завершені завдання черги та завантаження
+notif.cat.errors,Помилки запуску та збої гри
+notif.system,Системні сповіщення
+notif.systemToggle,Також показувати системні сповіщення ОС
+notif.systemHint,Потрібен дозвіл системи; застосовується до вибраних вище категорій.
+nav.about,Про програму
+common.next,Далі
+locale.openFolder,Відкрити папку перекладів (custom/locales/)
+locale.exportTemplate,Експортувати шаблон CSV
+locale.reload,Перезавантажити переклади з диска
+locale.reloaded,Переклади перезавантажено ({n} мов).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Офіційні релізи у форматі x.x.x – перевірені та рекомендовані для більшості гравців.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – внутрішні тестові збірки (x.x.x-notr) плюс новіші версії Release; можуть бути нестабільними.
+wiz.step,Крок {n} із {total}
+wiz.back,Назад
+wiz.next,Далі
+wiz.skip,Пропустити налаштування
+wiz.finish,Завершити та запустити
+wiz.welcome.title,Ласкаво просимо до Octopus Launcher
+wiz.welcome.text,Налаштуймо кілька базових параметрів. Пізніше все можна змінити в Налаштуваннях.
+wiz.theme.title,Виберіть оформлення
+wiz.theme.text,Тема застосовується одразу.
+wiz.account.title,Обліковий запис Microsoft
+wiz.account.text,"Увійдіть за допомогою облікового запису Microsoft, щоб грати. Підтримуються лише офіційні акаунти Microsoft."
+wiz.account.signedAs,Ви увійшли як {name}
+wiz.account.skipHint,Ви можете пропустити цей крок і увійти пізніше з бічної панелі.
+wiz.account.skip,Пропустити поки що
+wiz.perf.title,Продуктивність та оновлення
+wiz.perf.text,Виберіть стандартний обсяг пам’яті для Minecraft і канал оновлень.
+wiz.perf.recommended,Рекомендовано для цієї системи: {n} ГБ (виявлено {total} ГБ RAM).
+wiz.perf.useRecommended,Використати рекомендацію
+wiz.perf.dataDir,Папка даних
+wiz.perf.dataDirHint,"Тут зберігаються збірки, файли гри та ваші власні ресурси."
+wiz.summary.title,Підсумок
+wiz.summary.text,Перевірте вибрані параметри та завершіть налаштування.
+wiz.summary.noAccount,вхід не виконано
+settings.gen.onboarding,Початкове налаштування
+settings.gen.onboardingHint,"Запустити майстер налаштування ще раз, щоб переглянути мову, тему, акаунт, пам’ять і канал оновлень."
+settings.gen.onboardingBtn,Запустити майстер налаштування
+nav.roadmap,Дорожня карта
+roadmap.title,Дорожня карта
+roadmap.subtitle,Заплановані та поточні роботи над Octopus Launcher.
+roadmap.updated,Оновлено о {time}
+roadmap.refresh,Оновити
+roadmap.openBoard,Відкрити дошку
+roadmap.retry,Спробувати знову
+roadmap.errorTitle,Не вдалося завантажити дорожню карту
+roadmap.error,Перевірте підключення до інтернету й спробуйте ще раз.
+roadmap.empty,У дорожній карті немає активних списків.
+roadmap.emptyColumn,Немає карток
+roadmap.col.ideas,Ідеї
+roadmap.col.planned,Заплановано
+roadmap.col.inprogress,У роботі
+roadmap.col.done,Готово

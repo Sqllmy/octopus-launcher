@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,Επίσημες εκδόσεις σε μορφή x.x.x – δοκιμασμένες και προτεινόμενες για τους περισσότερους παίκτες.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – εσωτερικές δοκιμαστικές εκδόσεις (x.x.x-notr) και νεότερες εκδόσεις Release· μπορεί να είναι ασταθείς.
+wiz.step,Βήμα {n} από {total}
+wiz.back,Πίσω
+wiz.next,Επόμενο
+wiz.skip,Παράλειψη ρύθμισης
+wiz.finish,Ολοκλήρωση και έναρξη
+wiz.welcome.title,Καλώς ήρθες στο Octopus Launcher
+wiz.welcome.text,Ας ρυθμίσουμε μερικά βασικά. Μπορείς να τα αλλάξεις όλα αργότερα στις Ρυθμίσεις.
+wiz.theme.title,Διάλεξε εμφάνιση
+wiz.theme.text,Το θέμα εφαρμόζεται αμέσως.
+wiz.account.title,Λογαριασμός Microsoft
+wiz.account.text,Συνδέσου με τον λογαριασμό Microsoft για να παίξεις. Υποστηρίζονται μόνο επίσημοι λογαριασμοί Microsoft.
+wiz.account.signedAs,Συνδέθηκες ως {name}
+wiz.account.skipHint,Μπορείς να το παραλείψεις και να συνδεθείς αργότερα από την πλαϊνή στήλη.
+wiz.account.skip,Παράλειψη προς το παρόν
+wiz.perf.title,Απόδοση και ενημερώσεις
+wiz.perf.text,Διάλεξε την προεπιλεγμένη μνήμη για το Minecraft και το κανάλι ενημερώσεων.
+wiz.perf.recommended,Προτείνεται για αυτό το σύστημα: {n} GB (εντοπίστηκαν {total} GB RAM).
+wiz.perf.useRecommended,Χρήση της πρότασης
+wiz.perf.dataDir,Φάκελος δεδομένων
+wiz.perf.dataDirHint,"Εδώ αποθηκεύονται τα προφίλ, τα αρχεία του παιχνιδιού και οι δικοί σου πόροι."
+wiz.summary.title,Σύνοψη
+wiz.summary.text,Έλεγξε τις επιλογές σου και ολοκλήρωσε τη ρύθμιση.
+wiz.summary.noAccount,δεν έχεις συνδεθεί
+settings.gen.onboarding,Ρύθμιση πρώτης εκκίνησης
+settings.gen.onboardingHint,"Εκτέλεσε ξανά τον οδηγό για να δεις γλώσσα, θέμα, λογαριασμό, μνήμη και κανάλι ενημερώσεων."
+settings.gen.onboardingBtn,Εκτέλεση οδηγού ρύθμισης
+nav.roadmap,Οδικός χάρτης
+roadmap.title,Οδικός χάρτης
+roadmap.subtitle,Προγραμματισμένες και τρέχουσες εργασίες για το Octopus Launcher.
+roadmap.updated,Ενημερώθηκε στις {time}
+roadmap.refresh,Ανανέωση
+roadmap.openBoard,Άνοιγμα πίνακα
+roadmap.retry,Δοκίμασε ξανά
+roadmap.errorTitle,Δεν ήταν δυνατή η φόρτωση του οδικού χάρτη
+roadmap.error,Έλεγξε τη σύνδεσή σου στο διαδίκτυο και δοκίμασε ξανά.
+roadmap.empty,Ο οδικός χάρτης δεν έχει ενεργές λίστες.
+roadmap.emptyColumn,Καμία κάρτα
+roadmap.col.ideas,Ιδέες
+roadmap.col.planned,Προγραμματισμένα
+roadmap.col.inprogress,Σε εξέλιξη
+roadmap.col.done,Ολοκληρώθηκαν

@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,한국어
+common.cancel,취소
+common.clear,지우기
+common.download,다운로드
+common.loading,불러오는 중…
+common.loadMore,더 보기
+common.remove,제거
+common.save,저장
+common.search,검색…
+window.minimize,최소화
+window.maximize,최대화
+window.restore,이전 크기로 복원
+window.close,닫기
+nav.instances,인스턴스
+nav.browse,콘텐츠 브라우저
+nav.settings,설정
+nav.console,콘솔
+top.noInstance,활성 인스턴스 없음
+top.preparing,준비 중…
+top.running,게임 실행 중
+top.ready,플레이 준비 완료
+app.gameExited,게임 종료됨 (종료 코드: {code})
+play.play,플레이
+play.playBig,플레이
+play.preparing,준비 중…
+play.preparingShort,준비 중…
+play.stop,중지
+play.stopBig,중지
+inst.title,인스턴스
+inst.count,"인스턴스 {n}개 · 각 인스턴스마다 별도의 폴더, 모드 및 월드 보유"
+inst.new,새 인스턴스
+inst.emptyTitle,아직 인스턴스가 없습니다
+inst.emptyText,"Vanilla, Fabric, Forge 또는 NeoForge 인스턴스를 생성하거나 콘텐츠 브라우저에서 완성된 모드팩을 설치하세요."
+inst.createFirst,첫 번째 인스턴스 만들기
+inst.mods,모드
+inst.playtime,플레이 시간
+new.title,새 인스턴스
+new.name,이름
+new.namePlaceholder,예: Vanilla 1.21
+new.mcVersion,Minecraft 버전
+new.choose,선택…
+new.change,변경
+new.loader,로더
+new.colorIcon,색상 및 아이콘
+new.create,인스턴스 생성
+picker.title,Minecraft 버전 선택
+picker.release,정식 버전
+picker.snapshot,스냅샷
+picker.old,이전 버전
+picker.all,전체
+picker.error,버전 목록을 불러올 수 없습니다: {error}
+console.title,콘솔
+console.clear,지우기
+console.empty,런처 및 게임 로그가 여기에 표시됩니다.
+list.enabled,{on}/{total}개 활성화됨
+list.noMods,이 인스턴스는 모드를 지원하지 않습니다
+list.disable,비활성화
+list.enable,활성화
+list.remove,제거
+list.empty.mods,설치된 모드 없음
+list.empty.shaderpacks,셰이더 없음
+list.empty.resourcepacks,리소스 팩 없음
+list.empty.saves,월드 없음 – 첫 저장 후 여기에 표시됩니다
+java.launcher,런처
+java.system,시스템
+detail.allInstances,모든 인스턴스
+detail.modsCount,모드 {n}개
+detail.tab.overview,개요
+detail.tab.mods,모드
+detail.tab.shaders,셰이더
+detail.tab.packs,리소스 팩
+detail.tab.saves,월드
+detail.addMods,+ 모드 추가
+detail.addShaders,+ 셰이더 추가
+detail.addPacks,+ 리소스 팩 추가
+detail.launchSettings,실행 설정
+detail.name,인스턴스 이름
+detail.ram,메모리 (RAM)
+detail.javaAuto,기본값 / 자동
+detail.info,정보 및 작업
+detail.created,생성일
+detail.lastPlayed,마지막 플레이
+detail.dir,폴더
+detail.openFolder,폴더 열기
+detail.duplicate,복제
+detail.confirmDelete,정말 삭제하시겠습니까?
+detail.delete,인스턴스 삭제
+kind.mod,모드
+kind.modpack,모드팩
+kind.shader,셰이더
+kind.resourcepack,리소스 팩
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,인기순
+sort.newest,최신순
+sort.updated,최근 업데이트순
+sort.relevance,관련도순
+browse.source,출처
+browse.targetInstance,대상 인스턴스
+browse.packCreatesInstance,모드팩은 알맞은 MC 버전과 로더로 새 인스턴스를 생성합니다.
+browse.noInstances,인스턴스 없음
+browse.sort,정렬
+browse.categories,카테고리
+browse.catsModrinthOnly,카테고리 필터링은 Modrinth에서만 작동합니다.
+browse.search,{kind} 검색…
+browse.searching,검색 중…
+browse.noResults,결과 없음
+browse.noInstance,먼저 인스턴스 탭에서 인스턴스를 생성하세요.
+browse.vanillaNoMods,"“{name}” 인스턴스는 Vanilla 로더를 사용합니다 – 모드를 사용하려면 Fabric, Forge 또는 NeoForge 인스턴스가 필요합니다."
+browse.needCfKey,CurseForge API 키가 없습니다 – 설정 → 연동 및 API에서 입력하세요.
+cat.optimization,최적화
+cat.technology,기술
+cat.adventure,모험
+cat.magic,마법
+cat.decoration,장식
+cat.equipment,장비
+cat.mobs,몹
+cat.worldgen,월드 생성
+cat.storage,저장소
+cat.food,음식
+cat.utility,유틸리티
+cat.library,라이브러리
+cat.lightweight,경량
+cat.quests,퀘스트
+cat.combat,전투
+cat.multiplayer,멀티플레이어
+cat.kitchen-sink,종합 (Kitchen sink)
+cat.realistic,사실적
+cat.semi-realistic,반사실적
+cat.vanilla-like,바닐라 스타일
+cat.cartoon,카툰
+cat.fantasy,판타지
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,단순함
+cat.themed,테마형
+cat.tweaks,트윅 (Tweaks)
+project.back,뒤로
+project.openInBrowser,브라우저에서 열기
+project.tab.overview,개요
+project.tab.gallery,갤러리
+project.tab.versions,버전
+project.downloads,다운로드
+project.downloadsShort,회 다운로드
+project.followers,팔로워
+project.published,게시일
+project.updated,업데이트일
+project.license,라이선스
+project.loaders,로더
+project.noDescription,설명이 없습니다.
+project.noGallery,이 프로젝트에는 갤러리가 없습니다.
+project.noVersions,선택한 필터에 해당하는 버전이 없습니다.
+project.noChangelog,변경 내역이 없습니다.
+project.targetInstance,설치 대상
+project.newInstance,새 인스턴스
+project.mcVersion,Minecraft 버전
+project.allVersions,전체
+project.loader,로더
+project.allLoaders,전체
+project.changelog,변경 내역
+project.hideChangelog,숨기기
+project.install,설치
+project.createInstance,인스턴스 생성
+project.installed,설치됨
+project.installedDeps,설치됨 (+의존성 {n}개)
+project.instanceCreated,인스턴스 생성됨
+project.incompatible,선택한 인스턴스와 호환되지 않음
+project.noGameVersion,이 버전에는 호환되는 Minecraft 버전이 표시되어 있지 않습니다.
+project.noLoader,이 버전은 설치 가능한 로더(Fabric / Forge / NeoForge)를 지원하지 않습니다.
+project.type.release,정식 (Release)
+project.type.beta,베타 (Beta)
+project.type.alpha,알파 (Alpha)
+account.title,계정
+account.offline,오프라인
+account.offlineShort,OFF
+account.nick,사용자 이름
+account.useOffline,오프라인 계정 사용
+account.signedIn,로그인됨
+account.loginFailed,로그인 실패
+account.loginBrowser,Microsoft 웹사이트로 로그인
+account.reloginBrowser,Microsoft 웹사이트로 다시 로그인
+account.loginDevice,장치 코드로 로그인
+account.methodsHint,기본 브라우저에서 Microsoft 로그인 페이지가 열립니다. 코드를 직접 입력하려면 장치 코드를 사용하세요.
+account.browserWaiting,브라우저에서 로그인을 완료하세요…
+account.browserHint,런처가 응답을 자동으로 수신합니다 (로컬 127.0.0.1 콜백).
+account.deviceEnter,페이지를 열고 다음 코드를 입력하세요:
+account.open,{host} 열기
+account.deviceWaiting,승인 대기 중…
+account.logout,로그아웃
+account.useThis,이 계정 사용
+settings.title,설정
+settings.section.general,일반 및 모양
+settings.section.java,Java 및 성능
+settings.section.integrations,연동 및 API
+settings.section.diagnostics,진단
+settings.gen.language,언어
+settings.gen.interfaceLanguage,인터페이스 언어
+settings.gen.auto,자동 (시스템)
+settings.gen.languageHint,활성: {lang}. 추가 언어(★)는 locales/ 폴더의 *.json 파일에서 불러옵니다.
+settings.gen.dataDir,데이터 디렉터리
+settings.gen.dataDirPath,경로
+settings.gen.openFolder,폴더 열기
+settings.gen.behavior,런처 동작
+settings.gen.afterLaunch,게임 시작 후
+settings.gen.afterConsole,콘솔로 전환
+settings.gen.afterNothing,아무 작업 안 함
+settings.gen.afterMinimize,런처 최소화
+settings.gen.channel,업데이트 채널
+settings.java.runtimes,Java 런타임
+settings.java.runtimesHint,자체 격리된 Eclipse Temurin 런타임 – 시스템 Java는 건드리지 않습니다. 누락된 Java는 게임 시작 시 자동으로 다운로드됩니다.
+settings.java.downloading,다운로드 중
+settings.java.extracting,압축 해제 중
+settings.java.notInstalled,Eclipse Temurin (JRE) – 다운로드되지 않음
+settings.java.detected,감지된 시스템 Java
+settings.java.none,시스템에서 Java를 찾을 수 없습니다.
+settings.java.default,기본 Java
+settings.java.auto,자동 (권장)
+settings.java.customPath,…또는 java 사용자 지정 경로 입력
+settings.perf.ram,기본 메모리 (RAM)
+settings.perf.ramHint,이 시스템에서 사용 가능: 최대 {max} GB. 각 인스턴스에서 이를 재정의할 수 있습니다.
+settings.perf.jvm,JVM 인수
+settings.perf.jvmArgs,추가 인수
+settings.perf.jvmHint,모든 게임 실행 시 추가됩니다 (공백으로 구분).
+settings.perf.preset.aikar,GC 플래그 (완화)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft 계정
+settings.int.notSignedIn,로그인되지 않음
+settings.int.signInHint,정품 계정으로 플레이하려면 로그인하세요
+settings.int.active,활성
+settings.int.manage,계정 관리…
+settings.int.keys,API 키
+settings.int.cfKey,CurseForge API 키 (선택 사항)
+settings.int.azure,사용자 지정 AZURE_CLIENT_ID (선택 사항)
+settings.int.azureHint,선택 사항입니다. 비워 두면 런처 내장 클라이언트 ID를 사용합니다. 사용자 지정 Azure 앱은 http://localhost 리디렉션과 “allow public client flows”가 활성화된 퍼블릭 클라이언트여야 합니다.
+settings.int.cache,캐시
+settings.int.cacheHint,"버전 매니페스트와 cache/tmp(다운로드한 팩, 설치 프로그램)를 삭제합니다. cache/loaders의 로더 표시는 유지됩니다. 다운로드한 게임 및 라이브러리(runtime/)와 프로필(instances/)은 그대로 유지됩니다."
+settings.int.clearCache,캐시 지우기
+settings.int.cacheCleared,캐시를 지웠습니다 ({size} 확보됨).
+settings.diag.about,정보
+settings.diag.version,버전
+settings.diag.system,시스템
+settings.diag.channel,채널
+settings.diag.exportHint,"내보내기를 실행하면 런처 콘솔, 시스템 정보, 설정(키 제외) 및 게임 로그가 포함된 .zip 파일이 생성됩니다."
+settings.diag.export,로그 내보내기 (.zip)
+settings.diag.openExports,내보내기 폴더 열기
+settings.diag.exported,저장됨: {path}
+nav.expand,패널 펼치기
+nav.collapse,패널 접기
+account.switch,계정 전환
+inst.menu,추가 작업
+inst.settings,인스턴스 설정
+icon.title,인스턴스 아이콘
+icon.upload,이미지 업로드…
+icon.remove,이미지 제거
+account.none,계정 없음
+accounts.title,계정 및 스킨
+accounts.subtitle,"다중 Microsoft 및 오프라인 계정, 3D 미리보기 및 스킨 라이브러리"
+accounts.add,다른 계정 추가
+accounts.addOffline,오프라인 계정 추가
+accounts.list,계정
+accounts.empty,아직 계정이 없습니다 – 플레이하려면 계정을 추가하세요.
+accounts.active,활성
+accounts.setActive,활성으로 설정
+accounts.remove,제거
+accounts.confirmRemove,런처에서 {name} 계정을 제거하시겠습니까?
+accounts.preview,3D 미리보기
+accounts.noSkin,표시할 스킨 없음
+accounts.offlineNoSkin,오프라인 계정에는 스킨이 없습니다 – 라이브러리에서 스킨을 선택하여 미리 보세요
+accounts.anim.walk,걷기
+accounts.anim.run,달리기
+accounts.anim.idle,대기
+accounts.model,모델
+accounts.cape,망토
+accounts.refresh,계정 데이터 새로고침
+accounts.refreshed,계정 데이터가 새로고침되었습니다
+skins.library,스킨 라이브러리
+skins.upload,스킨 업로드 (.png)
+skins.empty,64x64 또는 64x32 PNG 파일을 업로드하여 나만의 라이브러리를 만드세요.
+skins.preview,3D 미리보기
+skins.apply,Minecraft 계정에 적용
+skins.applied,스킨이 Minecraft 계정에 적용되었습니다
+skins.msOnly,Microsoft 계정을 선택하세요
+browse.clearTags,태그 지우기
+missing.title,수동으로 다운로드할 파일
+missing.intro,“{name}”의 일부 파일을 자동으로 다운로드할 수 없었습니다. 나머지는 설치되었습니다 – 다른 출처에서 누락된 파일을 채우거나 브라우저에서 다운로드하세요.
+missing.progress,{total}개 중 {done}개 감지됨
+missing.allDone,모든 파일을 찾아 프로필에 추가했습니다.
+missing.download,페이지 열기
+missing.hint,다운로드 폴더에 다운로드된 .jar 파일은 자동으로 감지되어 mods/로 복사됩니다.
+common.close,닫기
+browse.zipHint,.zip 파일(CurseForge)에서 가져오기 – 파일을 창에 끌어다 놓거나 경로를 붙여넣으세요
+browse.zipImport,가져오기
+missing.fromModrinth,Modrinth에서 누락된 항목 설치
+missing.modrinthResult,Modrinth에서 다운로드됨: {found}개. 수동 다운로드 남음: {left}개.
+missing.fromCurseforge,CurseForge에서 누락된 항목 설치
+missing.curseforgeResult,CurseForge에서 다운로드됨: {found}개. 수동 다운로드 남음: {left}개.
+theme.title,인터페이스 테마
+theme.dark,어둡게
+theme.neutral,중립 회색
+theme.light,밝게
+theme.create,사용자 지정 테마 만들기
+theme.edit,테마 편집
+theme.delete,테마 삭제
+theme.export,테마 내보내기 (.json)
+theme.import,테마 가져오기 (.json)
+theme.openExports,내보내기 폴더 열기
+theme.confirmDelete,“{name}” 테마를 삭제하시겠습니까?
+theme.name,테마 이름
+theme.namePlaceholder,내 테마
+theme.base,기본 테마
+theme.color.bg,기본 배경
+theme.color.panel,카드 및 표면
+theme.color.sidebar,사이드바
+theme.color.border,테두리
+theme.color.accent,강조색
+theme.color.text,기본 텍스트
+theme.color.muted,보조 텍스트
+theme.liveHint,변경 사항은 전체 런처에 즉시 적용됩니다. “취소”를 누르면 이전 테마가 복원됩니다.
+theme.exported,저장됨: {path}
+theme.imported,“{name}” 테마를 가져왔습니다
+theme.importFailed,테마를 가져올 수 없습니다
+locale.exportTitle,커뮤니티 번역
+locale.import,번역 가져오기 (.json / .csv)
+locale.hint,"각 언어는 custom/locales/ 폴더에 있는 두 개의 열(key,value, UTF-8)로 구성된 CSV 파일입니다. 파일을 수정한 후 “디스크에서 번역 다시 불러오기”를 누르세요 – 재시작이 필요하지 않습니다. 누락된 키는 영어로 표시됩니다."
+locale.exported,저장됨: {path}
+locale.importFailed,번역을 읽을 수 없습니다
+locale.code,언어 코드 (예: de)
+locale.name,언어 이름
+locale.stats,{total}개 문구 중 {done}개 번역됨
+locale.unknown,알 수 없는 키 {n}개 무시됨
+locale.save,언어 저장
+locale.badCode,"언어 코드: 2–12자 (a–z, 0–9, - _)"
+locale.saved,“{name}” ({code}) 언어가 추가되었습니다 – 이제 언어 목록에 표시됩니다.
+queue.title,작업 대기열
+queue.queued,대기 중
+queue.waiting,+{n}개 대기 중
+queue.installingGame,게임 설치 중: {name}
+folders.root,설정 (settings.json) 및 계정 (accounts.json)
+folders.instances,격리된 플레이어 프로필 및 모드팩 – 프로필당 하나의 폴더
+folders.runtime,"공유 게임 파일: assets/, libraries/, versions/, natives/ 및 java/ (Temurin 런타임)"
+folders.custom,"사용자 리소스: themes/ (테마), locales/ (번역), skins/ (스킨 라이브러리)"
+folders.cache,캐시 및 임시 파일 (안전하게 삭제 가능)
+folders.exports,"내보낸 로그, 테마 및 번역 템플릿"
+common.add,추가
+global.title,전역 Minecraft 설정
+global.hint,모든 프로필의 기본값입니다. 각 프로필은 이 값을 사용하거나 자체 설정에서 개별 값으로 재정의할 수 있습니다.
+global.ramMin,최소 메모리 (Xms)
+global.window,게임 창
+global.fullscreen,전체 화면
+global.resolution,창 해상도 (너비 × 높이)
+global.resolutionHint,비워 두거나 0 입력 = 게임의 기본 해상도.
+global.useGlobal,전역 설정 사용
+global.current,전역: RAM {min}–{ram} GB (설정 → Java 및 성능에서 변경).
+fav.title,즐겨찾기
+fav.open,즐겨찾기
+fav.add,즐겨찾기에 추가
+fav.addShort,즐겨찾기에 추가
+fav.addTitle,즐겨찾기에 추가: {name}
+fav.added,즐겨찾기에 추가됨: {name}
+fav.mcVersions,지원되는 Minecraft 버전
+fav.allVersions,모든 버전
+fav.loaders,지원되는 로더
+fav.anyLoader,모든 로더
+fav.loadersHintMod,이 모드가 작동하는 로더를 하나 이상 선택하세요.
+fav.loadersHintPack,셰이더와 리소스 팩은 보통 로더에 의존하지 않습니다 – “모든 로더”로 유지하세요.
+fav.kind.mod,모드
+fav.kind.shader,셰이더
+fav.kind.resourcepack,리소스 팩
+fav.forInstance,"프로필 “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,이 프로필과 일치하는 항목만
+fav.empty,이 카테고리에 즐겨찾기가 없습니다.
+fav.edit,버전 및 로더 편집
+fav.remove,즐겨찾기에서 제거
+fav.apply,일치하는 즐겨찾기 적용 ({n}개)
+fav.result,"추가됨: {copied}개, 건너뜀(이미 존재): {skipped}개, 실패: {failed}개."
+fav.withNew,"새 프로필에 일치하는 즐겨찾기(모드, 셰이더, 리소스 팩) 포함"
+pack.tabItems,항목
+pack.tabPacks,팩
+pack.new,새 팩
+pack.name,팩 이름
+pack.namePlaceholder,예: 성능 및 편의성
+pack.items,구성 ({n}개 선택됨)
+pack.none,아직 생성한 팩이 없습니다.
+pack.count,{n}개 항목
+pack.pickInstance,프로필 선택…
+pack.addToInstance,인스턴스에 팩 추가
+pack.createInstance,이 팩으로 인스턴스 생성
+pack.createTitle,팩에서 생성된 인스턴스: {name}
+pack.create,인스턴스 생성 ({n}개 항목)
+pack.empty,팩이 비어 있습니다.
+pack.compatible,호환됨
+pack.universal,범용 / 셰이더 / 리소스 팩
+pack.unsupported,이 버전에서는 지원되지 않음 — 건너뜁니다
+pack.skipped,건너뜀
+upd.title,모드 업데이트
+upd.check,모드 업데이트 확인
+upd.globalButton,모드 업데이트
+upd.profiles,확인할 프로필
+upd.all,전체
+upd.none,없음
+upd.noModded,모드가 적용된 프로필(Fabric/Forge/NeoForge)이 없습니다.
+upd.upToDate,모든 모드가 최신 상태입니다.
+upd.found,사용 가능한 업데이트: {n}개
+upd.disabled,비활성화됨
+upd.updateSelected,선택 항목 업데이트 ({n}개)
+upd.queued,업데이트가 작업 대기열에 추가되었습니다 – 측면 패널에서 진행 상황을 확인하세요.
+upd.task,모드 업데이트: {name} ({n}개)
+splash.loading,초기화 중…
+splash.ready,준비 완료
+upd.short,업데이트
+inst.running,실행 중
+inst.updates,업데이트 {n}개
+inst.modsN,모드 {n}개
+inst.never,없음
+settings.section.updates,업데이트
+settings.section.notifications,알림
+settings.section.about,정보
+about.title,Octopus Launcher 정보
+about.tagline,격리된 프로필을 지원하는 가볍고 오픈 소스인 Minecraft 런처입니다.
+about.author,제작자
+about.license,라이선스
+about.stack,기술 스택
+about.platform,시스템
+about.repo,GitHub 저장소
+about.report,버그 신고
+about.dirs,데이터 폴더
+upd.l.title,런처 업데이트
+upd.l.installed,설치된 버전
+upd.l.lastCheck,마지막 확인
+upd.l.never,없음
+upd.l.auto,시작 시 자동으로 업데이트 확인
+upd.l.checkNow,지금 업데이트 확인
+upd.l.available,새 버전을 사용할 수 있습니다: {v}
+upd.l.download,다운로드로 이동
+upd.l.upToDate,선택한 채널의 최신 버전({v})을 사용 중입니다.
+upd.l.noReleases,{channel} 채널에 릴리스가 없습니다.
+notif.title,알림
+notif.empty,알림이 없습니다.
+notif.markRead,모두 읽음으로 표시
+notif.clear,모두 지우기
+notif.now,방금 전
+notif.minAgo,{n}분 전
+notif.hAgo,{n}시간 전
+notif.dAgo,{n}일 전
+notif.show,표시
+notif.openConsole,콘솔 열기
+notif.launcherUpdate,Octopus Launcher 업데이트 사용 가능: {v}
+notif.modUpdates,“{name}”의 모드 업데이트 {n}개
+notif.taskDone,완료됨: {title}
+notif.taskFailed,작업 실패: {title}
+notif.launchFailed,게임을 실행할 수 없습니다
+notif.gameCrashed,게임이 종료 코드 {code}(으)로 종료되었습니다
+notif.settingsTitle,알림 카테고리
+notif.settingsHint,런처에서 알려줄 항목을 선택하세요 (제목 표시줄의 종 아이콘).
+notif.cat.launcherUpdate,Octopus Launcher 업데이트
+notif.cat.modUpdates,프로필에서 사용 가능한 모드 업데이트
+notif.cat.downloads,완료된 대기열 작업 및 다운로드
+notif.cat.errors,실행 오류 및 게임 충돌
+notif.system,시스템 알림
+notif.systemToggle,기본 시스템 알림도 표시
+notif.systemHint,시스템 권한이 필요하며 위에서 활성화한 카테고리에 적용됩니다.
+nav.about,정보
+common.next,다음
+locale.openFolder,번역 폴더 열기 (custom/locales/)
+locale.exportTemplate,CSV 템플릿 내보내기
+locale.reload,디스크에서 번역 다시 불러오기
+locale.reloaded,번역을 다시 불러왔습니다 ({n}개 언어).
+settings.gen.channel.release,정식 (Release)
+settings.gen.channelDesc.release,x.x.x 형식의 공식 릴리스 – 검증되었으며 대부분의 플레이어에게 권장됩니다.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – 내부 테스트 빌드(x.x.x-notr) 및 최신 정식 버전으로 불안정할 수 있습니다.
+wiz.step,{total}단계 중 {n}단계
+wiz.back,뒤로
+wiz.next,다음
+wiz.skip,설정 건너뛰기
+wiz.finish,완료 및 시작
+wiz.welcome.title,Octopus Launcher에 오신 것을 환영합니다
+wiz.welcome.text,몇 가지 기본 사항을 설정해 보겠습니다. 나중에 설정에서 모든 항목을 변경할 수 있습니다.
+wiz.theme.title,테마 선택
+wiz.theme.text,테마가 즉시 적용됩니다.
+wiz.account.title,Microsoft 계정
+wiz.account.text,플레이하려면 Microsoft 계정으로 로그인하세요. 공식 Microsoft 계정만 지원됩니다.
+wiz.account.signedAs,{name}(으)로 로그인됨
+wiz.account.skipHint,이 단계를 건너뛰고 나중에 사이드바에서 로그인할 수 있습니다.
+wiz.account.skip,지금은 건너뛰기
+wiz.perf.title,성능 및 업데이트
+wiz.perf.text,Minecraft의 기본 메모리와 업데이트 채널을 선택하세요.
+wiz.perf.recommended,이 시스템 권장 사양: {n} GB (감지된 RAM: {total} GB).
+wiz.perf.useRecommended,권장 설정 사용
+wiz.perf.dataDir,데이터 폴더
+wiz.perf.dataDirHint,"인스턴스, 게임 파일 및 사용자 지정 리소스가 여기에 저장됩니다."
+wiz.summary.title,요약
+wiz.summary.text,선택한 내용을 확인하고 설정을 완료하세요.
+wiz.summary.noAccount,로그인되지 않음
+settings.gen.onboarding,첫 실행 설정
+settings.gen.onboardingHint,"언어, 테마, 계정, 메모리 및 업데이트 채널을 다시 검토하려면 설정 마법사를 실행하세요."
+settings.gen.onboardingBtn,설정 마법사 실행
+nav.roadmap,로드맵
+roadmap.title,로드맵
+roadmap.subtitle,Octopus Launcher의 계획 및 진행 중인 작업입니다.
+roadmap.updated,{time}에 업데이트됨
+roadmap.refresh,새로고침
+roadmap.openBoard,보드 열기
+roadmap.retry,다시 시도
+roadmap.errorTitle,로드맵을 불러올 수 없습니다
+roadmap.error,인터넷 연결을 확인한 후 다시 시도하세요.
+roadmap.empty,로드맵에 활성 목록이 없습니다.
+roadmap.emptyColumn,카드 없음
+roadmap.col.ideas,아이디어
+roadmap.col.planned,계획됨
+roadmap.col.inprogress,진행 중
+roadmap.col.done,완료

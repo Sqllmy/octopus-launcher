@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,x.x.x biçimindeki resmî sürümler – test edilmiş ve çoğu oyuncu için önerilir.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – dahili test sürümleri (x.x.x-notr) ve daha yeni Release sürümleri; kararsız olabilir.
+wiz.step,Adım {n} / {total}
+wiz.back,Geri
+wiz.next,İleri
+wiz.skip,Kurulumu atla
+wiz.finish,Bitir ve başla
+wiz.welcome.title,Octopus Launcher'a hoş geldin
+wiz.welcome.text,Birkaç temel ayarı yapalım. Her şeyi sonra Ayarlar'dan değiştirebilirsin.
+wiz.theme.title,Görünümü seç
+wiz.theme.text,Tema hemen uygulanır.
+wiz.account.title,Microsoft hesabı
+wiz.account.text,Oynamak için Microsoft hesabınla giriş yap. Yalnızca resmî Microsoft hesapları desteklenir.
+wiz.account.signedAs,{name} olarak giriş yapıldı
+wiz.account.skipHint,Bunu atlayıp daha sonra kenar çubuğundan giriş yapabilirsin.
+wiz.account.skip,Şimdilik atla
+wiz.perf.title,Performans ve güncellemeler
+wiz.perf.text,Minecraft için varsayılan belleği ve güncelleme kanalını seç.
+wiz.perf.recommended,Bu sistem için önerilen: {n} GB ({total} GB RAM algılandı).
+wiz.perf.useRecommended,Öneriyi kullan
+wiz.perf.dataDir,Veri klasörü
+wiz.perf.dataDirHint,"Profiller, oyun dosyaları ve özel kaynakların burada saklanır."
+wiz.summary.title,Özet
+wiz.summary.text,Seçimlerini gözden geçir ve kurulumu tamamla.
+wiz.summary.noAccount,giriş yapılmadı
+settings.gen.onboarding,İlk çalıştırma kurulumu
+settings.gen.onboardingHint,"Dil, tema, hesap, bellek ve güncelleme kanalını gözden geçirmek için sihirbazı yeniden çalıştır."
+settings.gen.onboardingBtn,Kurulum sihirbazını çalıştır
+nav.roadmap,Yol haritası
+roadmap.title,Yol haritası
+roadmap.subtitle,Octopus Launcher için planlanan ve devam eden çalışmalar.
+roadmap.updated,{time} güncellendi
+roadmap.refresh,Yenile
+roadmap.openBoard,Panoyu aç
+roadmap.retry,Tekrar dene
+roadmap.errorTitle,Yol haritası yüklenemedi
+roadmap.error,İnternet bağlantını kontrol edip tekrar dene.
+roadmap.empty,Yol haritasında etkin liste yok.
+roadmap.emptyColumn,Kart yok
+roadmap.col.ideas,Fikirler
+roadmap.col.planned,Planlanan
+roadmap.col.inprogress,Devam eden
+roadmap.col.done,Tamamlanan

@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Svenska
+common.cancel,Avbryt
+common.clear,Rensa
+common.download,Ladda ner
+common.loading,Laddar…
+common.loadMore,Ladda fler
+common.remove,Ta bort
+common.save,Spara
+common.search,Sök…
+window.minimize,Minimera
+window.maximize,Maximera
+window.restore,Återställ
+window.close,Stäng
+nav.instances,Instanser
+nav.browse,Innehållsbläddrare
+nav.settings,Inställningar
+nav.console,Konsol
+top.noInstance,Ingen aktiv instans
+top.preparing,Förbereder…
+top.running,Spelet körs
+top.ready,Redo att spela
+app.gameExited,Spelet avslutades (slutkod: {code})
+play.play,SPELA
+play.playBig,SPELA
+play.preparing,FÖRBEREDER…
+play.preparingShort,Förbereder…
+play.stop,STOPPA
+play.stopBig,STOPPA
+inst.title,Instanser
+inst.count,"{n} instans(er) · var och en med egen mapp, moddar och världar"
+inst.new,Ny instans
+inst.emptyTitle,Du har inga instanser ännu
+inst.emptyText,"Skapa en Vanilla-, Fabric-, Forge- eller NeoForge-instans, eller installera ett färdigt modpack från innehållsbläddraren."
+inst.createFirst,Skapa din första instans
+inst.mods,Moddar
+inst.playtime,Speltid
+new.title,Ny instans
+new.name,Namn
+new.namePlaceholder,t.ex. Vanilla 1.21
+new.mcVersion,Minecraft-version
+new.choose,Välj…
+new.change,Ändra
+new.loader,Loader
+new.colorIcon,Färg och ikon
+new.create,Skapa instans
+picker.title,Välj Minecraft-version
+picker.release,Utgåvor (Releases)
+picker.snapshot,Snapshots
+picker.old,Äldre versioner
+picker.all,Alla
+picker.error,Kunde inte ladda versionslistan: {error}
+console.title,Konsol
+console.clear,Rensa
+console.empty,Startprogrammets och spelets loggar visas här.
+list.enabled,{on}/{total} aktiverade
+list.noMods,Denna instans stöder inte moddar
+list.disable,Inaktivera
+list.enable,Aktivera
+list.remove,Ta bort
+list.empty.mods,Inga moddar installerade
+list.empty.shaderpacks,Inga shaders
+list.empty.resourcepacks,Inga resurspaket
+list.empty.saves,Inga världar – de visas efter första sparningen
+java.launcher,startprogram
+java.system,system
+detail.allInstances,Alla instanser
+detail.modsCount,{n} moddar
+detail.tab.overview,Översikt
+detail.tab.mods,Moddar
+detail.tab.shaders,Shaders
+detail.tab.packs,Resurspaket
+detail.tab.saves,Världar
+detail.addMods,+ Lägg till moddar
+detail.addShaders,+ Lägg till shaders
+detail.addPacks,+ Lägg till resurspaket
+detail.launchSettings,Startinställningar
+detail.name,Instansnamn
+detail.ram,Minne (RAM)
+detail.javaAuto,Standard / automatisk
+detail.info,Info och åtgärder
+detail.created,Skapad
+detail.lastPlayed,Senast spelad
+detail.dir,Mapp
+detail.openFolder,Öppna mapp
+detail.duplicate,Duplicera
+detail.confirmDelete,Ta bort på riktigt?
+detail.delete,Ta bort instans
+kind.mod,Moddar
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Resurspaket
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Mest populära
+sort.newest,Nyaste
+sort.updated,Nyligen uppdaterade
+sort.relevance,Relevans
+browse.source,Källa
+browse.targetInstance,Målinstans
+browse.packCreatesInstance,Ett modpack skapar en ny instans med rätt MC-version och loader.
+browse.noInstances,Inga instanser
+browse.sort,Sortera
+browse.categories,Kategorier
+browse.catsModrinthOnly,Kategorifiltrering fungerar endast för Modrinth.
+browse.search,Sök {kind}…
+browse.searching,Söker…
+browse.noResults,Inga resultat
+browse.noInstance,Skapa en instans under fliken Instanser först.
+browse.vanillaNoMods,"Instansen ”{name}” använder Vanilla-loadern – moddar kräver en Fabric-, Forge- eller NeoForge-instans."
+browse.needCfKey,Ingen CurseForge API-nyckel – ange den i Inställningar → Integrationer & API.
+cat.optimization,Optimering
+cat.technology,Teknik
+cat.adventure,Äventyr
+cat.magic,Magi
+cat.decoration,Dekoration
+cat.equipment,Utrustning
+cat.mobs,Varelser (Mobs)
+cat.worldgen,Världsgenerering
+cat.storage,Lagring
+cat.food,Mat
+cat.utility,Verktyg
+cat.library,Bibliotek
+cat.lightweight,Lättvikt
+cat.quests,Uppdrag
+cat.combat,Strid
+cat.multiplayer,Flerspelarläge
+cat.kitchen-sink,Allt-i-ett (Kitchen sink)
+cat.realistic,Realistisk
+cat.semi-realistic,Halvrealistisk
+cat.vanilla-like,Vanilla-liknande
+cat.cartoon,Tecknad
+cat.fantasy,Fantasy
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Förenklad
+cat.themed,Tematisk
+cat.tweaks,Justeringar (Tweaks)
+project.back,Tillbaka
+project.openInBrowser,Öppna i webbläsare
+project.tab.overview,Översikt
+project.tab.gallery,Galleri
+project.tab.versions,Versioner
+project.downloads,Nedladdningar
+project.downloadsShort,nedladdningar
+project.followers,Följare
+project.published,Publicerad
+project.updated,Uppdaterad
+project.license,Licens
+project.loaders,Loaders
+project.noDescription,Ingen beskrivning.
+project.noGallery,Detta projekt har inget galleri.
+project.noVersions,Inga versioner för de valda filtren.
+project.noChangelog,Ingen ändringslogg.
+project.targetInstance,Installera till
+project.newInstance,Ny instans
+project.mcVersion,Minecraft-version
+project.allVersions,Alla
+project.loader,Loader
+project.allLoaders,Alla
+project.changelog,Ändringslogg
+project.hideChangelog,Dölj
+project.install,Installera
+project.createInstance,Skapa instans
+project.installed,Installerad
+project.installedDeps,Installerad (+{n} beroenden)
+project.instanceCreated,Instans skapad
+project.incompatible,Inte kompatibel med den valda instansen
+project.noGameVersion,Denna version anger ingen kompatibel Minecraft-version.
+project.noLoader,Denna version stöder ingen loader vi kan installera (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Konto
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Användarnamn
+account.useOffline,Använd offlinekonto
+account.signedIn,Inloggad
+account.loginFailed,Inloggningen misslyckades
+account.loginBrowser,Logga in via Microsofts webbplats
+account.reloginBrowser,Logga in igen via Microsofts webbplats
+account.loginDevice,Logga in med enhetskod
+account.methodsHint,Microsofts inloggningssida öppnas i din standardwebbläsare. Använd enhetskoden om du föredrar att ange en kod manuellt.
+account.browserWaiting,Slutför inloggningen i din webbläsare…
+account.browserHint,Startprogrammet fångar svaret automatiskt (lokal 127.0.0.1-återanrop).
+account.deviceEnter,Öppna sidan och ange koden:
+account.open,Öppna {host}
+account.deviceWaiting,Väntar på godkännande…
+account.logout,Logga ut
+account.useThis,Använd detta konto
+settings.title,Inställningar
+settings.section.general,Allmänt & utseende
+settings.section.java,Java & prestanda
+settings.section.integrations,Integrationer & API
+settings.section.diagnostics,Diagnostik
+settings.gen.language,Språk
+settings.gen.interfaceLanguage,Gränssnittsspråk
+settings.gen.auto,Automatiskt (system)
+settings.gen.languageHint,Aktivt: {lang}. Extra språk (★) laddas från *.json-filer i mappen locales/.
+settings.gen.dataDir,Datamapp
+settings.gen.dataDirPath,Sökväg
+settings.gen.openFolder,Öppna mapp
+settings.gen.behavior,Startprogrammets beteende
+settings.gen.afterLaunch,När spelet startar
+settings.gen.afterConsole,Växla till konsol
+settings.gen.afterNothing,Gör ingenting
+settings.gen.afterMinimize,Minimera startprogrammet
+settings.gen.channel,Uppdateringskanal
+settings.java.runtimes,Java-körtider
+settings.java.runtimesHint,"Egna, isolerade Eclipse Temurin-körtider – systemets Java lämnas orörd. En saknad Java laddas ner automatiskt när spelet startar."
+settings.java.downloading,Laddar ner
+settings.java.extracting,Extraherar
+settings.java.notInstalled,Eclipse Temurin (JRE) – inte nedladdad
+settings.java.detected,Upptäckta Java-installationer i systemet
+settings.java.none,Ingen Java hittades på systemet.
+settings.java.default,Standard-Java
+settings.java.auto,Automatisk (rekommenderas)
+settings.java.customPath,…eller ange en anpassad sökväg till java
+settings.perf.ram,Standardminne (RAM)
+settings.perf.ramHint,Tillgängligt på detta system: upp till {max} GB. Varje instans kan åsidosätta detta.
+settings.perf.jvm,JVM-argument
+settings.perf.jvmArgs,Extra argument
+settings.perf.jvmHint,Läggs till vid varje spelstart (separerade med mellanslag).
+settings.perf.preset.aikar,GC-flaggor (milda)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft-konto
+settings.int.notSignedIn,Inte inloggad
+settings.int.signInHint,Logga in för att spela med ett premiumkonto
+settings.int.active,Aktivt
+settings.int.manage,Hantera konto…
+settings.int.keys,API-nycklar
+settings.int.cfKey,CurseForge API-nyckel (valfritt)
+settings.int.azure,Anpassat AZURE_CLIENT_ID (valfritt)
+settings.int.azureHint,Valfritt. Tomt = startprogrammets inbyggda klient-ID. En anpassad Azure-app måste vara en publik klient med en http://localhost-omdirigering och ”allow public client flows” aktiverat.
+settings.int.cache,Cache
+settings.int.cacheHint,"Tar bort versionsmanifestet och cache/tmp (nedladdade paket, installationsprogram); loadermarkeringar i cache/loaders behålls. Nedladdade spel och bibliotek (runtime/) samt profiler (instances/) förblir orörda."
+settings.int.clearCache,Rensa cache
+settings.int.cacheCleared,Cache rensad ({size} frigjort).
+settings.diag.about,Om
+settings.diag.version,Version
+settings.diag.system,System
+settings.diag.channel,Kanal
+settings.diag.exportHint,"Exporten skapar en .zip-fil med startprogrammets konsol, systeminfo, inställningar (utan nycklar) och spelloggar."
+settings.diag.export,Exportera loggar (.zip)
+settings.diag.openExports,Öppna exportmapp
+settings.diag.exported,Sparad: {path}
+nav.expand,Expandera panel
+nav.collapse,Fäll ihop panel
+account.switch,Byt konto
+inst.menu,Fler åtgärder
+inst.settings,Instansinställningar
+icon.title,Instansikon
+icon.upload,Ladda upp bild…
+icon.remove,Ta bort bild
+account.none,Inget konto
+accounts.title,Konton & utseenden (Skins)
+accounts.subtitle,"Flera Microsoft- och offlinekonton, 3D-förhandsvisning och ett skinbibliotek"
+accounts.add,Lägg till ett konto
+accounts.addOffline,Lägg till offlinekonto
+accounts.list,Konton
+accounts.empty,Inga konton ännu – lägg till ett för att spela.
+accounts.active,Aktivt
+accounts.setActive,Ange som aktivt
+accounts.remove,Ta bort
+accounts.confirmRemove,Ta bort kontot {name} från startprogrammet?
+accounts.preview,3D-förhandsvisning
+accounts.noSkin,Inget skin att visa
+accounts.offlineNoSkin,Offlinekonton har inget skin – välj ett skin från biblioteket för att förhandsvisa det
+accounts.anim.walk,Gå
+accounts.anim.run,Spring
+accounts.anim.idle,Vila
+accounts.model,Modell
+accounts.cape,mantel
+accounts.refresh,Uppdatera kontodata
+accounts.refreshed,Kontodata uppdaterad
+skins.library,Skinbibliotek
+skins.upload,Ladda upp skin (.png)
+skins.empty,Ladda upp 64x64 eller 64x32 PNG-filer för att bygga ditt eget bibliotek.
+skins.preview,3D-förhandsvisning
+skins.apply,Använd på Minecraft-konto
+skins.applied,Skin tillämpat på ditt Minecraft-konto
+skins.msOnly,Välj ett Microsoft-konto
+browse.clearTags,Rensa taggar
+missing.title,Filer att ladda ner manuellt
+missing.intro,Vissa filer i ”{name}” kunde inte laddas ner automatiskt. Resten är installerat – fyll i luckorna från en annan källa eller ladda ner dem i webbläsaren.
+missing.progress,Upptäckt {done} av {total}
+missing.allDone,Alla filer hittades och lades till i profilen.
+missing.download,Öppna sida
+missing.hint,Nedladdade .jar-filer i mappen Hämtade filer upptäcks automatiskt och kopieras till mods/.
+common.close,Stäng
+browse.zipHint,Importera från en .zip-fil (CurseForge) – släpp filen i fönstret eller klistra in sökvägen
+browse.zipImport,Importera
+missing.fromModrinth,Installera saknade från Modrinth
+missing.modrinthResult,Nedladdat från Modrinth: {found}. Kvar för manuell nedladdning: {left}.
+missing.fromCurseforge,Installera saknade från CurseForge
+missing.curseforgeResult,Nedladdat från CurseForge: {found}. Kvar för manuell nedladdning: {left}.
+theme.title,Gränssnittstema
+theme.dark,Mörkt
+theme.neutral,Neutralgrått
+theme.light,Ljust
+theme.create,Skapa anpassat tema
+theme.edit,Redigera tema
+theme.delete,Ta bort tema
+theme.export,Exportera tema (.json)
+theme.import,Importera tema (.json)
+theme.openExports,Öppna exportmapp
+theme.confirmDelete,Ta bort temat ”{name}”?
+theme.name,Temanamn
+theme.namePlaceholder,Mitt tema
+theme.base,Bastema
+theme.color.bg,Huvudbakgrund
+theme.color.panel,Kort & ytor
+theme.color.sidebar,Sidofält
+theme.color.border,Kanter
+theme.color.accent,Accentfärg
+theme.color.text,Primär text
+theme.color.muted,Sekundär text
+theme.liveHint,Ändringar tillämpas på hela startprogrammet direkt; ”Avbryt” återställer föregående tema.
+theme.exported,Sparad: {path}
+theme.imported,Importerade temat ”{name}”
+theme.importFailed,Kunde inte importera temat
+locale.exportTitle,Community-översättningar
+locale.import,Importera översättning (.json / .csv)
+locale.hint,"Varje språk är en CSV-fil i custom/locales/ med två kolumner: key,value (UTF-8). Redigera filen och tryck på ”Ladda om översättningar från disk” – ingen omstart krävs. Saknade nycklar faller tillbaka på engelska."
+locale.exported,Sparad: {path}
+locale.importFailed,Kunde inte läsa översättningen
+locale.code,Språkkod (t.ex. de)
+locale.name,Språknamn
+locale.stats,Översatt {done} av {total} fraser
+locale.unknown,Ignorerade {n} okända nycklar
+locale.save,Spara språk
+locale.badCode,"Språkkod: 2–12 tecken (a–z, 0–9, - _)"
+locale.saved,Lade till språket ”{name}” ({code}) – det finns nu i språklistan.
+queue.title,Uppgiftskö
+queue.queued,I kö
+queue.waiting,+{n} i kö
+queue.installingGame,Installerar spel: {name}
+folders.root,Inställningar (settings.json) och konton (accounts.json)
+folders.instances,Isolerade spelarprofiler och modpacks – en mapp per profil
+folders.runtime,"Delade spelfiler: assets/, libraries/, versions/, natives/ och java/ (Temurin-körtider)"
+folders.custom,"Dina resurser: themes/ (teman), locales/ (översättningar), skins/ (skinbibliotek)"
+folders.cache,Cache och temporära filer (säkra att rensa)
+folders.exports,"Exporterade loggar, teman och översättningsmallar"
+common.add,Lägg till
+global.title,Globala Minecraft-inställningar
+global.hint,Standardvärden för alla profiler. En profil kan använda dem eller åsidosätta dem med egna värden i sina inställningar.
+global.ramMin,Minsta minne (Xms)
+global.window,Spelfönster
+global.fullscreen,Helskärm
+global.resolution,Fönsterupplösning (b × h)
+global.resolutionHint,Tomt eller 0 = spelets standardupplösning.
+global.useGlobal,Använd globala inställningar
+global.current,Globalt: RAM {min}–{ram} GB (ändra i Inställningar → Java & prestanda).
+fav.title,Favoriter
+fav.open,Favoriter
+fav.add,Lägg till i favoriter
+fav.addShort,Lägg till i favoriter
+fav.addTitle,Lägg till i favoriter: {name}
+fav.added,Tillagd i favoriter: {name}
+fav.mcVersions,Minecraft-versioner som stöds
+fav.allVersions,alla versioner
+fav.loaders,Loaders som stöds
+fav.anyLoader,valfri
+fav.loadersHintMod,Välj minst en loader som denna modd fungerar med.
+fav.loadersHintPack,Shaders och resurspaket beror oftast inte på loadern – behåll ”valfri”.
+fav.kind.mod,Moddar
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Resurspaket
+fav.forInstance,"Profil ”{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Endast de som matchar denna profil
+fav.empty,Inga favoriter i denna kategori.
+fav.edit,Redigera versioner och loaders
+fav.remove,Ta bort från favoriter
+fav.apply,Tillämpa matchande favoriter ({n})
+fav.result,"Tillagda: {copied}, överhoppade (finns redan): {skipped}, misslyckades: {failed}."
+fav.withNew,"Inkludera matchande favoriter (moddar, shaders, resurspaket) i den nya profilen"
+pack.tabItems,Objekt
+pack.tabPacks,Paket
+pack.new,Nytt paket
+pack.name,Paketnamn
+pack.namePlaceholder,t.ex. Prestanda & QoL
+pack.items,Innehåll ({n} valda)
+pack.none,Du har inga paket ännu.
+pack.count,{n} objekt
+pack.pickInstance,Välj en profil…
+pack.addToInstance,Lägg till paket i instans
+pack.createInstance,Skapa instans från detta paket
+pack.createTitle,Instans från paket: {name}
+pack.create,Skapa instans ({n} objekt)
+pack.empty,Paketet är tomt.
+pack.compatible,Kompatibel
+pack.universal,Universell / Shader / Resurspaket
+pack.unsupported,Stöds inte för denna version — hoppas över
+pack.skipped,överhoppad
+upd.title,Modduppdateringar
+upd.check,Sök efter modduppdateringar
+upd.globalButton,Modduppdateringar
+upd.profiles,Profiler att kontrollera
+upd.all,Alla
+upd.none,Inga
+upd.noModded,Inga moddade profiler (Fabric/Forge/NeoForge).
+upd.upToDate,Alla moddar är uppdaterade.
+upd.found,Tillgängliga uppdateringar: {n}
+upd.disabled,inaktiverad
+upd.updateSelected,Uppdatera valda ({n})
+upd.queued,Uppdateringar lades till i uppgiftskön – följ förloppet i sidopanelen.
+upd.task,Modduppdateringar: {name} ({n})
+splash.loading,Initierar…
+splash.ready,Redo
+upd.short,Uppdateringar
+inst.running,Körs
+inst.updates,{n} uppdateringar
+inst.modsN,{n} moddar
+inst.never,aldrig
+settings.section.updates,Uppdateringar
+settings.section.notifications,Aviseringar
+settings.section.about,Om
+about.title,Om Octopus Launcher
+about.tagline,En lättviktig Minecraft-launcher med öppen källkod och isolerade profiler.
+about.author,Skapare
+about.license,Licens
+about.stack,Teknikstack
+about.platform,System
+about.repo,GitHub-arkiv
+about.report,Rapportera en bugg
+about.dirs,Datamappar
+upd.l.title,Uppdateringar för startprogrammet
+upd.l.installed,Installerad version
+upd.l.lastCheck,Senast kontrollerad
+upd.l.never,aldrig
+upd.l.auto,Sök efter uppdateringar automatiskt vid start
+upd.l.checkNow,Sök efter uppdateringar nu
+upd.l.available,En ny version finns tillgänglig: {v}
+upd.l.download,Gå till nedladdning
+upd.l.upToDate,Du har den senaste versionen ({v}) i den valda kanalen.
+upd.l.noReleases,Inga utgåvor i kanalen {channel}.
+notif.title,Aviseringar
+notif.empty,Inga aviseringar.
+notif.markRead,Markera alla som lästa
+notif.clear,Rensa alla
+notif.now,nyss
+notif.minAgo,{n} min sedan
+notif.hAgo,{n} tim sedan
+notif.dAgo,{n} d sedan
+notif.show,Visa
+notif.openConsole,Öppna konsol
+notif.launcherUpdate,Uppdatering tillgänglig för Octopus Launcher: {v}
+notif.modUpdates,{n} modduppdateringar i ”{name}”
+notif.taskDone,Slutförd: {title}
+notif.taskFailed,Uppgift misslyckades: {title}
+notif.launchFailed,Kunde inte starta spelet
+notif.gameCrashed,Spelet avslutades med kod {code}
+notif.settingsTitle,Aviseringskategorier
+notif.settingsHint,Välj vad startprogrammet meddelar dig om (klockan i namnlisten).
+notif.cat.launcherUpdate,Uppdateringar för Octopus Launcher
+notif.cat.modUpdates,Tillgängliga modduppdateringar i profiler
+notif.cat.downloads,Slutförda köuppgifter och nedladdningar
+notif.cat.errors,Startfel och spelkrascher
+notif.system,Systemaviseringar
+notif.systemToggle,Visa även inbyggda systemaviseringar
+notif.systemHint,Kräver systembehörighet; gäller de kategorier som aktiverats ovan.
+nav.about,Om
+common.next,Nästa
+locale.openFolder,Öppna översättningsmapp (custom/locales/)
+locale.exportTemplate,Exportera CSV-mall
+locale.reload,Ladda om översättningar från disk
+locale.reloaded,Översättningar omladdade ({n} språk).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Officiella utgåvor i formatet x.x.x – testade och rekommenderas för de flesta spelare.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – interna testbyggen (x.x.x-notr) plus nyare Release-versioner; kan vara instabila.
+wiz.step,Steg {n} av {total}
+wiz.back,Tillbaka
+wiz.next,Nästa
+wiz.skip,Hoppa över installation
+wiz.finish,Slutför och starta
+wiz.welcome.title,Välkommen till Octopus Launcher
+wiz.welcome.text,Låt oss ställa in några grunder. Du kan ändra allt senare i Inställningar.
+wiz.theme.title,Välj ett utseende
+wiz.theme.text,Temat tillämpas direkt.
+wiz.account.title,Microsoft-konto
+wiz.account.text,Logga in med ditt Microsoft-konto för att spela. Endast officiella Microsoft-konton stöds.
+wiz.account.signedAs,Inloggad som {name}
+wiz.account.skipHint,Du kan hoppa över detta och logga in senare från sidofältet.
+wiz.account.skip,Hoppa över nu
+wiz.perf.title,Prestanda och uppdateringar
+wiz.perf.text,Välj standardminne för Minecraft och uppdateringskanal.
+wiz.perf.recommended,Rekommenderas för detta system: {n} GB (upptäckte {total} GB RAM).
+wiz.perf.useRecommended,Använd rekommendation
+wiz.perf.dataDir,Datamapp
+wiz.perf.dataDirHint,"Instanser, spelfiler och dina anpassade resurser lagras här."
+wiz.summary.title,Sammanfattning
+wiz.summary.text,Granska dina val och slutför installationen.
+wiz.summary.noAccount,inte inloggad
+settings.gen.onboarding,Förstagångsinstallation
+settings.gen.onboardingHint,"Kör installationsguiden igen för att granska språk, tema, konto, minne och uppdateringskanal."
+settings.gen.onboardingBtn,Kör installationsguiden
+nav.roadmap,Färdplan
+roadmap.title,Färdplan
+roadmap.subtitle,Planerat och pågående arbete med Octopus Launcher.
+roadmap.updated,Uppdaterad kl. {time}
+roadmap.refresh,Uppdatera
+roadmap.openBoard,Öppna tavlan
+roadmap.retry,Försök igen
+roadmap.errorTitle,Det gick inte att läsa in färdplanen
+roadmap.error,Kontrollera din internetanslutning och försök igen.
+roadmap.empty,Färdplanen har inga aktiva listor.
+roadmap.emptyColumn,Inga kort
+roadmap.col.ideas,Idéer
+roadmap.col.planned,Planerat
+roadmap.col.inprogress,Pågår
+roadmap.col.done,Klart

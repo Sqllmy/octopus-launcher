@@ -196,6 +196,14 @@ export default function SettingsView({
                 <LocaleTools />
               </section>
 
+              <section className="panel pad-lg">
+                <h3>{t("settings.gen.onboarding")}</h3>
+                <small className="muted">{t("settings.gen.onboardingHint")}</small>
+                <div className="btn-row">
+                  <button className="ghost" onClick={() => onChange({ onboardingCompleted: false })}>{t("settings.gen.onboardingBtn")}</button>
+                </div>
+              </section>
+
               <ThemeSettings theme={settings.theme} customs={customThemes} onTheme={(id) => onChange({ theme: id })} onReload={onReloadThemes} />
 
               <section className="panel pad-lg">

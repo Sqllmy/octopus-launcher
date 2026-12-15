@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,Official releases in the x.x.x format – tested and recommended for most players.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – internal test builds (x.x.x-notr) plus newer Release versions; may be unstable.
+wiz.step,Step {n} of {total}
+wiz.back,Back
+wiz.next,Next
+wiz.skip,Skip setup
+wiz.finish,Finish and start
+wiz.welcome.title,Welcome to Octopus Launcher
+wiz.welcome.text,Let's set up a few basics. You can change everything later in Settings.
+wiz.theme.title,Choose a look
+wiz.theme.text,The theme is applied right away.
+wiz.account.title,Microsoft account
+wiz.account.text,Sign in with your Microsoft account to play. Only official Microsoft accounts are supported.
+wiz.account.signedAs,Signed in as {name}
+wiz.account.skipHint,You can skip this and sign in later from the sidebar.
+wiz.account.skip,Skip for now
+wiz.perf.title,Performance and updates
+wiz.perf.text,Pick the default memory for Minecraft and the update channel.
+wiz.perf.recommended,Recommended for this system: {n} GB (detected {total} GB of RAM).
+wiz.perf.useRecommended,Use recommendation
+wiz.perf.dataDir,Data folder
+wiz.perf.dataDirHint,"Instances, game files and your custom resources are stored here."
+wiz.summary.title,Summary
+wiz.summary.text,Review your choices and finish the setup.
+wiz.summary.noAccount,not signed in
+settings.gen.onboarding,First-run setup
+settings.gen.onboardingHint,"Run the setup wizard again to review language, theme, account, memory and update channel."
+settings.gen.onboardingBtn,Run setup wizard
+nav.roadmap,Roadmap
+roadmap.title,Roadmap
+roadmap.subtitle,Planned and in-progress work on Octopus Launcher.
+roadmap.updated,Updated {time}
+roadmap.refresh,Refresh
+roadmap.openBoard,Open board
+roadmap.retry,Try again
+roadmap.errorTitle,Could not load the roadmap
+roadmap.error,Check your internet connection and try again.
+roadmap.empty,The roadmap has no active lists.
+roadmap.emptyColumn,No cards
+roadmap.col.ideas,Ideas
+roadmap.col.planned,Planned
+roadmap.col.inprogress,In progress
+roadmap.col.done,Done

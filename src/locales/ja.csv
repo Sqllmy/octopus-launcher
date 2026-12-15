@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,x.x.x 形式の正式リリース – テスト済みで、ほとんどのプレイヤーに推奨。
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – 内部テストビルド（x.x.x-notr）と、より新しい Release 版。不安定な場合があります。
+wiz.step,ステップ {n} / {total}
+wiz.back,戻る
+wiz.next,次へ
+wiz.skip,セットアップをスキップ
+wiz.finish,完了して開始
+wiz.welcome.title,Octopus Launcher へようこそ
+wiz.welcome.text,基本的な設定を行いましょう。すべて後から設定で変更できます。
+wiz.theme.title,外観を選択
+wiz.theme.text,テーマはすぐに反映されます。
+wiz.account.title,Microsoft アカウント
+wiz.account.text,プレイするには Microsoft アカウントでサインインしてください。対応しているのは正規の Microsoft アカウントのみです。
+wiz.account.signedAs,{name} としてサインイン済み
+wiz.account.skipHint,スキップして、後でサイドバーからサインインすることもできます。
+wiz.account.skip,今はスキップ
+wiz.perf.title,パフォーマンスと更新
+wiz.perf.text,Minecraft の既定のメモリと更新チャンネルを選択してください。
+wiz.perf.recommended,このシステムの推奨値: {n} GB（RAM {total} GB を検出）。
+wiz.perf.useRecommended,推奨値を使用
+wiz.perf.dataDir,データフォルダ
+wiz.perf.dataDirHint,インスタンス、ゲームファイル、カスタムリソースはここに保存されます。
+wiz.summary.title,概要
+wiz.summary.text,選択内容を確認してセットアップを完了します。
+wiz.summary.noAccount,未サインイン
+settings.gen.onboarding,初回セットアップ
+settings.gen.onboardingHint,言語、テーマ、アカウント、メモリ、更新チャンネルを見直すには、ウィザードをもう一度実行します。
+settings.gen.onboardingBtn,セットアップウィザードを実行
+nav.roadmap,ロードマップ
+roadmap.title,ロードマップ
+roadmap.subtitle,Octopus Launcher の計画中および進行中の作業です。
+roadmap.updated,{time} に更新
+roadmap.refresh,更新
+roadmap.openBoard,ボードを開く
+roadmap.retry,再試行
+roadmap.errorTitle,ロードマップを読み込めませんでした
+roadmap.error,インターネット接続を確認して、もう一度お試しください。
+roadmap.empty,ロードマップにアクティブなリストがありません。
+roadmap.emptyColumn,カードなし
+roadmap.col.ideas,アイデア
+roadmap.col.planned,計画中
+roadmap.col.inprogress,進行中
+roadmap.col.done,完了

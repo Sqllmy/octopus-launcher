@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Français
+common.cancel,Annuler
+common.clear,Effacer
+common.download,Télécharger
+common.loading,Chargement…
+common.loadMore,Charger plus
+common.remove,Supprimer
+common.save,Enregistrer
+common.search,Rechercher…
+window.minimize,Réduire
+window.maximize,Agrandir
+window.restore,Restaurer
+window.close,Fermer
+nav.instances,Instances
+nav.browse,Navigateur de contenu
+nav.settings,Paramètres
+nav.console,Console
+top.noInstance,Aucune instance active
+top.preparing,Préparation…
+top.running,Jeu en cours d’exécution
+top.ready,Prêt à jouer
+app.gameExited,Jeu fermé (code de sortie : {code})
+play.play,JOUER
+play.playBig,JOUER
+play.preparing,PRÉPARATION…
+play.preparingShort,Préparation…
+play.stop,ARRÊTER
+play.stopBig,ARRÊTER
+inst.title,Instances
+inst.count,"{n} instance(s) · chacune avec son propre dossier, ses mods et ses mondes"
+inst.new,Nouvelle instance
+inst.emptyTitle,Vous n’avez pas encore d’instance
+inst.emptyText,"Créez une instance Vanilla, Fabric, Forge ou NeoForge, ou installez un modpack prêt à l’emploi depuis le navigateur de contenu."
+inst.createFirst,Créer votre première instance
+inst.mods,Mods
+inst.playtime,Temps de jeu
+new.title,Nouvelle instance
+new.name,Nom
+new.namePlaceholder,ex. Vanilla 1.21
+new.mcVersion,Version de Minecraft
+new.choose,Choisir…
+new.change,Modifier
+new.loader,Chargeur (loader)
+new.colorIcon,Couleur et icône
+new.create,Créer l’instance
+picker.title,Choisir la version de Minecraft
+picker.release,Versions finales
+picker.snapshot,Snapshots
+picker.old,Anciennes versions
+picker.all,Toutes
+picker.error,Impossible de charger la liste des versions : {error}
+console.title,Console
+console.clear,Effacer
+console.empty,Les journaux du lanceur et du jeu apparaîtront ici.
+list.enabled,{on}/{total} activés
+list.noMods,Cette instance ne prend pas en charge les mods
+list.disable,Désactiver
+list.enable,Activer
+list.remove,Supprimer
+list.empty.mods,Aucun mod installé
+list.empty.shaderpacks,Aucun shader
+list.empty.resourcepacks,Aucun pack de ressources
+list.empty.saves,Aucun monde – ils apparaîtront après la première sauvegarde
+java.launcher,lanceur
+java.system,système
+detail.allInstances,Toutes les instances
+detail.modsCount,{n} mods
+detail.tab.overview,Aperçu
+detail.tab.mods,Mods
+detail.tab.shaders,Shaders
+detail.tab.packs,Packs de ressources
+detail.tab.saves,Mondes
+detail.addMods,+ Ajouter des mods
+detail.addShaders,+ Ajouter des shaders
+detail.addPacks,+ Ajouter des packs de ressources
+detail.launchSettings,Paramètres de lancement
+detail.name,Nom de l’instance
+detail.ram,Mémoire (RAM)
+detail.javaAuto,Par défaut / automatique
+detail.info,Informations et actions
+detail.created,Créée le
+detail.lastPlayed,Dernière partie
+detail.dir,Dossier
+detail.openFolder,Ouvrir le dossier
+detail.duplicate,Dupliquer
+detail.confirmDelete,Vraiment supprimer ?
+detail.delete,Supprimer l’instance
+kind.mod,Mods
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Packs de ressources
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Les plus populaires
+sort.newest,Les plus récents
+sort.updated,Récemment mis à jour
+sort.relevance,Pertinence
+browse.source,Source
+browse.targetInstance,Instance cible
+browse.packCreatesInstance,Un modpack crée une nouvelle instance avec la bonne version de MC et le bon chargeur.
+browse.noInstances,Aucune instance
+browse.sort,Trier
+browse.categories,Catégories
+browse.catsModrinthOnly,Le filtrage par catégorie fonctionne uniquement pour Modrinth.
+browse.search,Rechercher {kind}…
+browse.searching,Recherche…
+browse.noResults,Aucun résultat
+browse.noInstance,Créez d’abord une instance dans l’onglet Instances.
+browse.vanillaNoMods,"L’instance « {name} » utilise le chargeur Vanilla – les mods nécessitent une instance Fabric, Forge ou NeoForge."
+browse.needCfKey,Aucune clé API CurseForge – saisissez-la dans Paramètres → Intégrations et API.
+cat.optimization,Optimisation
+cat.technology,Technologie
+cat.adventure,Aventure
+cat.magic,Magie
+cat.decoration,Décoration
+cat.equipment,Équipement
+cat.mobs,Créatures
+cat.worldgen,Génération du monde
+cat.storage,Stockage
+cat.food,Nourriture
+cat.utility,Utilitaire
+cat.library,Bibliothèques
+cat.lightweight,Léger
+cat.quests,Quêtes
+cat.combat,Combat
+cat.multiplayer,Multijoueur
+cat.kitchen-sink,Kitchen sink
+cat.realistic,Réaliste
+cat.semi-realistic,Semi-réaliste
+cat.vanilla-like,Style Vanilla
+cat.cartoon,Cartoon
+cat.fantasy,Fantaisie
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Minimaliste
+cat.themed,Thématique
+cat.tweaks,Ajustements
+project.back,Retour
+project.openInBrowser,Ouvrir dans le navigateur
+project.tab.overview,Aperçu
+project.tab.gallery,Galerie
+project.tab.versions,Versions
+project.downloads,Téléchargements
+project.downloadsShort,téléchargements
+project.followers,Abonnés
+project.published,Publié le
+project.updated,Mis à jour le
+project.license,Licence
+project.loaders,Chargeurs
+project.noDescription,Aucune description.
+project.noGallery,Ce projet n’a pas de galerie.
+project.noVersions,Aucune version pour les filtres sélectionnés.
+project.noChangelog,Aucun journal des modifications.
+project.targetInstance,Installer dans
+project.newInstance,Nouvelle instance
+project.mcVersion,Version de Minecraft
+project.allVersions,Toutes les versions
+project.loader,Chargeur
+project.allLoaders,Tous
+project.changelog,Journal des modifications
+project.hideChangelog,Masquer
+project.install,Installer
+project.createInstance,Créer l’instance
+project.installed,Installé
+project.installedDeps,Installé (+{n} dép.)
+project.instanceCreated,Instance créée
+project.incompatible,Incompatible avec l’instance sélectionnée
+project.noGameVersion,Cette version n’indique aucune version de Minecraft compatible.
+project.noLoader,Cette version ne prend en charge aucun chargeur installable (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Bêta
+project.type.alpha,Alpha
+account.title,Compte
+account.offline,Hors ligne
+account.offlineShort,HORS LIGNE
+account.nick,Nom d’utilisateur
+account.useOffline,Utiliser un compte hors ligne
+account.signedIn,Connecté
+account.loginFailed,Échec de la connexion
+account.loginBrowser,Se connecter via le site Microsoft
+account.reloginBrowser,Se reconnecter via le site Microsoft
+account.loginDevice,Se connecter avec un code d’appareil
+account.methodsHint,La page de connexion Microsoft s’ouvre dans votre navigateur par défaut. Utilisez le code d’appareil si vous préférez saisir un code manuellement.
+account.browserWaiting,Terminez la connexion dans votre navigateur…
+account.browserHint,Le lanceur capture automatiquement la réponse (rappel local 127.0.0.1).
+account.deviceEnter,Ouvrez la page et saisissez le code :
+account.open,Ouvrir {host}
+account.deviceWaiting,En attente d’approbation…
+account.logout,Se déconnecter
+account.useThis,Utiliser ce compte
+settings.title,Paramètres
+settings.section.general,Général et apparence
+settings.section.java,Java et performances
+settings.section.integrations,Intégrations et API
+settings.section.diagnostics,Diagnostics
+settings.gen.language,Langue
+settings.gen.interfaceLanguage,Langue de l’interface
+settings.gen.auto,Automatique (système)
+settings.gen.languageHint,Active : {lang}. Les langues supplémentaires (★) sont chargées depuis les fichiers *.json du dossier locales/.
+settings.gen.dataDir,Dossier de données
+settings.gen.dataDirPath,Chemin
+settings.gen.openFolder,Ouvrir le dossier
+settings.gen.behavior,Comportement du lanceur
+settings.gen.afterLaunch,Après le démarrage du jeu
+settings.gen.afterConsole,Basculer vers la console
+settings.gen.afterNothing,Ne rien faire
+settings.gen.afterMinimize,Réduire le lanceur
+settings.gen.channel,Canal de mise à jour
+settings.java.runtimes,Environnements Java
+settings.java.runtimesHint,Environnements Eclipse Temurin isolés – votre Java système n’est pas modifié. Une version manquante est téléchargée automatiquement au lancement du jeu.
+settings.java.downloading,Téléchargement
+settings.java.extracting,Extraction
+settings.java.notInstalled,Eclipse Temurin (JRE) – non téléchargé
+settings.java.detected,Installations Java détectées sur le système
+settings.java.none,Aucun Java trouvé sur le système.
+settings.java.default,Java par défaut
+settings.java.auto,Automatique (recommandé)
+settings.java.customPath,…ou saisissez un chemin personnalisé vers java
+settings.perf.ram,Mémoire par défaut (RAM)
+settings.perf.ramHint,Disponible sur ce système : jusqu’à {max} Go. Chaque instance peut remplacer cette valeur.
+settings.perf.jvm,Arguments JVM
+settings.perf.jvmArgs,Arguments supplémentaires
+settings.perf.jvmHint,Ajoutés à chaque lancement du jeu (séparés par des espaces).
+settings.perf.preset.aikar,Options GC (doux)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Compte Microsoft
+settings.int.notSignedIn,Non connecté
+settings.int.signInHint,Connectez-vous pour jouer avec un compte officiel
+settings.int.active,Actif
+settings.int.manage,Gérer le compte…
+settings.int.keys,Clés API
+settings.int.cfKey,Clé API CurseForge (facultative)
+settings.int.azure,AZURE_CLIENT_ID personnalisé (facultatif)
+settings.int.azureHint,Facultatif. Vide = ID client intégré du lanceur. Une application Azure personnalisée doit être un client public avec une redirection http://localhost et l’option « autoriser les flux clients publics » activée.
+settings.int.cache,Cache
+settings.int.cacheHint,"Supprime le manifeste des versions et cache/tmp (packs téléchargés, installateurs) ; les marqueurs dans cache/loaders sont conservés. Les jeux, bibliothèques (runtime/) et profils (instances/) ne sont pas touchés."
+settings.int.clearCache,Vider le cache
+settings.int.cacheCleared,Cache vidé ({size} libérés).
+settings.diag.about,À propos
+settings.diag.version,Version
+settings.diag.system,Système
+settings.diag.channel,Canal
+settings.diag.exportHint,"L’exportation crée un fichier .zip contenant la console du lanceur, les infos système, les paramètres (sans les clés) et les journaux du jeu."
+settings.diag.export,Exporter les journaux (.zip)
+settings.diag.openExports,Ouvrir le dossier d’exportation
+settings.diag.exported,Enregistré : {path}
+nav.expand,Développer le panneau
+nav.collapse,Réduire le panneau
+account.switch,Changer de compte
+inst.menu,Plus d’actions
+inst.settings,Paramètres de l’instance
+icon.title,Icône de l’instance
+icon.upload,Importer une image…
+icon.remove,Supprimer l’image
+account.none,Aucun compte
+accounts.title,Comptes et skins
+accounts.subtitle,"Plusieurs comptes Microsoft et hors ligne, aperçu 3D et bibliothèque de skins"
+accounts.add,Ajouter un autre compte
+accounts.addOffline,Ajouter un compte hors ligne
+accounts.list,Comptes
+accounts.empty,Aucun compte pour l’instant – ajoutez-en un pour jouer.
+accounts.active,Actif
+accounts.setActive,Définir comme actif
+accounts.remove,Supprimer
+accounts.confirmRemove,Supprimer le compte {name} du lanceur ?
+accounts.preview,Aperçu 3D
+accounts.noSkin,Aucun skin à afficher
+accounts.offlineNoSkin,Les comptes hors ligne n’ont pas de skin – choisissez un skin dans la bibliothèque pour l’apercevoir
+accounts.anim.walk,Marche
+accounts.anim.run,Course
+accounts.anim.idle,Repos
+accounts.model,Modèle
+accounts.cape,cape
+accounts.refresh,Actualiser les données du compte
+accounts.refreshed,Données du compte actualisées
+skins.library,Bibliothèque de skins
+skins.upload,Importer un skin (.png)
+skins.empty,Importez des fichiers PNG 64x64 ou 64x32 pour créer votre propre bibliothèque.
+skins.preview,Aperçu 3D
+skins.apply,Appliquer au compte Minecraft
+skins.applied,Skin appliqué à votre compte Minecraft
+skins.msOnly,Sélectionnez un compte Microsoft
+browse.clearTags,Effacer les étiquettes
+missing.title,Fichiers à télécharger manuellement
+missing.intro,Certains fichiers de « {name} » n’ont pas pu être téléchargés automatiquement. Le reste est installé – complétez depuis une autre source ou téléchargez-les dans votre navigateur.
+missing.progress,{done} sur {total} détectés
+missing.allDone,Tous les fichiers ont été trouvés et ajoutés au profil.
+missing.download,Ouvrir la page
+missing.hint,Les fichiers .jar téléchargés dans votre dossier Téléchargements sont détectés automatiquement et copiés dans mods/.
+common.close,Fermer
+browse.zipHint,Importer depuis un fichier .zip (CurseForge) – déposez le fichier sur la fenêtre ou collez son chemin
+browse.zipImport,Importer
+missing.fromModrinth,Installer les manquants depuis Modrinth
+missing.modrinthResult,Téléchargés depuis Modrinth : {found}. Restants à télécharger manuellement : {left}.
+missing.fromCurseforge,Installer les manquants depuis CurseForge
+missing.curseforgeResult,Téléchargés depuis CurseForge : {found}. Restants à télécharger manuellement : {left}.
+theme.title,Thème de l’interface
+theme.dark,Sombre
+theme.neutral,Gris neutre
+theme.light,Clair
+theme.create,Créer un thème personnalisé
+theme.edit,Modifier le thème
+theme.delete,Supprimer le thème
+theme.export,Exporter le thème (.json)
+theme.import,Importer un thème (.json)
+theme.openExports,Ouvrir le dossier d’exportation
+theme.confirmDelete,Supprimer le thème « {name} » ?
+theme.name,Nom du thème
+theme.namePlaceholder,Mon thème
+theme.base,Thème de base
+theme.color.bg,Arrière-plan principal
+theme.color.panel,Cartes et surfaces
+theme.color.sidebar,Barre latérale
+theme.color.border,Bordures
+theme.color.accent,Accent
+theme.color.text,Texte principal
+theme.color.muted,Texte secondaire
+theme.liveHint,Les modifications s’appliquent immédiatement à tout le lanceur ; « Annuler » restaure le thème précédent.
+theme.exported,Enregistré : {path}
+theme.imported,Thème « {name} » importé
+theme.importFailed,Impossible d’importer le thème
+locale.exportTitle,Traductions de la communauté
+locale.import,Importer une traduction (.json / .csv)
+locale.hint,"Chaque langue est un fichier CSV dans custom/locales/ avec deux colonnes : key,value (UTF-8). Modifiez le fichier et cliquez sur « Recharger les traductions depuis le disque » – aucun redémarrage requis. Les clés manquantes utilisent l’anglais par défaut."
+locale.exported,Enregistré : {path}
+locale.importFailed,Impossible de lire la traduction
+locale.code,Code de langue (ex. fr)
+locale.name,Nom de la langue
+locale.stats,{done} expressions traduites sur {total}
+locale.unknown,{n} clés inconnues ignorées
+locale.save,Enregistrer la langue
+locale.badCode,"Code de langue : 2 à 12 caractères (a–z, 0–9, - _)"
+locale.saved,Langue « {name} » ({code}) ajoutée – elle apparaît maintenant dans la liste des langues.
+queue.title,File des tâches
+queue.queued,En file d’attente
+queue.waiting,+{n} en attente
+queue.installingGame,Installation du jeu : {name}
+folders.root,Paramètres (settings.json) et comptes (accounts.json)
+folders.instances,Profils de joueurs et modpacks isolés – un dossier par profil
+folders.runtime,"Fichiers de jeu partagés : assets/, libraries/, versions/, natives/ et java/ (environnements Temurin)"
+folders.custom,"Vos ressources : themes/, locales/ (traductions), skins/ (bibliothèque de skins)"
+folders.cache,Cache et fichiers temporaires (peuvent être vidés sans risque)
+folders.exports,"Journaux, thèmes et modèles de traduction exportés"
+common.add,Ajouter
+global.title,Paramètres globaux de Minecraft
+global.hint,Valeurs par défaut pour tous les profils. Un profil peut les utiliser ou les remplacer dans ses propres paramètres.
+global.ramMin,Mémoire minimale (Xms)
+global.window,Fenêtre du jeu
+global.fullscreen,Plein écran
+global.resolution,Résolution de la fenêtre (l × h)
+global.resolutionHint,Vide ou 0 = résolution par défaut du jeu.
+global.useGlobal,Utiliser les paramètres globaux
+global.current,Global : RAM {min}–{ram} Go (modifiable dans Paramètres → Java et performances).
+fav.title,Favoris
+fav.open,Favoris
+fav.add,Ajouter aux favoris
+fav.addShort,Ajouter aux favoris
+fav.addTitle,Ajouter aux favoris : {name}
+fav.added,Ajouté aux favoris : {name}
+fav.mcVersions,Versions de Minecraft prises en charge
+fav.allVersions,toutes les versions
+fav.loaders,Chargeurs pris en charge
+fav.anyLoader,n’importe lequel
+fav.loadersHintMod,Choisissez au moins un chargeur compatible avec ce mod.
+fav.loadersHintPack,Les shaders et packs de ressources ne dépendent généralement pas du chargeur – laissez « n’importe lequel ».
+fav.kind.mod,Mods
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Packs de ressources
+fav.forInstance,"Profil « {name} » – Minecraft {mc}, {loader}"
+fav.onlyMatching,Uniquement ceux compatibles avec ce profil
+fav.empty,Aucun favori dans cette catégorie.
+fav.edit,Modifier les versions et chargeurs
+fav.remove,Retirer des favoris
+fav.apply,Appliquer les favoris compatibles ({n})
+fav.result,"Ajoutés : {copied}, ignorés (déjà présents) : {skipped}, échecs : {failed}."
+fav.withNew,"Inclure les favoris compatibles (mods, shaders, packs de ressources) dans le nouveau profil"
+pack.tabItems,Éléments
+pack.tabPacks,Packs
+pack.new,Nouveau pack
+pack.name,Nom du pack
+pack.namePlaceholder,ex. Performance & QoL
+pack.items,Contenu ({n} sélectionnés)
+pack.none,Vous n’avez pas encore de pack.
+pack.count,{n} éléments
+pack.pickInstance,Choisir un profil…
+pack.addToInstance,Ajouter le pack à l’instance
+pack.createInstance,Créer une instance à partir de ce pack
+pack.createTitle,Instance depuis le pack : {name}
+pack.create,Créer l’instance ({n} éléments)
+pack.empty,Le pack est vide.
+pack.compatible,Compatible
+pack.universal,Universel / Shader / Pack de ressources
+pack.unsupported,Non pris en charge pour cette version — sera ignoré
+pack.skipped,ignorés
+upd.title,Mises à jour des mods
+upd.check,Vérifier les mises à jour des mods
+upd.globalButton,Mises à jour des mods
+upd.profiles,Profils à vérifier
+upd.all,Tous
+upd.none,Aucun
+upd.noModded,Aucun profil moddé (Fabric/Forge/NeoForge).
+upd.upToDate,Tous les mods sont à jour.
+upd.found,Mises à jour disponibles : {n}
+upd.disabled,désactivé
+upd.updateSelected,Mettre à jour la sélection ({n})
+upd.queued,Les mises à jour ont été ajoutées à la file des tâches – suivez l’avancement dans le panneau latéral.
+upd.task,Mises à jour des mods : {name} ({n})
+splash.loading,Initialisation…
+splash.ready,Prêt
+upd.short,Mises à jour
+inst.running,En cours
+inst.updates,{n} mises à jour
+inst.modsN,{n} mods
+inst.never,jamais
+settings.section.updates,Mises à jour
+settings.section.notifications,Notifications
+settings.section.about,À propos
+about.title,À propos d’Octopus Launcher
+about.tagline,Un lanceur Minecraft léger et open-source avec des profils isolés.
+about.author,Auteur
+about.license,Licence
+about.stack,Technologies
+about.platform,Système
+about.repo,Dépôt GitHub
+about.report,Signaler un bug
+about.dirs,Dossiers de données
+upd.l.title,Mises à jour du lanceur
+upd.l.installed,Version installée
+upd.l.lastCheck,Dernière vérification
+upd.l.never,jamais
+upd.l.auto,Vérifier automatiquement les mises à jour au démarrage
+upd.l.checkNow,Vérifier maintenant
+upd.l.available,Une nouvelle version est disponible : {v}
+upd.l.download,Aller au téléchargement
+upd.l.upToDate,Vous disposez de la dernière version ({v}) sur le canal sélectionné.
+upd.l.noReleases,Aucune version disponible sur le canal {channel}.
+notif.title,Notifications
+notif.empty,Aucune notification.
+notif.markRead,Tout marquer comme lu
+notif.clear,Tout effacer
+notif.now,à l’instant
+notif.minAgo,il y a {n} min
+notif.hAgo,il y a {n} h
+notif.dAgo,il y a {n} j
+notif.show,Afficher
+notif.openConsole,Ouvrir la console
+notif.launcherUpdate,Mise à jour d’Octopus Launcher disponible : {v}
+notif.modUpdates,{n} mises à jour de mods dans « {name} »
+notif.taskDone,Terminé : {title}
+notif.taskFailed,Échec de la tâche : {title}
+notif.launchFailed,Impossible de lancer le jeu
+notif.gameCrashed,Le jeu s’est fermé avec le code {code}
+notif.settingsTitle,Catégories de notifications
+notif.settingsHint,Choisissez ce dont le lanceur vous informe (cloche dans la barre de titre).
+notif.cat.launcherUpdate,Mises à jour d’Octopus Launcher
+notif.cat.modUpdates,Mises à jour de mods disponibles dans les profils
+notif.cat.downloads,Tâches terminées et téléchargements
+notif.cat.errors,Erreurs de lancement et plantages du jeu
+notif.system,Notifications système
+notif.systemToggle,Afficher aussi les notifications natives du système
+notif.systemHint,Nécessite l’autorisation du système ; s’applique aux catégories activées ci-dessus.
+nav.about,À propos
+common.next,Suivant
+locale.openFolder,Ouvrir le dossier des traductions (custom/locales/)
+locale.exportTemplate,Exporter le modèle CSV
+locale.reload,Recharger les traductions depuis le disque
+locale.reloaded,Traductions rechargées ({n} langues).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Versions officielles au format x.x.x – testées et recommandées pour la plupart des joueurs.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – builds de test internes (x.x.x-notr) plus les versions Release plus récentes ; peut être instable.
+wiz.step,Étape {n} sur {total}
+wiz.back,Retour
+wiz.next,Suivant
+wiz.skip,Ignorer la configuration
+wiz.finish,Terminer et démarrer
+wiz.welcome.title,Bienvenue dans Octopus Launcher
+wiz.welcome.text,Configurons quelques éléments de base. Vous pourrez tout modifier plus tard dans les Paramètres.
+wiz.theme.title,Choisir une apparence
+wiz.theme.text,Le thème est appliqué immédiatement.
+wiz.account.title,Compte Microsoft
+wiz.account.text,Connectez-vous avec votre compte Microsoft pour jouer. Seuls les comptes Microsoft officiels sont pris en charge.
+wiz.account.signedAs,Connecté en tant que {name}
+wiz.account.skipHint,Vous pouvez ignorer cette étape et vous connecter plus tard depuis la barre latérale.
+wiz.account.skip,Ignorer pour l’instant
+wiz.perf.title,Performances et mises à jour
+wiz.perf.text,Choisissez la mémoire par défaut pour Minecraft et le canal de mise à jour.
+wiz.perf.recommended,Recommandé pour ce système : {n} Go ({total} Go de RAM détectés).
+wiz.perf.useRecommended,Utiliser la recommandation
+wiz.perf.dataDir,Dossier de données
+wiz.perf.dataDirHint,"Les instances, fichiers du jeu et vos ressources personnalisées sont enregistrés ici."
+wiz.summary.title,Résumé
+wiz.summary.text,Vérifiez vos choix et terminez la configuration.
+wiz.summary.noAccount,non connecté
+settings.gen.onboarding,Configuration initiale
+settings.gen.onboardingHint,"Relancer l’assistant de configuration pour revoir la langue, le thème, le compte, la mémoire et le canal de mise à jour."
+settings.gen.onboardingBtn,Lancer l’assistant de configuration
+nav.roadmap,Feuille de route
+roadmap.title,Feuille de route
+roadmap.subtitle,Travaux prévus et en cours sur Octopus Launcher.
+roadmap.updated,Mis à jour à {time}
+roadmap.refresh,Actualiser
+roadmap.openBoard,Ouvrir le tableau
+roadmap.retry,Réessayer
+roadmap.errorTitle,Impossible de charger la feuille de route
+roadmap.error,Vérifiez votre connexion internet et réessayez.
+roadmap.empty,La feuille de route n'a aucune liste active.
+roadmap.emptyColumn,Aucune carte
+roadmap.col.ideas,Idées
+roadmap.col.planned,Prévu
+roadmap.col.inprogress,En cours
+roadmap.col.done,Terminé

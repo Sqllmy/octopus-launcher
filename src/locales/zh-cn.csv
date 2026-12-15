@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,简体中文
+common.cancel,取消
+common.clear,清除
+common.download,下载
+common.loading,加载中…
+common.loadMore,加载更多
+common.remove,移除
+common.save,保存
+common.search,搜索…
+window.minimize,最小化
+window.maximize,最大化
+window.restore,还原
+window.close,关闭
+nav.instances,实例
+nav.browse,内容浏览器
+nav.settings,设置
+nav.console,控制台
+top.noInstance,无活动实例
+top.preparing,准备中…
+top.running,游戏运行中
+top.ready,准备就绪
+app.gameExited,游戏已退出（退出代码：{code}）
+play.play,开始游戏
+play.playBig,开始游戏
+play.preparing,准备中…
+play.preparingShort,准备中…
+play.stop,停止
+play.stopBig,停止
+inst.title,实例
+inst.count,{n} 个实例 · 每个实例拥有独立的文件夹、模组和存档
+inst.new,新建实例
+inst.emptyTitle,尚无任何实例
+inst.emptyText,创建 Vanilla、Fabric、Forge 或 NeoForge 实例，或从内容浏览器安装现成的整合包。
+inst.createFirst,创建第一个实例
+inst.mods,模组
+inst.playtime,游玩时间
+new.title,新建实例
+new.name,名称
+new.namePlaceholder,例如 Vanilla 1.21
+new.mcVersion,Minecraft 版本
+new.choose,选择…
+new.change,更改
+new.loader,加载器
+new.colorIcon,颜色和图标
+new.create,创建实例
+picker.title,选择 Minecraft 版本
+picker.release,正式版
+picker.snapshot,快照版
+picker.old,远古版本
+picker.all,全部
+picker.error,无法加载版本列表：{error}
+console.title,控制台
+console.clear,清除
+console.empty,启动器和游戏日志将显示在此处。
+list.enabled,已启用 {on}/{total}
+list.noMods,此实例不支持模组
+list.disable,禁用
+list.enable,启用
+list.remove,移除
+list.empty.mods,未安装模组
+list.empty.shaderpacks,无光影包
+list.empty.resourcepacks,无资源包
+list.empty.saves,无存档世界 – 首次保存后将显示在此处
+java.launcher,启动器
+java.system,系统
+detail.allInstances,所有实例
+detail.modsCount,{n} 个模组
+detail.tab.overview,概览
+detail.tab.mods,模组
+detail.tab.shaders,光影包
+detail.tab.packs,资源包
+detail.tab.saves,存档世界
+detail.addMods,+ 添加模组
+detail.addShaders,+ 添加光影包
+detail.addPacks,+ 添加资源包
+detail.launchSettings,启动设置
+detail.name,实例名称
+detail.ram,内存 (RAM)
+detail.javaAuto,默认 / 自动
+detail.info,信息与操作
+detail.created,创建时间
+detail.lastPlayed,上次游玩
+detail.dir,文件夹
+detail.openFolder,打开文件夹
+detail.duplicate,复制
+detail.confirmDelete,确定要删除吗？
+detail.delete,删除实例
+kind.mod,模组
+kind.modpack,整合包
+kind.shader,光影包
+kind.resourcepack,资源包
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,最受欢迎
+sort.newest,最新发布
+sort.updated,最近更新
+sort.relevance,相关性
+browse.source,来源
+browse.targetInstance,目标实例
+browse.packCreatesInstance,整合包将使用匹配的 MC 版本和加载器创建一个新实例。
+browse.noInstances,无实例
+browse.sort,排序
+browse.categories,分类
+browse.catsModrinthOnly,分类筛选仅适用于 Modrinth。
+browse.search,搜索{kind}…
+browse.searching,搜索中…
+browse.noResults,无结果
+browse.noInstance,请先在“实例”选项卡中创建一个实例。
+browse.vanillaNoMods,实例“{name}”使用的是 Vanilla 加载器 – 模组需要 Fabric、Forge 或 NeoForge 实例。
+browse.needCfKey,缺少 CurseForge API 密钥 – 请在 设置 → 集成与 API 中输入。
+cat.optimization,性能优化
+cat.technology,科技
+cat.adventure,冒险
+cat.magic,魔法
+cat.decoration,装饰
+cat.equipment,装备
+cat.mobs,生物
+cat.worldgen,世界生成
+cat.storage,存储
+cat.food,食物
+cat.utility,实用工具
+cat.library,前置库
+cat.lightweight,轻量级
+cat.quests,任务
+cat.combat,战斗
+cat.multiplayer,多人联机
+cat.kitchen-sink,综合大杂烩 (Kitchen sink)
+cat.realistic,写实
+cat.semi-realistic,半写实
+cat.vanilla-like,原版风格
+cat.cartoon,卡通
+cat.fantasy,奇幻
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,简约
+cat.themed,主题化
+cat.tweaks,微调 (Tweaks)
+project.back,返回
+project.openInBrowser,在浏览器中打开
+project.tab.overview,概览
+project.tab.gallery,画廊
+project.tab.versions,版本
+project.downloads,下载量
+project.downloadsShort,次下载
+project.followers,关注者
+project.published,发布于
+project.updated,更新于
+project.license,许可证
+project.loaders,加载器
+project.noDescription,暂无简介。
+project.noGallery,此项目没有画廊图片。
+project.noVersions,所选筛选条件下没有可用版本。
+project.noChangelog,暂无更新日志。
+project.targetInstance,安装到
+project.newInstance,新建实例
+project.mcVersion,Minecraft 版本
+project.allVersions,全部
+project.loader,加载器
+project.allLoaders,全部
+project.changelog,更新日志
+project.hideChangelog,隐藏
+project.install,安装
+project.createInstance,创建实例
+project.installed,已安装
+project.installedDeps,已安装（+{n} 个依赖）
+project.instanceCreated,实例已创建
+project.incompatible,与所选实例不兼容
+project.noGameVersion,此版本未列出兼容的 Minecraft 版本。
+project.noLoader,此版本不支持任何我们可安装的加载器（Fabric / Forge / NeoForge）。
+project.type.release,正式版
+project.type.beta,测试版 (Beta)
+project.type.alpha,内测版 (Alpha)
+account.title,账户
+account.offline,离线
+account.offlineShort,离线
+account.nick,用户名
+account.useOffline,使用离线账户
+account.signedIn,已登录
+account.loginFailed,登录失败
+account.loginBrowser,通过 Microsoft 网站登录
+account.reloginBrowser,重新通过 Microsoft 网站登录
+account.loginDevice,使用设备代码登录
+account.methodsHint,Microsoft 登录页面将在默认浏览器中打开。如果您更喜欢手动输入代码，请使用设备代码。
+account.browserWaiting,请在浏览器中完成登录…
+account.browserHint,启动器将自动捕获响应（本地 127.0.0.1 回调）。
+account.deviceEnter,打开页面并输入以下代码：
+account.open,打开 {host}
+account.deviceWaiting,等待授权批准…
+account.logout,退出登录
+account.useThis,使用此账户
+settings.title,设置
+settings.section.general,常规与外观
+settings.section.java,Java 与性能
+settings.section.integrations,集成与 API
+settings.section.diagnostics,诊断
+settings.gen.language,语言
+settings.gen.interfaceLanguage,界面语言
+settings.gen.auto,自动（跟随系统）
+settings.gen.languageHint,当前：{lang}。额外语言 (★) 从 locales/ 文件夹中的 *.json 文件加载。
+settings.gen.dataDir,数据目录
+settings.gen.dataDirPath,路径
+settings.gen.openFolder,打开文件夹
+settings.gen.behavior,启动器行为
+settings.gen.afterLaunch,游戏启动后
+settings.gen.afterConsole,切换到控制台
+settings.gen.afterNothing,不执行任何操作
+settings.gen.afterMinimize,最小化启动器
+settings.gen.channel,更新通道
+settings.java.runtimes,Java 运行时
+settings.java.runtimesHint,独立隔离的 Eclipse Temurin 运行时 – 不会改动您的系统 Java。游戏启动时若缺少 Java 将自动下载。
+settings.java.downloading,下载中
+settings.java.extracting,解压中
+settings.java.notInstalled,Eclipse Temurin (JRE) – 未下载
+settings.java.detected,检测到的系统 Java
+settings.java.none,系统上未找到 Java。
+settings.java.default,默认 Java
+settings.java.auto,自动（推荐）
+settings.java.customPath,…或输入自定义的 java 路径
+settings.perf.ram,默认内存 (RAM)
+settings.perf.ramHint,此系统可用上限：{max} GB。每个实例可单独覆盖此设置。
+settings.perf.jvm,JVM 参数
+settings.perf.jvmArgs,额外参数
+settings.perf.jvmHint,每次启动游戏时附加（以空格分隔）。
+settings.perf.preset.aikar,GC 标志（温和）
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft 账户
+settings.int.notSignedIn,未登录
+settings.int.signInHint,登录以使用正版账户游玩
+settings.int.active,当前使用
+settings.int.manage,管理账户…
+settings.int.keys,API 密钥
+settings.int.cfKey,CurseForge API 密钥（可选）
+settings.int.azure,自定义 AZURE_CLIENT_ID（可选）
+settings.int.azureHint,可选。留空 = 使用启动器内置的客户端 ID。自定义 Azure 应用必须是具有 http://localhost 重定向并启用“allow public client flows”的公共客户端。
+settings.int.cache,缓存
+settings.int.cacheHint,清除版本清单和 cache/tmp（已下载的整合包、安装程序）；保留 cache/loaders 中的加载器标记。已下载的游戏和库文件（runtime/）以及实例配置（instances/）不受影响。
+settings.int.clearCache,清除缓存
+settings.int.cacheCleared,缓存已清除（释放了 {size}）。
+settings.diag.about,关于
+settings.diag.version,版本
+settings.diag.system,系统
+settings.diag.channel,通道
+settings.diag.exportHint,导出将创建一个 .zip 压缩包，内含启动器控制台日志、系统信息、设置（不含密钥）和游戏日志。
+settings.diag.export,导出日志 (.zip)
+settings.diag.openExports,打开导出文件夹
+settings.diag.exported,已保存：{path}
+nav.expand,展开侧边栏
+nav.collapse,收起侧边栏
+account.switch,切换账户
+inst.menu,更多操作
+inst.settings,实例设置
+icon.title,实例图标
+icon.upload,上传图片…
+icon.remove,移除图片
+account.none,无账户
+accounts.title,账户与皮肤
+accounts.subtitle,多 Microsoft 和离线账户管理、3D 预览以及皮肤库
+accounts.add,添加其他账户
+accounts.addOffline,添加离线账户
+accounts.list,账户列表
+accounts.empty,暂无账户 – 添加一个账户即可开始游玩。
+accounts.active,当前使用
+accounts.setActive,设为当前账户
+accounts.remove,移除
+accounts.confirmRemove,确定要从启动器中移除账户 {name} 吗？
+accounts.preview,3D 预览
+accounts.noSkin,没有可显示的皮肤
+accounts.offlineNoSkin,离线账户没有皮肤 – 请从皮肤库中选择一款皮肤进行预览
+accounts.anim.walk,行走
+accounts.anim.run,奔跑
+accounts.anim.idle,站立
+accounts.model,模型
+accounts.cape,披风
+accounts.refresh,刷新账户数据
+accounts.refreshed,账户数据已刷新
+skins.library,皮肤库
+skins.upload,上传皮肤 (.png)
+skins.empty,上传 64x64 或 64x32 的 PNG 文件以建立您自己的皮肤库。
+skins.preview,3D 预览
+skins.apply,应用到 Minecraft 账户
+skins.applied,皮肤已应用到您的 Minecraft 账户
+skins.msOnly,请选择一个 Microsoft 账户
+browse.clearTags,清除标签
+missing.title,需手动下载的文件
+missing.intro,“{name}”的部分文件无法自动下载。其余部分已安装 – 请从其他来源补全缺失文件或在浏览器中下载。
+missing.progress,已检测到 {done} / {total}
+missing.allDone,所有文件均已找到并添加到实例中。
+missing.download,打开页面
+missing.hint,下载到“下载”文件夹中的 .jar 文件将被自动检测并复制到 mods/ 目录。
+common.close,关闭
+browse.zipHint,从 .zip 文件（CurseForge）导入 – 将文件拖放到窗口中或粘贴其路径
+browse.zipImport,导入
+missing.fromModrinth,从 Modrinth 安装缺失文件
+missing.modrinthResult,已从 Modrinth 下载：{found}。仍需手动下载：{left}。
+missing.fromCurseforge,从 CurseForge 安装缺失文件
+missing.curseforgeResult,已从 CurseForge 下载：{found}。仍需手动下载：{left}。
+theme.title,界面主题
+theme.dark,深色
+theme.neutral,中性灰
+theme.light,浅色
+theme.create,创建自定义主题
+theme.edit,编辑主题
+theme.delete,删除主题
+theme.export,导出主题 (.json)
+theme.import,导入主题 (.json)
+theme.openExports,打开导出文件夹
+theme.confirmDelete,确定要删除主题“{name}”吗？
+theme.name,主题名称
+theme.namePlaceholder,我的主题
+theme.base,基础主题
+theme.color.bg,主背景
+theme.color.panel,卡片与表面
+theme.color.sidebar,侧边栏
+theme.color.border,边框
+theme.color.accent,强调色
+theme.color.text,主要文本
+theme.color.muted,次要文本
+theme.liveHint,更改将立即应用到整个启动器；点击“取消”可恢复之前的主题。
+theme.exported,已保存：{path}
+theme.imported,已导入主题“{name}”
+theme.importFailed,无法导入主题
+locale.exportTitle,社区翻译
+locale.import,导入翻译 (.json / .csv)
+locale.hint,"每种语言均为 custom/locales/ 中的一个 CSV 文件，包含两列：key,value (UTF-8)。编辑文件后点击“从磁盘重新加载翻译”即可生效 – 无需重启。缺失的键将回退为英文。"
+locale.exported,已保存：{path}
+locale.importFailed,无法读取翻译文件
+locale.code,语言代码（例如 de）
+locale.name,语言名称
+locale.stats,已翻译 {done} / {total} 条短语
+locale.unknown,已忽略 {n} 个未知键
+locale.save,保存语言
+locale.badCode,"语言代码：2–12 个字符（a–z, 0–9, - _）"
+locale.saved,已添加语言“{name}”({code}) – 现已出现在语言列表中。
+queue.title,任务队列
+queue.queued,排队中
+queue.waiting,+{n} 个排队中
+queue.installingGame,正在安装游戏：{name}
+folders.root,设置 (settings.json) 和账户 (accounts.json)
+folders.instances,独立的玩家实例和整合包 – 每个实例一个文件夹
+folders.runtime,共享游戏文件：assets/、libraries/、versions/、natives/ 和 java/（Temurin 运行时）
+folders.custom,您的自定义资源：themes/（主题）、locales/（翻译）、skins/（皮肤库）
+folders.cache,缓存和临时文件（可安全清除）
+folders.exports,导出的日志、主题和翻译模板
+common.add,添加
+global.title,全局 Minecraft 设置
+global.hint,所有实例的默认值。每个实例可以直接使用或在其设置中覆盖为自定义值。
+global.ramMin,最小内存 (Xms)
+global.window,游戏窗口
+global.fullscreen,全屏
+global.resolution,窗口分辨率（宽 × 高）
+global.resolutionHint,留空或填 0 = 使用游戏默认分辨率。
+global.useGlobal,使用全局设置
+global.current,全局设置：内存 {min}–{ram} GB（可在 设置 → Java 与性能 中更改）。
+fav.title,收藏夹
+fav.open,收藏夹
+fav.add,添加到收藏夹
+fav.addShort,添加到收藏夹
+fav.addTitle,添加到收藏夹：{name}
+fav.added,已添加到收藏夹：{name}
+fav.mcVersions,支持的 Minecraft 版本
+fav.allVersions,所有版本
+fav.loaders,支持的加载器
+fav.anyLoader,任意
+fav.loadersHintMod,请至少选择一个此模组支持的加载器。
+fav.loadersHintPack,光影包和资源包通常不依赖加载器 – 保持“任意”即可。
+fav.kind.mod,模组
+fav.kind.shader,光影包
+fav.kind.resourcepack,资源包
+fav.forInstance,实例“{name}” – Minecraft {mc}，{loader}
+fav.onlyMatching,仅显示匹配此实例的项目
+fav.empty,此分类下暂无收藏项目。
+fav.edit,编辑版本和加载器
+fav.remove,从收藏夹移除
+fav.apply,应用匹配的收藏项 ({n})
+fav.result,已添加：{copied}，已跳过（已存在）：{skipped}，失败：{failed}。
+fav.withNew,在新建实例中包含匹配的收藏项（模组、光影包、资源包）
+pack.tabItems,项目
+pack.tabPacks,合集包
+pack.new,新建合集包
+pack.name,合集包名称
+pack.namePlaceholder,例如：性能优化与实用工具
+pack.items,内容（已选 {n} 项）
+pack.none,您还没有创建任何合集包。
+pack.count,{n} 项
+pack.pickInstance,选择一个实例…
+pack.addToInstance,将合集包添加到实例
+pack.createInstance,从此合集包创建实例
+pack.createTitle,来自合集包的实例：{name}
+pack.create,创建实例（{n} 项）
+pack.empty,合集包为空。
+pack.compatible,兼容
+pack.universal,通用 / 光影包 / 资源包
+pack.unsupported,不支持此版本 — 将被跳过
+pack.skipped,已跳过
+upd.title,模组更新
+upd.check,检查模组更新
+upd.globalButton,模组更新
+upd.profiles,要检查的实例
+upd.all,全部
+upd.none,无
+upd.noModded,没有已安装加载器的实例（Fabric/Forge/NeoForge）。
+upd.upToDate,所有模组均已是最新版本。
+upd.found,可用更新：{n}
+upd.disabled,已禁用
+upd.updateSelected,更新所选 ({n})
+upd.queued,更新已添加到任务队列 – 可在侧边栏查看进度。
+upd.task,模组更新：{name} ({n})
+splash.loading,正在初始化…
+splash.ready,就绪
+upd.short,更新
+inst.running,运行中
+inst.updates,{n} 个更新
+inst.modsN,{n} 个模组
+inst.never,从未
+settings.section.updates,更新
+settings.section.notifications,通知
+settings.section.about,关于
+about.title,关于 Octopus Launcher
+about.tagline,一款轻量级、开源的 Minecraft 启动器，支持完全隔离的实例管理。
+about.author,作者
+about.license,许可证
+about.stack,技术栈
+about.platform,系统
+about.repo,GitHub 仓库
+about.report,报告问题
+about.dirs,数据文件夹
+upd.l.title,启动器更新
+upd.l.installed,已安装版本
+upd.l.lastCheck,上次检查
+upd.l.never,从未
+upd.l.auto,启动时自动检查更新
+upd.l.checkNow,立即检查更新
+upd.l.available,发现新版本：{v}
+upd.l.download,前往下载
+upd.l.upToDate,您已拥有所选通道中的最新版本 ({v})。
+upd.l.noReleases,{channel} 通道暂无发布版本。
+notif.title,通知
+notif.empty,暂无通知。
+notif.markRead,全部标为已读
+notif.clear,清空全部
+notif.now,刚刚
+notif.minAgo,{n} 分钟前
+notif.hAgo,{n} 小时前
+notif.dAgo,{n} 天前
+notif.show,查看
+notif.openConsole,打开控制台
+notif.launcherUpdate,Octopus Launcher 有可用更新：{v}
+notif.modUpdates,“{name}”中有 {n} 个模组可更新
+notif.taskDone,已完成：{title}
+notif.taskFailed,任务失败：{title}
+notif.launchFailed,无法启动游戏
+notif.gameCrashed,游戏已退出，退出代码：{code}
+notif.settingsTitle,通知类别
+notif.settingsHint,选择启动器向您发送哪些通知（标题栏中的铃铛图标）。
+notif.cat.launcherUpdate,Octopus Launcher 更新
+notif.cat.modUpdates,实例中可用的模组更新
+notif.cat.downloads,已完成的队列任务和下载
+notif.cat.errors,启动错误和游戏崩溃
+notif.system,系统通知
+notif.systemToggle,同时显示原生系统通知
+notif.systemHint,需要系统权限；适用于上方已启用的通知类别。
+nav.about,关于
+common.next,下一步
+locale.openFolder,打开翻译文件夹 (custom/locales/)
+locale.exportTemplate,导出 CSV 模板
+locale.reload,从磁盘重新加载翻译
+locale.reloaded,翻译已重新加载（共 {n} 种语言）。
+settings.gen.channel.release,正式版 (Release)
+settings.gen.channelDesc.release,x.x.x 格式的官方正式版本 – 经过充分测试，推荐大多数玩家使用。
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – 内部测试构建 (x.x.x-notr) 及更新的正式版；可能不够稳定。
+wiz.step,第 {n} 步，共 {total} 步
+wiz.back,上一步
+wiz.next,下一步
+wiz.skip,跳过设置
+wiz.finish,完成并开始
+wiz.welcome.title,欢迎使用 Octopus Launcher
+wiz.welcome.text,让我们先完成几项基础设置。您之后随时可以在“设置”中修改所有内容。
+wiz.theme.title,选择外观
+wiz.theme.text,主题将立即应用。
+wiz.account.title,Microsoft 账户
+wiz.account.text,登录您的 Microsoft 账户以开始游玩。仅支持官方 Microsoft 账户。
+wiz.account.signedAs,已登录为 {name}
+wiz.account.skipHint,您可以跳过此步骤，稍后从侧边栏登录。
+wiz.account.skip,暂时跳过
+wiz.perf.title,性能与更新
+wiz.perf.text,选择 Minecraft 的默认内存大小和更新通道。
+wiz.perf.recommended,此系统推荐值：{n} GB（检测到 {total} GB 内存）。
+wiz.perf.useRecommended,使用推荐值
+wiz.perf.dataDir,数据文件夹
+wiz.perf.dataDirHint,实例、游戏文件和您的自定义资源均存储在此处。
+wiz.summary.title,摘要
+wiz.summary.text,检查您的选择并完成设置。
+wiz.summary.noAccount,未登录
+settings.gen.onboarding,首次运行设置
+settings.gen.onboardingHint,重新运行设置向导以检查语言、主题、账户、内存和更新通道。
+settings.gen.onboardingBtn,运行设置向导
+nav.roadmap,路线图
+roadmap.title,路线图
+roadmap.subtitle,Octopus Launcher 的计划中和进行中的工作。
+roadmap.updated,更新于 {time}
+roadmap.refresh,刷新
+roadmap.openBoard,打开看板
+roadmap.retry,重试
+roadmap.errorTitle,无法加载路线图
+roadmap.error,请检查网络连接后重试。
+roadmap.empty,路线图中没有活动列表。
+roadmap.emptyColumn,没有卡片
+roadmap.col.ideas,想法
+roadmap.col.planned,已计划
+roadmap.col.inprogress,进行中
+roadmap.col.done,已完成

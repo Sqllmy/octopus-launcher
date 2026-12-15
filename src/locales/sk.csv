@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Slovenčina
+common.cancel,Zrušiť
+common.clear,Vymazať
+common.download,Stiahnuť
+common.loading,Načítava sa…
+common.loadMore,Načítať ďalšie
+common.remove,Odstrániť
+common.save,Uložiť
+common.search,Hľadať…
+window.minimize,Minimalizovať
+window.maximize,Maximalizovať
+window.restore,Obnoviť
+window.close,Zavrieť
+nav.instances,Profily
+nav.browse,Prehliadač obsahu
+nav.settings,Nastavenia
+nav.console,Konzola
+top.noInstance,Žiadny aktívny profil
+top.preparing,Príprava…
+top.running,Hra beží
+top.ready,Pripravené na hranie
+app.gameExited,Hra bola ukončená (návratový kód: {code})
+play.play,HRAŤ
+play.playBig,HRAŤ
+play.preparing,PRÍPRAVA…
+play.preparingShort,Príprava…
+play.stop,ZASTAVIŤ
+play.stopBig,ZASTAVIŤ
+inst.title,Profily
+inst.count,"{n} profil(ov) · každý s vlastným priečinkom, módmi a svetmi"
+inst.new,Nový profil
+inst.emptyTitle,Zatiaľ nemáte žiadne profily
+inst.emptyText,"Vytvorte profil Vanilla, Fabric, Forge alebo NeoForge, alebo nainštalujte hotový modpack z prehliadača obsahu."
+inst.createFirst,Vytvoriť prvý profil
+inst.mods,Módy
+inst.playtime,Odohraný čas
+new.title,Nový profil
+new.name,Názov
+new.namePlaceholder,napr. Vanilla 1.21
+new.mcVersion,Verzia Minecraftu
+new.choose,Vybrať…
+new.change,Zmeniť
+new.loader,Loader
+new.colorIcon,Farba a ikona
+new.create,Vytvoriť profil
+picker.title,Vyberte verziu Minecraftu
+picker.release,Vydania (Releases)
+picker.snapshot,Snapshoty
+picker.old,Staršie verzie
+picker.all,Všetky
+picker.error,Nepodarilo sa načítať zoznam verzií: {error}
+console.title,Konzola
+console.clear,Vymazať
+console.empty,Tu sa zobrazia záznamy spúšťača a hry.
+list.enabled,{on}/{total} povolených
+list.noMods,Tento profil nepodporuje módy
+list.disable,Zakázať
+list.enable,Povoliť
+list.remove,Odstrániť
+list.empty.mods,Žiadne nainštalované módy
+list.empty.shaderpacks,Žiadne shadery
+list.empty.resourcepacks,Žiadne balíčky zdrojov
+list.empty.saves,Žiadne svety – zobrazia sa po prvom uložení
+java.launcher,spúšťač
+java.system,systém
+detail.allInstances,Všetky profily
+detail.modsCount,{n} módov
+detail.tab.overview,Prehľad
+detail.tab.mods,Módy
+detail.tab.shaders,Shadery
+detail.tab.packs,Balíčky zdrojov
+detail.tab.saves,Svety
+detail.addMods,+ Pridať módy
+detail.addShaders,+ Pridať shadery
+detail.addPacks,+ Pridať balíčky zdrojov
+detail.launchSettings,Nastavenia spustenia
+detail.name,Názov profilu
+detail.ram,Pamäť (RAM)
+detail.javaAuto,Predvolené / automaticky
+detail.info,Informácie a akcie
+detail.created,Vytvorené
+detail.lastPlayed,Naposledy hrané
+detail.dir,Priečinok
+detail.openFolder,Otvoriť priečinok
+detail.duplicate,Duplikovať
+detail.confirmDelete,Naozaj odstrániť?
+detail.delete,Odstrániť profil
+kind.mod,Módy
+kind.modpack,Modpacky
+kind.shader,Shadery
+kind.resourcepack,Balíčky zdrojov
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Najpopulárnejšie
+sort.newest,Najnovšie
+sort.updated,Nedávno aktualizované
+sort.relevance,Relevancia
+browse.source,Zdroj
+browse.targetInstance,Cieľový profil
+browse.packCreatesInstance,Modpack vytvorí nový profil so správnou verziou MC a loaderom.
+browse.noInstances,Žiadne profily
+browse.sort,Zoradiť
+browse.categories,Kategórie
+browse.catsModrinthOnly,Filtrovanie kategórií funguje iba pre Modrinth.
+browse.search,Hľadať {kind}…
+browse.searching,Hľadá sa…
+browse.noResults,Žiadne výsledky
+browse.noInstance,Najprv vytvorte profil na karte Profily.
+browse.vanillaNoMods,"Profil „{name}“ používa loader Vanilla – módy vyžadujú profil Fabric, Forge alebo NeoForge."
+browse.needCfKey,Chýba kľúč API CurseForge – zadajte ho v Nastavenia → Integrácie a API.
+cat.optimization,Optimalizácia
+cat.technology,Technológia
+cat.adventure,Dobrodružstvo
+cat.magic,Mágia
+cat.decoration,Dekorácie
+cat.equipment,Vybavenie
+cat.mobs,Moby
+cat.worldgen,Generovanie sveta
+cat.storage,Úložisko
+cat.food,Jedlo
+cat.utility,Nástroje
+cat.library,Knižnice
+cat.lightweight,Ľahké
+cat.quests,Úlohy
+cat.combat,Boj
+cat.multiplayer,Multiplayer
+cat.kitchen-sink,Všehochuť (Kitchen sink)
+cat.realistic,Realistické
+cat.semi-realistic,Polorealistické
+cat.vanilla-like,Ako Vanilla
+cat.cartoon,Kreslené
+cat.fantasy,Fantasy
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Zjednodušené
+cat.themed,Tematické
+cat.tweaks,Úpravy (Tweaks)
+project.back,Späť
+project.openInBrowser,Otvoriť v prehliadači
+project.tab.overview,Prehľad
+project.tab.gallery,Galéria
+project.tab.versions,Verzie
+project.downloads,Stiahnutia
+project.downloadsShort,stiahnutí
+project.followers,Sledujúci
+project.published,Publikované
+project.updated,Aktualizované
+project.license,Licencia
+project.loaders,Loadery
+project.noDescription,Bez popisu.
+project.noGallery,Tento projekt nemá galériu.
+project.noVersions,Žiadne verzie pre vybrané filtre.
+project.noChangelog,Bez zoznamu zmien.
+project.targetInstance,Nainštalovať do
+project.newInstance,Nový profil
+project.mcVersion,Verzia Minecraftu
+project.allVersions,Všetky
+project.loader,Loader
+project.allLoaders,Všetky
+project.changelog,Zoznam zmien
+project.hideChangelog,Skryť
+project.install,Inštalovať
+project.createInstance,Vytvoriť profil
+project.installed,Nainštalované
+project.installedDeps,Nainštalované (+{n} závislostí)
+project.instanceCreated,Profil vytvorený
+project.incompatible,Nie je kompatibilné s vybraným profilom
+project.noGameVersion,Táto verzia neuvádza kompatibilnú verziu Minecraftu.
+project.noLoader,"Táto verzia nepodporuje žiadny loader, ktorý dokážeme nainštalovať (Fabric / Forge / NeoForge)."
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Účet
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Používateľské meno
+account.useOffline,Použiť offline účet
+account.signedIn,Prihlásený
+account.loginFailed,Prihlásenie zlyhalo
+account.loginBrowser,Prihlásiť sa cez web Microsoft
+account.reloginBrowser,Znova sa prihlásiť cez web Microsoft
+account.loginDevice,Prihlásiť sa pomocou kódu zariadenia
+account.methodsHint,"Prihlasovacia stránka Microsoft sa otvorí v predvolenom prehliadači. Kód zariadenia použite, ak ho radšej zadáte ručne."
+account.browserWaiting,Dokončite prihlásenie v prehliadači…
+account.browserHint,Spúšťač zachytí odpoveď automaticky (lokálne spätné volanie 127.0.0.1).
+account.deviceEnter,Otvorte stránku a zadajte kód:
+account.open,Otvoriť {host}
+account.deviceWaiting,Čaká sa na schválenie…
+account.logout,Odhlásiť sa
+account.useThis,Použiť tento účet
+settings.title,Nastavenia
+settings.section.general,Všeobecné a vzhľad
+settings.section.java,Java a výkon
+settings.section.integrations,Integrácie a API
+settings.section.diagnostics,Diagnostika
+settings.gen.language,Jazyk
+settings.gen.interfaceLanguage,Jazyk rozhrania
+settings.gen.auto,Automaticky (systém)
+settings.gen.languageHint,Aktívny: {lang}. Ďalšie jazyky (★) sa načítavajú zo súborov *.json v priečinku locales/.
+settings.gen.dataDir,Dátový adresár
+settings.gen.dataDirPath,Cesta
+settings.gen.openFolder,Otvoriť priečinok
+settings.gen.behavior,Správanie spúšťača
+settings.gen.afterLaunch,Po spustení hry
+settings.gen.afterConsole,Prepnúť na konzolu
+settings.gen.afterNothing,Nerobiť nič
+settings.gen.afterMinimize,Minimalizovať spúšťač
+settings.gen.channel,Kanál aktualizácií
+settings.java.runtimes,Behové prostredia Java
+settings.java.runtimesHint,Vlastné izolované prostredia Eclipse Temurin – systémová Java zostane nedotknutá. Chýbajúca Java sa stiahne automaticky pri spustení hry.
+settings.java.downloading,Sťahuje sa
+settings.java.extracting,Rozbaľuje sa
+settings.java.notInstalled,Eclipse Temurin (JRE) – nestiahnuté
+settings.java.detected,Zistené inštalácie Javy v systéme
+settings.java.none,V systéme sa nenašla žiadna Java.
+settings.java.default,Predvolená Java
+settings.java.auto,Automaticky (odporúčané)
+settings.java.customPath,…alebo zadajte vlastnú cestu k súboru java
+settings.perf.ram,Predvolená pamäť (RAM)
+settings.perf.ramHint,Dostupné v tomto systéme: až {max} GB. Každý profil to môže prepísať.
+settings.perf.jvm,Argumenty JVM
+settings.perf.jvmArgs,Ďalšie argumenty
+settings.perf.jvmHint,Pridá sa ku každému spusteniu hry (oddelené medzerami).
+settings.perf.preset.aikar,Príznaky GC (mierne)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Účet Microsoft
+settings.int.notSignedIn,Neprihlásený
+settings.int.signInHint,Prihláste sa na hranie s prémiovým účtom
+settings.int.active,Aktívny
+settings.int.manage,Spravovať účet…
+settings.int.keys,Kľúče API
+settings.int.cfKey,Kľúč API CurseForge (voliteľné)
+settings.int.azure,Vlastné AZURE_CLIENT_ID (voliteľné)
+settings.int.azureHint,Voliteľné. Prázdne = vstavané ID klienta spúšťača. Vlastná aplikácia Azure musí byť verejný klient s presmerovaním http://localhost a povolenou možnosťou „allow public client flows“.
+settings.int.cache,Vyrovnávacia pamäť (Cache)
+settings.int.cacheHint,"Odstráni manifest verzií a cache/tmp (stiahnuté balíčky, inštalátory); značky loaderov v cache/loaders zostanú zachované. Stiahnuté hry a knižnice (runtime/) a profily (instances/) zostanú nedotknuté."
+settings.int.clearCache,Vymazať vyrovnávaciu pamäť
+settings.int.cacheCleared,Vyrovnávacia pamäť vymazaná (uvoľnených {size}).
+settings.diag.about,O aplikácii
+settings.diag.version,Verzia
+settings.diag.system,Systém
+settings.diag.channel,Kanál
+settings.diag.exportHint,"Export vytvorí archív .zip s konzolou spúšťača, systémovými informáciami, nastaveniami (bez kľúčov) a záznamami hry."
+settings.diag.export,Exportovať záznamy (.zip)
+settings.diag.openExports,Otvoriť priečinok exportov
+settings.diag.exported,Uložené: {path}
+nav.expand,Rozbaliť panel
+nav.collapse,Zbaliť panel
+account.switch,Prepnúť účet
+inst.menu,Ďalšie akcie
+inst.settings,Nastavenia profilu
+icon.title,Ikona profilu
+icon.upload,Nahrať obrázok…
+icon.remove,Odstrániť obrázok
+account.none,Žiadny účet
+accounts.title,Účty a skiny
+accounts.subtitle,"Viacero účtov Microsoft aj offline, 3D náhľad a knižnica skinov"
+accounts.add,Pridať ďalší účet
+accounts.addOffline,Pridať offline účet
+accounts.list,Účty
+accounts.empty,Zatiaľ žiadne účty – pridajte jeden na hranie.
+accounts.active,Aktívny
+accounts.setActive,Nastaviť ako aktívny
+accounts.remove,Odstrániť
+accounts.confirmRemove,Odstrániť účet {name} zo spúšťača?
+accounts.preview,3D náhľad
+accounts.noSkin,Žiadny skin na zobrazenie
+accounts.offlineNoSkin,Offline účty nemajú skin – vyberte skin z knižnice na zobrazenie náhľadu
+accounts.anim.walk,Chôdza
+accounts.anim.run,Beh
+accounts.anim.idle,Nečinnosť
+accounts.model,Model
+accounts.cape,plášť
+accounts.refresh,Obnoviť údaje účtu
+accounts.refreshed,Údaje účtu aktualizované
+skins.library,Knižnica skinov
+skins.upload,Nahrať skin (.png)
+skins.empty,Nahrajte súbory PNG 64x64 alebo 64x32 a vytvorte si vlastnú knižnicu.
+skins.preview,3D náhľad
+skins.apply,Použiť na účet Minecraft
+skins.applied,Skin bol použitý na váš účet Minecraft
+skins.msOnly,Vyberte účet Microsoft
+browse.clearTags,Vymazať štítky
+missing.title,Súbory na ručné stiahnutie
+missing.intro,Niektoré súbory balíčka „{name}“ sa nepodarilo stiahnuť automaticky. Zvyšok je nainštalovaný – doplňte chýbajúce súbory z iného zdroja alebo ich stiahnite v prehliadači.
+missing.progress,Zistených {done} z {total}
+missing.allDone,Všetky súbory sa našli a pridali do profilu.
+missing.download,Otvoriť stránku
+missing.hint,Stiahnuté súbory .jar v priečinku Stiahnuté súbory sa zistia automaticky a skopírujú do mods/.
+common.close,Zavrieť
+browse.zipHint,Import zo súboru .zip (CurseForge) – presuňte súbor do okna alebo vložte jeho cestu
+browse.zipImport,Importovať
+missing.fromModrinth,Nainštalovať chýbajúce z Modrinthu
+missing.modrinthResult,Stiahnuté z Modrinthu: {found}. Zostáva na ručné stiahnutie: {left}.
+missing.fromCurseforge,Nainštalovať chýbajúce z CurseForge
+missing.curseforgeResult,Stiahnuté z CurseForge: {found}. Zostáva na ručné stiahnutie: {left}.
+theme.title,Motív rozhrania
+theme.dark,Tmavý
+theme.neutral,Neutrálny sivý
+theme.light,Svetlý
+theme.create,Vytvoriť vlastný motív
+theme.edit,Upraviť motív
+theme.delete,Odstrániť motív
+theme.export,Exportovať motív (.json)
+theme.import,Importovať motív (.json)
+theme.openExports,Otvoriť priečinok exportov
+theme.confirmDelete,Odstrániť motív „{name}“?
+theme.name,Názov motívu
+theme.namePlaceholder,Môj motív
+theme.base,Základný motív
+theme.color.bg,Hlavné pozadie
+theme.color.panel,Karty a povrchy
+theme.color.sidebar,Bočný panel
+theme.color.border,Okraje
+theme.color.accent,Zvýraznenie
+theme.color.text,Hlavný text
+theme.color.muted,Vedľajší text
+theme.liveHint,Zmeny sa prejavia v celom spúšťači okamžite; „Zrušiť“ obnoví predchádzajúci motív.
+theme.exported,Uložené: {path}
+theme.imported,Importovaný motív „{name}“
+theme.importFailed,Nepodarilo sa importovať motív
+locale.exportTitle,Komunitné preklady
+locale.import,Importovať preklad (.json / .csv)
+locale.hint,"Každý jazyk je súbor CSV v custom/locales/ s dvoma stĺpcami: key,value (UTF-8). Upravte súbor a stlačte „Znova načítať preklady z disku“ – reštart nie je potrebný. Chýbajúce kľúče použijú angličtinu."
+locale.exported,Uložené: {path}
+locale.importFailed,Nepodarilo sa prečítať preklad
+locale.code,Kód jazyka (napr. de)
+locale.name,Názov jazyka
+locale.stats,Preložených {done} z {total} fráz
+locale.unknown,Ignorovaných {n} neznámych kľúčov
+locale.save,Uložiť jazyk
+locale.badCode,"Kód jazyka: 2–12 znakov (a–z, 0–9, - _)"
+locale.saved,Pridaný jazyk „{name}“ ({code}) – teraz je v zozname jazykov.
+queue.title,Front úloh
+queue.queued,Vo fronte
+queue.waiting,+{n} vo fronte
+queue.installingGame,Inštalácia hry: {name}
+folders.root,Nastavenia (settings.json) a účty (accounts.json)
+folders.instances,Izolované profily hráčov a modpacky – jeden priečinok na profil
+folders.runtime,"Zdieľané herné súbory: assets/, libraries/, versions/, natives/ a java/ (prostredia Temurin)"
+folders.custom,"Vaše zdroje: themes/ (motívy), locales/ (preklady), skins/ (knižnica skinov)"
+folders.cache,Vyrovnávacia pamäť a dočasné súbory (možno bezpečne vymazať)
+folders.exports,"Exportované záznamy, motívy a šablóny prekladov"
+common.add,Pridať
+global.title,Globálne nastavenia Minecraftu
+global.hint,Predvolené hodnoty pre všetky profily. Profil ich môže použiť alebo prepísať vlastnými hodnotami vo svojom nastavení.
+global.ramMin,Minimálna pamäť (Xms)
+global.window,Okno hry
+global.fullscreen,Celá obrazovka
+global.resolution,Rozlíšenie okna (š × v)
+global.resolutionHint,Prázdne alebo 0 = predvolené rozlíšenie hry.
+global.useGlobal,Použiť globálne nastavenia
+global.current,Globálne: RAM {min}–{ram} GB (zmeníte v Nastavenia → Java a výkon).
+fav.title,Obľúbené
+fav.open,Obľúbené
+fav.add,Pridať do obľúbených
+fav.addShort,Pridať do obľúbených
+fav.addTitle,Pridať do obľúbených: {name}
+fav.added,Pridané do obľúbených: {name}
+fav.mcVersions,Podporované verzie Minecraftu
+fav.allVersions,všetky verzie
+fav.loaders,Podporované loadery
+fav.anyLoader,akýkoľvek
+fav.loadersHintMod,"Vyberte aspoň jeden loader, s ktorým tento mód funguje."
+fav.loadersHintPack,Shadery a balíčky zdrojov zvyčajne nezávisia od loadera – ponechajte „akýkoľvek“.
+fav.kind.mod,Módy
+fav.kind.shader,Shadery
+fav.kind.resourcepack,Balíčky zdrojov
+fav.forInstance,"Profil „{name}“ – Minecraft {mc}, {loader}"
+fav.onlyMatching,Iba zodpovedajúce tomuto profilu
+fav.empty,V tejto kategórii nie sú žiadne obľúbené položky.
+fav.edit,Upraviť verzie a loadery
+fav.remove,Odstrániť z obľúbených
+fav.apply,Použiť zodpovedajúce obľúbené ({n})
+fav.result,"Pridané: {copied}, preskočené (už existujú): {skipped}, zlyhalo: {failed}."
+fav.withNew,"Zahrnúť zodpovedajúce obľúbené položky (módy, shadery, balíčky zdrojov) do nového profilu"
+pack.tabItems,Položky
+pack.tabPacks,Balíčky
+pack.new,Nový balíček
+pack.name,Názov balíčka
+pack.namePlaceholder,napr. Výkon a QoL
+pack.items,Obsah (vybraných: {n})
+pack.none,Zatiaľ nemáte žiadne balíčky.
+pack.count,{n} položiek
+pack.pickInstance,Vyberte profil…
+pack.addToInstance,Pridať balíček do profilu
+pack.createInstance,Vytvoriť profil z tohto balíčka
+pack.createTitle,Profil z balíčka: {name}
+pack.create,Vytvoriť profil ({n} položiek)
+pack.empty,Balíček je prázdny.
+pack.compatible,Kompatibilné
+pack.universal,Univerzálny / Shader / Balíček zdrojov
+pack.unsupported,Nepodporované pre túto verziu — bude preskočené
+pack.skipped,preskočené
+upd.title,Aktualizácie módov
+upd.check,Skontrolovať aktualizácie módov
+upd.globalButton,Aktualizácie módov
+upd.profiles,Profily na kontrolu
+upd.all,Všetky
+upd.none,Žiadne
+upd.noModded,Žiadne modované profily (Fabric/Forge/NeoForge).
+upd.upToDate,Všetky módy sú aktuálne.
+upd.found,Dostupné aktualizácie: {n}
+upd.disabled,zakázané
+upd.updateSelected,Aktualizovať vybrané ({n})
+upd.queued,Aktualizácie boli pridané do frontu úloh – priebeh sledujte v bočnom paneli.
+upd.task,Aktualizácie módov: {name} ({n})
+splash.loading,Inicializuje sa…
+splash.ready,Pripravené
+upd.short,Aktualizácie
+inst.running,Beží
+inst.updates,{n} aktualizácií
+inst.modsN,{n} módov
+inst.never,nikdy
+settings.section.updates,Aktualizácie
+settings.section.notifications,Oznámenia
+settings.section.about,O aplikácii
+about.title,O aplikácii Octopus Launcher
+about.tagline,Ľahký open-source spúšťač Minecraftu s izolovanými profilmi.
+about.author,Autor
+about.license,Licencia
+about.stack,Technológie
+about.platform,Systém
+about.repo,Repozitár GitHub
+about.report,Nahlásiť chybu
+about.dirs,Dátové priečinky
+upd.l.title,Aktualizácie spúšťača
+upd.l.installed,Nainštalovaná verzia
+upd.l.lastCheck,Naposledy skontrolované
+upd.l.never,nikdy
+upd.l.auto,Automaticky kontrolovať aktualizácie pri spustení
+upd.l.checkNow,Skontrolovať aktualizácie teraz
+upd.l.available,Je dostupná nová verzia: {v}
+upd.l.download,Prejsť na stiahnutie
+upd.l.upToDate,Máte najnovšiu verziu ({v}) vo vybranom kanáli.
+upd.l.noReleases,V kanáli {channel} nie sú žiadne vydania.
+notif.title,Oznámenia
+notif.empty,Žiadne oznámenia.
+notif.markRead,Označiť všetko ako prečítané
+notif.clear,Vymazať všetko
+notif.now,práve teraz
+notif.minAgo,pred {n} min
+notif.hAgo,pred {n} h
+notif.dAgo,pred {n} d
+notif.show,Zobraziť
+notif.openConsole,Otvoriť konzolu
+notif.launcherUpdate,Dostupná aktualizácia Octopus Launchera: {v}
+notif.modUpdates,{n} aktualizácií módov v profile „{name}“
+notif.taskDone,Dokončené: {title}
+notif.taskFailed,Úloha zlyhala: {title}
+notif.launchFailed,Nepodarilo sa spustiť hru
+notif.gameCrashed,Hra bola ukončená s kódom {code}
+notif.settingsTitle,Kategórie oznámení
+notif.settingsHint,"Vyberte, o čom vás bude spúšťač informovať (zvonček v záhlaví okna)."
+notif.cat.launcherUpdate,Aktualizácie Octopus Launchera
+notif.cat.modUpdates,Dostupné aktualizácie módov v profiloch
+notif.cat.downloads,Dokončené úlohy vo fronte a sťahovania
+notif.cat.errors,Chyby spustenia a pády hry
+notif.system,Systémové oznámenia
+notif.systemToggle,Zobrazovať aj natívne systémové oznámenia
+notif.systemHint,Vyžaduje oprávnenie systému; platí pre kategórie povolené vyššie.
+nav.about,O aplikácii
+common.next,Ďalej
+locale.openFolder,Otvoriť priečinok prekladov (custom/locales/)
+locale.exportTemplate,Exportovať šablónu CSV
+locale.reload,Znova načítať preklady z disku
+locale.reloaded,Preklady znova načítané ({n} jazykov).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Oficiálne vydania vo formáte x.x.x – otestované a odporúčané pre väčšinu hráčov.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – interné testovacie zostavenia (x.x.x-notr) a novšie verzie Release; môžu byť nestabilné.
+wiz.step,Krok {n} z {total}
+wiz.back,Späť
+wiz.next,Ďalej
+wiz.skip,Preskočiť nastavenie
+wiz.finish,Dokončiť a spustiť
+wiz.welcome.title,Vitajte v Octopus Launcheri
+wiz.welcome.text,Nastavme niekoľko základných vecí. Všetko môžete neskôr zmeniť v Nastaveniach.
+wiz.theme.title,Vyberte vzhľad
+wiz.theme.text,Motív sa použije okamžite.
+wiz.account.title,Účet Microsoft
+wiz.account.text,"Prihláste sa pomocou účtu Microsoft, aby ste mohli hrať. Podporované sú iba oficiálne účty Microsoft."
+wiz.account.signedAs,Prihlásený ako {name}
+wiz.account.skipHint,Tento krok môžete preskočiť a prihlásiť sa neskôr z bočného panela.
+wiz.account.skip,Zatiaľ preskočiť
+wiz.perf.title,Výkon a aktualizácie
+wiz.perf.text,Vyberte predvolenú pamäť pre Minecraft a kanál aktualizácií.
+wiz.perf.recommended,Odporúčané pre tento systém: {n} GB (zistených {total} GB RAM).
+wiz.perf.useRecommended,Použiť odporúčanie
+wiz.perf.dataDir,Dátový priečinok
+wiz.perf.dataDirHint,"Tu sú uložené profily, herné súbory a vaše vlastné zdroje."
+wiz.summary.title,Zhrnutie
+wiz.summary.text,Skontrolujte svoje voľby a dokončite nastavenie.
+wiz.summary.noAccount,neprihlásený
+settings.gen.onboarding,Prvé spustenie
+settings.gen.onboardingHint,"Spustite znova sprievodcu nastavením a skontrolujte jazyk, motív, účet, pamäť a kanál aktualizácií."
+settings.gen.onboardingBtn,Spustiť sprievodcu nastavením
+nav.roadmap,Plán vývoja
+roadmap.title,Plán vývoja
+roadmap.subtitle,Plánované a prebiehajúce práce na Octopus Launcheri.
+roadmap.updated,Aktualizované o {time}
+roadmap.refresh,Obnoviť
+roadmap.openBoard,Otvoriť tabuľu
+roadmap.retry,Skúsiť znova
+roadmap.errorTitle,Plán vývoja sa nepodarilo načítať
+roadmap.error,Skontrolujte pripojenie k internetu a skúste to znova.
+roadmap.empty,Plán vývoja nemá žiadne aktívne zoznamy.
+roadmap.emptyColumn,Žiadne karty
+roadmap.col.ideas,Nápady
+roadmap.col.planned,Plánované
+roadmap.col.inprogress,Rozpracované
+roadmap.col.done,Hotovo

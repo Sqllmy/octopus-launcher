@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Nederlands
+common.cancel,Annuleren
+common.clear,Wissen
+common.download,Downloaden
+common.loading,Laden…
+common.loadMore,Meer laden
+common.remove,Verwijderen
+common.save,Opslaan
+common.search,Zoeken…
+window.minimize,Minimaliseren
+window.maximize,Maximaliseren
+window.restore,Herstellen
+window.close,Sluiten
+nav.instances,Instanties
+nav.browse,Inhoudsbrowser
+nav.settings,Instellingen
+nav.console,Console
+top.noInstance,Geen actieve instantie
+top.preparing,Voorbereiden…
+top.running,Spel actief
+top.ready,Klaar om te spelen
+app.gameExited,Spel afgesloten (afsluitcode: {code})
+play.play,SPELEN
+play.playBig,SPELEN
+play.preparing,VOORBEREIDEN…
+play.preparingShort,Voorbereiden…
+play.stop,STOPPEN
+play.stopBig,STOPPEN
+inst.title,Instanties
+inst.count,"{n} instantie(s) · elk met een eigen map, mods en werelden"
+inst.new,Nieuwe instantie
+inst.emptyTitle,Je hebt nog geen instanties
+inst.emptyText,"Maak een Vanilla-, Fabric-, Forge- of NeoForge-instantie aan, of installeer een kant-en-klaar modpack uit de inhoudsbrowser."
+inst.createFirst,Maak je eerste instantie
+inst.mods,Mods
+inst.playtime,Speeltijd
+new.title,Nieuwe instantie
+new.name,Naam
+new.namePlaceholder,bijv. Vanilla 1.21
+new.mcVersion,Minecraft-versie
+new.choose,Kiezen…
+new.change,Wijzigen
+new.loader,Loader
+new.colorIcon,Kleur en pictogram
+new.create,Instantie maken
+picker.title,Kies Minecraft-versie
+picker.release,Releases
+picker.snapshot,Snapshots
+picker.old,Oudere versies
+picker.all,Alle
+picker.error,Kan de versielijst niet laden: {error}
+console.title,Console
+console.clear,Wissen
+console.empty,Launcher- en spellogboeken verschijnen hier.
+list.enabled,{on}/{total} ingeschakeld
+list.noMods,Deze instantie ondersteunt geen mods
+list.disable,Uitschakelen
+list.enable,Inschakelen
+list.remove,Verwijderen
+list.empty.mods,Geen mods geïnstalleerd
+list.empty.shaderpacks,Geen shaders
+list.empty.resourcepacks,Geen resourcepacks
+list.empty.saves,Geen werelden – ze verschijnen na de eerste opslag
+java.launcher,launcher
+java.system,systeem
+detail.allInstances,Alle instanties
+detail.modsCount,{n} mods
+detail.tab.overview,Overzicht
+detail.tab.mods,Mods
+detail.tab.shaders,Shaders
+detail.tab.packs,Resourcepacks
+detail.tab.saves,Werelden
+detail.addMods,+ Mods toevoegen
+detail.addShaders,+ Shaders toevoegen
+detail.addPacks,+ Resourcepacks toevoegen
+detail.launchSettings,Startinstellingen
+detail.name,Naam van instantie
+detail.ram,Geheugen (RAM)
+detail.javaAuto,Standaard / automatisch
+detail.info,Info en acties
+detail.created,Aangemaakt
+detail.lastPlayed,Laatst gespeeld
+detail.dir,Map
+detail.openFolder,Map openen
+detail.duplicate,Dupliceren
+detail.confirmDelete,Echt verwijderen?
+detail.delete,Instantie verwijderen
+kind.mod,Mods
+kind.modpack,Modpacks
+kind.shader,Shaders
+kind.resourcepack,Resourcepacks
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Populairste
+sort.newest,Nieuwste
+sort.updated,Recent bijgewerkt
+sort.relevance,Relevantie
+browse.source,Bron
+browse.targetInstance,Doelinstantie
+browse.packCreatesInstance,Een modpack maakt een nieuwe instantie aan met de juiste MC-versie en loader.
+browse.noInstances,Geen instanties
+browse.sort,Sorteren
+browse.categories,Categorieën
+browse.catsModrinthOnly,Filteren op categorie werkt alleen voor Modrinth.
+browse.search,Zoek {kind}…
+browse.searching,Zoeken…
+browse.noResults,Geen resultaten
+browse.noInstance,Maak eerst een instantie aan op het tabblad Instanties.
+browse.vanillaNoMods,"Instantie “{name}” gebruikt de Vanilla-loader – voor mods is een Fabric-, Forge- of NeoForge-instantie nodig."
+browse.needCfKey,Geen CurseForge API-sleutel – voer deze in bij Instellingen → Integraties & API.
+cat.optimization,Optimalisatie
+cat.technology,Technologie
+cat.adventure,Avontuur
+cat.magic,Magie
+cat.decoration,Decoratie
+cat.equipment,Uitrusting
+cat.mobs,Mobs
+cat.worldgen,Wereldgeneratie
+cat.storage,Opslag
+cat.food,Voedsel
+cat.utility,Hulpmiddelen
+cat.library,Bibliotheken
+cat.lightweight,Lichtgewicht
+cat.quests,Quests
+cat.combat,Gevecht
+cat.multiplayer,Multiplayer
+cat.kitchen-sink,Alles-in-één (Kitchen sink)
+cat.realistic,Realistisch
+cat.semi-realistic,Semi-realistisch
+cat.vanilla-like,Vanilla-stijl
+cat.cartoon,Cartoon
+cat.fantasy,Fantasie
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Simplistic
+cat.themed,Thematisch
+cat.tweaks,Aanpassingen (Tweaks)
+project.back,Terug
+project.openInBrowser,Openen in browser
+project.tab.overview,Overzicht
+project.tab.gallery,Galerij
+project.tab.versions,Versies
+project.downloads,Downloads
+project.downloadsShort,downloads
+project.followers,Volgers
+project.published,Gepubliceerd
+project.updated,Bijgewerkt
+project.license,Licentie
+project.loaders,Loaders
+project.noDescription,Geen beschrijving.
+project.noGallery,Dit project heeft geen galerij.
+project.noVersions,Geen versies voor de geselecteerde filters.
+project.noChangelog,Geen wijzigingslogboek.
+project.targetInstance,Installeren in
+project.newInstance,Nieuwe instantie
+project.mcVersion,Minecraft-versie
+project.allVersions,Alle
+project.loader,Loader
+project.allLoaders,Alle
+project.changelog,Wijzigingslogboek
+project.hideChangelog,Verbergen
+project.install,Installeren
+project.createInstance,Instantie maken
+project.installed,Geïnstalleerd
+project.installedDeps,Geïnstalleerd (+{n} afhankelijkheden)
+project.instanceCreated,Instantie aangemaakt
+project.incompatible,Niet compatibel met de geselecteerde instantie
+project.noGameVersion,Deze versie vermeldt geen compatibele Minecraft-versie.
+project.noLoader,Deze versie ondersteunt geen loader die we kunnen installeren (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Account
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Gebruikersnaam
+account.useOffline,Offline account gebruiken
+account.signedIn,Ingelogd
+account.loginFailed,Inloggen mislukt
+account.loginBrowser,Inloggen via Microsoft-website
+account.reloginBrowser,Opnieuw inloggen via Microsoft-website
+account.loginDevice,Inloggen met apparaatcode
+account.methodsHint,De Microsoft-inlogpagina wordt geopend in je standaardbrowser. Gebruik de apparaatcode als je liever handmatig een code invoert.
+account.browserWaiting,Rond het inloggen af in je browser…
+account.browserHint,De launcher vangt het antwoord automatisch op (lokale 127.0.0.1-callback).
+account.deviceEnter,Open de pagina en voer de code in:
+account.open,Open {host}
+account.deviceWaiting,Wachten op goedkeuring…
+account.logout,Uitloggen
+account.useThis,Dit account gebruiken
+settings.title,Instellingen
+settings.section.general,Algemeen & weergave
+settings.section.java,Java & prestaties
+settings.section.integrations,Integraties & API
+settings.section.diagnostics,Diagnostiek
+settings.gen.language,Taal
+settings.gen.interfaceLanguage,Interfacetaal
+settings.gen.auto,Automatisch (systeem)
+settings.gen.languageHint,Actief: {lang}. Extra talen (★) worden geladen uit *.json-bestanden in de map locales/.
+settings.gen.dataDir,Gegevensmap
+settings.gen.dataDirPath,Pad
+settings.gen.openFolder,Map openen
+settings.gen.behavior,Gedrag van launcher
+settings.gen.afterLaunch,Na het starten van het spel
+settings.gen.afterConsole,Overschakelen naar console
+settings.gen.afterNothing,Niets doen
+settings.gen.afterMinimize,Launcher minimaliseren
+settings.gen.channel,Updatekanaal
+settings.java.runtimes,Java-runtimes
+settings.java.runtimesHint,"Eigen, geïsoleerde Eclipse Temurin-runtimes – je systeem-Java blijft ongemoeid. Een ontbrekende Java wordt automatisch gedownload wanneer het spel start."
+settings.java.downloading,Downloaden
+settings.java.extracting,Uitpakken
+settings.java.notInstalled,Eclipse Temurin (JRE) – niet gedownload
+settings.java.detected,Gedetecteerde systeem-Java's
+settings.java.none,Geen Java gevonden op het systeem.
+settings.java.default,Standaard Java
+settings.java.auto,Automatisch (aanbevolen)
+settings.java.customPath,…of voer een aangepast pad naar java in
+settings.perf.ram,Standaardgeheugen (RAM)
+settings.perf.ramHint,Beschikbaar op dit systeem: tot {max} GB. Elke instantie kan dit overschrijven.
+settings.perf.jvm,JVM-argumenten
+settings.perf.jvmArgs,Extra argumenten
+settings.perf.jvmHint,Toegevoegd aan elke spelstart (gescheiden door spaties).
+settings.perf.preset.aikar,GC-vlaggen (mild)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft-account
+settings.int.notSignedIn,Niet ingelogd
+settings.int.signInHint,Log in om te spelen met een premium-account
+settings.int.active,Actief
+settings.int.manage,Account beheren…
+settings.int.keys,API-sleutels
+settings.int.cfKey,CurseForge API-sleutel (optioneel)
+settings.int.azure,Aangepaste AZURE_CLIENT_ID (optioneel)
+settings.int.azureHint,Optioneel. Leeg = de ingebouwde client-ID van de launcher. Een aangepaste Azure-app moet een openbare client zijn met een http://localhost-omleiding en “allow public client flows” ingeschakeld.
+settings.int.cache,Cache
+settings.int.cacheHint,"Verwijdert het versiemanifest en cache/tmp (gedownloade pakketten, installatieprogramma's); loadermarkeringen in cache/loaders blijven behouden. Gedownloade spellen en bibliotheken (runtime/) en profielen (instances/) blijven ongemoeid."
+settings.int.clearCache,Cache wissen
+settings.int.cacheCleared,Cache gewist ({size} vrijgemaakt).
+settings.diag.about,Over
+settings.diag.version,Versie
+settings.diag.system,Systeem
+settings.diag.channel,Kanaal
+settings.diag.exportHint,"De export maakt een .zip-bestand met de launcherconsole, systeeminformatie, instellingen (zonder sleutels) en spellogboeken."
+settings.diag.export,Logboeken exporteren (.zip)
+settings.diag.openExports,Exportmap openen
+settings.diag.exported,Opgeslagen: {path}
+nav.expand,Paneel uitvouwen
+nav.collapse,Paneel samenvouwen
+account.switch,Account wisselen
+inst.menu,Meer acties
+inst.settings,Instantie-instellingen
+icon.title,Pictogram van instantie
+icon.upload,Afbeelding uploaden…
+icon.remove,Afbeelding verwijderen
+account.none,Geen account
+accounts.title,Accounts & skins
+accounts.subtitle,"Meerdere Microsoft- en offline accounts, 3D-voorbeeld en een skinbibliotheek"
+accounts.add,Nog een account toevoegen
+accounts.addOffline,Offline account toevoegen
+accounts.list,Accounts
+accounts.empty,Nog geen accounts – voeg er een toe om te spelen.
+accounts.active,Actief
+accounts.setActive,Als actief instellen
+accounts.remove,Verwijderen
+accounts.confirmRemove,Account {name} verwijderen uit de launcher?
+accounts.preview,3D-voorbeeld
+accounts.noSkin,Geen skin om weer te geven
+accounts.offlineNoSkin,Offline accounts hebben geen skin – kies een skin uit de bibliotheek om deze te bekijken
+accounts.anim.walk,Lopen
+accounts.anim.run,Rennen
+accounts.anim.idle,Inactief
+accounts.model,Model
+accounts.cape,cape
+accounts.refresh,Accountgegevens vernieuwen
+accounts.refreshed,Accountgegevens vernieuwd
+skins.library,Skinbibliotheek
+skins.upload,Skin uploaden (.png)
+skins.empty,Upload PNG-bestanden van 64x64 of 64x32 om je eigen bibliotheek op te bouwen.
+skins.preview,3D-voorbeeld
+skins.apply,Toepassen op Minecraft-account
+skins.applied,Skin toegepast op je Minecraft-account
+skins.msOnly,Selecteer een Microsoft-account
+browse.clearTags,Tags wissen
+missing.title,Handmatig te downloaden bestanden
+missing.intro,Sommige bestanden van “{name}” konden niet automatisch worden gedownload. De rest is geïnstalleerd – vul de ontbrekende bestanden aan vanuit een andere bron of download ze in je browser.
+missing.progress,Gedetecteerd: {done} van {total}
+missing.allDone,Alle bestanden zijn gevonden en toegevoegd aan het profiel.
+missing.download,Pagina openen
+missing.hint,Gedownloade .jar-bestanden in je map Downloads worden automatisch gedetecteerd en gekopieerd naar mods/.
+common.close,Sluiten
+browse.zipHint,Importeren uit een .zip-bestand (CurseForge) – sleep het bestand naar het venster of plak het pad
+browse.zipImport,Importeren
+missing.fromModrinth,Ontbrekende installeren vanaf Modrinth
+missing.modrinthResult,Gedownload van Modrinth: {found}. Over voor handmatige download: {left}.
+missing.fromCurseforge,Ontbrekende installeren vanaf CurseForge
+missing.curseforgeResult,Gedownload van CurseForge: {found}. Over voor handmatige download: {left}.
+theme.title,Interfacethema
+theme.dark,Donker
+theme.neutral,Neutraal grijs
+theme.light,Licht
+theme.create,Aangepast thema maken
+theme.edit,Thema bewerken
+theme.delete,Thema verwijderen
+theme.export,Thema exporteren (.json)
+theme.import,Thema importeren (.json)
+theme.openExports,Exportmap openen
+theme.confirmDelete,Thema “{name}” verwijderen?
+theme.name,Themanaam
+theme.namePlaceholder,Mijn thema
+theme.base,Basisthema
+theme.color.bg,Hoofdachtergrond
+theme.color.panel,Kaarten & oppervlakken
+theme.color.sidebar,Zijbalk
+theme.color.border,Randen
+theme.color.accent,Accent
+theme.color.text,Primaire tekst
+theme.color.muted,Secundaire tekst
+theme.liveHint,Wijzigingen zijn direct van toepassing op de hele launcher; “Annuleren” herstelt het vorige thema.
+theme.exported,Opgeslagen: {path}
+theme.imported,Thema “{name}” geïmporteerd
+theme.importFailed,Kan het thema niet importeren
+locale.exportTitle,Communityvertalingen
+locale.import,Vertaling importeren (.json / .csv)
+locale.hint,"Elke taal is een CSV-bestand in custom/locales/ met twee kolommen: key,value (UTF-8). Bewerk het bestand en druk op “Vertalingen opnieuw laden vanaf schijf” – opnieuw opstarten is niet nodig. Ontbrekende sleutels vallen terug op Engels."
+locale.exported,Opgeslagen: {path}
+locale.importFailed,Kan de vertaling niet lezen
+locale.code,Taalcode (bijv. de)
+locale.name,Taalnaam
+locale.stats,{done} van {total} zinnen vertaald
+locale.unknown,{n} onbekende sleutels genegeerd
+locale.save,Taal opslaan
+locale.badCode,"Taalcode: 2–12 tekens (a–z, 0–9, - _)"
+locale.saved,Taal “{name}” ({code}) toegevoegd – staat nu in de talenlijst.
+queue.title,Taakwachtrij
+queue.queued,In wachtrij
+queue.waiting,+{n} in wachtrij
+queue.installingGame,Spel installeren: {name}
+folders.root,Instellingen (settings.json) en accounts (accounts.json)
+folders.instances,Geïsoleerde spelersprofielen en modpacks – één map per profiel
+folders.runtime,"Gedeelde spelbestanden: assets/, libraries/, versions/, natives/ en java/ (Temurin-runtimes)"
+folders.custom,"Je bronnen: themes/ (thema's), locales/ (vertalingen), skins/ (skinbibliotheek)"
+folders.cache,Cache en tijdelijke bestanden (veilig te wissen)
+folders.exports,"Geëxporteerde logboeken, thema's en vertaalsjablonen"
+common.add,Toevoegen
+global.title,Globale Minecraft-instellingen
+global.hint,Standaardwaarden voor alle profielen. Een profiel kan deze gebruiken of overschrijven met eigen waarden in zijn instellingen.
+global.ramMin,Minimumgeheugen (Xms)
+global.window,Spelvenster
+global.fullscreen,Volledig scherm
+global.resolution,Vensterresolutie (b × h)
+global.resolutionHint,Leeg of 0 = de standaardresolutie van het spel.
+global.useGlobal,Globale instellingen gebruiken
+global.current,Globaal: RAM {min}–{ram} GB (wijzig dit in Instellingen → Java & prestaties).
+fav.title,Favorieten
+fav.open,Favorieten
+fav.add,Toevoegen aan favorieten
+fav.addShort,Toevoegen aan favorieten
+fav.addTitle,Toevoegen aan favorieten: {name}
+fav.added,Toegevoegd aan favorieten: {name}
+fav.mcVersions,Ondersteunde Minecraft-versies
+fav.allVersions,alle versies
+fav.loaders,Ondersteunde loaders
+fav.anyLoader,willekeurig
+fav.loadersHintMod,Kies ten minste één loader waarmee deze mod werkt.
+fav.loadersHintPack,Shaders en resourcepacks zijn meestal niet afhankelijk van de loader – laat op “willekeurig” staan.
+fav.kind.mod,Mods
+fav.kind.shader,Shaders
+fav.kind.resourcepack,Resourcepacks
+fav.forInstance,"Profiel “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Alleen die overeenkomen met dit profiel
+fav.empty,Geen favorieten in deze categorie.
+fav.edit,Versies en loaders bewerken
+fav.remove,Verwijderen uit favorieten
+fav.apply,Overeenkomende favorieten toepassen ({n})
+fav.result,"Toegevoegd: {copied}, overgeslagen (bestaan al): {skipped}, mislukt: {failed}."
+fav.withNew,"Overeenkomende favorieten (mods, shaders, resourcepacks) opnemen in het nieuwe profiel"
+pack.tabItems,Items
+pack.tabPacks,Pakketten
+pack.new,Nieuw pakket
+pack.name,Pakketnaam
+pack.namePlaceholder,bijv. Prestaties & QoL
+pack.items,Inhoud ({n} geselecteerd)
+pack.none,Je hebt nog geen pakketten.
+pack.count,{n} items
+pack.pickInstance,Kies een profiel…
+pack.addToInstance,Pakket toevoegen aan instantie
+pack.createInstance,Instantie maken van dit pakket
+pack.createTitle,Instantie van pakket: {name}
+pack.create,Instantie maken ({n} items)
+pack.empty,Het pakket is leeg.
+pack.compatible,Compatibel
+pack.universal,Universeel / Shader / Resourcepack
+pack.unsupported,Niet ondersteund voor deze versie — wordt overgeslagen
+pack.skipped,overgeslagen
+upd.title,Mod-updates
+upd.check,Controleren op mod-updates
+upd.globalButton,Mod-updates
+upd.profiles,Te controleren profielen
+upd.all,Alle
+upd.none,Geen
+upd.noModded,Geen gemodde profielen (Fabric/Forge/NeoForge).
+upd.upToDate,Alle mods zijn up-to-date.
+upd.found,Updates beschikbaar: {n}
+upd.disabled,uitgeschakeld
+upd.updateSelected,Geselecteerde bijwerken ({n})
+upd.queued,Updates zijn toegevoegd aan de taakwachtrij – bekijk de voortgang in het zijpaneel.
+upd.task,Mod-updates: {name} ({n})
+splash.loading,Initialiseren…
+splash.ready,Gereed
+upd.short,Updates
+inst.running,Actief
+inst.updates,{n} updates
+inst.modsN,{n} mods
+inst.never,nooit
+settings.section.updates,Updates
+settings.section.notifications,Meldingen
+settings.section.about,Over
+about.title,Over Octopus Launcher
+about.tagline,"Een lichtgewicht, open-source Minecraft-launcher met geïsoleerde profielen."
+about.author,Auteur
+about.license,Licentie
+about.stack,Stack
+about.platform,Systeem
+about.repo,GitHub-repository
+about.report,Een bug melden
+about.dirs,Gegevensmappen
+upd.l.title,Launcher-updates
+upd.l.installed,Geïnstalleerde versie
+upd.l.lastCheck,Laatst gecontroleerd
+upd.l.never,nooit
+upd.l.auto,Automatisch controleren op updates bij opstarten
+upd.l.checkNow,Nu controleren op updates
+upd.l.available,Er is een nieuwe versie beschikbaar: {v}
+upd.l.download,Ga naar downloaden
+upd.l.upToDate,Je hebt de nieuwste versie ({v}) in het geselecteerde kanaal.
+upd.l.noReleases,Geen releases in het kanaal {channel}.
+notif.title,Meldingen
+notif.empty,Geen meldingen.
+notif.markRead,Alles als gelezen markeren
+notif.clear,Alles wissen
+notif.now,zojuist
+notif.minAgo,{n} min geleden
+notif.hAgo,{n} u geleden
+notif.dAgo,{n} d geleden
+notif.show,Tonen
+notif.openConsole,Console openen
+notif.launcherUpdate,Octopus Launcher-update beschikbaar: {v}
+notif.modUpdates,{n} mod-updates in “{name}”
+notif.taskDone,Voltooid: {title}
+notif.taskFailed,Taak mislukt: {title}
+notif.launchFailed,Kan het spel niet starten
+notif.gameCrashed,Het spel is afgesloten met code {code}
+notif.settingsTitle,Meldingscategorieën
+notif.settingsHint,Kies waarover de launcher je informeert (belletje in de titelbalk).
+notif.cat.launcherUpdate,Octopus Launcher-updates
+notif.cat.modUpdates,Beschikbare mod-updates in profielen
+notif.cat.downloads,Voltooide wachtrijtaken en downloads
+notif.cat.errors,Startfouten en spelcrashes
+notif.system,Systeemmeldingen
+notif.systemToggle,Ook systeemeigen meldingen tonen
+notif.systemHint,Vereist systeemtoestemming; geldt voor de hierboven ingeschakelde categorieën.
+nav.about,Over
+common.next,Volgende
+locale.openFolder,Vertalingenmap openen (custom/locales/)
+locale.exportTemplate,CSV-sjabloon exporteren
+locale.reload,Vertalingen opnieuw laden vanaf schijf
+locale.reloaded,Vertalingen opnieuw geladen ({n} talen).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Officiële releases in het formaat x.x.x – getest en aanbevolen voor de meeste spelers.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – interne testbuilds (x.x.x-notr) plus nieuwere Release-versies; kan onstabiel zijn.
+wiz.step,Stap {n} van {total}
+wiz.back,Terug
+wiz.next,Volgende
+wiz.skip,Instellen overslaan
+wiz.finish,Voltooien en starten
+wiz.welcome.title,Welkom bij Octopus Launcher
+wiz.welcome.text,Laten we een paar basiszaken instellen. Je kunt later alles wijzigen in Instellingen.
+wiz.theme.title,Kies een uiterlijk
+wiz.theme.text,Het thema wordt direct toegepast.
+wiz.account.title,Microsoft-account
+wiz.account.text,Log in met je Microsoft-account om te spelen. Alleen officiële Microsoft-accounts worden ondersteund.
+wiz.account.signedAs,Ingelogd als {name}
+wiz.account.skipHint,Je kunt dit overslaan en later inloggen vanuit de zijbalk.
+wiz.account.skip,Nu overslaan
+wiz.perf.title,Prestaties en updates
+wiz.perf.text,Kies het standaardgeheugen voor Minecraft en het updatekanaal.
+wiz.perf.recommended,Aanbevolen voor dit systeem: {n} GB ({total} GB RAM gedetecteerd).
+wiz.perf.useRecommended,Aanbeveling gebruiken
+wiz.perf.dataDir,Gegevensmap
+wiz.perf.dataDirHint,"Instanties, spelbestanden en je aangepaste bronnen worden hier opgeslagen."
+wiz.summary.title,Samenvatting
+wiz.summary.text,Controleer je keuzes en voltooi de installatie.
+wiz.summary.noAccount,niet ingelogd
+settings.gen.onboarding,Eerste installatie
+settings.gen.onboardingHint,"Voer de installatiewizard opnieuw uit om taal, thema, account, geheugen en updatekanaal te bekijken."
+settings.gen.onboardingBtn,Installatiewizard starten
+nav.roadmap,Roadmap
+roadmap.title,Roadmap
+roadmap.subtitle,Geplande en lopende werkzaamheden aan Octopus Launcher.
+roadmap.updated,Bijgewerkt om {time}
+roadmap.refresh,Vernieuwen
+roadmap.openBoard,Bord openen
+roadmap.retry,Opnieuw proberen
+roadmap.errorTitle,De roadmap kon niet worden geladen
+roadmap.error,Controleer je internetverbinding en probeer het opnieuw.
+roadmap.empty,De roadmap heeft geen actieve lijsten.
+roadmap.emptyColumn,Geen kaarten
+roadmap.col.ideas,Ideeën
+roadmap.col.planned,Gepland
+roadmap.col.inprogress,Bezig
+roadmap.col.done,Klaar

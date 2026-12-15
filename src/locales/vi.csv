@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Tiếng Việt
+common.cancel,Hủy
+common.clear,Xóa sạch
+common.download,Tải xuống
+common.loading,Đang tải…
+common.loadMore,Tải thêm
+common.remove,Gỡ bỏ
+common.save,Lưu
+common.search,Tìm kiếm…
+window.minimize,Thu nhỏ
+window.maximize,Phóng to
+window.restore,Khôi phục
+window.close,Đóng
+nav.instances,Hồ sơ
+nav.browse,Trình duyệt nội dung
+nav.settings,Cài đặt
+nav.console,Bảng điều khiển
+top.noInstance,Không có hồ sơ đang hoạt động
+top.preparing,Đang chuẩn bị…
+top.running,Trò chơi đang chạy
+top.ready,Sẵn sàng chơi
+app.gameExited,Trò chơi đã thoát (mã thoát: {code})
+play.play,CHƠI
+play.playBig,CHƠI
+play.preparing,ĐANG CHUẨN BỊ…
+play.preparingShort,Đang chuẩn bị…
+play.stop,DỪNG
+play.stopBig,DỪNG
+inst.title,Hồ sơ
+inst.count,"{n} hồ sơ · mỗi hồ sơ có thư mục, mod và thế giới riêng"
+inst.new,Hồ sơ mới
+inst.emptyTitle,Bạn chưa có hồ sơ nào
+inst.emptyText,"Tạo hồ sơ Vanilla, Fabric, Forge hoặc NeoForge, hoặc cài đặt gói mod có sẵn từ trình duyệt nội dung."
+inst.createFirst,Tạo hồ sơ đầu tiên
+inst.mods,Mod
+inst.playtime,Thời gian chơi
+new.title,Hồ sơ mới
+new.name,Tên
+new.namePlaceholder,vd: Vanilla 1.21
+new.mcVersion,Phiên bản Minecraft
+new.choose,Chọn…
+new.change,Thay đổi
+new.loader,Trình nạp (Loader)
+new.colorIcon,Màu sắc và biểu tượng
+new.create,Tạo hồ sơ
+picker.title,Chọn phiên bản Minecraft
+picker.release,Bản phát hành
+picker.snapshot,Bản thử nghiệm (Snapshot)
+picker.old,Phiên bản cũ
+picker.all,Tất cả
+picker.error,Không thể tải danh sách phiên bản: {error}
+console.title,Bảng điều khiển
+console.clear,Xóa sạch
+console.empty,Nhật ký của trình khởi chạy và trò chơi sẽ xuất hiện tại đây.
+list.enabled,Đã bật {on}/{total}
+list.noMods,Hồ sơ này không hỗ trợ mod
+list.disable,Tắt
+list.enable,Bật
+list.remove,Gỡ bỏ
+list.empty.mods,Chưa cài đặt mod nào
+list.empty.shaderpacks,Không có shader
+list.empty.resourcepacks,Không có gói tài nguyên
+list.empty.saves,Chưa có thế giới nào – chúng sẽ hiện ra sau lần lưu đầu tiên
+java.launcher,trình khởi chạy
+java.system,hệ thống
+detail.allInstances,Tất cả hồ sơ
+detail.modsCount,{n} mod
+detail.tab.overview,Tổng quan
+detail.tab.mods,Mod
+detail.tab.shaders,Shader
+detail.tab.packs,Gói tài nguyên
+detail.tab.saves,Thế giới
+detail.addMods,+ Thêm mod
+detail.addShaders,+ Thêm shader
+detail.addPacks,+ Thêm gói tài nguyên
+detail.launchSettings,Cài đặt khởi chạy
+detail.name,Tên hồ sơ
+detail.ram,Bộ nhớ (RAM)
+detail.javaAuto,Mặc định / tự động
+detail.info,Thông tin và hành động
+detail.created,Ngày tạo
+detail.lastPlayed,Lần chơi cuối
+detail.dir,Thư mục
+detail.openFolder,Mở thư mục
+detail.duplicate,Nhân bản
+detail.confirmDelete,Thực sự xóa?
+detail.delete,Xóa hồ sơ
+kind.mod,Mod
+kind.modpack,Gói mod
+kind.shader,Shader
+kind.resourcepack,Gói tài nguyên
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Phổ biến nhất
+sort.newest,Mới nhất
+sort.updated,Mới cập nhật
+sort.relevance,Mức độ liên quan
+browse.source,Nguồn
+browse.targetInstance,Hồ sơ đích
+browse.packCreatesInstance,Gói mod sẽ tạo một hồ sơ mới với phiên bản MC và trình nạp phù hợp.
+browse.noInstances,Không có hồ sơ nào
+browse.sort,Sắp xếp
+browse.categories,Danh mục
+browse.catsModrinthOnly,Lọc theo danh mục chỉ hoạt động với Modrinth.
+browse.search,Tìm kiếm {kind}…
+browse.searching,Đang tìm…
+browse.noResults,Không có kết quả
+browse.noInstance,Hãy tạo một hồ sơ trong thẻ Hồ sơ trước.
+browse.vanillaNoMods,"Hồ sơ “{name}” đang dùng trình nạp Vanilla – mod cần hồ sơ Fabric, Forge hoặc NeoForge."
+browse.needCfKey,Thiếu khóa API CurseForge – hãy nhập trong Cài đặt → Tích hợp & API.
+cat.optimization,Tối ưu hóa
+cat.technology,Công nghệ
+cat.adventure,Phiêu lưu
+cat.magic,Phép thuật
+cat.decoration,Trang trí
+cat.equipment,Trang bị
+cat.mobs,Sinh vật (Mobs)
+cat.worldgen,Tạo thế giới
+cat.storage,Lưu trữ
+cat.food,Thức ăn
+cat.utility,Tiện ích
+cat.library,Thư viện
+cat.lightweight,Nhẹ (Lightweight)
+cat.quests,Nhiệm vụ
+cat.combat,Chiến đấu
+cat.multiplayer,Chơi mạng
+cat.kitchen-sink,Tổng hợp (Kitchen sink)
+cat.realistic,Chân thực
+cat.semi-realistic,Bán chân thực
+cat.vanilla-like,Giống Vanilla
+cat.cartoon,Hoạt hình
+cat.fantasy,Giả tưởng
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Đơn giản
+cat.themed,Theo chủ đề
+cat.tweaks,Tinh chỉnh (Tweaks)
+project.back,Quay lại
+project.openInBrowser,Mở trong trình duyệt
+project.tab.overview,Tổng quan
+project.tab.gallery,Thư viện ảnh
+project.tab.versions,Phiên bản
+project.downloads,Lượt tải
+project.downloadsShort,lượt tải
+project.followers,Người theo dõi
+project.published,Ngày đăng
+project.updated,Cập nhật
+project.license,Giấy phép
+project.loaders,Trình nạp
+project.noDescription,Không có mô tả.
+project.noGallery,Dự án này không có thư viện ảnh.
+project.noVersions,Không có phiên bản nào cho bộ lọc đã chọn.
+project.noChangelog,Không có nhật ký thay đổi.
+project.targetInstance,Cài đặt vào
+project.newInstance,Hồ sơ mới
+project.mcVersion,Phiên bản Minecraft
+project.allVersions,Tất cả
+project.loader,Trình nạp
+project.allLoaders,Tất cả
+project.changelog,Nhật ký thay đổi
+project.hideChangelog,Ẩn
+project.install,Cài đặt
+project.createInstance,Tạo hồ sơ
+project.installed,Đã cài đặt
+project.installedDeps,Đã cài đặt (+{n} gói phụ thuộc)
+project.instanceCreated,Đã tạo hồ sơ
+project.incompatible,Không tương thích với hồ sơ đã chọn
+project.noGameVersion,Phiên bản này không liệt kê phiên bản Minecraft tương thích.
+project.noLoader,Phiên bản này không hỗ trợ trình nạp nào chúng tôi có thể cài đặt (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Tài khoản
+account.offline,Ngoại tuyến
+account.offlineShort,OFF
+account.nick,Tên người dùng
+account.useOffline,Dùng tài khoản ngoại tuyến
+account.signedIn,Đã đăng nhập
+account.loginFailed,Đăng nhập thất bại
+account.loginBrowser,Đăng nhập qua trang web Microsoft
+account.reloginBrowser,Đăng nhập lại qua trang web Microsoft
+account.loginDevice,Đăng nhập bằng mã thiết bị
+account.methodsHint,Trang đăng nhập Microsoft sẽ mở trong trình duyệt mặc định của bạn. Hãy dùng mã thiết bị nếu bạn muốn nhập mã thủ công.
+account.browserWaiting,Hoàn tất đăng nhập trong trình duyệt của bạn…
+account.browserHint,Trình khởi chạy tự động nhận phản hồi (gọi lại cục bộ 127.0.0.1).
+account.deviceEnter,Mở trang web và nhập mã:
+account.open,Mở {host}
+account.deviceWaiting,Đang chờ phê duyệt…
+account.logout,Đăng xuất
+account.useThis,Dùng tài khoản này
+settings.title,Cài đặt
+settings.section.general,Chung & giao diện
+settings.section.java,Java & hiệu năng
+settings.section.integrations,Tích hợp & API
+settings.section.diagnostics,Chẩn đoán
+settings.gen.language,Ngôn ngữ
+settings.gen.interfaceLanguage,Ngôn ngữ giao diện
+settings.gen.auto,Tự động (hệ thống)
+settings.gen.languageHint,Đang dùng: {lang}. Các ngôn ngữ bổ sung (★) được tải từ tệp *.json trong thư mục locales/.
+settings.gen.dataDir,Thư mục dữ liệu
+settings.gen.dataDirPath,Đường dẫn
+settings.gen.openFolder,Mở thư mục
+settings.gen.behavior,Hành vi trình khởi chạy
+settings.gen.afterLaunch,Sau khi trò chơi bắt đầu
+settings.gen.afterConsole,Chuyển sang bảng điều khiển
+settings.gen.afterNothing,Không làm gì
+settings.gen.afterMinimize,Thu nhỏ trình khởi chạy
+settings.gen.channel,Kênh cập nhật
+settings.java.runtimes,Môi trường chạy Java
+settings.java.runtimesHint,Môi trường Eclipse Temurin độc lập – Java hệ thống của bạn không bị ảnh hưởng. Java còn thiếu sẽ tự động tải xuống khi trò chơi khởi động.
+settings.java.downloading,Đang tải xuống
+settings.java.extracting,Đang giải nén
+settings.java.notInstalled,Eclipse Temurin (JRE) – chưa tải xuống
+settings.java.detected,Java hệ thống được phát hiện
+settings.java.none,Không tìm thấy Java trên hệ thống.
+settings.java.default,Java mặc định
+settings.java.auto,Tự động (khuyên dùng)
+settings.java.customPath,…hoặc nhập đường dẫn tùy chỉnh tới java
+settings.perf.ram,Bộ nhớ mặc định (RAM)
+settings.perf.ramHint,Khả dụng trên hệ thống này: tối đa {max} GB. Mỗi hồ sơ có thể ghi đè giá trị này.
+settings.perf.jvm,Tham số JVM
+settings.perf.jvmArgs,Tham số bổ sung
+settings.perf.jvmHint,Được thêm vào mỗi lần khởi chạy trò chơi (cách nhau bằng dấu cách).
+settings.perf.preset.aikar,Cờ GC (nhẹ)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Tài khoản Microsoft
+settings.int.notSignedIn,Chưa đăng nhập
+settings.int.signInHint,Đăng nhập để chơi bằng tài khoản bản quyền
+settings.int.active,Đang hoạt động
+settings.int.manage,Quản lý tài khoản…
+settings.int.keys,Khóa API
+settings.int.cfKey,Khóa API CurseForge (tùy chọn)
+settings.int.azure,AZURE_CLIENT_ID tùy chỉnh (tùy chọn)
+settings.int.azureHint,Tùy chọn. Để trống = ID ứng dụng khách tích hợp sẵn. Ứng dụng Azure tùy chỉnh phải là ứng dụng khách công khai có chuyển hướng http://localhost và bật “allow public client flows”.
+settings.int.cache,Bộ nhớ đệm
+settings.int.cacheHint,"Xóa tệp kê khai phiên bản và cache/tmp (gói đã tải, trình cài đặt); giữ lại dấu hiệu trình nạp trong cache/loaders. Trò chơi và thư viện đã tải (runtime/) cùng hồ sơ (instances/) không bị ảnh hưởng."
+settings.int.clearCache,Xóa bộ nhớ đệm
+settings.int.cacheCleared,Đã xóa bộ nhớ đệm (đã giải phóng {size}).
+settings.diag.about,Giới thiệu
+settings.diag.version,Phiên bản
+settings.diag.system,Hệ thống
+settings.diag.channel,Kênh
+settings.diag.exportHint,"Quá trình xuất tạo tệp .zip chứa bảng điều khiển trình khởi chạy, thông tin hệ thống, cài đặt (không gồm khóa) và nhật ký trò chơi."
+settings.diag.export,Xuất nhật ký (.zip)
+settings.diag.openExports,Mở thư mục xuất
+settings.diag.exported,Đã lưu: {path}
+nav.expand,Mở rộng bảng
+nav.collapse,Thu gọn bảng
+account.switch,Chuyển tài khoản
+inst.menu,Thêm hành động
+inst.settings,Cài đặt hồ sơ
+icon.title,Biểu tượng hồ sơ
+icon.upload,Tải ảnh lên…
+icon.remove,Gỡ bỏ ảnh
+account.none,Không có tài khoản
+accounts.title,Tài khoản & Trang phục (Skin)
+accounts.subtitle,"Nhiều tài khoản Microsoft và ngoại tuyến, xem trước 3D và thư viện trang phục"
+accounts.add,Thêm tài khoản khác
+accounts.addOffline,Thêm tài khoản ngoại tuyến
+accounts.list,Tài khoản
+accounts.empty,Chưa có tài khoản nào – hãy thêm một tài khoản để chơi.
+accounts.active,Đang hoạt động
+accounts.setActive,Đặt làm hoạt động
+accounts.remove,Gỡ bỏ
+accounts.confirmRemove,Gỡ bỏ tài khoản {name} khỏi trình khởi chạy?
+accounts.preview,Xem trước 3D
+accounts.noSkin,Không có trang phục để hiển thị
+accounts.offlineNoSkin,Tài khoản ngoại tuyến không có trang phục – hãy chọn một trang phục từ thư viện để xem trước
+accounts.anim.walk,Đi bộ
+accounts.anim.run,Chạy
+accounts.anim.idle,Đứng yên
+accounts.model,Mô hình
+accounts.cape,áo choàng
+accounts.refresh,Làm mới dữ liệu tài khoản
+accounts.refreshed,Đã làm mới dữ liệu tài khoản
+skins.library,Thư viện trang phục
+skins.upload,Tải lên trang phục (.png)
+skins.empty,Tải lên tệp PNG 64x64 hoặc 64x32 để xây dựng thư viện của riêng bạn.
+skins.preview,Xem trước 3D
+skins.apply,Áp dụng cho tài khoản Minecraft
+skins.applied,Đã áp dụng trang phục cho tài khoản Minecraft của bạn
+skins.msOnly,Chọn một tài khoản Microsoft
+browse.clearTags,Xóa thẻ
+missing.title,Tệp cần tải xuống thủ công
+missing.intro,Một số tệp của “{name}” không thể tự động tải xuống. Phần còn lại đã được cài đặt – hãy bổ sung từ nguồn khác hoặc tải chúng trong trình duyệt của bạn.
+missing.progress,Đã phát hiện {done} trên {total}
+missing.allDone,Tất cả tệp đã được tìm thấy và thêm vào hồ sơ.
+missing.download,Mở trang
+missing.hint,Các tệp .jar đã tải trong thư mục Tải xuống sẽ được tự động phát hiện và sao chép vào mods/.
+common.close,Đóng
+browse.zipHint,Nhập từ tệp .zip (CurseForge) – kéo thả tệp vào cửa sổ hoặc dán đường dẫn của tệp
+browse.zipImport,Nhập
+missing.fromModrinth,Cài đặt phần còn thiếu từ Modrinth
+missing.modrinthResult,Đã tải từ Modrinth: {found}. Còn lại cần tải thủ công: {left}.
+missing.fromCurseforge,Cài đặt phần còn thiếu từ CurseForge
+missing.curseforgeResult,Đã tải từ CurseForge: {found}. Còn lại cần tải thủ công: {left}.
+theme.title,Giao diện
+theme.dark,Tối
+theme.neutral,Xám trung tính
+theme.light,Sáng
+theme.create,Tạo giao diện tùy chỉnh
+theme.edit,Chỉnh sửa giao diện
+theme.delete,Xóa giao diện
+theme.export,Xuất giao diện (.json)
+theme.import,Nhập giao diện (.json)
+theme.openExports,Mở thư mục xuất
+theme.confirmDelete,Xóa giao diện “{name}”?
+theme.name,Tên giao diện
+theme.namePlaceholder,Giao diện của tôi
+theme.base,Giao diện cơ sở
+theme.color.bg,Nền chính
+theme.color.panel,Thẻ & bề mặt
+theme.color.sidebar,Thanh bên
+theme.color.border,Đường viền
+theme.color.accent,Màu nhấn
+theme.color.text,Văn bản chính
+theme.color.muted,Văn bản phụ
+theme.liveHint,Thay đổi áp dụng ngay lập tức cho toàn bộ trình khởi chạy; “Hủy” sẽ khôi phục giao diện trước đó.
+theme.exported,Đã lưu: {path}
+theme.imported,Đã nhập giao diện “{name}”
+theme.importFailed,Không thể nhập giao diện
+locale.exportTitle,Bản dịch cộng đồng
+locale.import,Nhập bản dịch (.json / .csv)
+locale.hint,"Mỗi ngôn ngữ là một tệp CSV trong custom/locales/ gồm hai cột: key,value (UTF-8). Chỉnh sửa tệp và nhấn “Tải lại bản dịch từ ổ đĩa” – không cần khởi động lại. Các khóa còn thiếu sẽ dùng tiếng Anh."
+locale.exported,Đã lưu: {path}
+locale.importFailed,Không thể đọc bản dịch
+locale.code,Mã ngôn ngữ (vd: de)
+locale.name,Tên ngôn ngữ
+locale.stats,Đã dịch {done} trên {total} cụm từ
+locale.unknown,Đã bỏ qua {n} khóa không xác định
+locale.save,Lưu ngôn ngữ
+locale.badCode,"Mã ngôn ngữ: 2–12 ký tự (a–z, 0–9, - _)"
+locale.saved,Đã thêm ngôn ngữ “{name}” ({code}) – hiện đã có trong danh sách ngôn ngữ.
+queue.title,Hàng đợi tác vụ
+queue.queued,Đang chờ
+queue.waiting,+{n} đang chờ
+queue.installingGame,Đang cài đặt trò chơi: {name}
+folders.root,Cài đặt (settings.json) và tài khoản (accounts.json)
+folders.instances,Hồ sơ người chơi và gói mod độc lập – mỗi hồ sơ một thư mục
+folders.runtime,"Tệp trò chơi dùng chung: assets/, libraries/, versions/, natives/ và java/ (môi trường Temurin)"
+folders.custom,"Tài nguyên của bạn: themes/ (giao diện), locales/ (bản dịch), skins/ (thư viện trang phục)"
+folders.cache,Bộ nhớ đệm và tệp tạm thời (an toàn để xóa)
+folders.exports,"Nhật ký, giao diện và mẫu bản dịch đã xuất"
+common.add,Thêm
+global.title,Cài đặt Minecraft toàn cục
+global.hint,Giá trị mặc định cho tất cả hồ sơ. Mỗi hồ sơ có thể dùng chúng hoặc ghi đè bằng giá trị riêng trong cài đặt của mình.
+global.ramMin,Bộ nhớ tối thiểu (Xms)
+global.window,Cửa sổ trò chơi
+global.fullscreen,Toàn màn hình
+global.resolution,Độ phân giải cửa sổ (r × c)
+global.resolutionHint,Để trống hoặc 0 = độ phân giải mặc định của trò chơi.
+global.useGlobal,Dùng cài đặt toàn cục
+global.current,Toàn cục: RAM {min}–{ram} GB (thay đổi trong Cài đặt → Java & hiệu năng).
+fav.title,Yêu thích
+fav.open,Yêu thích
+fav.add,Thêm vào yêu thích
+fav.addShort,Thêm vào yêu thích
+fav.addTitle,Thêm vào yêu thích: {name}
+fav.added,Đã thêm vào yêu thích: {name}
+fav.mcVersions,Phiên bản Minecraft được hỗ trợ
+fav.allVersions,mọi phiên bản
+fav.loaders,Trình nạp được hỗ trợ
+fav.anyLoader,bất kỳ
+fav.loadersHintMod,Chọn ít nhất một trình nạp mà mod này hoạt động cùng.
+fav.loadersHintPack,Shader và gói tài nguyên thường không phụ thuộc vào trình nạp – hãy giữ “bất kỳ”.
+fav.kind.mod,Mod
+fav.kind.shader,Shader
+fav.kind.resourcepack,Gói tài nguyên
+fav.forInstance,"Hồ sơ “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Chỉ những mục khớp với hồ sơ này
+fav.empty,Không có mục yêu thích nào trong danh mục này.
+fav.edit,Chỉnh sửa phiên bản và trình nạp
+fav.remove,Xóa khỏi yêu thích
+fav.apply,Áp dụng mục yêu thích phù hợp ({n})
+fav.result,"Đã thêm: {copied}, đã bỏ qua (đã tồn tại): {skipped}, thất bại: {failed}."
+fav.withNew,"Bao gồm các mục yêu thích phù hợp (mod, shader, gói tài nguyên) vào hồ sơ mới"
+pack.tabItems,Mục
+pack.tabPacks,Gói
+pack.new,Gói mới
+pack.name,Tên gói
+pack.namePlaceholder,vd: Hiệu năng & Tiện ích
+pack.items,Nội dung (đã chọn {n})
+pack.none,Bạn chưa có gói nào.
+pack.count,{n} mục
+pack.pickInstance,Chọn một hồ sơ…
+pack.addToInstance,Thêm gói vào hồ sơ
+pack.createInstance,Tạo hồ sơ từ gói này
+pack.createTitle,Hồ sơ từ gói: {name}
+pack.create,Tạo hồ sơ ({n} mục)
+pack.empty,Gói đang trống.
+pack.compatible,Tương thích
+pack.universal,Phổ thông / Shader / Gói tài nguyên
+pack.unsupported,Không được hỗ trợ cho phiên bản này — sẽ bị bỏ qua
+pack.skipped,đã bỏ qua
+upd.title,Cập nhật mod
+upd.check,Kiểm tra cập nhật mod
+upd.globalButton,Cập nhật mod
+upd.profiles,Hồ sơ cần kiểm tra
+upd.all,Tất cả
+upd.none,Không có
+upd.noModded,Không có hồ sơ gắn mod nào (Fabric/Forge/NeoForge).
+upd.upToDate,Tất cả mod đều đã mới nhất.
+upd.found,Bản cập nhật khả dụng: {n}
+upd.disabled,đã tắt
+upd.updateSelected,Cập nhật mục đã chọn ({n})
+upd.queued,Các bản cập nhật đã được thêm vào hàng đợi tác vụ – theo dõi tiến trình ở bảng bên.
+upd.task,Cập nhật mod: {name} ({n})
+splash.loading,Đang khởi tạo…
+splash.ready,Sẵn sàng
+upd.short,Cập nhật
+inst.running,Đang chạy
+inst.updates,{n} bản cập nhật
+inst.modsN,{n} mod
+inst.never,chưa bao giờ
+settings.section.updates,Cập nhật
+settings.section.notifications,Thông báo
+settings.section.about,Giới thiệu
+about.title,Giới thiệu Octopus Launcher
+about.tagline,"Trình khởi chạy Minecraft mã nguồn mở, gọn nhẹ với các hồ sơ độc lập."
+about.author,Tác giả
+about.license,Giấy phép
+about.stack,Công nghệ
+about.platform,Hệ thống
+about.repo,Kho lưu trữ GitHub
+about.report,Báo cáo lỗi
+about.dirs,Thư mục dữ liệu
+upd.l.title,Cập nhật trình khởi chạy
+upd.l.installed,Phiên bản đã cài đặt
+upd.l.lastCheck,Kiểm tra lần cuối
+upd.l.never,chưa bao giờ
+upd.l.auto,Tự động kiểm tra cập nhật khi khởi động
+upd.l.checkNow,Kiểm tra cập nhật ngay
+upd.l.available,Đã có phiên bản mới: {v}
+upd.l.download,Đi tới tải xuống
+upd.l.upToDate,Bạn đang dùng phiên bản mới nhất ({v}) trong kênh đã chọn.
+upd.l.noReleases,Không có bản phát hành nào trong kênh {channel}.
+notif.title,Thông báo
+notif.empty,Không có thông báo.
+notif.markRead,Đánh dấu tất cả là đã đọc
+notif.clear,Xóa tất cả
+notif.now,vừa xong
+notif.minAgo,{n} phút trước
+notif.hAgo,{n} giờ trước
+notif.dAgo,{n} ngày trước
+notif.show,Hiển thị
+notif.openConsole,Mở bảng điều khiển
+notif.launcherUpdate,Có bản cập nhật Octopus Launcher: {v}
+notif.modUpdates,{n} bản cập nhật mod trong “{name}”
+notif.taskDone,Hoàn tất: {title}
+notif.taskFailed,Tác vụ thất bại: {title}
+notif.launchFailed,Không thể khởi chạy trò chơi
+notif.gameCrashed,Trò chơi đã thoát với mã {code}
+notif.settingsTitle,Danh mục thông báo
+notif.settingsHint,Chọn những gì trình khởi chạy thông báo cho bạn (biểu tượng chuông trên thanh tiêu đề).
+notif.cat.launcherUpdate,Cập nhật Octopus Launcher
+notif.cat.modUpdates,Bản cập nhật mod khả dụng trong hồ sơ
+notif.cat.downloads,Tác vụ hàng đợi và lượt tải xuống đã hoàn tất
+notif.cat.errors,Lỗi khởi chạy và sự cố trò chơi
+notif.system,Thông báo hệ thống
+notif.systemToggle,Đồng thời hiển thị thông báo gốc của hệ thống
+notif.systemHint,Yêu cầu quyền hệ thống; áp dụng cho các danh mục đã bật ở trên.
+nav.about,Giới thiệu
+common.next,Tiếp theo
+locale.openFolder,Mở thư mục bản dịch (custom/locales/)
+locale.exportTemplate,Xuất mẫu CSV
+locale.reload,Tải lại bản dịch từ ổ đĩa
+locale.reloaded,Đã tải lại bản dịch ({n} ngôn ngữ).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Các bản phát hành chính thức theo định dạng x.x.x – đã kiểm thử và khuyên dùng cho hầu hết người chơi.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – bản dựng thử nghiệm nội bộ (x.x.x-notr) cùng các bản Release mới hơn; có thể không ổn định.
+wiz.step,Bước {n} / {total}
+wiz.back,Quay lại
+wiz.next,Tiếp theo
+wiz.skip,Bỏ qua thiết lập
+wiz.finish,Hoàn tất và bắt đầu
+wiz.welcome.title,Chào mừng đến với Octopus Launcher
+wiz.welcome.text,Hãy thiết lập một vài thông tin cơ bản. Bạn có thể thay đổi mọi thứ sau trong Cài đặt.
+wiz.theme.title,Chọn giao diện
+wiz.theme.text,Giao diện được áp dụng ngay lập tức.
+wiz.account.title,Tài khoản Microsoft
+wiz.account.text,Đăng nhập bằng tài khoản Microsoft của bạn để chơi. Chỉ hỗ trợ tài khoản Microsoft chính thức.
+wiz.account.signedAs,Đã đăng nhập với tên {name}
+wiz.account.skipHint,Bạn có thể bỏ qua bước này và đăng nhập sau từ thanh bên.
+wiz.account.skip,Bỏ qua lúc này
+wiz.perf.title,Hiệu năng và cập nhật
+wiz.perf.text,Chọn bộ nhớ mặc định cho Minecraft và kênh cập nhật.
+wiz.perf.recommended,Khuyên dùng cho hệ thống này: {n} GB (đã phát hiện {total} GB RAM).
+wiz.perf.useRecommended,Dùng mức khuyên dùng
+wiz.perf.dataDir,Thư mục dữ liệu
+wiz.perf.dataDirHint,"Hồ sơ, tệp trò chơi và tài nguyên tùy chỉnh của bạn được lưu tại đây."
+wiz.summary.title,Tóm tắt
+wiz.summary.text,Xem lại các lựa chọn của bạn và hoàn tất thiết lập.
+wiz.summary.noAccount,chưa đăng nhập
+settings.gen.onboarding,Thiết lập lần đầu
+settings.gen.onboardingHint,"Chạy lại trình hướng dẫn thiết lập để xem lại ngôn ngữ, giao diện, tài khoản, bộ nhớ và kênh cập nhật."
+settings.gen.onboardingBtn,Chạy trình hướng dẫn thiết lập
+nav.roadmap,Lộ trình
+roadmap.title,Lộ trình
+roadmap.subtitle,Công việc đã lên kế hoạch và đang thực hiện cho Octopus Launcher.
+roadmap.updated,Cập nhật lúc {time}
+roadmap.refresh,Làm mới
+roadmap.openBoard,Mở bảng
+roadmap.retry,Thử lại
+roadmap.errorTitle,Không thể tải lộ trình
+roadmap.error,Hãy kiểm tra kết nối internet và thử lại.
+roadmap.empty,Lộ trình không có danh sách đang hoạt động.
+roadmap.emptyColumn,Không có thẻ
+roadmap.col.ideas,Ý tưởng
+roadmap.col.planned,Đã lên kế hoạch
+roadmap.col.inprogress,Đang thực hiện
+roadmap.col.done,Hoàn thành

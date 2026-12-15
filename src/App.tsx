@@ -19,6 +19,8 @@ import NewInstanceModal from "./components/NewInstanceModal";
 import SettingsView from "./components/SettingsView";
 import Sidebar, { type Tab } from "./components/Sidebar";
 import Splash from "./components/Splash";
+import RoadmapView from "./components/RoadmapView";
+import Onboarding from "./components/Onboarding";
 import TopBar, { type Phase, type ProgressView } from "./components/TopBar";
 
 const MAX_LOG = 3000;
@@ -39,6 +41,7 @@ export default function App() {
   const [javaProgress, setJavaProgress] = useState<Record<number, JavaProgress>>({});
   const [accounts, setAccounts] = useState<AccountView[]>([]);
   const [maxRam, setMaxRam] = useState(16);
+  const [totalRam, setTotalRam] = useState(16);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState<ProgressView | null>(null);
   const [logs, setLogs] = useState<LogLine[]>([]);
@@ -174,6 +177,7 @@ export default function App() {
         api.accountsList(),
       ]);
       setMaxRam(Math.max(2, Math.min(mem || 16, 32)));
+      setTotalRam(mem || 16);
       setInstances(list);
       setAccounts(acc);
       setSettings({
@@ -447,6 +451,7 @@ export default function App() {
                   update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }}
                 />
               )}
+              {tab === "roadmap" && <RoadmapView />}
               {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
               {tab === "accounts" && (
                 <Suspense fallback={null}>
@@ -472,6 +477,19 @@ export default function App() {
           installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
         />
       </div>
+
+      {!settings.onboardingCompleted && (
+        <Onboarding
+          settings={settings}
+          onChange={update}
+          accounts={accounts}
+          onAccounts={setAccounts}
+          maxRam={maxRam}
+          totalRam={totalRam}
+          customThemes={customThemes}
+          onFinish={() => {}}
+        />
+      )}
 
       {modal === "new" && (
         <NewInstanceModal

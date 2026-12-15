@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,Oficjalne wydania w formacie x.x.x – przetestowane i polecane większości graczy.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – wewnętrzne wersje testowe (x.x.x-notr) oraz nowsze wydania Release; mogą być niestabilne.
+wiz.step,Krok {n} z {total}
+wiz.back,Wstecz
+wiz.next,Dalej
+wiz.skip,Pomiń konfigurację
+wiz.finish,Zakończ i rozpocznij
+wiz.welcome.title,Witaj w Octopus Launcher
+wiz.welcome.text,Ustawmy kilka podstaw. Wszystko możesz zmienić później w Ustawieniach.
+wiz.theme.title,Wybierz wygląd
+wiz.theme.text,Motyw jest stosowany od razu.
+wiz.account.title,Konto Microsoft
+wiz.account.text,"Zaloguj się kontem Microsoft, aby grać. Obsługiwane są wyłącznie oficjalne konta Microsoft."
+wiz.account.signedAs,Zalogowano jako {name}
+wiz.account.skipHint,Możesz pominąć ten krok i zalogować się później z paska bocznego.
+wiz.account.skip,Pomiń na razie
+wiz.perf.title,Wydajność i aktualizacje
+wiz.perf.text,Wybierz domyślną pamięć dla Minecrafta oraz kanał aktualizacji.
+wiz.perf.recommended,Zalecane dla tego systemu: {n} GB (wykryto {total} GB RAM).
+wiz.perf.useRecommended,Użyj zalecanej wartości
+wiz.perf.dataDir,Folder danych
+wiz.perf.dataDirHint,"Tutaj przechowywane są instancje, pliki gry i Twoje zasoby."
+wiz.summary.title,Podsumowanie
+wiz.summary.text,Sprawdź wybrane ustawienia i zakończ konfigurację.
+wiz.summary.noAccount,brak zalogowanego konta
+settings.gen.onboarding,Konfiguracja pierwszego uruchomienia
+settings.gen.onboardingHint,"Uruchom kreator ponownie, aby przejrzeć język, motyw, konto, pamięć i kanał aktualizacji."
+settings.gen.onboardingBtn,Uruchom kreator konfiguracji
+nav.roadmap,Roadmapa
+roadmap.title,Roadmapa
+roadmap.subtitle,Planowane i trwające prace nad Octopus Launcher.
+roadmap.updated,Zaktualizowano {time}
+roadmap.refresh,Odśwież
+roadmap.openBoard,Otwórz tablicę
+roadmap.retry,Spróbuj ponownie
+roadmap.errorTitle,Nie udało się wczytać roadmapy
+roadmap.error,Sprawdź połączenie z internetem i spróbuj ponownie.
+roadmap.empty,Roadmapa nie ma aktywnych list.
+roadmap.emptyColumn,Brak kart
+roadmap.col.ideas,Pomysły
+roadmap.col.planned,Planowane
+roadmap.col.inprogress,W toku
+roadmap.col.done,Zrobione

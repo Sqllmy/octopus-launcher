@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Suomi
+common.cancel,Peruuta
+common.clear,Tyhjennä
+common.download,Lataa
+common.loading,Ladataan…
+common.loadMore,Lataa lisää
+common.remove,Poista
+common.save,Tallenna
+common.search,Hae…
+window.minimize,Pienennä
+window.maximize,Suurenna
+window.restore,Palauta
+window.close,Sulje
+nav.instances,Instanssit
+nav.browse,Sisältöselain
+nav.settings,Asetukset
+nav.console,Konsoli
+top.noInstance,Ei aktiivista instanssia
+top.preparing,Valmistellaan…
+top.running,Peli käynnissä
+top.ready,Valmis pelaamaan
+app.gameExited,Peli sulkeutui (paluukoodi: {code})
+play.play,PELAA
+play.playBig,PELAA
+play.preparing,VALMISTELLAAN…
+play.preparingShort,Valmistellaan…
+play.stop,PYSÄYTÄ
+play.stopBig,PYSÄYTÄ
+inst.title,Instanssit
+inst.count,"{n} instanssia · jokaisella oma kansio, modit ja maailmat"
+inst.new,Uusi instanssi
+inst.emptyTitle,Sinulla ei ole vielä instansseja
+inst.emptyText,"Luo Vanilla-, Fabric-, Forge- tai NeoForge-instanssi tai asenna valmis modpack sisältöselaimesta."
+inst.createFirst,Luo ensimmäinen instanssisi
+inst.mods,Modit
+inst.playtime,Peliaika
+new.title,Uusi instanssi
+new.name,Nimi
+new.namePlaceholder,esim. Vanilla 1.21
+new.mcVersion,Minecraft-versio
+new.choose,Valitse…
+new.change,Vaihda
+new.loader,Lataaja (Loader)
+new.colorIcon,Väri ja kuvake
+new.create,Luo instanssi
+picker.title,Valitse Minecraft-versio
+picker.release,Julkaisut
+picker.snapshot,Snapshotit
+picker.old,Vanhat versiot
+picker.all,Kaikki
+picker.error,Versioluetteloa ei voitu ladata: {error}
+console.title,Konsoli
+console.clear,Tyhjennä
+console.empty,Käynnistimen ja pelin lokit näkyvät täällä.
+list.enabled,{on}/{total} käytössä
+list.noMods,Tämä instanssi ei tue modeja
+list.disable,Poista käytöstä
+list.enable,Ota käyttöön
+list.remove,Poista
+list.empty.mods,Ei asennettuja modeja
+list.empty.shaderpacks,Ei varjostimia (shadereita)
+list.empty.resourcepacks,Ei resurssipaketteja
+list.empty.saves,Ei maailmoja – ne ilmestyvät ensimmäisen tallennuksen jälkeen
+java.launcher,käynnistin
+java.system,järjestelmä
+detail.allInstances,Kaikki instanssit
+detail.modsCount,{n} modia
+detail.tab.overview,Yleiskatsaus
+detail.tab.mods,Modit
+detail.tab.shaders,Varjostimet
+detail.tab.packs,Resurssipaketit
+detail.tab.saves,Maailmat
+detail.addMods,+ Lisää modeja
+detail.addShaders,+ Lisää varjostimia
+detail.addPacks,+ Lisää resurssipaketteja
+detail.launchSettings,Käynnistysasetukset
+detail.name,Instanssin nimi
+detail.ram,Muisti (RAM)
+detail.javaAuto,Oletus / automaattinen
+detail.info,Tiedot ja toiminnot
+detail.created,Luotu
+detail.lastPlayed,Viimeksi pelattu
+detail.dir,Kansio
+detail.openFolder,Avaa kansio
+detail.duplicate,Monista
+detail.confirmDelete,Poistetaanko varmasti?
+detail.delete,Poista instanssi
+kind.mod,Modit
+kind.modpack,Modpackit
+kind.shader,Varjostimet
+kind.resourcepack,Resurssipaketit
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Suosituimmat
+sort.newest,Uusimmat
+sort.updated,Viimeksi päivitetyt
+sort.relevance,Osuvuus
+browse.source,Lähde
+browse.targetInstance,Kohdeinstanssi
+browse.packCreatesInstance,Modpack luo uuden instanssin oikealla MC-versiolla ja lataajalla.
+browse.noInstances,Ei instansseja
+browse.sort,Järjestä
+browse.categories,Kategoriat
+browse.catsModrinthOnly,Kategoriasuodatus toimii vain Modrinthissä.
+browse.search,Hae: {kind}…
+browse.searching,Haetaan…
+browse.noResults,Ei tuloksia
+browse.noInstance,Luo ensin instanssi Instanssit-välilehdellä.
+browse.vanillaNoMods,"Instanssi ”{name}” käyttää Vanilla-lataajaa – modit vaativat Fabric-, Forge- tai NeoForge-instanssin."
+browse.needCfKey,CurseForge API-avain puuttuu – syötä se kohdassa Asetukset → Integraatiot ja API.
+cat.optimization,Optimointi
+cat.technology,Teknologia
+cat.adventure,Seikkailu
+cat.magic,Taikuus
+cat.decoration,Sisustus
+cat.equipment,Varusteet
+cat.mobs,Olennot (Mobs)
+cat.worldgen,Maailman generointi
+cat.storage,Varastointi
+cat.food,Ruoka
+cat.utility,Apuohjelmat
+cat.library,Kirjastot
+cat.lightweight,Kevyt
+cat.quests,Tehtävät
+cat.combat,Taistelu
+cat.multiplayer,Moninpeli
+cat.kitchen-sink,Monipuolinen (Kitchen sink)
+cat.realistic,Realistinen
+cat.semi-realistic,Puolirealistinen
+cat.vanilla-like,Vanilla-tyylinen
+cat.cartoon,Sarjakuvamainen
+cat.fantasy,Fantasia
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Yksinkertaistettu
+cat.themed,Teemallinen
+cat.tweaks,Hienosäädöt (Tweaks)
+project.back,Takaisin
+project.openInBrowser,Avaa selaimessa
+project.tab.overview,Yleiskatsaus
+project.tab.gallery,Galleria
+project.tab.versions,Versiot
+project.downloads,Lataukset
+project.downloadsShort,latausta
+project.followers,Seuraajat
+project.published,Julkaistu
+project.updated,Päivitetty
+project.license,Lisenssi
+project.loaders,Lataajat
+project.noDescription,Ei kuvausta.
+project.noGallery,Tällä projektilla ei ole galleriaa.
+project.noVersions,Ei versioita valituilla suodattimilla.
+project.noChangelog,Ei muutoslokia.
+project.targetInstance,Asenna kohteeseen
+project.newInstance,Uusi instanssi
+project.mcVersion,Minecraft-versio
+project.allVersions,Kaikki
+project.loader,Lataaja
+project.allLoaders,Kaikki
+project.changelog,Muutosloki
+project.hideChangelog,Piilota
+project.install,Asenna
+project.createInstance,Luo instanssi
+project.installed,Asennettu
+project.installedDeps,Asennettu (+{n} riippuvuutta)
+project.instanceCreated,Instanssi luotu
+project.incompatible,Ei yhteensopiva valitun instanssin kanssa
+project.noGameVersion,Tässä versiossa ei ole lueteltu yhteensopivaa Minecraft-versiota.
+project.noLoader,Tämä versio ei tue mitään asennettavaa lataajaa (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Tili
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Käyttäjänimi
+account.useOffline,Käytä offline-tiliä
+account.signedIn,Kirjautunut sisään
+account.loginFailed,Kirjautuminen epäonnistui
+account.loginBrowser,Kirjaudu sisään Microsoftin verkkosivulla
+account.reloginBrowser,Kirjaudu uudelleen Microsoftin verkkosivulla
+account.loginDevice,Kirjaudu sisään laitekoodilla
+account.methodsHint,"Microsoftin kirjautumissivu avautuu oletusselaimeesi. Käytä laitekoodia, jos haluat syöttää koodin käsin."
+account.browserWaiting,Viimeistele kirjautuminen selaimessa…
+account.browserHint,Käynnistin vastaanottaa vastauksen automaattisesti (paikallinen 127.0.0.1-takaisinkutsu).
+account.deviceEnter,Avaa sivu ja syötä koodi:
+account.open,Avaa {host}
+account.deviceWaiting,Odotetaan hyväksyntää…
+account.logout,Kirjaudu ulos
+account.useThis,Käytä tätä tiliä
+settings.title,Asetukset
+settings.section.general,Yleiset ja ulkoasu
+settings.section.java,Java ja suorituskyky
+settings.section.integrations,Integraatiot ja API
+settings.section.diagnostics,Diagnostiikka
+settings.gen.language,Kieli
+settings.gen.interfaceLanguage,Käyttöliittymän kieli
+settings.gen.auto,Automaattinen (järjestelmä)
+settings.gen.languageHint,Käytössä: {lang}. Lisäkielet (★) ladataan locales/-kansion *.json-tiedostoista.
+settings.gen.dataDir,Datahakemisto
+settings.gen.dataDirPath,Polku
+settings.gen.openFolder,Avaa kansio
+settings.gen.behavior,Käynnistimen toiminta
+settings.gen.afterLaunch,Pelin käynnistyttyä
+settings.gen.afterConsole,Vaihda konsoliin
+settings.gen.afterNothing,Älä tee mitään
+settings.gen.afterMinimize,Pienennä käynnistin
+settings.gen.channel,Päivityskanava
+settings.java.runtimes,Java-ajoympäristöt
+settings.java.runtimesHint,"Omat, eristetyt Eclipse Temurin -ajoympäristöt – järjestelmän Javaan ei kosketa. Puuttuva Java ladataan automaattisesti pelin käynnistyessä."
+settings.java.downloading,Ladataan
+settings.java.extracting,Puretaan
+settings.java.notInstalled,Eclipse Temurin (JRE) – ei ladattu
+settings.java.detected,Havaitut järjestelmän Java-asennukset
+settings.java.none,Järjestelmästä ei löytynyt Javaa.
+settings.java.default,Oletus-Java
+settings.java.auto,Automaattinen (suositus)
+settings.java.customPath,…tai syötä mukautettu polku java-tiedostoon
+settings.perf.ram,Oletusmuisti (RAM)
+settings.perf.ramHint,Käytettävissä tässä järjestelmässä: enintään {max} Gt. Jokainen instanssi voi ohittaa tämän.
+settings.perf.jvm,JVM-argumentit
+settings.perf.jvmArgs,Lisäargumentit
+settings.perf.jvmHint,Lisätään jokaiseen pelin käynnistykseen (välilyönnillä erotettuna).
+settings.perf.preset.aikar,GC-liput (kevyet)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft-tili
+settings.int.notSignedIn,Ei kirjautunut
+settings.int.signInHint,Kirjaudu sisään pelataksesi premium-tilillä
+settings.int.active,Aktiivinen
+settings.int.manage,Hallitse tiliä…
+settings.int.keys,API-avaimet
+settings.int.cfKey,CurseForge API-avain (valinnainen)
+settings.int.azure,Mukautettu AZURE_CLIENT_ID (valinnainen)
+settings.int.azureHint,"Valinnainen. Tyhjä = käynnistimen sisäänrakennettu asiakastunnus. Mukautetun Azure-sovelluksen on oltava julkinen asiakas, jossa on http://localhost-uudelleenohjaus ja ”allow public client flows” käytössä."
+settings.int.cache,Välimuisti
+settings.int.cacheHint,"Poistaa versiolistauksen ja cache/tmp-kansion (ladatut paketit, asennusohjelmat); cache/loaders-lataajamerkinnät säilytetään. Ladatut pelit ja kirjastot (runtime/) sekä profiilit (instances/) pysyvät koskemattomina."
+settings.int.clearCache,Tyhjennä välimuisti
+settings.int.cacheCleared,Välimuisti tyhjennetty ({size} vapautettu).
+settings.diag.about,Tietoja
+settings.diag.version,Versio
+settings.diag.system,Järjestelmä
+settings.diag.channel,Kanava
+settings.diag.exportHint,"Vienti luo .zip-tiedoston, joka sisältää käynnistimen konsolin, järjestelmätiedot, asetukset (ilman avaimia) ja pelilokit."
+settings.diag.export,Vie lokit (.zip)
+settings.diag.openExports,Avaa vientikansio
+settings.diag.exported,Tallennettu: {path}
+nav.expand,Laajenna paneeli
+nav.collapse,Supista paneeli
+account.switch,Vaihda tiliä
+inst.menu,Lisää toimintoja
+inst.settings,Instanssin asetukset
+icon.title,Instanssin kuvake
+icon.upload,Lataa kuva…
+icon.remove,Poista kuva
+account.none,Ei tiliä
+accounts.title,Tilit ja skinit
+accounts.subtitle,"Useita Microsoft- ja offline-tilejä, 3D-esikatselu ja skini-kirjasto"
+accounts.add,Lisää toinen tili
+accounts.addOffline,Lisää offline-tili
+accounts.list,Tilit
+accounts.empty,Ei vielä tilejä – lisää tili pelataksesi.
+accounts.active,Aktiivinen
+accounts.setActive,Aseta aktiiviseksi
+accounts.remove,Poista
+accounts.confirmRemove,Poistetaanko tili {name} käynnistimestä?
+accounts.preview,3D-esikatselu
+accounts.noSkin,Ei näytettävää skiniä
+accounts.offlineNoSkin,Offline-tileillä ei ole skiniä – valitse skini kirjastosta esikatsellaksesi sitä
+accounts.anim.walk,Kävely
+accounts.anim.run,Juoksu
+accounts.anim.idle,Paikallaan
+accounts.model,Malli
+accounts.cape,viitta
+accounts.refresh,Päivitä tilitiedot
+accounts.refreshed,Tilitiedot päivitetty
+skins.library,Skini-kirjasto
+skins.upload,Lataa skini (.png)
+skins.empty,Lataa 64x64- tai 64x32-kokoisia PNG-tiedostoja oman kirjaston luomiseksi.
+skins.preview,3D-esikatselu
+skins.apply,Käytä Minecraft-tilillä
+skins.applied,Skini otettu käyttöön Minecraft-tililläsi
+skins.msOnly,Valitse Microsoft-tili
+browse.clearTags,Tyhjennä tunnisteet
+missing.title,Manuaalisesti ladattavat tiedostot
+missing.intro,Joitakin kohteen ”{name}” tiedostoja ei voitu ladata automaattisesti. Loput on asennettu – täydennä puuttuvat tiedostot toisesta lähteestä tai lataa ne selaimessa.
+missing.progress,Havaittu {done} / {total}
+missing.allDone,Kaikki tiedostot löytyivät ja lisättiin profiiliin.
+missing.download,Avaa sivu
+missing.hint,Lataukset-kansioon ladatut .jar-tiedostot havaitaan automaattisesti ja kopioidaan mods/-kansioon.
+common.close,Sulje
+browse.zipHint,Tuo .zip-tiedostosta (CurseForge) – pudota tiedosto ikkunaan tai liitä sen polku
+browse.zipImport,Tuo
+missing.fromModrinth,Asenna puuttuvat Modrinthistä
+missing.modrinthResult,Ladattu Modrinthistä: {found}. Jäljellä manuaaliseen lataukseen: {left}.
+missing.fromCurseforge,Asenna puuttuvat CurseForgesta
+missing.curseforgeResult,Ladattu CurseForgesta: {found}. Jäljellä manuaaliseen lataukseen: {left}.
+theme.title,Käyttöliittymän teema
+theme.dark,Tumma
+theme.neutral,Neutraali harmaa
+theme.light,Vaalea
+theme.create,Luo mukautettu teema
+theme.edit,Muokkaa teemaa
+theme.delete,Poista teema
+theme.export,Vie teema (.json)
+theme.import,Tuo teema (.json)
+theme.openExports,Avaa vientikansio
+theme.confirmDelete,Poistetaanko teema ”{name}”?
+theme.name,Teeman nimi
+theme.namePlaceholder,Oma teema
+theme.base,Perusteema
+theme.color.bg,Päätausta
+theme.color.panel,Kortit ja pinnat
+theme.color.sidebar,Sivupalkki
+theme.color.border,Reunat
+theme.color.accent,Korostusväri
+theme.color.text,Ensisijainen teksti
+theme.color.muted,Toissijainen teksti
+theme.liveHint,Muutokset otetaan heti käyttöön koko käynnistimessä; ”Peruuta” palauttaa edellisen teeman.
+theme.exported,Tallennettu: {path}
+theme.imported,Tuotiin teema ”{name}”
+theme.importFailed,Teemaa ei voitu tuoda
+locale.exportTitle,Yhteisön käännökset
+locale.import,Tuo käännös (.json / .csv)
+locale.hint,"Jokainen kieli on CSV-tiedosto kansiossa custom/locales/, jossa on kaksi saraketta: key,value (UTF-8). Muokkaa tiedostoa ja paina ”Lataa käännökset uudelleen levyltä” – uudelleenkäynnistystä ei tarvita. Puuttuvat avaimet näytetään englanniksi."
+locale.exported,Tallennettu: {path}
+locale.importFailed,Käännöstä ei voitu lukea
+locale.code,Kielikoodi (esim. de)
+locale.name,Kielen nimi
+locale.stats,Käännetty {done} / {total} ilmausta
+locale.unknown,Ohitettiin {n} tuntematonta avainta
+locale.save,Tallenna kieli
+locale.badCode,"Kielikoodi: 2–12 merkkiä (a–z, 0–9, - _)"
+locale.saved,Lisättiin kieli ”{name}” ({code}) – se on nyt kieliluettelossa.
+queue.title,Tehtäväjono
+queue.queued,Jonossa
+queue.waiting,+{n} jonossa
+queue.installingGame,Asennetaan peliä: {name}
+folders.root,Asetukset (settings.json) ja tilit (accounts.json)
+folders.instances,Eristetyt pelaajaprofiilit ja modpackit – yksi kansio profiilia kohden
+folders.runtime,"Jaetut pelitiedostot: assets/, libraries/, versions/, natives/ ja java/ (Temurin-ajoympäristöt)"
+folders.custom,"Omat resurssit: themes/ (teemat), locales/ (käännökset), skins/ (skini-kirjasto)"
+folders.cache,Välimuisti ja väliaikaistiedostot (turvallista tyhjentää)
+folders.exports,"Viedyt lokit, teemat ja käännösmallit"
+common.add,Lisää
+global.title,Yleiset Minecraft-asetukset
+global.hint,Oletusarvot kaikille profiileille. Profiili voi käyttää niitä tai ohittaa ne omilla arvoillaan omissa asetuksissaan.
+global.ramMin,Vähimmäismuisti (Xms)
+global.window,Peli-ikkuna
+global.fullscreen,Koko näyttö
+global.resolution,Ikkunan tarkkuus (l × k)
+global.resolutionHint,Tyhjä tai 0 = pelin oletustarkkuus.
+global.useGlobal,Käytä yleisiä asetuksia
+global.current,Yleiset: RAM {min}–{ram} Gt (muuta kohdassa Asetukset → Java ja suorituskyky).
+fav.title,Suosikit
+fav.open,Suosikit
+fav.add,Lisää suosikkeihin
+fav.addShort,Lisää suosikkeihin
+fav.addTitle,Lisää suosikkeihin: {name}
+fav.added,Lisätty suosikkeihin: {name}
+fav.mcVersions,Tuetut Minecraft-versiot
+fav.allVersions,kaikki versiot
+fav.loaders,Tuetut lataajat
+fav.anyLoader,mikä tahansa
+fav.loadersHintMod,"Valitse vähintään yksi lataaja, jonka kanssa tämä modi toimii."
+fav.loadersHintPack,Varjostimet ja resurssipaketit eivät yleensä riipu lataajasta – pidä ”mikä tahansa”.
+fav.kind.mod,Modit
+fav.kind.shader,Varjostimet
+fav.kind.resourcepack,Resurssipaketit
+fav.forInstance,"Profiili ”{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Vain tähän profiiliin sopivat
+fav.empty,Ei suosikkeja tässä kategoriassa.
+fav.edit,Muokkaa versioita ja lataajia
+fav.remove,Poista suosikeista
+fav.apply,Käytä sopivia suosikkeja ({n})
+fav.result,"Lisätty: {copied}, ohitettu (on jo olemassa): {skipped}, epäonnistui: {failed}."
+fav.withNew,"Sisällytä sopivat suosikit (modit, varjostimet, resurssipaketit) uuteen profiiliin"
+pack.tabItems,Kohteet
+pack.tabPacks,Paketit
+pack.new,Uusi paketti
+pack.name,Paketin nimi
+pack.namePlaceholder,esim. Suorituskyky ja QoL
+pack.items,Sisältö ({n} valittu)
+pack.none,Sinulla ei ole vielä paketteja.
+pack.count,{n} kohdetta
+pack.pickInstance,Valitse profiili…
+pack.addToInstance,Lisää paketti instanssiin
+pack.createInstance,Luo instanssi tästä paketista
+pack.createTitle,Instanssi paketista: {name}
+pack.create,Luo instanssi ({n} kohdetta)
+pack.empty,Paketti on tyhjä.
+pack.compatible,Yhteensopiva
+pack.universal,Yleinen / Varjostin / Resurssipaketti
+pack.unsupported,Ei tuettu tälle versiolle — ohitetaan
+pack.skipped,ohitettu
+upd.title,Modipäivitykset
+upd.check,Tarkista modipäivitykset
+upd.globalButton,Modipäivitykset
+upd.profiles,Tarkistettavat profiilit
+upd.all,Kaikki
+upd.none,Ei mitään
+upd.noModded,Ei modattuja profiileja (Fabric/Forge/NeoForge).
+upd.upToDate,Kaikki modit ovat ajan tasalla.
+upd.found,Saatavilla olevat päivitykset: {n}
+upd.disabled,poistettu käytöstä
+upd.updateSelected,Päivitä valitut ({n})
+upd.queued,Päivitykset lisättiin tehtäväjonoon – seuraa edistymistä sivupaneelissa.
+upd.task,Modipäivitykset: {name} ({n})
+splash.loading,Alustetaan…
+splash.ready,Valmis
+upd.short,Päivitykset
+inst.running,Käynnissä
+inst.updates,{n} päivitystä
+inst.modsN,{n} modia
+inst.never,ei koskaan
+settings.section.updates,Päivitykset
+settings.section.notifications,Ilmoitukset
+settings.section.about,Tietoja
+about.title,Tietoja Octopus Launcherista
+about.tagline,"Kevyt, avoimen lähdekoodin Minecraft-käynnistin eristetyillä profiileilla."
+about.author,Tekijä
+about.license,Lisenssi
+about.stack,Teknologiat
+about.platform,Järjestelmä
+about.repo,GitHub-arkisto
+about.report,Ilmoita virheestä
+about.dirs,Datakansiot
+upd.l.title,Käynnistimen päivitykset
+upd.l.installed,Asennettu versio
+upd.l.lastCheck,Viimeksi tarkistettu
+upd.l.never,ei koskaan
+upd.l.auto,Tarkista päivitykset automaattisesti käynnistyksen yhteydessä
+upd.l.checkNow,Tarkista päivitykset nyt
+upd.l.available,Uusi versio on saatavilla: {v}
+upd.l.download,Siirry lataukseen
+upd.l.upToDate,Käytössäsi on valitun kanavan uusin versio ({v}).
+upd.l.noReleases,Ei julkaisuja kanavassa {channel}.
+notif.title,Ilmoitukset
+notif.empty,Ei ilmoituksia.
+notif.markRead,Merkitse kaikki luetuiksi
+notif.clear,Tyhjennä kaikki
+notif.now,juuri nyt
+notif.minAgo,{n} min sitten
+notif.hAgo,{n} t sitten
+notif.dAgo,{n} pv sitten
+notif.show,Näytä
+notif.openConsole,Avaa konsoli
+notif.launcherUpdate,Octopus Launcher -päivitys saatavilla: {v}
+notif.modUpdates,{n} modipäivitystä profiilissa ”{name}”
+notif.taskDone,Valmis: {title}
+notif.taskFailed,Tehtävä epäonnistui: {title}
+notif.launchFailed,Peliä ei voitu käynnistää
+notif.gameCrashed,Peli sulkeutui koodilla {code}
+notif.settingsTitle,Ilmoituskategoriat
+notif.settingsHint,"Valitse, mistä käynnistin ilmoittaa sinulle (otsikkopalkin kello)."
+notif.cat.launcherUpdate,Octopus Launcher -päivitykset
+notif.cat.modUpdates,Profiilien saatavilla olevat modipäivitykset
+notif.cat.downloads,Valmiit jonotehtävät ja lataukset
+notif.cat.errors,Käynnistysvirheet ja pelin kaatumiset
+notif.system,Järjestelmäilmoitukset
+notif.systemToggle,Näytä myös järjestelmän omat ilmoitukset
+notif.systemHint,Vaatii järjestelmän luvan; koskee yllä käyttöön otettuja kategorioita.
+nav.about,Tietoja
+common.next,Seuraava
+locale.openFolder,Avaa käännöskansio (custom/locales/)
+locale.exportTemplate,Vie CSV-malli
+locale.reload,Lataa käännökset uudelleen levyltä
+locale.reloaded,Käännökset ladattu uudelleen ({n} kieltä).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Viralliset julkaisut muodossa x.x.x – testattuja ja suositeltuja useimmille pelaajille.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – sisäiset testiversiot (x.x.x-notr) sekä uudemmat Release-versiot; voi olla epävakaa.
+wiz.step,Vaihe {n} / {total}
+wiz.back,Takaisin
+wiz.next,Seuraava
+wiz.skip,Ohita käyttöönotto
+wiz.finish,Valmis ja käynnistä
+wiz.welcome.title,Tervetuloa Octopus Launcheriin
+wiz.welcome.text,Määritetään muutama perusasia. Voit muuttaa kaikkea myöhemmin Asetuksissa.
+wiz.theme.title,Valitse ulkoasu
+wiz.theme.text,Teema otetaan käyttöön heti.
+wiz.account.title,Microsoft-tili
+wiz.account.text,Kirjaudu sisään Microsoft-tililläsi pelataksesi. Vain viralliset Microsoft-tilit ovat tuettuja.
+wiz.account.signedAs,Kirjautunut tilillä {name}
+wiz.account.skipHint,Voit ohittaa tämän ja kirjautua myöhemmin sivupalkista.
+wiz.account.skip,Ohita nyt
+wiz.perf.title,Suorituskyky ja päivitykset
+wiz.perf.text,Valitse Minecraftin oletusmuisti ja päivityskanava.
+wiz.perf.recommended,Suositus tälle järjestelmälle: {n} Gt (havaittu {total} Gt RAM-muistia).
+wiz.perf.useRecommended,Käytä suositusta
+wiz.perf.dataDir,Datakansio
+wiz.perf.dataDirHint,"Instanssit, pelitiedostot ja omat resurssisi tallennetaan tänne."
+wiz.summary.title,Yhteenveto
+wiz.summary.text,Tarkista valintasi ja viimeistele käyttöönotto.
+wiz.summary.noAccount,ei kirjautunut
+settings.gen.onboarding,Ensimmäisen käynnistyksen asetukset
+settings.gen.onboardingHint,"Suorita ohjattu käyttöönotto uudelleen tarkistaaksesi kielen, teeman, tilin, muistin ja päivityskanavan."
+settings.gen.onboardingBtn,Suorita ohjattu käyttöönotto
+nav.roadmap,Tiekartta
+roadmap.title,Tiekartta
+roadmap.subtitle,Octopus Launcherin suunnitellut ja käynnissä olevat työt.
+roadmap.updated,Päivitetty {time}
+roadmap.refresh,Päivitä
+roadmap.openBoard,Avaa taulu
+roadmap.retry,Yritä uudelleen
+roadmap.errorTitle,Tiekarttaa ei voitu ladata
+roadmap.error,Tarkista internetyhteytesi ja yritä uudelleen.
+roadmap.empty,Tiekartassa ei ole aktiivisia listoja.
+roadmap.emptyColumn,Ei kortteja
+roadmap.col.ideas,Ideat
+roadmap.col.planned,Suunniteltu
+roadmap.col.inprogress,Työn alla
+roadmap.col.done,Valmis

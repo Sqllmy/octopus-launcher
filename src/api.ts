@@ -67,6 +67,7 @@ export interface Settings {
   notifyDownloads: boolean;
   notifyErrors: boolean;
   systemNotifications: boolean;
+  onboardingCompleted: boolean;
 }
 
 export interface JavaInstall {
@@ -220,6 +221,25 @@ export interface UpdateCheck {
   checkedAt: number;
 }
 export const checkLauncherUpdate = (channel: string) => invoke<UpdateCheck>("check_launcher_update", { channel });
+
+export interface RoadmapCard {
+  id: string;
+  name: string;
+  desc: string;
+  labels: { name: string; color: string }[];
+  url: string;
+}
+export interface RoadmapColumn {
+  id: string;
+  name: string;
+  cards: RoadmapCard[];
+}
+export interface Roadmap {
+  boardUrl: string;
+  columns: RoadmapColumn[];
+  fetchedAt: number;
+}
+export const getRoadmap = (force = false) => invoke<Roadmap>("get_roadmap", { force });
 
 export interface LocaleFile {
   code: string;

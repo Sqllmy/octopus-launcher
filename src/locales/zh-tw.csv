@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,繁體中文
+common.cancel,取消
+common.clear,清除
+common.download,下載
+common.loading,載入中…
+common.loadMore,載入更多
+common.remove,移除
+common.save,儲存
+common.search,搜尋…
+window.minimize,最小化
+window.maximize,最大化
+window.restore,還原
+window.close,關閉
+nav.instances,執行個體
+nav.browse,內容瀏覽器
+nav.settings,設定
+nav.console,主控台
+top.noInstance,無作用中的執行個體
+top.preparing,準備中…
+top.running,遊戲執行中
+top.ready,準備就緒
+app.gameExited,遊戲已結束（結束代碼：{code}）
+play.play,開始遊戲
+play.playBig,開始遊戲
+play.preparing,準備中…
+play.preparingShort,準備中…
+play.stop,停止
+play.stopBig,停止
+inst.title,執行個體
+inst.count,{n} 個執行個體 · 各自擁有獨立的資料夾、模組與世界
+inst.new,新增執行個體
+inst.emptyTitle,您尚未建立任何執行個體
+inst.emptyText,建立 Vanilla、Fabric、Forge 或 NeoForge 執行個體，或從內容瀏覽器安裝現成的模組包。
+inst.createFirst,建立您的第一個執行個體
+inst.mods,模組
+inst.playtime,遊玩時間
+new.title,新增執行個體
+new.name,名稱
+new.namePlaceholder,例如 Vanilla 1.21
+new.mcVersion,Minecraft 版本
+new.choose,選擇…
+new.change,變更
+new.loader,載入器
+new.colorIcon,顏色與圖示
+new.create,建立執行個體
+picker.title,選擇 Minecraft 版本
+picker.release,正式版
+picker.snapshot,快照版
+picker.old,舊版
+picker.all,全部
+picker.error,無法載入版本清單：{error}
+console.title,主控台
+console.clear,清除
+console.empty,啟動器與遊戲日誌將會顯示於此。
+list.enabled,已啟用 {on}/{total}
+list.noMods,此執行個體不支援模組
+list.disable,停用
+list.enable,啟用
+list.remove,移除
+list.empty.mods,未安裝模組
+list.empty.shaderpacks,無光影包
+list.empty.resourcepacks,無資源包
+list.empty.saves,無世界存檔 – 首次儲存後將會顯示於此
+java.launcher,啟動器
+java.system,系統
+detail.allInstances,所有執行個體
+detail.modsCount,{n} 個模組
+detail.tab.overview,概覽
+detail.tab.mods,模組
+detail.tab.shaders,光影包
+detail.tab.packs,資源包
+detail.tab.saves,世界
+detail.addMods,+ 新增模組
+detail.addShaders,+ 新增光影包
+detail.addPacks,+ 新增資源包
+detail.launchSettings,啟動設定
+detail.name,執行個體名稱
+detail.ram,記憶體 (RAM)
+detail.javaAuto,預設 / 自動
+detail.info,資訊與操作
+detail.created,建立時間
+detail.lastPlayed,上次遊玩
+detail.dir,資料夾
+detail.openFolder,開啟資料夾
+detail.duplicate,複製
+detail.confirmDelete,確定要刪除嗎？
+detail.delete,刪除執行個體
+kind.mod,模組
+kind.modpack,模組包
+kind.shader,光影包
+kind.resourcepack,資源包
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,最受歡迎
+sort.newest,最新發布
+sort.updated,最近更新
+sort.relevance,相關性
+browse.source,來源
+browse.targetInstance,目標執行個體
+browse.packCreatesInstance,模組包將使用相符的 MC 版本與載入器建立新的執行個體。
+browse.noInstances,無執行個體
+browse.sort,排序
+browse.categories,分類
+browse.catsModrinthOnly,分類篩選僅適用於 Modrinth。
+browse.search,搜尋{kind}…
+browse.searching,搜尋中…
+browse.noResults,無結果
+browse.noInstance,請先在「執行個體」分頁中建立一個執行個體。
+browse.vanillaNoMods,執行個體「{name}」使用的是 Vanilla 載入器 – 模組需要 Fabric、Forge 或 NeoForge 執行個體。
+browse.needCfKey,缺少 CurseForge API 金鑰 – 請在 設定 → 整合與 API 中輸入。
+cat.optimization,效能最佳化
+cat.technology,科技
+cat.adventure,冒險
+cat.magic,魔法
+cat.decoration,裝飾
+cat.equipment,裝備
+cat.mobs,生物
+cat.worldgen,世界生成
+cat.storage,儲存
+cat.food,食物
+cat.utility,實用工具
+cat.library,函式庫
+cat.lightweight,輕量化
+cat.quests,任務
+cat.combat,戰鬥
+cat.multiplayer,多人連線
+cat.kitchen-sink,綜合大雜燴 (Kitchen sink)
+cat.realistic,寫實
+cat.semi-realistic,半寫實
+cat.vanilla-like,原版風格
+cat.cartoon,卡通
+cat.fantasy,奇幻
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,簡約
+cat.themed,主題化
+cat.tweaks,微調 (Tweaks)
+project.back,返回
+project.openInBrowser,在瀏覽器中開啟
+project.tab.overview,概覽
+project.tab.gallery,圖庫
+project.tab.versions,版本
+project.downloads,下載次數
+project.downloadsShort,次下載
+project.followers,追蹤者
+project.published,發布於
+project.updated,更新於
+project.license,授權條款
+project.loaders,載入器
+project.noDescription,尚無簡介。
+project.noGallery,此專案沒有圖庫。
+project.noVersions,所選篩選條件下沒有可用版本。
+project.noChangelog,尚無更新日誌。
+project.targetInstance,安裝至
+project.newInstance,新增執行個體
+project.mcVersion,Minecraft 版本
+project.allVersions,全部
+project.loader,載入器
+project.allLoaders,全部
+project.changelog,更新日誌
+project.hideChangelog,隱藏
+project.install,安裝
+project.createInstance,建立執行個體
+project.installed,已安裝
+project.installedDeps,已安裝（+{n} 個相依項目）
+project.instanceCreated,執行個體已建立
+project.incompatible,與所選執行個體不相容
+project.noGameVersion,此版本未列出相容的 Minecraft 版本。
+project.noLoader,此版本不支援任何我們可安裝的載入器（Fabric / Forge / NeoForge）。
+project.type.release,正式版
+project.type.beta,測試版 (Beta)
+project.type.alpha,內測版 (Alpha)
+account.title,帳戶
+account.offline,離線
+account.offlineShort,離線
+account.nick,使用者名稱
+account.useOffline,使用離線帳戶
+account.signedIn,已登入
+account.loginFailed,登入失敗
+account.loginBrowser,透過 Microsoft 網站登入
+account.reloginBrowser,重新透過 Microsoft 網站登入
+account.loginDevice,使用裝置代碼登入
+account.methodsHint,Microsoft 登入頁面將在預設瀏覽器中開啟。若您偏好手動輸入代碼，請使用裝置代碼。
+account.browserWaiting,請在瀏覽器中完成登入…
+account.browserHint,啟動器將自動擷取回應（本機 127.0.0.1 回呼）。
+account.deviceEnter,開啟頁面並輸入以下代碼：
+account.open,開啟 {host}
+account.deviceWaiting,等待核准中…
+account.logout,登出
+account.useThis,使用此帳戶
+settings.title,設定
+settings.section.general,一般與外觀
+settings.section.java,Java 與效能
+settings.section.integrations,整合與 API
+settings.section.diagnostics,診斷
+settings.gen.language,語言
+settings.gen.interfaceLanguage,介面語言
+settings.gen.auto,自動（跟隨系統）
+settings.gen.languageHint,目前：{lang}。額外語言 (★) 從 locales/ 資料夾中的 *.json 檔案載入。
+settings.gen.dataDir,資料目錄
+settings.gen.dataDirPath,路徑
+settings.gen.openFolder,開啟資料夾
+settings.gen.behavior,啟動器行為
+settings.gen.afterLaunch,遊戲啟動後
+settings.gen.afterConsole,切換至主控台
+settings.gen.afterNothing,不執行任何動作
+settings.gen.afterMinimize,最小化啟動器
+settings.gen.channel,更新通道
+settings.java.runtimes,Java 執行環境
+settings.java.runtimesHint,獨立隔離的 Eclipse Temurin 執行環境 – 不會更動您的系統 Java。遊戲啟動時若缺少 Java 將自動下載。
+settings.java.downloading,下載中
+settings.java.extracting,解壓縮中
+settings.java.notInstalled,Eclipse Temurin (JRE) – 未下載
+settings.java.detected,偵測到的系統 Java
+settings.java.none,系統上找不到 Java。
+settings.java.default,預設 Java
+settings.java.auto,自動（建議）
+settings.java.customPath,…或輸入自訂的 java 路徑
+settings.perf.ram,預設記憶體 (RAM)
+settings.perf.ramHint,此系統可用上限：{max} GB。每個執行個體可個別覆寫此設定。
+settings.perf.jvm,JVM 參數
+settings.perf.jvmArgs,額外參數
+settings.perf.jvmHint,每次啟動遊戲時附加（以空格分隔）。
+settings.perf.preset.aikar,GC 旗標（溫和）
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft 帳戶
+settings.int.notSignedIn,未登入
+settings.int.signInHint,登入以使用正版帳戶遊玩
+settings.int.active,作用中
+settings.int.manage,管理帳戶…
+settings.int.keys,API 金鑰
+settings.int.cfKey,CurseForge API 金鑰（選填）
+settings.int.azure,自訂 AZURE_CLIENT_ID（選填）
+settings.int.azureHint,選填。留空 = 使用啟動器內建的用戶端 ID。自訂 Azure 應用程式必須是具有 http://localhost 重新導向並啟用「allow public client flows」的公用用戶端。
+settings.int.cache,快取
+settings.int.cacheHint,移除版本資訊清單與 cache/tmp（已下載的模組包、安裝程式）；保留 cache/loaders 中的載入器標記。已下載的遊戲與函式庫（runtime/）以及設定檔（instances/）不受影響。
+settings.int.clearCache,清除快取
+settings.int.cacheCleared,快取已清除（釋放了 {size}）。
+settings.diag.about,關於
+settings.diag.version,版本
+settings.diag.system,系統
+settings.diag.channel,通道
+settings.diag.exportHint,匯出將建立一個 .zip 壓縮檔，內含啟動器主控台日誌、系統資訊、設定（不含金鑰）與遊戲日誌。
+settings.diag.export,匯出日誌 (.zip)
+settings.diag.openExports,開啟匯出資料夾
+settings.diag.exported,已儲存：{path}
+nav.expand,展開側邊欄
+nav.collapse,收合側邊欄
+account.switch,切換帳戶
+inst.menu,更多操作
+inst.settings,執行個體設定
+icon.title,執行個體圖示
+icon.upload,上傳圖片…
+icon.remove,移除圖片
+account.none,無帳戶
+accounts.title,帳戶與外觀 (Skin)
+accounts.subtitle,多重 Microsoft 與離線帳戶管理、3D 預覽以及外觀庫
+accounts.add,新增其他帳戶
+accounts.addOffline,新增離線帳戶
+accounts.list,帳戶
+accounts.empty,尚無帳戶 – 新增一個帳戶即可開始遊玩。
+accounts.active,作用中
+accounts.setActive,設為作用中
+accounts.remove,移除
+accounts.confirmRemove,確定要從啟動器中移除帳戶 {name} 嗎？
+accounts.preview,3D 預覽
+accounts.noSkin,沒有可顯示的外觀
+accounts.offlineNoSkin,離線帳戶沒有外觀 – 請從外觀庫中選擇一款外觀進行預覽
+accounts.anim.walk,行走
+accounts.anim.run,奔跑
+accounts.anim.idle,站立
+accounts.model,模型
+accounts.cape,披風
+accounts.refresh,重新整理帳戶資料
+accounts.refreshed,帳戶資料已重新整理
+skins.library,外觀庫
+skins.upload,上傳外觀 (.png)
+skins.empty,上傳 64x64 或 64x32 的 PNG 檔案以建立您自己的外觀庫。
+skins.preview,3D 預覽
+skins.apply,套用至 Minecraft 帳戶
+skins.applied,外觀已套用至您的 Minecraft 帳戶
+skins.msOnly,請選擇一個 Microsoft 帳戶
+browse.clearTags,清除標籤
+missing.title,需手動下載的檔案
+missing.intro,「{name}」的部分檔案無法自動下載。其餘部分已安裝 – 請從其他來源補齊缺少的檔案或在瀏覽器中下載。
+missing.progress,已偵測到 {done} / {total}
+missing.allDone,所有檔案均已找到並新增至設定檔。
+missing.download,開啟頁面
+missing.hint,下載到「下載」資料夾中的 .jar 檔案將被自動偵測並複製到 mods/ 資料夾。
+common.close,關閉
+browse.zipHint,從 .zip 檔案（CurseForge）匯入 – 將檔案拖放至視窗中或貼上其路徑
+browse.zipImport,匯入
+missing.fromModrinth,從 Modrinth 安裝缺少的項目
+missing.modrinthResult,已從 Modrinth 下載：{found}。仍需手動下載：{left}。
+missing.fromCurseforge,從 CurseForge 安裝缺少的項目
+missing.curseforgeResult,已從 CurseForge 下載：{found}。仍需手動下載：{left}。
+theme.title,介面主題
+theme.dark,深色
+theme.neutral,中性灰
+theme.light,淺色
+theme.create,建立自訂主題
+theme.edit,編輯主題
+theme.delete,刪除主題
+theme.export,匯出主題 (.json)
+theme.import,匯入主題 (.json)
+theme.openExports,開啟匯出資料夾
+theme.confirmDelete,確定要刪除主題「{name}」嗎？
+theme.name,主題名稱
+theme.namePlaceholder,我的主題
+theme.base,基礎主題
+theme.color.bg,主背景
+theme.color.panel,卡片與表面
+theme.color.sidebar,側邊欄
+theme.color.border,邊框
+theme.color.accent,強調色
+theme.color.text,主要文字
+theme.color.muted,次要文字
+theme.liveHint,變更將立即套用至整個啟動器；點擊「取消」可還原先前的主題。
+theme.exported,已儲存：{path}
+theme.imported,已匯入主題「{name}」
+theme.importFailed,無法匯入主題
+locale.exportTitle,社群翻譯
+locale.import,匯入翻譯 (.json / .csv)
+locale.hint,"每種語言皆為 custom/locales/ 中的一個 CSV 檔案，包含兩欄：key,value (UTF-8)。編輯檔案後點擊「從磁碟重新載入翻譯」即可生效 – 無需重新啟動。缺少的鍵值將退回顯示英文。"
+locale.exported,已儲存：{path}
+locale.importFailed,無法讀取翻譯檔案
+locale.code,語言代碼（例如 de）
+locale.name,語言名稱
+locale.stats,已翻譯 {done} / {total} 個片語
+locale.unknown,已忽略 {n} 個未知鍵值
+locale.save,儲存語言
+locale.badCode,"語言代碼：2–12 個字元（a–z, 0–9, - _）"
+locale.saved,已新增語言「{name}」({code}) – 現已出現在語言清單中。
+queue.title,工作佇列
+queue.queued,排隊中
+queue.waiting,+{n} 個排隊中
+queue.installingGame,正在安裝遊戲：{name}
+folders.root,設定 (settings.json) 與帳戶 (accounts.json)
+folders.instances,獨立的玩家設定檔與模組包 – 每個設定檔一個資料夾
+folders.runtime,共用遊戲檔案：assets/、libraries/、versions/、natives/ 與 java/（Temurin 執行環境）
+folders.custom,您的自訂資源：themes/（主題）、locales/（翻譯）、skins/（外觀庫）
+folders.cache,快取與暫存檔案（可安全清除）
+folders.exports,匯出的日誌、主題與翻譯範本
+common.add,新增
+global.title,全域 Minecraft 設定
+global.hint,所有設定檔的預設值。每個設定檔可直接使用或在其設定中覆寫為自訂值。
+global.ramMin,最小記憶體 (Xms)
+global.window,遊戲視窗
+global.fullscreen,全螢幕
+global.resolution,視窗解析度（寬 × 高）
+global.resolutionHint,留空或填 0 = 使用遊戲預設解析度。
+global.useGlobal,使用全域設定
+global.current,全域設定：記憶體 {min}–{ram} GB（可在 設定 → Java 與效能 中變更）。
+fav.title,最愛
+fav.open,最愛
+fav.add,新增至最愛
+fav.addShort,新增至最愛
+fav.addTitle,新增至最愛：{name}
+fav.added,已新增至最愛：{name}
+fav.mcVersions,支援的 Minecraft 版本
+fav.allVersions,所有版本
+fav.loaders,支援的載入器
+fav.anyLoader,任意
+fav.loadersHintMod,請至少選擇一個此模組支援的載入器。
+fav.loadersHintPack,光影包與資源包通常不依賴載入器 – 保持「任意」即可。
+fav.kind.mod,模組
+fav.kind.shader,光影包
+fav.kind.resourcepack,資源包
+fav.forInstance,設定檔「{name}」 – Minecraft {mc}，{loader}
+fav.onlyMatching,僅顯示符合此設定檔的項目
+fav.empty,此分類下尚無最愛項目。
+fav.edit,編輯版本與載入器
+fav.remove,從最愛移除
+fav.apply,套用符合的最愛項目 ({n})
+fav.result,已新增：{copied}，已略過（已存在）：{skipped}，失敗：{failed}。
+fav.withNew,在新增設定檔中包含符合的最愛項目（模組、光影包、資源包）
+pack.tabItems,項目
+pack.tabPacks,合集包
+pack.new,新增合集包
+pack.name,合集包名稱
+pack.namePlaceholder,例如：效能最佳化與實用工具
+pack.items,內容（已選 {n} 項）
+pack.none,您尚未建立任何合集包。
+pack.count,{n} 項
+pack.pickInstance,選擇一個設定檔…
+pack.addToInstance,將合集包新增至執行個體
+pack.createInstance,從此合集包建立執行個體
+pack.createTitle,來自合集包的執行個體：{name}
+pack.create,建立執行個體（{n} 項）
+pack.empty,合集包為空。
+pack.compatible,相容
+pack.universal,通用 / 光影包 / 資源包
+pack.unsupported,不支援此版本 — 將被略過
+pack.skipped,已略過
+upd.title,模組更新
+upd.check,檢查模組更新
+upd.globalButton,模組更新
+upd.profiles,要檢查的設定檔
+upd.all,全部
+upd.none,無
+upd.noModded,沒有已安裝載入器的設定檔（Fabric/Forge/NeoForge）。
+upd.upToDate,所有模組均已是最新版本。
+upd.found,可用更新：{n}
+upd.disabled,已停用
+upd.updateSelected,更新所選 ({n})
+upd.queued,更新已新增至工作佇列 – 可在側邊欄檢視進度。
+upd.task,模組更新：{name} ({n})
+splash.loading,正在初始化…
+splash.ready,就緒
+upd.short,更新
+inst.running,執行中
+inst.updates,{n} 個更新
+inst.modsN,{n} 個模組
+inst.never,從未
+settings.section.updates,更新
+settings.section.notifications,通知
+settings.section.about,關於
+about.title,關於 Octopus Launcher
+about.tagline,一款輕量級、開源的 Minecraft 啟動器，支援完全隔離的設定檔。
+about.author,作者
+about.license,授權條款
+about.stack,技術堆疊
+about.platform,系統
+about.repo,GitHub 存放庫
+about.report,回報問題
+about.dirs,資料資料夾
+upd.l.title,啟動器更新
+upd.l.installed,已安裝版本
+upd.l.lastCheck,上次檢查
+upd.l.never,從未
+upd.l.auto,啟動時自動檢查更新
+upd.l.checkNow,立即檢查更新
+upd.l.available,發現新版本：{v}
+upd.l.download,前往下載
+upd.l.upToDate,您已擁有目前所選通道中的最新版本 ({v})。
+upd.l.noReleases,{channel} 通道尚無發布版本。
+notif.title,通知
+notif.empty,尚無通知。
+notif.markRead,全部標示為已讀
+notif.clear,清除全部
+notif.now,剛剛
+notif.minAgo,{n} 分鐘前
+notif.hAgo,{n} 小時前
+notif.dAgo,{n} 天前
+notif.show,顯示
+notif.openConsole,開啟主控台
+notif.launcherUpdate,Octopus Launcher 有可用更新：{v}
+notif.modUpdates,「{name}」中有 {n} 個模組可更新
+notif.taskDone,已完成：{title}
+notif.taskFailed,工作失敗：{title}
+notif.launchFailed,無法啟動遊戲
+notif.gameCrashed,遊戲已結束，結束代碼：{code}
+notif.settingsTitle,通知類別
+notif.settingsHint,選擇啟動器向您發送哪些通知（標題列中的鈴鐺圖示）。
+notif.cat.launcherUpdate,Octopus Launcher 更新
+notif.cat.modUpdates,設定檔中可用的模組更新
+notif.cat.downloads,已完成的佇列工作與下載
+notif.cat.errors,啟動錯誤與遊戲當機
+notif.system,系統通知
+notif.systemToggle,同時顯示原生系統通知
+notif.systemHint,需要系統權限；適用於上方已啟用的通知類別。
+nav.about,關於
+common.next,下一步
+locale.openFolder,開啟翻譯資料夾 (custom/locales/)
+locale.exportTemplate,匯出 CSV 範本
+locale.reload,從磁碟重新載入翻譯
+locale.reloaded,翻譯已重新載入（共 {n} 種語言）。
+settings.gen.channel.release,正式版 (Release)
+settings.gen.channelDesc.release,x.x.x 格式的官方正式版本 – 經過充分測試，推薦大多數玩家使用。
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – 內部測試建置 (x.x.x-notr) 及更新的正式版；可能不夠穩定。
+wiz.step,第 {n} 步，共 {total} 步
+wiz.back,上一步
+wiz.next,下一步
+wiz.skip,略過設定
+wiz.finish,完成並開始
+wiz.welcome.title,歡迎使用 Octopus Launcher
+wiz.welcome.text,讓我們先完成幾項基本設定。您之後隨時可以在「設定」中修改所有內容。
+wiz.theme.title,選擇外觀
+wiz.theme.text,主題將立即套用。
+wiz.account.title,Microsoft 帳戶
+wiz.account.text,登入您的 Microsoft 帳戶以開始遊玩。僅支援官方 Microsoft 帳戶。
+wiz.account.signedAs,已登入為 {name}
+wiz.account.skipHint,您可以略過此步驟，稍後從側邊欄登入。
+wiz.account.skip,暫時略過
+wiz.perf.title,效能與更新
+wiz.perf.text,選擇 Minecraft 的預設記憶體大小與更新通道。
+wiz.perf.recommended,此系統建議值：{n} GB（偵測到 {total} GB 記憶體）。
+wiz.perf.useRecommended,使用建議值
+wiz.perf.dataDir,資料資料夾
+wiz.perf.dataDirHint,執行個體、遊戲檔案與您的自訂資源均儲存於此處。
+wiz.summary.title,摘要
+wiz.summary.text,檢查您的選擇並完成設定。
+wiz.summary.noAccount,未登入
+settings.gen.onboarding,首次執行設定
+settings.gen.onboardingHint,重新執行設定精靈以檢視語言、主題、帳戶、記憶體與更新通道。
+settings.gen.onboardingBtn,執行設定精靈
+nav.roadmap,路線圖
+roadmap.title,路線圖
+roadmap.subtitle,Octopus Launcher 的規劃中與進行中的工作。
+roadmap.updated,更新於 {time}
+roadmap.refresh,重新整理
+roadmap.openBoard,開啟看板
+roadmap.retry,重試
+roadmap.errorTitle,無法載入路線圖
+roadmap.error,請檢查網路連線後再試一次。
+roadmap.empty,路線圖中沒有作用中的清單。
+roadmap.emptyColumn,沒有卡片
+roadmap.col.ideas,想法
+roadmap.col.planned,已規劃
+roadmap.col.inprogress,進行中
+roadmap.col.done,已完成

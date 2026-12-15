@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,العربية
+common.cancel,إلغاء
+common.clear,مسح
+common.download,تنزيل
+common.loading,جارٍ التحميل…
+common.loadMore,تحميل المزيد
+common.remove,إزالة
+common.save,حفظ
+common.search,بحث…
+window.minimize,تصغير
+window.maximize,تكبير
+window.restore,استعادة
+window.close,إغلاق
+nav.instances,النسخ
+nav.browse,متصفح المحتوى
+nav.settings,الإعدادات
+nav.console,وحدة التحكم
+top.noInstance,لا توجد نسخة نشطة
+top.preparing,جارٍ التحضير…
+top.running,اللعبة قيد التشغيل
+top.ready,جاهز للعب
+app.gameExited,تم إغلاق اللعبة (رمز الخروج: {code})
+play.play,العب
+play.playBig,العب
+play.preparing,جارٍ التحضير…
+play.preparingShort,جارٍ التحضير…
+play.stop,إيقاف
+play.stopBig,إيقاف
+inst.title,النسخ
+inst.count,{n} نسخة · لكل منها مجلدها وتعديلاتها وعوالمها الخاصة
+inst.new,نسخة جديدة
+inst.emptyTitle,ليس لديك أي نسخ بعد
+inst.emptyText,أنشئ نسخة Vanilla أو Fabric أو Forge أو NeoForge، أو ثبّت حزمة تعديلات جاهزة من متصفح المحتوى.
+inst.createFirst,أنشئ نسختك الأولى
+inst.mods,التعديلات
+inst.playtime,وقت اللعب
+new.title,نسخة جديدة
+new.name,الاسم
+new.namePlaceholder,مثال: Vanilla 1.21
+new.mcVersion,إصدار Minecraft
+new.choose,اختر…
+new.change,تغيير
+new.loader,المُحمِّل (Loader)
+new.colorIcon,اللون والأيقونة
+new.create,إنشاء النسخة
+picker.title,اختر إصدار Minecraft
+picker.release,الإصدارات الرسمية
+picker.snapshot,الإصدارات التجريبية (Snapshots)
+picker.old,الإصدارات القديمة
+picker.all,الكل
+picker.error,تعذر تحميل قائمة الإصدارات: {error}
+console.title,وحدة التحكم
+console.clear,مسح
+console.empty,ستظهر هنا سجلات المشغّل واللعبة.
+list.enabled,{on}/{total} مفعّل
+list.noMods,هذه النسخة لا تدعم التعديلات
+list.disable,تعطيل
+list.enable,تفعيل
+list.remove,إزالة
+list.empty.mods,لا توجد تعديلات مثبّتة
+list.empty.shaderpacks,لا توجد مظللات (Shaders)
+list.empty.resourcepacks,لا توجد حزم موارد
+list.empty.saves,لا توجد عوالم – ستظهر بعد أول عملية حفظ
+java.launcher,المشغّل
+java.system,النظام
+detail.allInstances,جميع النسخ
+detail.modsCount,{n} تعديل
+detail.tab.overview,نظرة عامة
+detail.tab.mods,التعديلات
+detail.tab.shaders,المظللات
+detail.tab.packs,حزم الموارد
+detail.tab.saves,العوالم
+detail.addMods,+ إضافة تعديلات
+detail.addShaders,+ إضافة مظللات
+detail.addPacks,+ إضافة حزم موارد
+detail.launchSettings,إعدادات التشغيل
+detail.name,اسم النسخة
+detail.ram,الذاكرة (RAM)
+detail.javaAuto,افتراضي / تلقائي
+detail.info,المعلومات والإجراءات
+detail.created,تاريخ الإنشاء
+detail.lastPlayed,آخر لعب
+detail.dir,المجلد
+detail.openFolder,فتح المجلد
+detail.duplicate,تكرار
+detail.confirmDelete,هل تريد الحذف حقاً؟
+detail.delete,حذف النسخة
+kind.mod,التعديلات
+kind.modpack,حزم التعديلات
+kind.shader,المظللات
+kind.resourcepack,حزم الموارد
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,الأكثر شعبية
+sort.newest,الأحدث
+sort.updated,المحدّثة مؤخراً
+sort.relevance,الأكثر صلة
+browse.source,المصدر
+browse.targetInstance,النسخة المستهدفة
+browse.packCreatesInstance,تُنشئ حزمة التعديلات نسخة جديدة بإصدار MC والمُحمِّل المناسبين.
+browse.noInstances,لا توجد نسخ
+browse.sort,الفرز
+browse.categories,الفئات
+browse.catsModrinthOnly,التصفية حسب الفئة تعمل مع Modrinth فقط.
+browse.search,ابحث في {kind}…
+browse.searching,جارٍ البحث…
+browse.noResults,لا توجد نتائج
+browse.noInstance,أنشئ نسخة أولاً في تبويب النسخ.
+browse.vanillaNoMods,تستخدم النسخة «{name}» مُحمِّل Vanilla – تتطلب التعديلات نسخة Fabric أو Forge أو NeoForge.
+browse.needCfKey,لا يوجد مفتاح CurseForge API – أدخله في الإعدادات ← التكاملات وواجهة برمجة التطبيقات.
+cat.optimization,تحسين الأداء
+cat.technology,التكنولوجيا
+cat.adventure,المغامرة
+cat.magic,السحر
+cat.decoration,الزينة
+cat.equipment,المعدات
+cat.mobs,الكائنات
+cat.worldgen,توليد العالم
+cat.storage,التخزين
+cat.food,الطعام
+cat.utility,الأدوات
+cat.library,المكتبات
+cat.lightweight,خفيف
+cat.quests,المهام
+cat.combat,القتال
+cat.multiplayer,اللعب الجماعي
+cat.kitchen-sink,شامل (Kitchen sink)
+cat.realistic,واقعي
+cat.semi-realistic,شبه واقعي
+cat.vanilla-like,شبيه بالأصل (Vanilla-like)
+cat.cartoon,كرتوني
+cat.fantasy,خيالي
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,بسيط
+cat.themed,ذو طابع
+cat.tweaks,تحسينات طفيفة
+project.back,رجوع
+project.openInBrowser,فتح في المتصفح
+project.tab.overview,نظرة عامة
+project.tab.gallery,المعرض
+project.tab.versions,الإصدارات
+project.downloads,التنزيلات
+project.downloadsShort,تنزيل
+project.followers,المتابعون
+project.published,تاريخ النشر
+project.updated,آخر تحديث
+project.license,الترخيص
+project.loaders,المُحمِّلات
+project.noDescription,لا يوجد وصف.
+project.noGallery,لا يحتوي هذا المشروع على معرض صور.
+project.noVersions,لا توجد إصدارات مطابقة لعوامل التصفية المحددة.
+project.noChangelog,لا يوجد سجل تغييرات.
+project.targetInstance,تثبيت في
+project.newInstance,نسخة جديدة
+project.mcVersion,إصدار Minecraft
+project.allVersions,جميع الإصدارات
+project.loader,المُحمِّل
+project.allLoaders,الكل
+project.changelog,سجل التغييرات
+project.hideChangelog,إخفاء
+project.install,تثبيت
+project.createInstance,إنشاء نسخة
+project.installed,مثبّت
+project.installedDeps,مثبّت (+{n} تبعيات)
+project.instanceCreated,تم إنشاء النسخة
+project.incompatible,غير متوافق مع النسخة المحددة
+project.noGameVersion,لا يحدد هذا الإصدار إصدار Minecraft متوافقاً.
+project.noLoader,لا يدعم هذا الإصدار أي مُحمِّل يمكننا تثبيته (Fabric / Forge / NeoForge).
+project.type.release,رسمي
+project.type.beta,تجريبي (Beta)
+project.type.alpha,ألفا (Alpha)
+account.title,الحساب
+account.offline,دون اتصال
+account.offlineShort,OFF
+account.nick,اسم المستخدم
+account.useOffline,استخدام حساب دون اتصال
+account.signedIn,تم تسجيل الدخول
+account.loginFailed,فشل تسجيل الدخول
+account.loginBrowser,تسجيل الدخول عبر موقع Microsoft
+account.reloginBrowser,إعادة تسجيل الدخول عبر موقع Microsoft
+account.loginDevice,تسجيل الدخول برمز الجهاز
+account.methodsHint,ستفتح صفحة تسجيل الدخول إلى Microsoft في متصفحك الافتراضي. استخدم رمز الجهاز إذا كنت تفضل إدخال الرمز يدوياً.
+account.browserWaiting,أكمل تسجيل الدخول في متصفحك…
+account.browserHint,يلتقط المشغّل الاستجابة تلقائياً (رد محلي عبر 127.0.0.1).
+account.deviceEnter,افتح الصفحة وأدخل الرمز:
+account.open,فتح {host}
+account.deviceWaiting,بانتظار الموافقة…
+account.logout,تسجيل الخروج
+account.useThis,استخدام هذا الحساب
+settings.title,الإعدادات
+settings.section.general,عام والمظهر
+settings.section.java,Java والأداء
+settings.section.integrations,التكاملات وواجهة برمجة التطبيقات
+settings.section.diagnostics,التشخيص
+settings.gen.language,اللغة
+settings.gen.interfaceLanguage,لغة الواجهة
+settings.gen.auto,تلقائي (النظام)
+settings.gen.languageHint,النشطة: {lang}. يتم تحميل اللغات الإضافية (★) من ملفات *.json في مجلد locales/.
+settings.gen.dataDir,مجلد البيانات
+settings.gen.dataDirPath,المسار
+settings.gen.openFolder,فتح المجلد
+settings.gen.behavior,سلوك المشغّل
+settings.gen.afterLaunch,بعد بدء اللعبة
+settings.gen.afterConsole,التبديل إلى وحدة التحكم
+settings.gen.afterNothing,عدم فعل شيء
+settings.gen.afterMinimize,تصغير المشغّل
+settings.gen.channel,قناة التحديثات
+settings.java.runtimes,بيئات تشغيل Java
+settings.java.runtimesHint,بيئات Eclipse Temurin معزولة خاصة بالمشغّل – تبقى بيئة Java الخاصة بنظامك دون تغيير. يتم تنزيل Java المفقودة تلقائياً عند بدء اللعبة.
+settings.java.downloading,جارٍ التنزيل
+settings.java.extracting,جارٍ الاستخراج
+settings.java.notInstalled,Eclipse Temurin (JRE) – غير منزّل
+settings.java.detected,إصدارات Java المكتشفة في النظام
+settings.java.none,لم يتم العثور على Java في النظام.
+settings.java.default,Java الافتراضية
+settings.java.auto,تلقائي (موصى به)
+settings.java.customPath,…أو أدخل مساراً مخصصاً لملف java
+settings.perf.ram,الذاكرة الافتراضية (RAM)
+settings.perf.ramHint,المتاح على هذا النظام: حتى {max} جيجابايت. يمكن لكل نسخة تجاوز هذا الإعداد.
+settings.perf.jvm,وسائط JVM
+settings.perf.jvmArgs,وسائط إضافية
+settings.perf.jvmHint,تُضاف عند كل تشغيل للعبة (مفصولة بمسافات).
+settings.perf.preset.aikar,إعدادات GC (خفيفة)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,حساب Microsoft
+settings.int.notSignedIn,غير مسجّل الدخول
+settings.int.signInHint,سجّل الدخول للعب بحساب رسمي
+settings.int.active,نشط
+settings.int.manage,إدارة الحساب…
+settings.int.keys,مفاتيح API
+settings.int.cfKey,مفتاح CurseForge API (اختياري)
+settings.int.azure,معرّف AZURE_CLIENT_ID مخصص (اختياري)
+settings.int.azureHint,اختياري. فارغ = معرّف العميل المدمج في المشغّل. يجب أن يكون تطبيق Azure المخصص عميلاً عاماً مع إعادة توجيه http://localhost وتفعيل خيار «allow public client flows».
+settings.int.cache,ذاكرة التخزين المؤقت
+settings.int.cacheHint,يزيل بيان الإصدارات ومجلد cache/tmp (الحزم والمثبّتات المنزّلة)؛ يتم الاحتفاظ بعلامات cache/loaders. لا تتأثر الألعاب والمكتبات (runtime/) والملفات الشخصية (instances/).
+settings.int.clearCache,مسح ذاكرة التخزين المؤقت
+settings.int.cacheCleared,تم مسح ذاكرة التخزين المؤقت (تم تحرير {size}).
+settings.diag.about,حول البرنامج
+settings.diag.version,الإصدار
+settings.diag.system,النظام
+settings.diag.channel,القناة
+settings.diag.exportHint,يُنشئ التصدير ملف .zip يحتوي على وحدة تحكم المشغّل ومعلومات النظام والإعدادات (بدون المفاتيح) وسجلات اللعبة.
+settings.diag.export,تصدير السجلات (.zip)
+settings.diag.openExports,فتح مجلد التصدير
+settings.diag.exported,تم الحفظ: {path}
+nav.expand,توسيع اللوحة
+nav.collapse,طيّ اللوحة
+account.switch,تبديل الحساب
+inst.menu,المزيد من الإجراءات
+inst.settings,إعدادات النسخة
+icon.title,أيقونة النسخة
+icon.upload,رفع صورة…
+icon.remove,إزالة الصورة
+account.none,لا يوجد حساب
+accounts.title,الحسابات والمظاهر (Skins)
+accounts.subtitle,حسابات Microsoft وحسابات دون اتصال متعددة، ومعاينة ثلاثية الأبعاد ومكتبة مظاهر
+accounts.add,إضافة حساب آخر
+accounts.addOffline,إضافة حساب دون اتصال
+accounts.list,الحسابات
+accounts.empty,لا توجد حسابات بعد – أضف حساباً للبدء باللعب.
+accounts.active,نشط
+accounts.setActive,تعيين كنشط
+accounts.remove,إزالة
+accounts.confirmRemove,هل تريد إزالة الحساب {name} من المشغّل؟
+accounts.preview,معاينة ثلاثية الأبعاد
+accounts.noSkin,لا يوجد مظهر لعرضه
+accounts.offlineNoSkin,لا تحتوي الحسابات دون اتصال على مظهر – اختر مظهراً من المكتبة لمعاينته
+accounts.anim.walk,مشي
+accounts.anim.run,ركض
+accounts.anim.idle,خمول
+accounts.model,النموذج
+accounts.cape,الرداء
+accounts.refresh,تحديث بيانات الحساب
+accounts.refreshed,تم تحديث بيانات الحساب
+skins.library,مكتبة المظاهر
+skins.upload,رفع مظهر (.png)
+skins.empty,ارفع ملفات PNG بأبعاد 64x64 أو 64x32 لإنشاء مكتبتك الخاصة.
+skins.preview,معاينة ثلاثية الأبعاد
+skins.apply,تطبيق على حساب Minecraft
+skins.applied,تم تطبيق المظهر على حساب Minecraft الخاص بك
+skins.msOnly,اختر حساب Microsoft
+browse.clearTags,مسح الوسوم
+missing.title,ملفات للتنزيل اليدوي
+missing.intro,تعذر تنزيل بعض ملفات «{name}» تلقائياً. تم تثبيت البقية – أكمل النقص من مصدر آخر أو نزّلها عبر متصفحك.
+missing.progress,تم اكتشاف {done} من أصل {total}
+missing.allDone,تم العثور على جميع الملفات وإضافتها إلى الملف الشخصي.
+missing.download,فتح الصفحة
+missing.hint,يتم اكتشاف ملفات .jar المنزّلة في مجلد التنزيلات تلقائياً ونسخها إلى mods/.
+common.close,إغلاق
+browse.zipHint,الاستيراد من ملف .zip (CurseForge) – أسقط الملف على النافذة أو الصق مساره
+browse.zipImport,استيراد
+missing.fromModrinth,تثبيت الملفات المفقودة من Modrinth
+missing.modrinthResult,تم التنزيل من Modrinth: {found}. المتبقي للتنزيل اليدوي: {left}.
+missing.fromCurseforge,تثبيت الملفات المفقودة من CurseForge
+missing.curseforgeResult,تم التنزيل من CurseForge: {found}. المتبقي للتنزيل اليدوي: {left}.
+theme.title,سمة الواجهة
+theme.dark,داكن
+theme.neutral,رمادي محايد
+theme.light,فاتح
+theme.create,إنشاء سمة مخصصة
+theme.edit,تعديل السمة
+theme.delete,حذف السمة
+theme.export,تصدير السمة (.json)
+theme.import,استيراد سمة (.json)
+theme.openExports,فتح مجلد التصدير
+theme.confirmDelete,هل تريد حذف السمة «{name}»؟
+theme.name,اسم السمة
+theme.namePlaceholder,سمتي
+theme.base,السمة الأساسية
+theme.color.bg,الخلفية الرئيسية
+theme.color.panel,البطاقات والأسطح
+theme.color.sidebar,الشريط الجانبي
+theme.color.border,الحدود
+theme.color.accent,لون التمييز
+theme.color.text,النص الأساسي
+theme.color.muted,النص الثانوي
+theme.liveHint,تُطبَّق التغييرات على المشغّل بالكامل فوراً؛ «إلغاء» يستعيد السمة السابقة.
+theme.exported,تم الحفظ: {path}
+theme.imported,تم استيراد السمة «{name}»
+theme.importFailed,تعذر استيراد السمة
+locale.exportTitle,ترجمات المجتمع
+locale.import,استيراد ترجمة (.json / .csv)
+locale.hint,"كل لغة هي ملف CSV في custom/locales/ بعمودين: key,value (UTF-8). عدّل الملف واضغط «إعادة تحميل الترجمات من القرص» – دون حاجة لإعادة التشغيل. المفاتيح المفقودة تعود إلى الإنجليزية."
+locale.exported,تم الحفظ: {path}
+locale.importFailed,تعذر قراءة الترجمة
+locale.code,رمز اللغة (مثال: ar)
+locale.name,اسم اللغة
+locale.stats,تمت ترجمة {done} من أصل {total} عبارة
+locale.unknown,تم تجاهل {n} مفتاح غير معروف
+locale.save,حفظ اللغة
+locale.badCode,"رمز اللغة: 2–12 حرفاً (a–z, 0–9, - _)"
+locale.saved,تمت إضافة اللغة «{name}» ({code}) – وهي موجودة الآن في قائمة اللغات.
+queue.title,قائمة انتظار المهام
+queue.queued,في الانتظار
+queue.waiting,+{n} في الانتظار
+queue.installingGame,جارٍ تثبيت اللعبة: {name}
+folders.root,الإعدادات (settings.json) والحسابات (accounts.json)
+folders.instances,ملفات تعريف وحزم تعديلات معزولة – مجلد واحد لكل ملف تعريف
+folders.runtime,ملفات اللعبة المشتركة: assets/ و libraries/ و versions/ و natives/ و java/ (بيئات Temurin)
+folders.custom,مواردك: themes/ و locales/ (الترجمات) و skins/ (مكتبة المظاهر)
+folders.cache,ذاكرة التخزين المؤقت والملفات المؤقتة (آمنة للمسح)
+folders.exports,السجلات والسمات وقوالب الترجمة المصدّرة
+common.add,إضافة
+global.title,إعدادات Minecraft العامة
+global.hint,القيم الافتراضية لجميع الملفات الشخصية. يمكن لأي ملف شخصي استخدامها أو تجاوزها بقيمه الخاصة في إعداداته.
+global.ramMin,الحد الأدنى للذاكرة (Xms)
+global.window,نافذة اللعبة
+global.fullscreen,ملء الشاشة
+global.resolution,دقة النافذة (العرض × الارتفاع)
+global.resolutionHint,فارغ أو 0 = الدقة الافتراضية للعبة.
+global.useGlobal,استخدام الإعدادات العامة
+global.current,عام: RAM {min}–{ram} جيجابايت (يمكن تغييره في الإعدادات ← Java والأداء).
+fav.title,المفضلة
+fav.open,المفضلة
+fav.add,إضافة إلى المفضلة
+fav.addShort,إضافة إلى المفضلة
+fav.addTitle,إضافة إلى المفضلة: {name}
+fav.added,تمت الإضافة إلى المفضلة: {name}
+fav.mcVersions,إصدارات Minecraft المدعومة
+fav.allVersions,جميع الإصدارات
+fav.loaders,المُحمِّلات المدعومة
+fav.anyLoader,أي مُحمِّل
+fav.loadersHintMod,اختر مُحمِّلاً واحداً على الأقل يعمل معه هذا التعديل.
+fav.loadersHintPack,لا تعتمد المظللات وحزم الموارد عادةً على المُحمِّل – أبقِ الخيار على «أي مُحمِّل».
+fav.kind.mod,التعديلات
+fav.kind.shader,المظللات
+fav.kind.resourcepack,حزم الموارد
+fav.forInstance,الملف الشخصي «{name}» – Minecraft {mc}، {loader}
+fav.onlyMatching,المطابقة لهذا الملف الشخصي فقط
+fav.empty,لا توجد عناصر مفضلة في هذه الفئة.
+fav.edit,تعديل الإصدارات والمُحمِّلات
+fav.remove,إزالة من المفضلة
+fav.apply,تطبيق العناصر المفضلة المطابقة ({n})
+fav.result,تمت الإضافة: {copied}، تم التخطي (موجود مسبقاً): {skipped}، فشل: {failed}.
+fav.withNew,تضمين العناصر المفضلة المطابقة (تعديلات، مظللات، حزم موارد) في الملف الشخصي الجديد
+pack.tabItems,العناصر
+pack.tabPacks,الحزم
+pack.new,حزمة جديدة
+pack.name,اسم الحزمة
+pack.namePlaceholder,مثال: Performance & QoL
+pack.items,المحتوى ({n} محدد)
+pack.none,ليس لديك أي حزم بعد.
+pack.count,{n} عنصر
+pack.pickInstance,اختر ملفاً شخصياً…
+pack.addToInstance,إضافة الحزمة إلى النسخة
+pack.createInstance,إنشاء نسخة من هذه الحزمة
+pack.createTitle,نسخة من الحزمة: {name}
+pack.create,إنشاء نسخة ({n} عنصر)
+pack.empty,الحزمة فارغة.
+pack.compatible,متوافق
+pack.universal,شامل / مظلل / حزمة موارد
+pack.unsupported,غير مدعوم لهذا الإصدار — سيتم تخطيه
+pack.skipped,تم التخطي
+upd.title,تحديثات التعديلات
+upd.check,التحقق من تحديثات التعديلات
+upd.globalButton,تحديثات التعديلات
+upd.profiles,الملفات الشخصية المطلوب فحصها
+upd.all,الكل
+upd.none,لا شيء
+upd.noModded,لا توجد ملفات شخصية معدّلة (Fabric/Forge/NeoForge).
+upd.upToDate,جميع التعديلات محدّثة.
+upd.found,التحديثات المتوفرة: {n}
+upd.disabled,معطّل
+upd.updateSelected,تحديث المحدد ({n})
+upd.queued,تمت إضافة التحديثات إلى قائمة انتظار المهام – تابع التقدم في اللوحة الجانبية.
+upd.task,تحديثات التعديلات: {name} ({n})
+splash.loading,جارٍ التهيئة…
+splash.ready,جاهز
+upd.short,التحديثات
+inst.running,قيد التشغيل
+inst.updates,{n} تحديث
+inst.modsN,{n} تعديل
+inst.never,أبداً
+settings.section.updates,التحديثات
+settings.section.notifications,الإشعارات
+settings.section.about,حول
+about.title,حول Octopus Launcher
+about.tagline,مشغّل Minecraft خفيف ومفتوح المصدر بملفات شخصية معزولة.
+about.author,المؤلف
+about.license,الترخيص
+about.stack,التقنيات
+about.platform,النظام
+about.repo,مستودع GitHub
+about.report,الإبلاغ عن خطأ
+about.dirs,مجلدات البيانات
+upd.l.title,تحديثات المشغّل
+upd.l.installed,الإصدار المثبّت
+upd.l.lastCheck,آخر تحقق
+upd.l.never,أبداً
+upd.l.auto,التحقق من التحديثات تلقائياً عند بدء التشغيل
+upd.l.checkNow,التحقق الآن
+upd.l.available,يتوفر إصدار جديد: {v}
+upd.l.download,الانتقال إلى التنزيل
+upd.l.upToDate,لديك أحدث إصدار ({v}) في القناة المحددة.
+upd.l.noReleases,لا توجد إصدارات في قناة {channel}.
+notif.title,الإشعارات
+notif.empty,لا توجد إشعارات.
+notif.markRead,تحديد الكل كمقروء
+notif.clear,مسح الكل
+notif.now,الآن
+notif.minAgo,منذ {n} د
+notif.hAgo,منذ {n} س
+notif.dAgo,منذ {n} ي
+notif.show,عرض
+notif.openConsole,فتح وحدة التحكم
+notif.launcherUpdate,يتوفر تحديث لبرنامج Octopus Launcher: {v}
+notif.modUpdates,{n} تحديثات للتعديلات في «{name}»
+notif.taskDone,اكتمل: {title}
+notif.taskFailed,فشلت المهمة: {title}
+notif.launchFailed,تعذر تشغيل اللعبة
+notif.gameCrashed,أُغلقت اللعبة برمز الخروج {code}
+notif.settingsTitle,فئات الإشعارات
+notif.settingsHint,اختر ما يبلغك به المشغّل (أيقونة الجرس في شريط العنوان).
+notif.cat.launcherUpdate,تحديثات Octopus Launcher
+notif.cat.modUpdates,تحديثات التعديلات المتوفرة في الملفات الشخصية
+notif.cat.downloads,مهام قائمة الانتظار والتنزيلات المكتملة
+notif.cat.errors,أخطاء التشغيل وتعطل اللعبة
+notif.system,إشعارات النظام
+notif.systemToggle,إظهار إشعارات النظام الأصلية أيضاً
+notif.systemHint,يتطلب إذن النظام؛ ينطبق على الفئات المفعّلة أعلاه.
+nav.about,حول
+common.next,التالي
+locale.openFolder,فتح مجلد الترجمات (custom/locales/)
+locale.exportTemplate,تصدير قالب CSV
+locale.reload,إعادة تحميل الترجمات من القرص
+locale.reloaded,تمت إعادة تحميل الترجمات ({n} لغة).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,إصدارات رسمية بصيغة x.x.x – مختبرة وموصى بها لمعظم اللاعبين.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – نسخ اختبار داخلية (x.x.x-notr) بالإضافة إلى إصدارات Release الأحدث؛ قد تكون غير مستقرة.
+wiz.step,الخطوة {n} من {total}
+wiz.back,رجوع
+wiz.next,التالي
+wiz.skip,تخطي الإعداد
+wiz.finish,إنهاء والبدء
+wiz.welcome.title,مرحباً بك في Octopus Launcher
+wiz.welcome.text,لنضبط بعض الأساسيات. يمكنك تغيير كل شيء لاحقاً من الإعدادات.
+wiz.theme.title,اختر مظهراً
+wiz.theme.text,يتم تطبيق السمة على الفور.
+wiz.account.title,حساب Microsoft
+wiz.account.text,سجّل الدخول بحساب Microsoft الخاص بك للعب. تُدعم حسابات Microsoft الرسمية فقط.
+wiz.account.signedAs,تم تسجيل الدخول باسم {name}
+wiz.account.skipHint,يمكنك تخطي هذه الخطوة وتسجيل الدخول لاحقاً من الشريط الجانبي.
+wiz.account.skip,تخطي الآن
+wiz.perf.title,الأداء والتحديثات
+wiz.perf.text,اختر الذاكرة الافتراضية للعبة Minecraft وقناة التحديثات.
+wiz.perf.recommended,الموصى به لهذا النظام: {n} جيجابايت (تم اكتشاف {total} جيجابايت من RAM).
+wiz.perf.useRecommended,استخدام التوصية
+wiz.perf.dataDir,مجلد البيانات
+wiz.perf.dataDirHint,تُحفظ هنا النسخ وملفات اللعبة ومواردك المخصصة.
+wiz.summary.title,الملخص
+wiz.summary.text,راجع اختياراتك وأنهِ الإعداد.
+wiz.summary.noAccount,غير مسجّل الدخول
+settings.gen.onboarding,الإعداد الأولي
+settings.gen.onboardingHint,أعد تشغيل معالج الإعداد لمراجعة اللغة والسمة والحساب والذاكرة وقناة التحديثات.
+settings.gen.onboardingBtn,تشغيل معالج الإعداد
+nav.roadmap,خارطة الطريق
+roadmap.title,خارطة الطريق
+roadmap.subtitle,الأعمال المخطط لها وقيد التنفيذ في Octopus Launcher.
+roadmap.updated,تم التحديث في {time}
+roadmap.refresh,تحديث
+roadmap.openBoard,فتح اللوحة
+roadmap.retry,إعادة المحاولة
+roadmap.errorTitle,تعذّر تحميل خارطة الطريق
+roadmap.error,تحقق من اتصالك بالإنترنت وحاول مرة أخرى.
+roadmap.empty,لا تحتوي خارطة الطريق على قوائم نشطة.
+roadmap.emptyColumn,لا توجد بطاقات
+roadmap.col.ideas,أفكار
+roadmap.col.planned,مخطط له
+roadmap.col.inprogress,قيد التنفيذ
+roadmap.col.done,مكتمل

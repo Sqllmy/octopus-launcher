@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Clock, FolderOpen, RefreshCw, Star, MoreHorizontal, Play, Puzzle, Settings, Square, Trash2 } from "lucide-react";
+import { FolderOpen, RefreshCw, Star, MoreHorizontal, Play, Settings, Square, Trash2 } from "lucide-react";
 import * as api from "../api";
 import logo from "../assets/Octopus_logo.png";
 import type { Instance } from "../api";
@@ -179,39 +179,37 @@ export default function InstancesView({
             const c = i.color || "#e12525";
             return (
               <div key={i.id} className="stagger-item" style={{ ["--n" as string]: n }}>
-                <article className="inst-card panel" style={{ ["--c" as string]: c }} onClick={() => onOpen(i.id)}>
-                  <div className="card-hero">
-                    <div className={`hero-blur ${i.iconData ? "" : "gen"}`} style={i.iconData ? { backgroundImage: `url(${i.iconData})` } : undefined} />
-                    <div className="hero-tint" />
-                    <div className="card-status">
-                      {active && phase === "running" && <span className="st run"><Play size={11} fill="currentColor" />{t("inst.running")}</span>}
-                      {active && phase === "installing" && <span className="st"><span className="spinner sm" />{t("play.preparingShort")}</span>}
-                      {!!updCounts[i.id] && <span className="st upd"><RefreshCw size={11} />{t("inst.updates", { n: updCounts[i.id] })}</span>}
+                <article className={`inst-card ${active ? "is-active" : ""}`} style={{ ["--c" as string]: c }} onClick={() => onOpen(i.id)}>
+                  <header className="ic-head">
+                    <InstIcon inst={i} size={52} radius={12} />
+                    <div className="ic-title">
+                      <h3 title={i.name}>{i.name}</h3>
+                      <p className="ic-ver">
+                        <span>Minecraft {i.mcVersion}</span>
+                        <i aria-hidden="true" />
+                        <span>{i.loader === "vanilla" ? "Vanilla" : `${LOADER_LABEL[i.loader]}${i.loaderVersion ? ` ${i.loaderVersion}` : ""}`}</span>
+                      </p>
                     </div>
-                    <InstIcon inst={i} size={84} radius={20} />
-                    <span className="loader-tag">
-                      {i.loader === "vanilla" ? "Vanilla" : LOADER_LABEL[i.loader]} {i.mcVersion}
-                    </span>
                     <CardMenu inst={i} busy={phase !== "idle"} onOpen={() => onOpen(i.id)} onDelete={() => onDelete(i.id)} />
-                  </div>
-                  <div className="card-body">
-                    <h3 title={i.name}>{i.name}</h3>
-                    <div className="card-tags">
-                      <span className="tag">Minecraft {i.mcVersion}</span>
-                      <span className="tag">{i.loader === "vanilla" ? "Vanilla" : `${LOADER_LABEL[i.loader]}${i.loaderVersion ? ` ${i.loaderVersion}` : ""}`}</span>
+                  </header>
+                  {((active && phase !== "idle") || !!updCounts[i.id]) && (
+                    <div className="ic-status">
+                      {active && phase === "running" && <span className="st run"><Play size={10} fill="currentColor" />{t("inst.running")}</span>}
+                      {active && phase === "installing" && <span className="st"><span className="spinner sm" />{t("play.preparingShort")}</span>}
+                      {!!updCounts[i.id] && <span className="st upd"><RefreshCw size={10} />{t("inst.updates", { n: updCounts[i.id] })}</span>}
                     </div>
-                    <div className="card-stats">
-                      <span title={t("inst.mods")}><Puzzle size={14} className="ic" />{t("inst.modsN", { n: i.modsCount ?? 0 })}</span>
-                      <span title={t("inst.playtime")}><Clock size={14} className="ic" />{fmtPlaytime(i.playtimeSecs)}</span>
-                      <span title={t("detail.lastPlayed")}><Play size={13} className="ic" />{i.lastPlayed ? fmtDate(i.lastPlayed, lang) : t("inst.never")}</span>
-                    </div>
-                    <PlayButton
-                      phase={phase}
-                      active={active}
-                      disabled={!accountOk || (phase !== "idle" && !active) || (phase === "installing" && active)}
-                      onClick={() => onPlay(i.id)}
-                    />
-                  </div>
+                  )}
+                  <dl className="ic-meta">
+                    <div><dt>{t("inst.mods")}</dt><dd>{i.modsCount ?? 0}</dd></div>
+                    <div><dt>{t("inst.playtime")}</dt><dd>{fmtPlaytime(i.playtimeSecs)}</dd></div>
+                    <div><dt>{t("detail.lastPlayed")}</dt><dd>{i.lastPlayed ? fmtDate(i.lastPlayed, lang) : t("inst.never")}</dd></div>
+                  </dl>
+                  <PlayButton
+                    phase={phase}
+                    active={active}
+                    disabled={!accountOk || (phase !== "idle" && !active) || (phase === "installing" && active)}
+                    onClick={() => onPlay(i.id)}
+                  />
                 </article>
               </div>
             );

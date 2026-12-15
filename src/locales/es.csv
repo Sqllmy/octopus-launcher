@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,Versiones oficiales con formato x.x.x: probadas y recomendadas para la mayoría de jugadores.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release: versiones de prueba internas (x.x.x-notr) y las versiones Release más nuevas; puede ser inestable.
+wiz.step,Paso {n} de {total}
+wiz.back,Atrás
+wiz.next,Siguiente
+wiz.skip,Omitir configuración
+wiz.finish,Terminar y empezar
+wiz.welcome.title,Te damos la bienvenida a Octopus Launcher
+wiz.welcome.text,Vamos a configurar lo básico. Podrás cambiarlo todo más tarde en Ajustes.
+wiz.theme.title,Elige una apariencia
+wiz.theme.text,El tema se aplica al instante.
+wiz.account.title,Cuenta de Microsoft
+wiz.account.text,Inicia sesión con tu cuenta de Microsoft para jugar. Solo se admiten cuentas oficiales de Microsoft.
+wiz.account.signedAs,Sesión iniciada como {name}
+wiz.account.skipHint,Puedes omitirlo e iniciar sesión más tarde desde la barra lateral.
+wiz.account.skip,Omitir por ahora
+wiz.perf.title,Rendimiento y actualizaciones
+wiz.perf.text,Elige la memoria predeterminada para Minecraft y el canal de actualizaciones.
+wiz.perf.recommended,Recomendado para este sistema: {n} GB (se detectaron {total} GB de RAM).
+wiz.perf.useRecommended,Usar la recomendación
+wiz.perf.dataDir,Carpeta de datos
+wiz.perf.dataDirHint,"Aquí se guardan las instancias, los archivos del juego y tus recursos personalizados."
+wiz.summary.title,Resumen
+wiz.summary.text,Revisa tus elecciones y termina la configuración.
+wiz.summary.noAccount,sin sesión iniciada
+settings.gen.onboarding,Configuración inicial
+settings.gen.onboardingHint,"Vuelve a ejecutar el asistente para revisar idioma, tema, cuenta, memoria y canal de actualizaciones."
+settings.gen.onboardingBtn,Ejecutar el asistente
+nav.roadmap,Hoja de ruta
+roadmap.title,Hoja de ruta
+roadmap.subtitle,Trabajo planificado y en curso de Octopus Launcher.
+roadmap.updated,Actualizado a las {time}
+roadmap.refresh,Actualizar
+roadmap.openBoard,Abrir tablero
+roadmap.retry,Reintentar
+roadmap.errorTitle,No se pudo cargar la hoja de ruta
+roadmap.error,Comprueba tu conexión a internet e inténtalo de nuevo.
+roadmap.empty,La hoja de ruta no tiene listas activas.
+roadmap.emptyColumn,Sin tarjetas
+roadmap.col.ideas,Ideas
+roadmap.col.planned,Planificado
+roadmap.col.inprogress,En curso
+roadmap.col.done,Hecho

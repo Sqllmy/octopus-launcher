@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,Versões oficiais no formato x.x.x – testadas e recomendadas para a maioria dos jogadores.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – versões de teste internas (x.x.x-notr) e versões Release mais novas; pode ser instável.
+wiz.step,Passo {n} de {total}
+wiz.back,Voltar
+wiz.next,Avançar
+wiz.skip,Pular configuração
+wiz.finish,Concluir e começar
+wiz.welcome.title,Bem-vindo ao Octopus Launcher
+wiz.welcome.text,Vamos configurar o básico. Você pode mudar tudo depois em Configurações.
+wiz.theme.title,Escolha a aparência
+wiz.theme.text,O tema é aplicado na hora.
+wiz.account.title,Conta Microsoft
+wiz.account.text,Entre com sua conta Microsoft para jogar. Apenas contas oficiais da Microsoft são suportadas.
+wiz.account.signedAs,Conectado como {name}
+wiz.account.skipHint,Você pode pular e entrar depois pela barra lateral.
+wiz.account.skip,Pular por enquanto
+wiz.perf.title,Desempenho e atualizações
+wiz.perf.text,Escolha a memória padrão do Minecraft e o canal de atualização.
+wiz.perf.recommended,Recomendado para este sistema: {n} GB ({total} GB de RAM detectados).
+wiz.perf.useRecommended,Usar recomendação
+wiz.perf.dataDir,Pasta de dados
+wiz.perf.dataDirHint,"Instâncias, arquivos do jogo e seus recursos personalizados ficam aqui."
+wiz.summary.title,Resumo
+wiz.summary.text,Revise suas escolhas e conclua a configuração.
+wiz.summary.noAccount,não conectado
+settings.gen.onboarding,Configuração inicial
+settings.gen.onboardingHint,"Execute o assistente novamente para revisar idioma, tema, conta, memória e canal de atualização."
+settings.gen.onboardingBtn,Executar assistente de configuração
+nav.roadmap,Roteiro
+roadmap.title,Roteiro
+roadmap.subtitle,Trabalho planejado e em andamento no Octopus Launcher.
+roadmap.updated,Atualizado às {time}
+roadmap.refresh,Atualizar
+roadmap.openBoard,Abrir quadro
+roadmap.retry,Tentar novamente
+roadmap.errorTitle,Não foi possível carregar o roteiro
+roadmap.error,Verifique sua conexão com a internet e tente novamente.
+roadmap.empty,O roteiro não tem listas ativas.
+roadmap.emptyColumn,Sem cartões
+roadmap.col.ideas,Ideias
+roadmap.col.planned,Planejado
+roadmap.col.inprogress,Em andamento
+roadmap.col.done,Concluído

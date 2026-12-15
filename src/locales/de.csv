@@ -474,3 +474,44 @@ settings.gen.channel.release,Release
 settings.gen.channelDesc.release,Offizielle Releases im Format x.x.x – getestet und für die meisten Spieler empfohlen.
 settings.gen.channel.notr,NotR
 settings.gen.channelDesc.notr,Not Release – interne Testversionen (x.x.x-notr) plus neuere Release-Versionen; kann instabil sein.
+wiz.step,Schritt {n} von {total}
+wiz.back,Zurück
+wiz.next,Weiter
+wiz.skip,Einrichtung überspringen
+wiz.finish,Abschließen und starten
+wiz.welcome.title,Willkommen bei Octopus Launcher
+wiz.welcome.text,Richten wir ein paar Grundlagen ein. Alles lässt sich später in den Einstellungen ändern.
+wiz.theme.title,Darstellung wählen
+wiz.theme.text,Das Design wird sofort angewendet.
+wiz.account.title,Microsoft-Konto
+wiz.account.text,"Melde dich mit deinem Microsoft-Konto an, um zu spielen. Es werden nur offizielle Microsoft-Konten unterstützt."
+wiz.account.signedAs,Angemeldet als {name}
+wiz.account.skipHint,Du kannst das überspringen und dich später über die Seitenleiste anmelden.
+wiz.account.skip,Vorerst überspringen
+wiz.perf.title,Leistung und Updates
+wiz.perf.text,Wähle den Standardspeicher für Minecraft und den Update-Kanal.
+wiz.perf.recommended,Empfohlen für dieses System: {n} GB ({total} GB RAM erkannt).
+wiz.perf.useRecommended,Empfehlung übernehmen
+wiz.perf.dataDir,Datenordner
+wiz.perf.dataDirHint,"Hier werden Instanzen, Spieldateien und deine eigenen Ressourcen gespeichert."
+wiz.summary.title,Zusammenfassung
+wiz.summary.text,Prüfe deine Auswahl und schließe die Einrichtung ab.
+wiz.summary.noAccount,nicht angemeldet
+settings.gen.onboarding,Ersteinrichtung
+settings.gen.onboardingHint,"Starte den Einrichtungsassistenten erneut, um Sprache, Design, Konto, Speicher und Update-Kanal zu prüfen."
+settings.gen.onboardingBtn,Einrichtungsassistent starten
+nav.roadmap,Roadmap
+roadmap.title,Roadmap
+roadmap.subtitle,Geplante und laufende Arbeiten am Octopus Launcher.
+roadmap.updated,Aktualisiert um {time}
+roadmap.refresh,Aktualisieren
+roadmap.openBoard,Board öffnen
+roadmap.retry,Erneut versuchen
+roadmap.errorTitle,Die Roadmap konnte nicht geladen werden
+roadmap.error,Prüfe deine Internetverbindung und versuche es erneut.
+roadmap.empty,Die Roadmap enthält keine aktiven Listen.
+roadmap.emptyColumn,Keine Karten
+roadmap.col.ideas,Ideen
+roadmap.col.planned,Geplant
+roadmap.col.inprogress,In Arbeit
+roadmap.col.done,Erledigt

@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Lietuvių
+common.cancel,Atšaukti
+common.clear,Išvalyti
+common.download,Atsisiųsti
+common.loading,Įkeliama…
+common.loadMore,Įkelti daugiau
+common.remove,Pašalinti
+common.save,Išsaugoti
+common.search,Ieškoti…
+window.minimize,Sumažinti
+window.maximize,Padidinti
+window.restore,Atkurti
+window.close,Uždaryti
+nav.instances,Profiliai
+nav.browse,Turinio naršyklė
+nav.settings,Nustatymai
+nav.console,Konsolė
+top.noInstance,Nėra aktyvaus profilio
+top.preparing,Ruošiama…
+top.running,Žaidimas veikia
+top.ready,Paruošta žaisti
+app.gameExited,Žaidimas baigė darbą (išėjimo kodas: {code})
+play.play,ŽAISTI
+play.playBig,ŽAISTI
+play.preparing,RUOŠIAMA…
+play.preparingShort,Ruošiama…
+play.stop,SUSTABDYTI
+play.stopBig,SUSTABDYTI
+inst.title,Profiliai
+inst.count,"{n} profilis(-iai) · kiekvienas su savo aplanku, modifikacijomis ir pasauliais"
+inst.new,Naujas profilis
+inst.emptyTitle,Dar neturite jokių profilių
+inst.emptyText,"Sukurkite Vanilla, Fabric, Forge arba NeoForge profilį arba įdiekite paruoštą modifikacijų paketą iš turinio naršyklės."
+inst.createFirst,Sukurti pirmąjį profilį
+inst.mods,Modifikacijos
+inst.playtime,Žaidimo laikas
+new.title,Naujas profilis
+new.name,Pavadinimas
+new.namePlaceholder,"pvz., Vanilla 1.21"
+new.mcVersion,Minecraft versija
+new.choose,Pasirinkti…
+new.change,Keisti
+new.loader,Įkėliklis (Loader)
+new.colorIcon,Spalva ir piktograma
+new.create,Sukurti profilį
+picker.title,Pasirinkite Minecraft versiją
+picker.release,Leidimai (Releases)
+picker.snapshot,Bandomosios versijos (Snapshots)
+picker.old,Senesnės versijos
+picker.all,Visos
+picker.error,Nepavyko įkelti versijų sąrašo: {error}
+console.title,Konsolė
+console.clear,Išvalyti
+console.empty,Čia bus rodomi paleidyklės ir žaidimo žurnalai.
+list.enabled,Įjungta {on}/{total}
+list.noMods,Šis profilis nepalaiko modifikacijų
+list.disable,Išjungti
+list.enable,Įjungti
+list.remove,Pašalinti
+list.empty.mods,Nėra įdiegtų modifikacijų
+list.empty.shaderpacks,Nėra šešėlių (Shaders)
+list.empty.resourcepacks,Nėra išteklių paketų
+list.empty.saves,Nėra pasaulių – jie pasirodys po pirmojo išsaugojimo
+java.launcher,paleidyklė
+java.system,sistema
+detail.allInstances,Visi profiliai
+detail.modsCount,{n} modifikacijų
+detail.tab.overview,Apžvalga
+detail.tab.mods,Modifikacijos
+detail.tab.shaders,Šešėliai
+detail.tab.packs,Išteklių paketai
+detail.tab.saves,Pasauliai
+detail.addMods,+ Pridėti modifikacijų
+detail.addShaders,+ Pridėti šešėlių
+detail.addPacks,+ Pridėti išteklių paketų
+detail.launchSettings,Paleidimo nustatymai
+detail.name,Profilio pavadinimas
+detail.ram,Atmintis (RAM)
+detail.javaAuto,Numatytoji / automatinė
+detail.info,Informacija ir veiksmai
+detail.created,Sukurta
+detail.lastPlayed,Paskutinį kartą žaista
+detail.dir,Aplankas
+detail.openFolder,Atidaryti aplanką
+detail.duplicate,Dubliuoti
+detail.confirmDelete,Tikrai ištrinti?
+detail.delete,Ištrinti profilį
+kind.mod,Modifikacijos
+kind.modpack,Modifikacijų paketai
+kind.shader,Šešėliai
+kind.resourcepack,Išteklių paketai
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Populiariausi
+sort.newest,Naujausi
+sort.updated,Neseniai atnaujinti
+sort.relevance,Aktualumas
+browse.source,Šaltinis
+browse.targetInstance,Tikslinis profilis
+browse.packCreatesInstance,Modifikacijų paketas sukuria naują profilį su tinkama MC versija ir įkėlikliu.
+browse.noInstances,Nėra profilių
+browse.sort,Rūšiuoti
+browse.categories,Kategorijos
+browse.catsModrinthOnly,Filtravimas pagal kategorijas veikia tik Modrinth.
+browse.search,Ieškoti {kind}…
+browse.searching,Ieškoma…
+browse.noResults,Rezultatų nėra
+browse.noInstance,Pirmiausia sukurkite profilį skirtuke Profiliai.
+browse.vanillaNoMods,"Profilis „{name}“ naudoja Vanilla įkėliklį – modifikacijoms reikalingas Fabric, Forge arba NeoForge profilis."
+browse.needCfKey,Trūksta CurseForge API rakto – įveskite jį skiltyje Nustatymai → Integracijos ir API.
+cat.optimization,Optimizavimas
+cat.technology,Technologijos
+cat.adventure,Nuotykiai
+cat.magic,Magija
+cat.decoration,Dekoracijos
+cat.equipment,Įranga
+cat.mobs,Būtybės (Mobs)
+cat.worldgen,Pasaulio generavimas
+cat.storage,Saugojimas
+cat.food,Maistas
+cat.utility,Įrankiai
+cat.library,Bibliotekos
+cat.lightweight,Lengvas
+cat.quests,Užduotys
+cat.combat,Kova
+cat.multiplayer,Kelių žaidėjų
+cat.kitchen-sink,Viskas viename (Kitchen sink)
+cat.realistic,Realistiškas
+cat.semi-realistic,Pusiau realistiškas
+cat.vanilla-like,Kaip Vanilla
+cat.cartoon,Animacinis
+cat.fantasy,Fantastinis
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Supaprastintas
+cat.themed,Teminis
+cat.tweaks,Patobulinimai (Tweaks)
+project.back,Atgal
+project.openInBrowser,Atidaryti naršyklėje
+project.tab.overview,Apžvalga
+project.tab.gallery,Galerija
+project.tab.versions,Versijos
+project.downloads,Atsisiuntimai
+project.downloadsShort,atsisiuntimų
+project.followers,Sekėjai
+project.published,Paskelbta
+project.updated,Atnaujinta
+project.license,Licencija
+project.loaders,Įkėlikliai
+project.noDescription,Aprašymo nėra.
+project.noGallery,Šis projektas neturi galerijos.
+project.noVersions,Nėra versijų pagal pasirinktus filtrus.
+project.noChangelog,Nėra pakeitimų žurnalo.
+project.targetInstance,Įdiegti į
+project.newInstance,Naujas profilis
+project.mcVersion,Minecraft versija
+project.allVersions,Visos
+project.loader,Įkėliklis
+project.allLoaders,Visi
+project.changelog,Pakeitimų žurnalas
+project.hideChangelog,Slėpti
+project.install,Įdiegti
+project.createInstance,Sukurti profilį
+project.installed,Įdiegta
+project.installedDeps,Įdiegta (+{n} priklausomybės)
+project.instanceCreated,Profilis sukurtas
+project.incompatible,Nesuderinama su pasirinktu profiliu
+project.noGameVersion,Ši versija nenurodo suderinamos Minecraft versijos.
+project.noLoader,"Ši versija nepalaiko nė vieno įkėliklio, kurį galime įdiegti (Fabric / Forge / NeoForge)."
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Paskyra
+account.offline,Neprisijungus
+account.offlineShort,OFF
+account.nick,Vartotojo vardas
+account.useOffline,Naudoti paskyrą neprisijungus
+account.signedIn,Prisijungta
+account.loginFailed,Prisijungti nepavyko
+account.loginBrowser,Prisijungti per Microsoft svetainę
+account.reloginBrowser,Vėl prisijungti per Microsoft svetainę
+account.loginDevice,Prisijungti naudojant įrenginio kodą
+account.methodsHint,"Microsoft prisijungimo puslapis atidaromas numatytojoje naršyklėje. Naudokite įrenginio kodą, jei norite įvesti kodą rankiniu būdu."
+account.browserWaiting,Užbaikite prisijungimą naršyklėje…
+account.browserHint,Paleidyklė automatiškai užfiksuoja atsakymą (vietinis 127.0.0.1 atgalinis iškvietimas).
+account.deviceEnter,Atidarykite puslapį ir įveskite kodą:
+account.open,Atidaryti {host}
+account.deviceWaiting,Laukiama patvirtinimo…
+account.logout,Atsijungti
+account.useThis,Naudoti šią paskyrą
+settings.title,Nustatymai
+settings.section.general,Bendra ir išvaizda
+settings.section.java,Java ir našumas
+settings.section.integrations,Integracijos ir API
+settings.section.diagnostics,Diagnostika
+settings.gen.language,Kalba
+settings.gen.interfaceLanguage,Sąsajos kalba
+settings.gen.auto,Automatinė (sistema)
+settings.gen.languageHint,Aktyvi: {lang}. Papildomos kalbos (★) įkeliamos iš *.json failų aplanke locales/.
+settings.gen.dataDir,Duomenų katalogas
+settings.gen.dataDirPath,Kelias
+settings.gen.openFolder,Atidaryti aplanką
+settings.gen.behavior,Paleidyklės elgsena
+settings.gen.afterLaunch,Paleidus žaidimą
+settings.gen.afterConsole,Perjungti į konsolę
+settings.gen.afterNothing,Nieko nedaryti
+settings.gen.afterMinimize,Sumažinti paleidyklę
+settings.gen.channel,Atnaujinimų kanalas
+settings.java.runtimes,Java vykdymo aplinkos
+settings.java.runtimesHint,"Nuosavos, izoliuotos Eclipse Temurin aplinkos – sistemos Java lieka nepaliesta. Trūkstama Java atsisiunčiama automatiškai paleidus žaidimą."
+settings.java.downloading,Atsisiunčiama
+settings.java.extracting,Išskleidžiama
+settings.java.notInstalled,Eclipse Temurin (JRE) – neatsisiųsta
+settings.java.detected,Aptiktos sistemos Java versijos
+settings.java.none,Sistemoje nerasta Java.
+settings.java.default,Numatytoji Java
+settings.java.auto,Automatinė (rekomenduojama)
+settings.java.customPath,…arba įveskite pasirinktinį kelią iki java
+settings.perf.ram,Numatytoji atmintis (RAM)
+settings.perf.ramHint,Prieinama šioje sistemoje: iki {max} GB. Kiekvienas profilis gali tai pakeisti.
+settings.perf.jvm,JVM argumentai
+settings.perf.jvmArgs,Papildomi argumentai
+settings.perf.jvmHint,Pridedami kiekvieno žaidimo paleidimo metu (atskirti tarpais).
+settings.perf.preset.aikar,GC vėliavėlės (švelnios)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft paskyra
+settings.int.notSignedIn,Neprisijungta
+settings.int.signInHint,"Prisijunkite, kad galėtumėte žaisti su premium paskyra"
+settings.int.active,Aktyvi
+settings.int.manage,Tvarkyti paskyrą…
+settings.int.keys,API raktai
+settings.int.cfKey,CurseForge API raktas (pasirinktinai)
+settings.int.azure,Pasirinktinis AZURE_CLIENT_ID (pasirinktinai)
+settings.int.azureHint,Pasirinktinai. Tuščia = integruotas paleidyklės kliento ID. Pasirinktinė Azure programa turi būti viešasis klientas su http://localhost peradresavimu ir įjungta parinktimi „allow public client flows“.
+settings.int.cache,Podėlis (Cache)
+settings.int.cacheHint,"Pašalina versijų sąrašą ir cache/tmp (atsisiųstus paketus, diegimo programas); įkėliklių žymos aplanke cache/loaders išsaugomos. Atsisiųsti žaidimai ir bibliotekos (runtime/) bei profiliai (instances/) lieka nepaliesti."
+settings.int.clearCache,Išvalyti podėlį
+settings.int.cacheCleared,Podėlis išvalytas (atlaisvinta {size}).
+settings.diag.about,Apie
+settings.diag.version,Versija
+settings.diag.system,Sistema
+settings.diag.channel,Kanalas
+settings.diag.exportHint,"Eksportuojant sukuriamas .zip failas su paleidyklės konsole, sistemos informacija, nustatymais (be raktų) ir žaidimo žurnalais."
+settings.diag.export,Eksportuoti žurnalus (.zip)
+settings.diag.openExports,Atidaryti eksporto aplanką
+settings.diag.exported,Išsaugota: {path}
+nav.expand,Išskleisti skydelį
+nav.collapse,Sutraukti skydelį
+account.switch,Perjungti paskyrą
+inst.menu,Daugiau veiksmų
+inst.settings,Profilio nustatymai
+icon.title,Profilio piktograma
+icon.upload,Įkelti vaizdą…
+icon.remove,Pašalinti vaizdą
+account.none,Nėra paskyros
+accounts.title,Paskyros ir išvaizdos (Skins)
+accounts.subtitle,"Kelios Microsoft ir neprisijungusios paskyros, 3D peržiūra ir išvaizdų biblioteka"
+accounts.add,Pridėti kitą paskyrą
+accounts.addOffline,Pridėti paskyrą neprisijungus
+accounts.list,Paskyros
+accounts.empty,"Dar nėra paskyrų – pridėkite vieną, kad galėtumėte žaisti."
+accounts.active,Aktyvi
+accounts.setActive,Nustatyti kaip aktyvią
+accounts.remove,Pašalinti
+accounts.confirmRemove,Pašalinti paskyrą {name} iš paleidyklės?
+accounts.preview,3D peržiūra
+accounts.noSkin,Nėra rodomos išvaizdos
+accounts.offlineNoSkin,Paskyros neprisijungus neturi išvaizdos – pasirinkite ją iš bibliotekos peržiūrai
+accounts.anim.walk,Ėjimas
+accounts.anim.run,Bėgimas
+accounts.anim.idle,Ramybė
+accounts.model,Modelis
+accounts.cape,apsiaustas
+accounts.refresh,Atnaujinti paskyros duomenis
+accounts.refreshed,Paskyros duomenys atnaujinti
+skins.library,Išvaizdų biblioteka
+skins.upload,Įkelti išvaizdą (.png)
+skins.empty,"Įkelkite 64x64 arba 64x32 PNG failus, kad sukurtumėte savo biblioteką."
+skins.preview,3D peržiūra
+skins.apply,Taikyti Minecraft paskyrai
+skins.applied,Išvaizda pritaikyta jūsų Minecraft paskyrai
+skins.msOnly,Pasirinkite Microsoft paskyrą
+browse.clearTags,Išvalyti žymes
+missing.title,Rankiniu būdu atsisiunčiami failai
+missing.intro,Kai kurių „{name}“ failų nepavyko atsisiųsti automatiškai. Likusi dalis įdiegta – trūkstamus failus gaukite iš kito šaltinio arba atsisiųskite naršyklėje.
+missing.progress,Aptikta {done} iš {total}
+missing.allDone,Visi failai rasti ir pridėti į profilį.
+missing.download,Atidaryti puslapį
+missing.hint,Atsisiųsti .jar failai aplanke Atsisiuntimai aptinkami automatiškai ir nukopijuojami į mods/.
+common.close,Uždaryti
+browse.zipHint,Importuoti iš .zip failo (CurseForge) – numeskite failą į langą arba įklijuokite jo kelią
+browse.zipImport,Importuoti
+missing.fromModrinth,Įdiegti trūkstamus iš Modrinth
+missing.modrinthResult,Atsisiųsta iš Modrinth: {found}. Liko atsisiųsti rankiniu būdu: {left}.
+missing.fromCurseforge,Įdiegti trūkstamus iš CurseForge
+missing.curseforgeResult,Atsisiųsta iš CurseForge: {found}. Liko atsisiųsti rankiniu būdu: {left}.
+theme.title,Sąsajos tema
+theme.dark,Tamsi
+theme.neutral,Neutrali pilka
+theme.light,Šviesi
+theme.create,Sukurti pasirinktinę temą
+theme.edit,Redaguoti temą
+theme.delete,Ištrinti temą
+theme.export,Eksportuoti temą (.json)
+theme.import,Importuoti temą (.json)
+theme.openExports,Atidaryti eksporto aplanką
+theme.confirmDelete,Ištrinti temą „{name}“?
+theme.name,Temos pavadinimas
+theme.namePlaceholder,Mano tema
+theme.base,Pagrindinė tema
+theme.color.bg,Pagrindinis fonas
+theme.color.panel,Kortelės ir paviršiai
+theme.color.sidebar,Šoninė juosta
+theme.color.border,Kraštinės
+theme.color.accent,Akcentas
+theme.color.text,Pagrindinis tekstas
+theme.color.muted,Antrinis tekstas
+theme.liveHint,Pakeitimai iškart pritaikomi visai paleidyklei; „Atšaukti“ atkuria ankstesnę temą.
+theme.exported,Išsaugota: {path}
+theme.imported,Importuota tema „{name}“
+theme.importFailed,Nepavyko importuoti temos
+locale.exportTitle,Bendruomenės vertimai
+locale.import,Importuoti vertimą (.json / .csv)
+locale.hint,"Kiekviena kalba yra CSV failas aplanke custom/locales/ su dviem stulpeliais: key,value (UTF-8). Redaguokite failą ir paspauskite „Iš naujo įkelti vertimus iš disko“ – paleisti iš naujo nereikia. Trūkstami raktai rodomi anglų kalba."
+locale.exported,Išsaugota: {path}
+locale.importFailed,Nepavyko perskaityti vertimo
+locale.code,"Kalbos kodas (pvz., de)"
+locale.name,Kalbos pavadinimas
+locale.stats,Išversta {done} iš {total} frazių
+locale.unknown,Nepaisyta {n} nežinomų raktų
+locale.save,Išsaugoti kalbą
+locale.badCode,"Kalbos kodas: 2–12 simbolių (a–z, 0–9, - _)"
+locale.saved,Pridėta kalba „{name}“ ({code}) – dabar ji yra kalbų sąraše.
+queue.title,Užduočių eilė
+queue.queued,Eilėje
+queue.waiting,+{n} eilėje
+queue.installingGame,Diegiamas žaidimas: {name}
+folders.root,Nustatymai (settings.json) ir paskyros (accounts.json)
+folders.instances,Izoliuoti žaidėjų profiliai ir modifikacijų paketai – po vieną aplanką profiliui
+folders.runtime,"Bendri žaidimo failai: assets/, libraries/, versions/, natives/ ir java/ (Temurin aplinkos)"
+folders.custom,"Jūsų ištekliai: themes/ (temos), locales/ (vertimai), skins/ (išvaizdų biblioteka)"
+folders.cache,Podėlis ir laikini failai (saugu išvalyti)
+folders.exports,"Eksportuoti žurnalai, temos ir vertimo šablonai"
+common.add,Pridėti
+global.title,Visuotiniai Minecraft nustatymai
+global.hint,Numatytosios reikšmės visiems profiliams. Profilis gali jas naudoti arba pakeisti savomis reikšmėmis savo nustatymuose.
+global.ramMin,Minimali atmintis (Xms)
+global.window,Žaidimo langas
+global.fullscreen,Visas ekranas
+global.resolution,Lango raiška (p × a)
+global.resolutionHint,Tuščia arba 0 = numatytoji žaidimo raiška.
+global.useGlobal,Naudoti visuotinius nustatymus
+global.current,Visuotiniai: RAM {min}–{ram} GB (keiskite skiltyje Nustatymai → Java ir našumas).
+fav.title,Mėgstamiausi
+fav.open,Mėgstamiausi
+fav.add,Pridėti prie mėgstamiausių
+fav.addShort,Pridėti prie mėgstamiausių
+fav.addTitle,Pridėti prie mėgstamiausių: {name}
+fav.added,Pridėta prie mėgstamiausių: {name}
+fav.mcVersions,Palaikomos Minecraft versijos
+fav.allVersions,visos versijos
+fav.loaders,Palaikomi įkėlikliai
+fav.anyLoader,bet kuris
+fav.loadersHintMod,"Pasirinkite bent vieną įkėliklį, su kuriuo veikia ši modifikacija."
+fav.loadersHintPack,Šešėliai ir išteklių paketai paprastai nepriklauso nuo įkėliklio – palikite „bet kuris“.
+fav.kind.mod,Modifikacijos
+fav.kind.shader,Šešėliai
+fav.kind.resourcepack,Išteklių paketai
+fav.forInstance,"Profilis „{name}“ – Minecraft {mc}, {loader}"
+fav.onlyMatching,Tik atitinkantys šį profilį
+fav.empty,Šioje kategorijoje nėra mėgstamiausių.
+fav.edit,Redaguoti versijas ir įkėliklius
+fav.remove,Pašalinti iš mėgstamiausių
+fav.apply,Taikyti atitinkančius mėgstamiausius ({n})
+fav.result,"Pridėta: {copied}, praleista (jau yra): {skipped}, nepavyko: {failed}."
+fav.withNew,"Įtraukti atitinkančius mėgstamiausius (modifikacijas, šešėlius, išteklių paketus) į naują profilį"
+pack.tabItems,Elementai
+pack.tabPacks,Paketai
+pack.new,Naujas paketas
+pack.name,Paketo pavadinimas
+pack.namePlaceholder,"pvz., Našumas ir patogumas"
+pack.items,Turinys (pasirinkta: {n})
+pack.none,Dar neturite jokių paketų.
+pack.count,{n} elementų
+pack.pickInstance,Pasirinkite profilį…
+pack.addToInstance,Pridėti paketą į profilį
+pack.createInstance,Sukurti profilį iš šio paketo
+pack.createTitle,Profilis iš paketo: {name}
+pack.create,Sukurti profilį ({n} elementų)
+pack.empty,Paketas tuščias.
+pack.compatible,Suderinama
+pack.universal,Universalus / Šešėlis / Išteklių paketas
+pack.unsupported,Nepalaikoma šiai versijai — bus praleista
+pack.skipped,praleista
+upd.title,Modifikacijų atnaujinimai
+upd.check,Tikrinti modifikacijų atnaujinimus
+upd.globalButton,Modifikacijų atnaujinimai
+upd.profiles,Tikrinami profiliai
+upd.all,Visi
+upd.none,Nėra
+upd.noModded,Nėra profilių su modifikacijomis (Fabric/Forge/NeoForge).
+upd.upToDate,Visos modifikacijos yra naujausios.
+upd.found,Galimi atnaujinimai: {n}
+upd.disabled,išjungta
+upd.updateSelected,Atnaujinti pasirinktus ({n})
+upd.queued,Atnaujinimai įtraukti į užduočių eilę – eigą stebėkite šoniniame skydelyje.
+upd.task,Modifikacijų atnaujinimai: {name} ({n})
+splash.loading,Inicijuojama…
+splash.ready,Paruošta
+upd.short,Atnaujinimai
+inst.running,Vykdoma
+inst.updates,{n} atnaujinimų
+inst.modsN,{n} modifikacijų
+inst.never,niekada
+settings.section.updates,Atnaujinimai
+settings.section.notifications,Pranešimai
+settings.section.about,Apie
+about.title,Apie Octopus Launcher
+about.tagline,Lengva atvirojo kodo Minecraft paleidyklė su izoliuotais profiliais.
+about.author,Autorius
+about.license,Licencija
+about.stack,Technologijos
+about.platform,Sistema
+about.repo,GitHub saugykla
+about.report,Pranešti apie klaidą
+about.dirs,Duomenų aplankai
+upd.l.title,Paleidyklės atnaujinimai
+upd.l.installed,Įdiegta versija
+upd.l.lastCheck,Paskutinį kartą tikrinta
+upd.l.never,niekada
+upd.l.auto,Automatiškai tikrinti atnaujinimus paleidžiant
+upd.l.checkNow,Tikrinti atnaujinimus dabar
+upd.l.available,Yra nauja versija: {v}
+upd.l.download,Eiti į atsisiuntimą
+upd.l.upToDate,Turite naujausią versiją ({v}) pasirinktame kanale.
+upd.l.noReleases,Kanale {channel} leidimų nėra.
+notif.title,Pranešimai
+notif.empty,Pranešimų nėra.
+notif.markRead,Pažymėti visus kaip skaitytus
+notif.clear,Išvalyti visus
+notif.now,ką tik
+notif.minAgo,prieš {n} min.
+notif.hAgo,prieš {n} val.
+notif.dAgo,prieš {n} d.
+notif.show,Rodyti
+notif.openConsole,Atidaryti konsolę
+notif.launcherUpdate,Yra Octopus Launcher atnaujinimas: {v}
+notif.modUpdates,{n} modifikacijų atnaujinimai profilyje „{name}“
+notif.taskDone,Baigta: {title}
+notif.taskFailed,Užduotis nepavyko: {title}
+notif.launchFailed,Nepavyko paleisti žaidimo
+notif.gameCrashed,Žaidimas baigė darbą su kodu {code}
+notif.settingsTitle,Pranešimų kategorijos
+notif.settingsHint,"Pasirinkite, apie ką paleidyklė jums praneša (varpelis pavadinimo juostoje)."
+notif.cat.launcherUpdate,Octopus Launcher atnaujinimai
+notif.cat.modUpdates,Galimi modifikacijų atnaujinimai profiliuose
+notif.cat.downloads,Užbaigtos eilės užduotys ir atsisiuntimai
+notif.cat.errors,Paleidimo klaidos ir žaidimo strigtys
+notif.system,Sistemos pranešimai
+notif.systemToggle,Taip pat rodyti savuosius sistemos pranešimus
+notif.systemHint,Reikalingas sistemos leidimas; taikoma aukščiau įjungtoms kategorijoms.
+nav.about,Apie
+common.next,Toliau
+locale.openFolder,Atidaryti vertimų aplanką (custom/locales/)
+locale.exportTemplate,Eksportuoti CSV šabloną
+locale.reload,Iš naujo įkelti vertimus iš disko
+locale.reloaded,Vertimai įkelti iš naujo ({n} kalbų).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Oficialūs leidimai x.x.x formatu – išbandyti ir rekomenduojami daugumai žaidėjų.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – vidiniai bandomieji rinkiniai (x.x.x-notr) ir naujesnės Release versijos; gali būti nestabilūs.
+wiz.step,{n} žingsnis iš {total}
+wiz.back,Atgal
+wiz.next,Toliau
+wiz.skip,Praleisti sąranką
+wiz.finish,Baigti ir pradėti
+wiz.welcome.title,Sveiki atvykę į Octopus Launcher
+wiz.welcome.text,Nustatykime kelis pagrindinius dalykus. Vėliau viską galėsite pakeisti Nustatymuose.
+wiz.theme.title,Pasirinkite išvaizdą
+wiz.theme.text,Tema pritaikoma iš karto.
+wiz.account.title,Microsoft paskyra
+wiz.account.text,"Prisijunkite prie savo Microsoft paskyros, kad galėtumėte žaisti. Palaikomos tik oficialios Microsoft paskyros."
+wiz.account.signedAs,Prisijungta kaip {name}
+wiz.account.skipHint,Galite tai praleisti ir prisijungti vėliau iš šoninės juostos.
+wiz.account.skip,Praleisti dabar
+wiz.perf.title,Našumas ir atnaujinimai
+wiz.perf.text,Pasirinkite numatytąją Minecraft atmintį ir atnaujinimų kanalą.
+wiz.perf.recommended,Rekomenduojama šiai sistemai: {n} GB (aptikta {total} GB RAM).
+wiz.perf.useRecommended,Naudoti rekomendaciją
+wiz.perf.dataDir,Duomenų aplankas
+wiz.perf.dataDirHint,"Čia saugomi profiliai, žaidimo failai ir jūsų pasirinktiniai ištekliai."
+wiz.summary.title,Suvestinė
+wiz.summary.text,Peržiūrėkite savo pasirinkimus ir užbaikite sąranką.
+wiz.summary.noAccount,neprisijungta
+settings.gen.onboarding,Pirmojo paleidimo sąranka
+settings.gen.onboardingHint,"Vėl paleiskite sąrankos vedlį, kad peržiūrėtumėte kalbą, temą, paskyrą, atmintį ir atnaujinimų kanalą."
+settings.gen.onboardingBtn,Paleisti sąrankos vedlį
+nav.roadmap,Veiksmų planas
+roadmap.title,Veiksmų planas
+roadmap.subtitle,Planuojami ir vykdomi Octopus Launcher darbai.
+roadmap.updated,Atnaujinta {time}
+roadmap.refresh,Atnaujinti
+roadmap.openBoard,Atidaryti lentą
+roadmap.retry,Bandyti dar kartą
+roadmap.errorTitle,Nepavyko įkelti veiksmų plano
+roadmap.error,Patikrinkite interneto ryšį ir bandykite dar kartą.
+roadmap.empty,Veiksmų plane nėra aktyvių sąrašų.
+roadmap.emptyColumn,Nėra kortelių
+roadmap.col.ideas,Idėjos
+roadmap.col.planned,Planuojama
+roadmap.col.inprogress,Vykdoma
+roadmap.col.done,Atlikta

@@ -15,6 +15,7 @@ mod meta;
 mod mods;
 mod paths;
 mod projects;
+mod roadmap;
 mod runtimes;
 mod skins;
 mod versions;
@@ -381,6 +382,11 @@ async fn apply_mod_updates(app: AppHandle, state: State<'_, AppState>, instance_
 #[tauri::command]
 async fn check_launcher_update(state: State<'_, AppState>, channel: String) -> Result<launcher_update::UpdateCheck, String> {
     launcher_update::check(&state.client, &channel).await.map_err(err)
+}
+
+#[tauri::command]
+async fn get_roadmap(state: State<'_, AppState>, force: bool) -> Result<roadmap::Roadmap, String> {
+    roadmap::get(&state.client, force).await.map_err(err)
 }
 
 #[tauri::command]
@@ -951,6 +957,7 @@ pub fn run() {
             missing_files,
             cf_builtin,
             check_launcher_update,
+            get_roadmap,
             fav_packs_list,
             fav_pack_save,
             fav_pack_remove,

@@ -9,12 +9,35 @@ use crate::paths;
 const BUILTIN: &[(&str, &str)] = &[
     ("pl", include_str!("../../src/locales/pl.csv")),
     ("en", include_str!("../../src/locales/en.csv")),
+    ("ar", include_str!("../../src/locales/ar.csv")),
+    ("bg", include_str!("../../src/locales/bg.csv")),
+    ("cs", include_str!("../../src/locales/cs.csv")),
+    ("da", include_str!("../../src/locales/da.csv")),
     ("de", include_str!("../../src/locales/de.csv")),
-    ("es", include_str!("../../src/locales/es.csv")),
     ("el", include_str!("../../src/locales/el.csv")),
-    ("tr", include_str!("../../src/locales/tr.csv")),
-    ("pt", include_str!("../../src/locales/pt.csv")),
+    ("es", include_str!("../../src/locales/es.csv")),
+    ("fi", include_str!("../../src/locales/fi.csv")),
+    ("fr", include_str!("../../src/locales/fr.csv")),
+    ("hr", include_str!("../../src/locales/hr.csv")),
+    ("hu", include_str!("../../src/locales/hu.csv")),
+    ("id", include_str!("../../src/locales/id.csv")),
+    ("it", include_str!("../../src/locales/it.csv")),
     ("ja", include_str!("../../src/locales/ja.csv")),
+    ("ko", include_str!("../../src/locales/ko.csv")),
+    ("lt", include_str!("../../src/locales/lt.csv")),
+    ("nl", include_str!("../../src/locales/nl.csv")),
+    ("no", include_str!("../../src/locales/no.csv")),
+    ("pt", include_str!("../../src/locales/pt.csv")),
+    ("ro", include_str!("../../src/locales/ro.csv")),
+    ("ru", include_str!("../../src/locales/ru.csv")),
+    ("sk", include_str!("../../src/locales/sk.csv")),
+    ("sr", include_str!("../../src/locales/sr.csv")),
+    ("sv", include_str!("../../src/locales/sv.csv")),
+    ("tr", include_str!("../../src/locales/tr.csv")),
+    ("uk", include_str!("../../src/locales/uk.csv")),
+    ("vi", include_str!("../../src/locales/vi.csv")),
+    ("zh-cn", include_str!("../../src/locales/zh-cn.csv")),
+    ("zh-tw", include_str!("../../src/locales/zh-tw.csv")),
 ];
 
 const MAX_FILE: u64 = 2 * 1024 * 1024;
@@ -111,7 +134,15 @@ pub fn sync() {
         return;
     }
     for (code, builtin) in BUILTIN {
-        let path = dir.join(format!("{code}.csv"));
+        // nazwa pliku bez rozróżniania wielkości liter (np. użytkownik ma `zh-CN.csv`, a wbudowany kod to `zh-cn`)
+        let wanted = format!("{code}.csv");
+        let path = std::fs::read_dir(&dir)
+            .into_iter()
+            .flatten()
+            .flatten()
+            .find(|e| e.file_name().to_string_lossy().to_ascii_lowercase() == wanted)
+            .map(|e| e.path())
+            .unwrap_or_else(|| dir.join(&wanted));
         match std::fs::read_to_string(&path) {
             Ok(existing) => {
                 if let Some(updated) = append_missing(&existing, builtin) {

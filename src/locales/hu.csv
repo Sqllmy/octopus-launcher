@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Magyar
+common.cancel,Mégse
+common.clear,Törlés
+common.download,Letöltés
+common.loading,Betöltés…
+common.loadMore,Továbbiak betöltése
+common.remove,Eltávolítás
+common.save,Mentés
+common.search,Keresés…
+window.minimize,Kis méret
+window.maximize,Teljes méret
+window.restore,Visszaállítás
+window.close,Bezárás
+nav.instances,Profilok
+nav.browse,Tartalomböngésző
+nav.settings,Beállítások
+nav.console,Konzol
+top.noInstance,Nincs aktív profil
+top.preparing,Előkészítés…
+top.running,A játék fut
+top.ready,Játékra kész
+app.gameExited,A játék leállt (kilépési kód: {code})
+play.play,JÁTÉK
+play.playBig,JÁTÉK
+play.preparing,ELŐKÉSZÍTÉS…
+play.preparingShort,Előkészítés…
+play.stop,LEÁLLÍTÁS
+play.stopBig,LEÁLLÍTÁS
+inst.title,Profilok
+inst.count,"{n} profil · mindegyik saját mappával, modokkal és világokkal"
+inst.new,Új profil
+inst.emptyTitle,Még nincsenek profiljaid
+inst.emptyText,"Hozz létre egy Vanilla, Fabric, Forge vagy NeoForge profilt, vagy telepíts egy kész modpacket a tartalomböngészőből."
+inst.createFirst,Első profil létrehozása
+inst.mods,Modok
+inst.playtime,Játékidő
+new.title,Új profil
+new.name,Név
+new.namePlaceholder,pl. Vanilla 1.21
+new.mcVersion,Minecraft verzió
+new.choose,Választás…
+new.change,Módosítás
+new.loader,Loader
+new.colorIcon,Szín és ikon
+new.create,Profil létrehozása
+picker.title,Válassz Minecraft verziót
+picker.release,Kiadások
+picker.snapshot,Snapshotok
+picker.old,Régebbi verziók
+picker.all,Összes
+picker.error,Nem sikerült betölteni a verziólistát: {error}
+console.title,Konzol
+console.clear,Törlés
+console.empty,Itt jelennek meg az indító és a játék naplói.
+list.enabled,{on}/{total} engedélyezve
+list.noMods,Ez a profil nem támogatja a modokat
+list.disable,Letiltás
+list.enable,Engedélyezés
+list.remove,Eltávolítás
+list.empty.mods,Nincsenek telepített modok
+list.empty.shaderpacks,Nincsenek shaderek
+list.empty.resourcepacks,Nincsenek erőforráscsomagok
+list.empty.saves,Nincsenek világok – az első mentés után jelennek meg
+java.launcher,indító
+java.system,rendszer
+detail.allInstances,Összes profil
+detail.modsCount,{n} mod
+detail.tab.overview,Áttekintés
+detail.tab.mods,Modok
+detail.tab.shaders,Shaderek
+detail.tab.packs,Erőforráscsomagok
+detail.tab.saves,Világok
+detail.addMods,+ Modok hozzáadása
+detail.addShaders,+ Shaderek hozzáadása
+detail.addPacks,+ Erőforráscsomagok hozzáadása
+detail.launchSettings,Indítási beállítások
+detail.name,Profil neve
+detail.ram,Memória (RAM)
+detail.javaAuto,Alapértelmezett / automatikus
+detail.info,Információk és műveletek
+detail.created,Létrehozva
+detail.lastPlayed,Utoljára játszva
+detail.dir,Mappa
+detail.openFolder,Mappa megnyitása
+detail.duplicate,Duplikálás
+detail.confirmDelete,Biztosan törlöd?
+detail.delete,Profil törlése
+kind.mod,Modok
+kind.modpack,Modpackek
+kind.shader,Shaderek
+kind.resourcepack,Erőforráscsomagok
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Legnépszerűbb
+sort.newest,Legújabb
+sort.updated,Nemrég frissített
+sort.relevance,Relevancia
+browse.source,Forrás
+browse.targetInstance,Célprofil
+browse.packCreatesInstance,A modpack új profilt hoz létre a megfelelő MC verzióval és loaderrel.
+browse.noInstances,Nincsenek profilok
+browse.sort,Rendezés
+browse.categories,Kategóriák
+browse.catsModrinthOnly,A kategóriaszűrés csak a Modrinth esetében működik.
+browse.search,{kind} keresése…
+browse.searching,Keresés…
+browse.noResults,Nincs találat
+browse.noInstance,Előbb hozz létre egy profilt a Profilok fülön.
+browse.vanillaNoMods,"A(z) „{name}” profil Vanilla loadert használ – a modokhoz Fabric, Forge vagy NeoForge profil szükséges."
+browse.needCfKey,Nincs CurseForge API-kulcs – add meg a Beállítások → Integrációk és API menüpontban.
+cat.optimization,Optimalizálás
+cat.technology,Technológia
+cat.adventure,Kaland
+cat.magic,Mágia
+cat.decoration,Dekoráció
+cat.equipment,Felszerelés
+cat.mobs,Mobok
+cat.worldgen,Világgenerálás
+cat.storage,Tárolás
+cat.food,Étel
+cat.utility,Segédeszközök
+cat.library,Könyvtárak
+cat.lightweight,Könnyűsúlyú
+cat.quests,Küldetések
+cat.combat,Harc
+cat.multiplayer,Többjátékos
+cat.kitchen-sink,Mindenes (Kitchen sink)
+cat.realistic,Realisztikus
+cat.semi-realistic,Félrealisztikus
+cat.vanilla-like,Vanilla-szerű
+cat.cartoon,Rajzfilmszerű
+cat.fantasy,Fantasy
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Egyszerűsített
+cat.themed,Tematikus
+cat.tweaks,Finomhangolások
+project.back,Vissza
+project.openInBrowser,Megnyitás böngészőben
+project.tab.overview,Áttekintés
+project.tab.gallery,Galéria
+project.tab.versions,Verziók
+project.downloads,Letöltések
+project.downloadsShort,letöltés
+project.followers,Követők
+project.published,Közzétéve
+project.updated,Frissítve
+project.license,Licenc
+project.loaders,Loaderek
+project.noDescription,Nincs leírás.
+project.noGallery,Ehhez a projekthez nincs galéria.
+project.noVersions,Nincsenek verziók a kiválasztott szűrőkhöz.
+project.noChangelog,Nincs változásnapló.
+project.targetInstance,Telepítés ide:
+project.newInstance,Új profil
+project.mcVersion,Minecraft verzió
+project.allVersions,Összes
+project.loader,Loader
+project.allLoaders,Összes
+project.changelog,Változásnapló
+project.hideChangelog,Elrejtés
+project.install,Telepítés
+project.createInstance,Profil létrehozása
+project.installed,Telepítve
+project.installedDeps,Telepítve (+{n} függőség)
+project.instanceCreated,Profil létrehozva
+project.incompatible,Nem kompatibilis a kiválasztott profillal
+project.noGameVersion,Ez a verzió nem tüntet fel kompatibilis Minecraft verziót.
+project.noLoader,Ez a verzió nem támogat egyetlen általunk telepíthető loadert sem (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Fiók
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Felhasználónév
+account.useOffline,Offline fiók használata
+account.signedIn,Bejelentkezve
+account.loginFailed,Sikertelen bejelentkezés
+account.loginBrowser,Bejelentkezés Microsoft weboldalon
+account.reloginBrowser,Újbóli bejelentkezés Microsoft weboldalon
+account.loginDevice,Bejelentkezés eszközkóddal
+account.methodsHint,"A Microsoft bejelentkezési oldal az alapértelmezett böngészőben nyílik meg. Használd az eszközkódot, ha inkább kézzel írnád be a kódot."
+account.browserWaiting,Fejezd be a bejelentkezést a böngészőben…
+account.browserHint,Az indító automatikusan fogadja a választ (helyi 127.0.0.1 visszahívás).
+account.deviceEnter,"Nyisd meg az oldalt, és írd be a kódot:"
+account.open,{host} megnyitása
+account.deviceWaiting,Várakozás a jóváhagyásra…
+account.logout,Kijelentkezés
+account.useThis,Fiók használata
+settings.title,Beállítások
+settings.section.general,Általános és megjelenés
+settings.section.java,Java és teljesítmény
+settings.section.integrations,Integrációk és API
+settings.section.diagnostics,Diagnosztika
+settings.gen.language,Nyelv
+settings.gen.interfaceLanguage,Felület nyelve
+settings.gen.auto,Automatikus (rendszer)
+settings.gen.languageHint,Aktív: {lang}. A további nyelvek (★) a locales/ mappában található *.json fájlokból töltődnek be.
+settings.gen.dataDir,Adatkönyvtár
+settings.gen.dataDirPath,Elérési út
+settings.gen.openFolder,Mappa megnyitása
+settings.gen.behavior,Indító viselkedése
+settings.gen.afterLaunch,A játék indítása után
+settings.gen.afterConsole,Váltás a konzolra
+settings.gen.afterNothing,Ne tegyen semmit
+settings.gen.afterMinimize,Indító kis méretre állítása
+settings.gen.channel,Frissítési csatorna
+settings.java.runtimes,Java futtatókörnyezetek
+settings.java.runtimesHint,"Saját, elszigetelt Eclipse Temurin futtatókörnyezetek – a rendszer Java érintetlen marad. A hiányzó Java a játék indításakor automatikusan letöltődik."
+settings.java.downloading,Letöltés
+settings.java.extracting,Kicsomagolás
+settings.java.notInstalled,Eclipse Temurin (JRE) – nincs letöltve
+settings.java.detected,Észlelt rendszer Java verziók
+settings.java.none,Nem található Java a rendszeren.
+settings.java.default,Alapértelmezett Java
+settings.java.auto,Automatikus (ajánlott)
+settings.java.customPath,…vagy adj meg egyéni elérési utat a java fájlhoz
+settings.perf.ram,Alapértelmezett memória (RAM)
+settings.perf.ramHint,Elérhető ezen a rendszeren: legfeljebb {max} GB. Minden profil felülbírálhatja ezt.
+settings.perf.jvm,JVM argumentumok
+settings.perf.jvmArgs,Extra argumentumok
+settings.perf.jvmHint,Minden játék indításakor hozzáfűzve (szóközzel elválasztva).
+settings.perf.preset.aikar,GC jelzők (enyhe)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft-fiók
+settings.int.notSignedIn,Nincs bejelentkezve
+settings.int.signInHint,Jelentkezz be prémium fiókkal való játékhoz
+settings.int.active,Aktív
+settings.int.manage,Fiók kezelése…
+settings.int.keys,API-kulcsok
+settings.int.cfKey,CurseForge API-kulcs (opcionális)
+settings.int.azure,Egyéni AZURE_CLIENT_ID (opcionális)
+settings.int.azureHint,Opcionális. Üresen hagyva = az indító beépített kliensazonosítója. Az egyéni Azure alkalmazásnak nyilvános kliensnek kell lennie http://localhost átirányítással és engedélyezett „allow public client flows” beállítással.
+settings.int.cache,Gyorsítótár
+settings.int.cacheHint,"Törli a verziójegyzéket és a cache/tmp mappát (letöltött csomagok, telepítők); a cache/loaders jelölői megmaradnak. A letöltött játékok és könyvtárak (runtime/) valamint a profilok (instances/) érintetlenek maradnak."
+settings.int.clearCache,Gyorsítótár ürítése
+settings.int.cacheCleared,Gyorsítótár kiürítve ({size} felszabadítva).
+settings.diag.about,Névjegy
+settings.diag.version,Verzió
+settings.diag.system,Rendszer
+settings.diag.channel,Csatorna
+settings.diag.exportHint,"Az exportálás egy .zip fájlt hoz létre az indító konzoljával, rendszeradatokkal, beállításokkal (kulcsok nélkül) és játéknaplókkal."
+settings.diag.export,Naplók exportálása (.zip)
+settings.diag.openExports,Exportálások mappa megnyitása
+settings.diag.exported,Mentve: {path}
+nav.expand,Panel kibontása
+nav.collapse,Panel összecsukása
+account.switch,Fiókváltás
+inst.menu,További műveletek
+inst.settings,Profil beállításai
+icon.title,Profil ikonja
+icon.upload,Kép feltöltése…
+icon.remove,Kép eltávolítása
+account.none,Nincs fiók
+accounts.title,Fiókok és skinek
+accounts.subtitle,"Több Microsoft- és offline fiók, 3D előnézet és skinkönyvtár"
+accounts.add,Újabb fiók hozzáadása
+accounts.addOffline,Offline fiók hozzáadása
+accounts.list,Fiókok
+accounts.empty,Még nincsenek fiókok – adj hozzá egyet a játékhoz.
+accounts.active,Aktív
+accounts.setActive,Beállítás aktívként
+accounts.remove,Eltávolítás
+accounts.confirmRemove,Eltávolítod a(z) {name} fiókot az indítóból?
+accounts.preview,3D előnézet
+accounts.noSkin,Nincs megjeleníthető skin
+accounts.offlineNoSkin,Az offline fiókoknak nincs skinjük – válassz egyet a könyvtárból az előnézethez
+accounts.anim.walk,Séta
+accounts.anim.run,Futás
+accounts.anim.idle,Tétlen
+accounts.model,Modell
+accounts.cape,köpeny
+accounts.refresh,Fiókadatok frissítése
+accounts.refreshed,Fiókadatok frissítve
+skins.library,Skinkönyvtár
+skins.upload,Skin feltöltése (.png)
+skins.empty,Tölts fel 64x64 vagy 64x32 méretű PNG fájlokat saját könyvtárad létrehozásához.
+skins.preview,3D előnézet
+skins.apply,Alkalmazás Minecraft-fiókra
+skins.applied,A skin alkalmazva lett a Minecraft-fiókodra
+skins.msOnly,Válassz Microsoft-fiókot
+browse.clearTags,Címkék törlése
+missing.title,Kézzel letöltendő fájlok
+missing.intro,"A(z) „{name}” egyes fájljait nem sikerült automatikusan letölteni. A többi telepítve van – pótold a hiányzókat más forrásból, vagy töltsd le őket a böngésződben."
+missing.progress,Észlelve: {done} / {total}
+missing.allDone,Minden fájl megtalálva és hozzáadva a profilhoz.
+missing.download,Oldal megnyitása
+missing.hint,A Letöltések mappába letöltött .jar fájlokat a program automatikusan észleli és a mods/ mappába másolja.
+common.close,Bezárás
+browse.zipHint,"Importálás .zip fájlból (CurseForge) – húzd a fájlt az ablakra, vagy illeszd be az elérési útját"
+browse.zipImport,Importálás
+missing.fromModrinth,Hiányzók telepítése Modrinthról
+missing.modrinthResult,Letöltve Modrinthról: {found}. Kézi letöltésre vár: {left}.
+missing.fromCurseforge,Hiányzók telepítése CurseForge-ról
+missing.curseforgeResult,Letöltve CurseForge-ról: {found}. Kézi letöltésre vár: {left}.
+theme.title,Felület témája
+theme.dark,Sötét
+theme.neutral,Semleges szürke
+theme.light,Világos
+theme.create,Egyéni téma létrehozása
+theme.edit,Téma szerkesztése
+theme.delete,Téma törlése
+theme.export,Téma exportálása (.json)
+theme.import,Téma importálása (.json)
+theme.openExports,Exportálások mappa megnyitása
+theme.confirmDelete,Törlöd a(z) „{name}” témát?
+theme.name,Téma neve
+theme.namePlaceholder,Saját témám
+theme.base,Alaptéma
+theme.color.bg,Fő háttér
+theme.color.panel,Kártyák és felületek
+theme.color.sidebar,Oldalsáv
+theme.color.border,Szegélyek
+theme.color.accent,Kiemelés
+theme.color.text,Elsődleges szöveg
+theme.color.muted,Másodlagos szöveg
+theme.liveHint,A módosítások azonnal életbe lépnek a teljes indítóban; a „Mégse” visszaállítja az előző témát.
+theme.exported,Mentve: {path}
+theme.imported,Importált téma: „{name}”
+theme.importFailed,Nem sikerült importálni a témát
+locale.exportTitle,Közösségi fordítások
+locale.import,Fordítás importálása (.json / .csv)
+locale.hint,"Minden nyelv egy CSV fájl a custom/locales/ mappában két oszloppal: key,value (UTF-8). Szerkeszd a fájlt, majd nyomd meg a „Fordítások újratöltése a lemezről” gombot – újraindítás nem szükséges. A hiányzó kulcsok angolul jelennek meg."
+locale.exported,Mentve: {path}
+locale.importFailed,Nem sikerült beolvasni a fordítást
+locale.code,Nyelvkód (pl. de)
+locale.name,Nyelv neve
+locale.stats,Lefordítva: {done} / {total} kifejezés
+locale.unknown,{n} ismeretlen kulcs figyelmen kívül hagyva
+locale.save,Nyelv mentése
+locale.badCode,"Nyelvkód: 2–12 karakter (a–z, 0–9, - _)"
+locale.saved,Hozzáadva a(z) „{name}” ({code}) nyelv – mostantól szerepel a nyelvlistában.
+queue.title,Feladatsor
+queue.queued,Várólistán
+queue.waiting,+{n} várakozik
+queue.installingGame,Játék telepítése: {name}
+folders.root,Beállítások (settings.json) és fiókok (accounts.json)
+folders.instances,Elszigetelt játékosprofilok és modpackek – profilonként egy mappa
+folders.runtime,"Megosztott játékfájlok: assets/, libraries/, versions/, natives/ és java/ (Temurin futtatókörnyezetek)"
+folders.custom,"Saját erőforrások: themes/ (témák), locales/ (fordítások), skins/ (skinkönyvtár)"
+folders.cache,Gyorsítótár és ideiglenes fájlok (biztonságosan törölhető)
+folders.exports,"Exportált naplók, témák és fordítási sablonok"
+common.add,Hozzáadás
+global.title,Globális Minecraft-beállítások
+global.hint,"Alapértelmezett értékek minden profilhoz. A profil használhatja ezeket, vagy felülbírálhatja saját beállításaiban."
+global.ramMin,Minimális memória (Xms)
+global.window,Játékablak
+global.fullscreen,Teljes képernyő
+global.resolution,Ablakfelbontás (sz × m)
+global.resolutionHint,Üres vagy 0 = a játék alapértelmezett felbontása.
+global.useGlobal,Globális beállítások használata
+global.current,Globális: RAM {min}–{ram} GB (módosítható: Beállítások → Java és teljesítmény).
+fav.title,Kedvencek
+fav.open,Kedvencek
+fav.add,Hozzáadás a kedvencekhez
+fav.addShort,Hozzáadás a kedvencekhez
+fav.addTitle,Hozzáadás a kedvencekhez: {name}
+fav.added,Hozzáadva a kedvencekhez: {name}
+fav.mcVersions,Támogatott Minecraft verziók
+fav.allVersions,összes verzió
+fav.loaders,Támogatott loaderek
+fav.anyLoader,bármelyik
+fav.loadersHintMod,"Válassz legalább egy loadert, amellyel ez a mod működik."
+fav.loadersHintPack,A shaderek és erőforráscsomagok általában nem függnek a loadertől – hagyd a „bármelyik” értéken.
+fav.kind.mod,Modok
+fav.kind.shader,Shaderek
+fav.kind.resourcepack,Erőforráscsomagok
+fav.forInstance,"„{name}” profil – Minecraft {mc}, {loader}"
+fav.onlyMatching,Csak az ehhez a profilhoz illeszkedők
+fav.empty,Nincsenek kedvencek ebben a kategóriában.
+fav.edit,Verziók és loaderek szerkesztése
+fav.remove,Eltávolítás a kedvencekből
+fav.apply,Illeszkedő kedvencek alkalmazása ({n})
+fav.result,"Hozzáadva: {copied}, kihagyva (már létezik): {skipped}, sikertelen: {failed}."
+fav.withNew,"Illeszkedő kedvencek (modok, shaderek, erőforráscsomagok) felvétele az új profilba"
+pack.tabItems,Elemek
+pack.tabPacks,Csomagok
+pack.new,Új csomag
+pack.name,Csomag neve
+pack.namePlaceholder,pl. Teljesítmény és QoL
+pack.items,Tartalom ({n} kiválasztva)
+pack.none,Még nincsenek csomagjaid.
+pack.count,{n} elem
+pack.pickInstance,Válassz profilt…
+pack.addToInstance,Csomag hozzáadása a profilhoz
+pack.createInstance,Profil létrehozása ebből a csomagból
+pack.createTitle,Profil a csomagból: {name}
+pack.create,Profil létrehozása ({n} elem)
+pack.empty,A csomag üres.
+pack.compatible,Kompatibilis
+pack.universal,Univerzális / Shader / Erőforráscsomag
+pack.unsupported,Nem támogatott ehhez a verzióhoz — kihagyva
+pack.skipped,kihagyva
+upd.title,Modfrissítések
+upd.check,Modfrissítések keresése
+upd.globalButton,Modfrissítések
+upd.profiles,Ellenőrizendő profilok
+upd.all,Összes
+upd.none,Egyik sem
+upd.noModded,Nincsenek modolt profilok (Fabric/Forge/NeoForge).
+upd.upToDate,Minden mod naprakész.
+upd.found,Elérhető frissítések: {n}
+upd.disabled,letiltva
+upd.updateSelected,Kijelöltek frissítése ({n})
+upd.queued,A frissítések bekerültek a feladatsorba – kövesd a folyamatot az oldalsávon.
+upd.task,Modfrissítések: {name} ({n})
+splash.loading,Inicializálás…
+splash.ready,Kész
+upd.short,Frissítések
+inst.running,Fut
+inst.updates,{n} frissítés
+inst.modsN,{n} mod
+inst.never,soha
+settings.section.updates,Frissítések
+settings.section.notifications,Értesítések
+settings.section.about,Névjegy
+about.title,Az Octopus Launcher névjegye
+about.tagline,"Könnyűsúlyú, nyílt forráskódú Minecraft indító elszigetelt profilokkal."
+about.author,Szerző
+about.license,Licenc
+about.stack,Technológia
+about.platform,Rendszer
+about.repo,GitHub tároló
+about.report,Hiba jelentése
+about.dirs,Adatmappák
+upd.l.title,Indító frissítései
+upd.l.installed,Telepített verzió
+upd.l.lastCheck,Utoljára ellenőrizve
+upd.l.never,soha
+upd.l.auto,Frissítések automatikus keresése indításkor
+upd.l.checkNow,Frissítések keresése most
+upd.l.available,Új verzió érhető el: {v}
+upd.l.download,Ugrás a letöltéshez
+upd.l.upToDate,A kiválasztott csatorna legújabb verzióját ({v}) használod.
+upd.l.noReleases,Nincsenek kiadások a(z) {channel} csatornában.
+notif.title,Értesítések
+notif.empty,Nincsenek értesítések.
+notif.markRead,Összes megjelölése olvasottként
+notif.clear,Összes törlése
+notif.now,épp most
+notif.minAgo,{n} perce
+notif.hAgo,{n} órája
+notif.dAgo,{n} napja
+notif.show,Megjelenítés
+notif.openConsole,Konzol megnyitása
+notif.launcherUpdate,Elérhető az Octopus Launcher frissítése: {v}
+notif.modUpdates,{n} modfrissítés a(z) „{name}” profilban
+notif.taskDone,Befejezve: {title}
+notif.taskFailed,Sikertelen feladat: {title}
+notif.launchFailed,Nem sikerült elindítani a játékot
+notif.gameCrashed,A játék leállt a következő kóddal: {code}
+notif.settingsTitle,Értesítési kategóriák
+notif.settingsHint,"Válaszd ki, miről értesítsen az indító (harang ikon a címsorban)."
+notif.cat.launcherUpdate,Octopus Launcher frissítések
+notif.cat.modUpdates,Elérhető modfrissítések a profilokban
+notif.cat.downloads,Befejezett várólistás feladatok és letöltések
+notif.cat.errors,Indítási hibák és játékösszeomlások
+notif.system,Rendszerértesítések
+notif.systemToggle,Natív rendszerértesítések megjelenítése is
+notif.systemHint,Rendszerengedélyt igényel; a fent engedélyezett kategóriákra vonatkozik.
+nav.about,Névjegy
+common.next,Tovább
+locale.openFolder,Fordítások mappa megnyitása (custom/locales/)
+locale.exportTemplate,CSV-sablon exportálása
+locale.reload,Fordítások újratöltése a lemezről
+locale.reloaded,Fordítások újratöltve ({n} nyelv).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Hivatalos kiadások x.x.x formátumban – tesztelt és ajánlott a legtöbb játékosnak.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – belső tesztbuildek (x.x.x-notr) és újabb Release verziók; instabil lehet.
+wiz.step,{n}. lépés / {total}
+wiz.back,Vissza
+wiz.next,Tovább
+wiz.skip,Beállítás kihagyása
+wiz.finish,Befejezés és indítás
+wiz.welcome.title,Üdvözöl az Octopus Launcher
+wiz.welcome.text,Állítsunk be néhány alapvető dolgot. Később mindent módosíthatsz a Beállításokban.
+wiz.theme.title,Válassz megjelenést
+wiz.theme.text,A téma azonnal alkalmazásra kerül.
+wiz.account.title,Microsoft-fiók
+wiz.account.text,Jelentkezz be Microsoft-fiókoddal a játékhoz. Csak hivatalos Microsoft-fiókok támogatottak.
+wiz.account.signedAs,Bejelentkezve mint {name}
+wiz.account.skipHint,"Ezt a lépést kihagyhatod, és később is bejelentkezhetsz az oldalsávról."
+wiz.account.skip,Kihagyás most
+wiz.perf.title,Teljesítmény és frissítések
+wiz.perf.text,Válaszd ki a Minecraft alapértelmezett memóriáját és a frissítési csatornát.
+wiz.perf.recommended,Ajánlott ehhez a rendszerhez: {n} GB (észlelt memória: {total} GB RAM).
+wiz.perf.useRecommended,Ajánlás használata
+wiz.perf.dataDir,Adatmappa
+wiz.perf.dataDirHint,"Itt tárolódnak a profilok, a játékfájlok és a saját erőforrásaid."
+wiz.summary.title,Összegzés
+wiz.summary.text,"Ellenőrizd a választásaidat, és fejezd be a beállítást."
+wiz.summary.noAccount,nincs bejelentkezve
+settings.gen.onboarding,Első indítási beállítás
+settings.gen.onboardingHint,"Futtasd újra a beállításvarázslót a nyelv, a téma, a fiók, a memória és a frissítési csatorna áttekintéséhez."
+settings.gen.onboardingBtn,Beállításvarázsló indítása
+nav.roadmap,Útiterv
+roadmap.title,Útiterv
+roadmap.subtitle,Az Octopus Launcher tervezett és folyamatban lévő munkái.
+roadmap.updated,Frissítve: {time}
+roadmap.refresh,Frissítés
+roadmap.openBoard,Tábla megnyitása
+roadmap.retry,Újra
+roadmap.errorTitle,Az útitervet nem sikerült betölteni
+roadmap.error,"Ellenőrizd az internetkapcsolatot, és próbáld újra."
+roadmap.empty,Az útitervben nincs aktív lista.
+roadmap.emptyColumn,Nincs kártya
+roadmap.col.ideas,Ötletek
+roadmap.col.planned,Tervezett
+roadmap.col.inprogress,Folyamatban
+roadmap.col.done,Kész

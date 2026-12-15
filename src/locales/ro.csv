@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Română
+common.cancel,Anulează
+common.clear,Golește
+common.download,Descarcă
+common.loading,Se încarcă…
+common.loadMore,Încarcă mai multe
+common.remove,Elimină
+common.save,Salvează
+common.search,Caută…
+window.minimize,Minimizează
+window.maximize,Maximizează
+window.restore,Restabilește
+window.close,Închide
+nav.instances,Instanțe
+nav.browse,Navigator de conținut
+nav.settings,Setări
+nav.console,Consolă
+top.noInstance,Nicio instanță activă
+top.preparing,Se pregătește…
+top.running,Jocul rulează
+top.ready,Gata de joc
+app.gameExited,Jocul s-a închis (cod de ieșire: {code})
+play.play,JOACĂ
+play.playBig,JOACĂ
+play.preparing,SE PREGĂTEȘTE…
+play.preparingShort,Se pregătește…
+play.stop,OPREȘTE
+play.stopBig,OPREȘTE
+inst.title,Instanțe
+inst.count,"{n} instanțe · fiecare cu propriul dosar, moduri și lumi"
+inst.new,Instanță nouă
+inst.emptyTitle,Nu ai încă nicio instanță
+inst.emptyText,"Creează o instanță Vanilla, Fabric, Forge sau NeoForge, ori instalează un modpack gata făcut din navigatorul de conținut."
+inst.createFirst,Creează prima ta instanță
+inst.mods,Moduri
+inst.playtime,Timp de joc
+new.title,Instanță nouă
+new.name,Nume
+new.namePlaceholder,de ex. Vanilla 1.21
+new.mcVersion,Versiune Minecraft
+new.choose,Alege…
+new.change,Schimbă
+new.loader,Loader
+new.colorIcon,Culoare și pictogramă
+new.create,Creează instanța
+picker.title,Alege versiunea Minecraft
+picker.release,Lansări (Release)
+picker.snapshot,Snapshot-uri
+picker.old,Versiuni vechi
+picker.all,Toate
+picker.error,Nu s-a putut încărca lista de versiuni: {error}
+console.title,Consolă
+console.clear,Golește
+console.empty,Jurnalele launcher-ului și ale jocului vor apărea aici.
+list.enabled,{on}/{total} activate
+list.noMods,Această instanță nu suportă moduri
+list.disable,Dezactivează
+list.enable,Activează
+list.remove,Elimină
+list.empty.mods,Niciun mod instalat
+list.empty.shaderpacks,Niciun shader
+list.empty.resourcepacks,Niciun pachet de resurse
+list.empty.saves,Nicio lume – vor apărea după prima salvare
+java.launcher,launcher
+java.system,sistem
+detail.allInstances,Toate instanțele
+detail.modsCount,{n} moduri
+detail.tab.overview,Prezentare generală
+detail.tab.mods,Moduri
+detail.tab.shaders,Shadere
+detail.tab.packs,Pachete de resurse
+detail.tab.saves,Lumi
+detail.addMods,+ Adaugă moduri
+detail.addShaders,+ Adaugă shadere
+detail.addPacks,+ Adaugă pachete de resurse
+detail.launchSettings,Setări de lansare
+detail.name,Numele instanței
+detail.ram,Memorie (RAM)
+detail.javaAuto,Implicit / automat
+detail.info,Informații și acțiuni
+detail.created,Creată
+detail.lastPlayed,Jucată ultima dată
+detail.dir,Dosar
+detail.openFolder,Deschide dosarul
+detail.duplicate,Duplică
+detail.confirmDelete,Sigur vrei să ștergi?
+detail.delete,Șterge instanța
+kind.mod,Moduri
+kind.modpack,Modpack-uri
+kind.shader,Shadere
+kind.resourcepack,Pachete de resurse
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Cele mai populare
+sort.newest,Cele mai noi
+sort.updated,Actualizate recent
+sort.relevance,Relevanță
+browse.source,Sursă
+browse.targetInstance,Instanță țintă
+browse.packCreatesInstance,Un modpack creează o instanță nouă cu versiunea MC și loader-ul potrivite.
+browse.noInstances,Nicio instanță
+browse.sort,Sortează
+browse.categories,Categorii
+browse.catsModrinthOnly,Filtrarea pe categorii funcționează doar pentru Modrinth.
+browse.search,Caută {kind}…
+browse.searching,Se caută…
+browse.noResults,Niciun rezultat
+browse.noInstance,Creează mai întâi o instanță în fila Instanțe.
+browse.vanillaNoMods,"Instanța „{name}” folosește loader-ul Vanilla – modurile necesită o instanță Fabric, Forge sau NeoForge."
+browse.needCfKey,Lipsește cheia API CurseForge – introdu-o în Setări → Integrări și API.
+cat.optimization,Optimizare
+cat.technology,Tehnologie
+cat.adventure,Aventură
+cat.magic,Magie
+cat.decoration,Decorațiuni
+cat.equipment,Echipament
+cat.mobs,Mobi
+cat.worldgen,Generare lume
+cat.storage,Depozitare
+cat.food,Mâncare
+cat.utility,Utilitare
+cat.library,Biblioteci
+cat.lightweight,Ușoare (Lightweight)
+cat.quests,Misiuni
+cat.combat,Luptă
+cat.multiplayer,Multiplayer
+cat.kitchen-sink,De toate (Kitchen sink)
+cat.realistic,Realist
+cat.semi-realistic,Semi-realist
+cat.vanilla-like,Stil Vanilla
+cat.cartoon,Desen animat
+cat.fantasy,Fantezie
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Simplificat
+cat.themed,Tematic
+cat.tweaks,Ajustări (Tweaks)
+project.back,Înapoi
+project.openInBrowser,Deschide în browser
+project.tab.overview,Prezentare generală
+project.tab.gallery,Galerie
+project.tab.versions,Versiuni
+project.downloads,Descărcări
+project.downloadsShort,descărcări
+project.followers,Urmăritori
+project.published,Publicat
+project.updated,Actualizat
+project.license,Licență
+project.loaders,Loadere
+project.noDescription,Fără descriere.
+project.noGallery,Acest proiect nu are galerie.
+project.noVersions,Nicio versiune pentru filtrele selectate.
+project.noChangelog,Fără jurnal de modificări.
+project.targetInstance,Instalează în
+project.newInstance,Instanță nouă
+project.mcVersion,Versiune Minecraft
+project.allVersions,Toate
+project.loader,Loader
+project.allLoaders,Toate
+project.changelog,Jurnal de modificări
+project.hideChangelog,Ascunde
+project.install,Instalează
+project.createInstance,Creează instanța
+project.installed,Instalat
+project.installedDeps,Instalat (+{n} dependențe)
+project.instanceCreated,Instanță creată
+project.incompatible,Incompatibil cu instanța selectată
+project.noGameVersion,Această versiune nu menționează o versiune Minecraft compatibilă.
+project.noLoader,Această versiune nu suportă niciun loader pe care îl putem instala (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Cont
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Nume de utilizator
+account.useOffline,Folosește cont offline
+account.signedIn,Conectat
+account.loginFailed,Conectare eșuată
+account.loginBrowser,Conectează-te prin site-ul Microsoft
+account.reloginBrowser,Conectează-te din nou prin site-ul Microsoft
+account.loginDevice,Conectează-te cu cod de dispozitiv
+account.methodsHint,Pagina de conectare Microsoft se deschide în browserul implicit. Folosește codul de dispozitiv dacă preferi să introduci un cod manual.
+account.browserWaiting,Finalizează conectarea în browser…
+account.browserHint,Launcher-ul preia răspunsul automat (callback local 127.0.0.1).
+account.deviceEnter,Deschide pagina și introdu codul:
+account.open,Deschide {host}
+account.deviceWaiting,Se așteaptă aprobarea…
+account.logout,Deconectează-te
+account.useThis,Folosește acest cont
+settings.title,Setări
+settings.section.general,General și aspect
+settings.section.java,Java și performanță
+settings.section.integrations,Integrări și API
+settings.section.diagnostics,Diagnosticare
+settings.gen.language,Limbă
+settings.gen.interfaceLanguage,Limba interfeței
+settings.gen.auto,Automată (sistem)
+settings.gen.languageHint,Activă: {lang}. Limbile suplimentare (★) se încarcă din fișierele *.json din dosarul locales/.
+settings.gen.dataDir,Director de date
+settings.gen.dataDirPath,Cale
+settings.gen.openFolder,Deschide dosarul
+settings.gen.behavior,Comportament launcher
+settings.gen.afterLaunch,După pornirea jocului
+settings.gen.afterConsole,Comută la consolă
+settings.gen.afterNothing,Nu face nimic
+settings.gen.afterMinimize,Minimizează launcher-ul
+settings.gen.channel,Canal de actualizare
+settings.java.runtimes,Medii de execuție Java
+settings.java.runtimesHint,"Medii proprii, izolate Eclipse Temurin – Java-ul sistemului rămâne neatins. O versiune Java lipsă este descărcată automat la pornirea jocului."
+settings.java.downloading,Se descarcă
+settings.java.extracting,Se extrage
+settings.java.notInstalled,Eclipse Temurin (JRE) – nedescărcat
+settings.java.detected,Versiuni Java detectate în sistem
+settings.java.none,Nu s-a găsit Java în sistem.
+settings.java.default,Java implicit
+settings.java.auto,Automat (recomandat)
+settings.java.customPath,…sau introdu o cale personalizată către java
+settings.perf.ram,Memorie implicită (RAM)
+settings.perf.ramHint,Disponibil pe acest sistem: până la {max} GB. Fiecare instanță poate suprascrie această valoare.
+settings.perf.jvm,Argumente JVM
+settings.perf.jvmArgs,Argumente suplimentare
+settings.perf.jvmHint,Adăugate la fiecare lansare a jocului (separate prin spațiu).
+settings.perf.preset.aikar,Parametri GC (moderați)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Cont Microsoft
+settings.int.notSignedIn,Neconectat
+settings.int.signInHint,Conectează-te pentru a juca pe un cont premium
+settings.int.active,Activ
+settings.int.manage,Gestionează contul…
+settings.int.keys,Chei API
+settings.int.cfKey,Cheie API CurseForge (opțional)
+settings.int.azure,AZURE_CLIENT_ID personalizat (opțional)
+settings.int.azureHint,Opțional. Gol = ID-ul de client încorporat al launcher-ului. O aplicație Azure personalizată trebuie să fie un client public cu redirecționare http://localhost și opțiunea „allow public client flows” activată.
+settings.int.cache,Cache
+settings.int.cacheHint,"Șterge manifestul versiunilor și cache/tmp (pachete descărcate, programe de instalare); marcajele loader-elor din cache/loaders sunt păstrate. Jocurile și bibliotecile descărcate (runtime/) și profilurile (instances/) rămân neatinse."
+settings.int.clearCache,Golește cache-ul
+settings.int.cacheCleared,Cache golit ({size} eliberați).
+settings.diag.about,Despre
+settings.diag.version,Versiune
+settings.diag.system,Sistem
+settings.diag.channel,Canal
+settings.diag.exportHint,"Exportul creează o arhivă .zip cu consola launcher-ului, informații despre sistem, setări (fără chei) și jurnalele jocului."
+settings.diag.export,Exportă jurnalele (.zip)
+settings.diag.openExports,Deschide dosarul de exporturi
+settings.diag.exported,Salvat: {path}
+nav.expand,Extinde panoul
+nav.collapse,Restrânge panoul
+account.switch,Schimbă contul
+inst.menu,Mai multe acțiuni
+inst.settings,Setările instanței
+icon.title,Pictograma instanței
+icon.upload,Încarcă imagine…
+icon.remove,Elimină imaginea
+account.none,Niciun cont
+accounts.title,Conturi și skin-uri
+accounts.subtitle,"Conturi multiple Microsoft și Offline, previzualizare 3D și bibliotecă de skin-uri"
+accounts.add,Adaugă un alt cont
+accounts.addOffline,Adaugă cont offline
+accounts.list,Conturi
+accounts.empty,Nu există încă conturi – adaugă unul pentru a juca.
+accounts.active,Activ
+accounts.setActive,Setează ca activ
+accounts.remove,Elimină
+accounts.confirmRemove,Elimini contul {name} din launcher?
+accounts.preview,Previzualizare 3D
+accounts.noSkin,Niciun skin de afișat
+accounts.offlineNoSkin,Conturile offline nu au skin – alege un skin din bibliotecă pentru a-l previzualiza
+accounts.anim.walk,Mers
+accounts.anim.run,Alergare
+accounts.anim.idle,Inactiv
+accounts.model,Model
+accounts.cape,pelerină
+accounts.refresh,Actualizează datele contului
+accounts.refreshed,Datele contului au fost actualizate
+skins.library,Bibliotecă de skin-uri
+skins.upload,Încarcă skin (.png)
+skins.empty,Încarcă fișiere PNG de 64x64 sau 64x32 pentru a-ți crea propria bibliotecă.
+skins.preview,Previzualizare 3D
+skins.apply,Aplică pe contul Minecraft
+skins.applied,Skin-ul a fost aplicat pe contul tău Minecraft
+skins.msOnly,Selectează un cont Microsoft
+browse.clearTags,Șterge etichetele
+missing.title,Fișiere de descărcat manual
+missing.intro,Unele fișiere din „{name}” nu au putut fi descărcate automat. Restul este instalat – completează lipsurile dintr-o altă sursă sau descarcă-le în browser.
+missing.progress,Detectate {done} din {total}
+missing.allDone,Toate fișierele au fost găsite și adăugate în profil.
+missing.download,Deschide pagina
+missing.hint,Fișierele .jar descărcate în dosarul Descărcări sunt detectate automat și copiate în mods/.
+common.close,Închide
+browse.zipHint,Importă dintr-un fișier .zip (CurseForge) – trage fișierul peste fereastră sau lipește calea acestuia
+browse.zipImport,Importă
+missing.fromModrinth,Instalează lipsurile de pe Modrinth
+missing.modrinthResult,Descărcate de pe Modrinth: {found}. Rămase pentru descărcare manuală: {left}.
+missing.fromCurseforge,Instalează lipsurile de pe CurseForge
+missing.curseforgeResult,Descărcate de pe CurseForge: {found}. Rămase pentru descărcare manuală: {left}.
+theme.title,Temă interfață
+theme.dark,Întunecată
+theme.neutral,Gri neutru
+theme.light,Luminoasă
+theme.create,Creează o temă personalizată
+theme.edit,Editează tema
+theme.delete,Șterge tema
+theme.export,Exportă tema (.json)
+theme.import,Importă tema (.json)
+theme.openExports,Deschide dosarul de exporturi
+theme.confirmDelete,Ștergi tema „{name}”?
+theme.name,Numele temei
+theme.namePlaceholder,Tema mea
+theme.base,Temă de bază
+theme.color.bg,Fundal principal
+theme.color.panel,Carduri și suprafețe
+theme.color.sidebar,Bară laterală
+theme.color.border,Margini
+theme.color.accent,Accent
+theme.color.text,Text principal
+theme.color.muted,Text secundar
+theme.liveHint,Modificările se aplică instantaneu în întregul launcher; „Anulează” restabilește tema anterioară.
+theme.exported,Salvat: {path}
+theme.imported,Tema „{name}” a fost importată
+theme.importFailed,Nu s-a putut importa tema
+locale.exportTitle,Traduceri ale comunității
+locale.import,Importă traducere (.json / .csv)
+locale.hint,"Fiecare limbă este un fișier CSV în custom/locales/ cu două coloane: key,value (UTF-8). Editează fișierul și apasă „Reîncarcă traducerile de pe disc” – nu este necesară repornirea. Cheile lipsă revin la engleză."
+locale.exported,Salvat: {path}
+locale.importFailed,Nu s-a putut citi traducerea
+locale.code,Cod limbă (de ex. de)
+locale.name,Numele limbii
+locale.stats,Traduse {done} din {total} expresii
+locale.unknown,Ignorate {n} chei necunoscute
+locale.save,Salvează limba
+locale.badCode,"Cod limbă: 2–12 caractere (a–z, 0–9, - _)"
+locale.saved,Limba „{name}” ({code}) a fost adăugată – acum se află în lista de limbi.
+queue.title,Coadă de activități
+queue.queued,În coadă
+queue.waiting,+{n} în coadă
+queue.installingGame,Se instalează jocul: {name}
+folders.root,Setări (settings.json) și conturi (accounts.json)
+folders.instances,Profiluri de jucător izolate și modpack-uri – un dosar per profil
+folders.runtime,"Fișiere de joc partajate: assets/, libraries/, versions/, natives/ și java/ (medii Temurin)"
+folders.custom,"Resursele tale: themes/ (teme), locales/ (traduceri), skins/ (bibliotecă de skin-uri)"
+folders.cache,Cache și fișiere temporare (pot fi șterse în siguranță)
+folders.exports,"Jurnale, teme și șabloane de traducere exportate"
+common.add,Adaugă
+global.title,Setări globale Minecraft
+global.hint,Valori implicite pentru toate profilurile. Un profil le poate folosi sau le poate suprascrie cu propriile valori în setările sale.
+global.ramMin,Memorie minimă (Xms)
+global.window,Fereastra jocului
+global.fullscreen,Ecran complet
+global.resolution,Rezoluția ferestrei (l × î)
+global.resolutionHint,Gol sau 0 = rezoluția implicită a jocului.
+global.useGlobal,Folosește setările globale
+global.current,Global: RAM {min}–{ram} GB (modifică în Setări → Java și performanță).
+fav.title,Favorite
+fav.open,Favorite
+fav.add,Adaugă la favorite
+fav.addShort,Adaugă la favorite
+fav.addTitle,Adaugă la favorite: {name}
+fav.added,Adăugat la favorite: {name}
+fav.mcVersions,Versiuni Minecraft suportate
+fav.allVersions,toate versiunile
+fav.loaders,Loadere suportate
+fav.anyLoader,oricare
+fav.loadersHintMod,Alege cel puțin un loader cu care funcționează acest mod.
+fav.loadersHintPack,Shaderele și pachetele de resurse nu depind de obicei de loader – păstrează „oricare”.
+fav.kind.mod,Moduri
+fav.kind.shader,Shadere
+fav.kind.resourcepack,Pachete de resurse
+fav.forInstance,"Profil „{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Doar cele compatibile cu acest profil
+fav.empty,Niciun favorit în această categorie.
+fav.edit,Editează versiunile și loaderele
+fav.remove,Elimină de la favorite
+fav.apply,Aplică favoritele compatibile ({n})
+fav.result,"Adăugate: {copied}, omise (există deja): {skipped}, eșuate: {failed}."
+fav.withNew,"Include favoritele compatibile (moduri, shadere, pachete de resurse) în noul profil"
+pack.tabItems,Elemente
+pack.tabPacks,Pachete
+pack.new,Pachet nou
+pack.name,Numele pachetului
+pack.namePlaceholder,de ex. Performanță și QoL
+pack.items,Conținut ({n} selectate)
+pack.none,Nu ai încă niciun pachet.
+pack.count,{n} elemente
+pack.pickInstance,Alege un profil…
+pack.addToInstance,Adaugă pachetul la instanță
+pack.createInstance,Creează instanță din acest pachet
+pack.createTitle,Instanță din pachet: {name}
+pack.create,Creează instanță ({n} elemente)
+pack.empty,Pachetul este gol.
+pack.compatible,Compatibil
+pack.universal,Universal / Shader / Pachet de resurse
+pack.unsupported,Nesuportat pentru această versiune — va fi omis
+pack.skipped,omis
+upd.title,Actualizări moduri
+upd.check,Verifică actualizările modurilor
+upd.globalButton,Actualizări moduri
+upd.profiles,Profiluri de verificat
+upd.all,Toate
+upd.none,Niciunul
+upd.noModded,Niciun profil cu moduri (Fabric/Forge/NeoForge).
+upd.upToDate,Toate modurile sunt la zi.
+upd.found,Actualizări disponibile: {n}
+upd.disabled,dezactivat
+upd.updateSelected,Actualizează selectatele ({n})
+upd.queued,Actualizările au fost adăugate în coada de activități – urmărește progresul în panoul lateral.
+upd.task,Actualizări moduri: {name} ({n})
+splash.loading,Se inițializează…
+splash.ready,Gata
+upd.short,Actualizări
+inst.running,Rulează
+inst.updates,{n} actualizări
+inst.modsN,{n} moduri
+inst.never,niciodată
+settings.section.updates,Actualizări
+settings.section.notifications,Notificări
+settings.section.about,Despre
+about.title,Despre Octopus Launcher
+about.tagline,"Un launcher Minecraft ușor, open-source, cu profiluri izolate."
+about.author,Autor
+about.license,Licență
+about.stack,Tehnologii
+about.platform,Sistem
+about.repo,Depozit GitHub
+about.report,Raportează o eroare
+about.dirs,Dosare de date
+upd.l.title,Actualizări launcher
+upd.l.installed,Versiune instalată
+upd.l.lastCheck,Ultima verificare
+upd.l.never,niciodată
+upd.l.auto,Verifică automat actualizările la pornire
+upd.l.checkNow,Verifică actualizările acum
+upd.l.available,Este disponibilă o versiune nouă: {v}
+upd.l.download,Mergi la descărcare
+upd.l.upToDate,Ai cea mai recentă versiune ({v}) din canalul selectat.
+upd.l.noReleases,Nicio lansare în canalul {channel}.
+notif.title,Notificări
+notif.empty,Nicio notificare.
+notif.markRead,Marchează totul ca citit
+notif.clear,Șterge tot
+notif.now,chiar acum
+notif.minAgo,acum {n} min
+notif.hAgo,acum {n} h
+notif.dAgo,acum {n} z
+notif.show,Arată
+notif.openConsole,Deschide consola
+notif.launcherUpdate,Actualizare disponibilă pentru Octopus Launcher: {v}
+notif.modUpdates,{n} actualizări de moduri în „{name}”
+notif.taskDone,Finalizat: {title}
+notif.taskFailed,Activitate eșuată: {title}
+notif.launchFailed,Nu s-a putut porni jocul
+notif.gameCrashed,Jocul s-a închis cu codul {code}
+notif.settingsTitle,Categorii de notificări
+notif.settingsHint,Alege despre ce te anunță launcher-ul (clopoțelul din bara de titlu).
+notif.cat.launcherUpdate,Actualizări Octopus Launcher
+notif.cat.modUpdates,Actualizări disponibile pentru moduri în profiluri
+notif.cat.downloads,Activități din coadă și descărcări finalizate
+notif.cat.errors,Erori de lansare și blocări ale jocului
+notif.system,Notificări de sistem
+notif.systemToggle,Afișează și notificările native ale sistemului
+notif.systemHint,Necesită permisiunea sistemului; se aplică categoriilor activate mai sus.
+nav.about,Despre
+common.next,Înainte
+locale.openFolder,Deschide dosarul de traduceri (custom/locales/)
+locale.exportTemplate,Exportă șablonul CSV
+locale.reload,Reîncarcă traducerile de pe disc
+locale.reloaded,Traducerile au fost reîncărcate ({n} limbi).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Lansări oficiale în formatul x.x.x – testate și recomandate pentru majoritatea jucătorilor.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – versiuni interne de test (x.x.x-notr) plus versiuni Release mai noi; pot fi instabile.
+wiz.step,Pasul {n} din {total}
+wiz.back,Înapoi
+wiz.next,Înainte
+wiz.skip,Omite configurarea
+wiz.finish,Finalizează și pornește
+wiz.welcome.title,Bun venit în Octopus Launcher
+wiz.welcome.text,Hai să configurăm câteva elemente de bază. Poți schimba totul mai târziu în Setări.
+wiz.theme.title,Alege un aspect
+wiz.theme.text,Tema se aplică imediat.
+wiz.account.title,Cont Microsoft
+wiz.account.text,Conectează-te cu contul tău Microsoft pentru a juca. Sunt suportate doar conturile oficiale Microsoft.
+wiz.account.signedAs,Conectat ca {name}
+wiz.account.skipHint,Poți omite acest pas și te poți conecta mai târziu din bara laterală.
+wiz.account.skip,Omite deocamdată
+wiz.perf.title,Performanță și actualizări
+wiz.perf.text,Alege memoria implicită pentru Minecraft și canalul de actualizare.
+wiz.perf.recommended,Recomandat pentru acest sistem: {n} GB (detectați {total} GB de RAM).
+wiz.perf.useRecommended,Folosește recomandarea
+wiz.perf.dataDir,Dosar de date
+wiz.perf.dataDirHint,"Instanțele, fișierele jocului și resursele tale personalizate sunt stocate aici."
+wiz.summary.title,Rezumat
+wiz.summary.text,Verifică alegerile tale și finalizează configurarea.
+wiz.summary.noAccount,neconectat
+settings.gen.onboarding,Configurare la prima pornire
+settings.gen.onboardingHint,"Rulează din nou expertul de configurare pentru a revizui limba, tema, contul, memoria și canalul de actualizare."
+settings.gen.onboardingBtn,Rulează expertul de configurare
+nav.roadmap,Foaie de parcurs
+roadmap.title,Foaie de parcurs
+roadmap.subtitle,Lucrările planificate și în desfășurare la Octopus Launcher.
+roadmap.updated,Actualizat la {time}
+roadmap.refresh,Reîmprospătează
+roadmap.openBoard,Deschide tabla
+roadmap.retry,Încearcă din nou
+roadmap.errorTitle,Foaia de parcurs nu a putut fi încărcată
+roadmap.error,Verifică conexiunea la internet și încearcă din nou.
+roadmap.empty,Foaia de parcurs nu are liste active.
+roadmap.emptyColumn,Niciun card
+roadmap.col.ideas,Idei
+roadmap.col.planned,Planificat
+roadmap.col.inprogress,În lucru
+roadmap.col.done,Finalizat

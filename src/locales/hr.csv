@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Hrvatski
+common.cancel,Odustani
+common.clear,Očisti
+common.download,Preuzmi
+common.loading,Učitavanje…
+common.loadMore,Učitaj više
+common.remove,Ukloni
+common.save,Spremi
+common.search,Pretraži…
+window.minimize,Minimiziraj
+window.maximize,Maksimiziraj
+window.restore,Vrati
+window.close,Zatvori
+nav.instances,Instance
+nav.browse,Preglednik sadržaja
+nav.settings,Postavke
+nav.console,Konzola
+top.noInstance,Nema aktivne instance
+top.preparing,Priprema…
+top.running,Igra je pokrenuta
+top.ready,Spremno za igru
+app.gameExited,Igra je završila (izlazni kod: {code})
+play.play,IGRAJ
+play.playBig,IGRAJ
+play.preparing,PRIPREMA…
+play.preparingShort,Priprema…
+play.stop,ZAUSTAVI
+play.stopBig,ZAUSTAVI
+inst.title,Instance
+inst.count,"{n} instanci · svaka sa svojom mapom, modovima i svjetovima"
+inst.new,Nova instanca
+inst.emptyTitle,Još nemate nijednu instancu
+inst.emptyText,"Izradite Vanilla, Fabric, Forge ili NeoForge instancu ili instalirajte gotov modpack iz preglednika sadržaja."
+inst.createFirst,Izradite svoju prvu instancu
+inst.mods,Modovi
+inst.playtime,Vrijeme igranja
+new.title,Nova instanca
+new.name,Naziv
+new.namePlaceholder,npr. Vanilla 1.21
+new.mcVersion,Verzija Minecrafta
+new.choose,Odaberi…
+new.change,Promijeni
+new.loader,Loader
+new.colorIcon,Boja i ikona
+new.create,Izradi instancu
+picker.title,Odaberite verziju Minecrafta
+picker.release,Izdanja (Releases)
+picker.snapshot,Snapshotovi
+picker.old,Starije verzije
+picker.all,Sve
+picker.error,Nije moguće učitati popis verzija: {error}
+console.title,Konzola
+console.clear,Očisti
+console.empty,Ovdje će se prikazati zapisi pokretača i igre.
+list.enabled,{on}/{total} omogućeno
+list.noMods,Ova instanca ne podržava modove
+list.disable,Onemogući
+list.enable,Omogući
+list.remove,Ukloni
+list.empty.mods,Nema instaliranih modova
+list.empty.shaderpacks,Nema shadera
+list.empty.resourcepacks,Nema paketa resursa
+list.empty.saves,Nema svjetova – pojavit će se nakon prvog spremanja
+java.launcher,pokretač
+java.system,sustav
+detail.allInstances,Sve instance
+detail.modsCount,{n} modova
+detail.tab.overview,Pregled
+detail.tab.mods,Modovi
+detail.tab.shaders,Shaderi
+detail.tab.packs,Paketi resursa
+detail.tab.saves,Svjetovi
+detail.addMods,+ Dodaj modove
+detail.addShaders,+ Dodaj shadere
+detail.addPacks,+ Dodaj pakete resursa
+detail.launchSettings,Postavke pokretanja
+detail.name,Naziv instance
+detail.ram,Memorija (RAM)
+detail.javaAuto,Zadano / automatski
+detail.info,Informacije i radnje
+detail.created,Izrađeno
+detail.lastPlayed,Zadnji put igrano
+detail.dir,Mapa
+detail.openFolder,Otvori mapu
+detail.duplicate,Dupliciraj
+detail.confirmDelete,Stvarno izbrisati?
+detail.delete,Izbriši instancu
+kind.mod,Modovi
+kind.modpack,Modpackovi
+kind.shader,Shaderi
+kind.resourcepack,Paketi resursa
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Najpopularnije
+sort.newest,Najnovije
+sort.updated,Nedavno ažurirano
+sort.relevance,Relevantnost
+browse.source,Izvor
+browse.targetInstance,Ciljna instanca
+browse.packCreatesInstance,Modpack stvara novu instancu s odgovarajućom MC verzijom i loaderom.
+browse.noInstances,Nema instanci
+browse.sort,Sortiraj
+browse.categories,Kategorije
+browse.catsModrinthOnly,Filtriranje po kategorijama radi samo za Modrinth.
+browse.search,Pretraži {kind}…
+browse.searching,Pretraživanje…
+browse.noResults,Nema rezultata
+browse.noInstance,Prvo izradite instancu na kartici Instance.
+browse.vanillaNoMods,"Instanca „{name}“ koristi Vanilla loader – modovi zahtijevaju Fabric, Forge ili NeoForge instancu."
+browse.needCfKey,Nedostaje CurseForge API ključ – unesite ga u Postavke → Integracije i API.
+cat.optimization,Optimizacija
+cat.technology,Tehnologija
+cat.adventure,Avantura
+cat.magic,Magija
+cat.decoration,Dekoracija
+cat.equipment,Oprema
+cat.mobs,Mobovi
+cat.worldgen,Generiranje svijeta
+cat.storage,Pohrana
+cat.food,Hrana
+cat.utility,Alati
+cat.library,Biblioteke
+cat.lightweight,Lagano
+cat.quests,Zadaci
+cat.combat,Borba
+cat.multiplayer,Više igrača
+cat.kitchen-sink,Sve u jednom (Kitchen sink)
+cat.realistic,Realistično
+cat.semi-realistic,Polurealistično
+cat.vanilla-like,Poput Vanille
+cat.cartoon,Crtano
+cat.fantasy,Fantazija
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Pojednostavljeno
+cat.themed,Tematsko
+cat.tweaks,Prilagodbe (Tweaks)
+project.back,Natrag
+project.openInBrowser,Otvori u pregledniku
+project.tab.overview,Pregled
+project.tab.gallery,Galerija
+project.tab.versions,Verzije
+project.downloads,Preuzimanja
+project.downloadsShort,preuzimanja
+project.followers,Pratitelji
+project.published,Objavljeno
+project.updated,Ažurirano
+project.license,Licenca
+project.loaders,Loaderi
+project.noDescription,Nema opisa.
+project.noGallery,Ovaj projekt nema galeriju.
+project.noVersions,Nema verzija za odabrane filtre.
+project.noChangelog,Nema popisa promjena.
+project.targetInstance,Instaliraj u
+project.newInstance,Nova instanca
+project.mcVersion,Verzija Minecrafta
+project.allVersions,Sve
+project.loader,Loader
+project.allLoaders,Sve
+project.changelog,Popis promjena
+project.hideChangelog,Sakrij
+project.install,Instaliraj
+project.createInstance,Izradi instancu
+project.installed,Instalirano
+project.installedDeps,Instalirano (+{n} ovisnosti)
+project.instanceCreated,Instanca izrađena
+project.incompatible,Nije kompatibilno s odabranom instancom
+project.noGameVersion,Ova verzija ne navodi kompatibilnu verziju Minecrafta.
+project.noLoader,Ova verzija ne podržava nijedan loader koji možemo instalirati (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Račun
+account.offline,Izvan mreže
+account.offlineShort,OFF
+account.nick,Korisničko ime
+account.useOffline,Koristi račun izvan mreže
+account.signedIn,Prijavljen
+account.loginFailed,Prijava nije uspjela
+account.loginBrowser,Prijavi se putem web-mjesta Microsoft
+account.reloginBrowser,Ponovno se prijavi putem web-mjesta Microsoft
+account.loginDevice,Prijavi se pomoću koda uređaja
+account.methodsHint,Microsoftova stranica za prijavu otvara se u zadanom pregledniku. Koristite kod uređaja ako ga radije upisujete ručno.
+account.browserWaiting,Dovršite prijavu u pregledniku…
+account.browserHint,Pokretač automatski preuzima odgovor (lokalni povratni poziv 127.0.0.1).
+account.deviceEnter,Otvorite stranicu i unesite kod:
+account.open,Otvori {host}
+account.deviceWaiting,Čekanje odobrenja…
+account.logout,Odjava
+account.useThis,Koristi ovaj račun
+settings.title,Postavke
+settings.section.general,Općenito i izgled
+settings.section.java,Java i performanse
+settings.section.integrations,Integracije i API
+settings.section.diagnostics,Dijagnostika
+settings.gen.language,Jezik
+settings.gen.interfaceLanguage,Jezik sučelja
+settings.gen.auto,Automatski (sustav)
+settings.gen.languageHint,Aktivno: {lang}. Dodatni jezici (★) učitavaju se iz datoteka *.json u mapi locales/.
+settings.gen.dataDir,Mapa podataka
+settings.gen.dataDirPath,Putanja
+settings.gen.openFolder,Otvori mapu
+settings.gen.behavior,Ponašanje pokretača
+settings.gen.afterLaunch,Nakon pokretanja igre
+settings.gen.afterConsole,Prebaci na konzolu
+settings.gen.afterNothing,Ne radi ništa
+settings.gen.afterMinimize,Minimiziraj pokretač
+settings.gen.channel,Kanal ažuriranja
+settings.java.runtimes,Java okruženja
+settings.java.runtimesHint,"Vlastita, izolirana Eclipse Temurin okruženja – Java sustava ostaje netaknuta. Nedostajuća Java preuzima se automatski pri pokretanju igre."
+settings.java.downloading,Preuzimanje
+settings.java.extracting,Raspakiravanje
+settings.java.notInstalled,Eclipse Temurin (JRE) – nije preuzeto
+settings.java.detected,Otkrivene instalacije Jave u sustavu
+settings.java.none,Na sustavu nije pronađena nijedna Java.
+settings.java.default,Zadana Java
+settings.java.auto,Automatski (preporučeno)
+settings.java.customPath,…ili unesite prilagođenu putanju do datoteke java
+settings.perf.ram,Zadana memorija (RAM)
+settings.perf.ramHint,Dostupno na ovom sustavu: do {max} GB. Svaka instanca može to nadjačati.
+settings.perf.jvm,JVM argumenti
+settings.perf.jvmArgs,Dodatni argumenti
+settings.perf.jvmHint,Dodaje se svakom pokretanju igre (odvojeno razmacima).
+settings.perf.preset.aikar,GC zastavice (blage)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Microsoft račun
+settings.int.notSignedIn,Niste prijavljeni
+settings.int.signInHint,Prijavite se za igranje s premium računom
+settings.int.active,Aktivan
+settings.int.manage,Upravljaj računom…
+settings.int.keys,API ključevi
+settings.int.cfKey,CurseForge API ključ (neobavezno)
+settings.int.azure,Prilagođeni AZURE_CLIENT_ID (neobavezno)
+settings.int.azureHint,Neobavezno. Prazno = ugrađeni ID klijenta pokretača. Prilagođena Azure aplikacija mora biti javni klijent s preusmjeravanjem http://localhost i omogućenom opcijom „allow public client flows“.
+settings.int.cache,Predmemorija (Cache)
+settings.int.cacheHint,"Uklanja manifest verzija i cache/tmp (preuzeti paketi, instalacijski programi); oznake loadera u cache/loaders ostaju sačuvane. Preuzete igre i biblioteke (runtime/) te profili (instances/) ostaju netaknuti."
+settings.int.clearCache,Očisti predmemoriju
+settings.int.cacheCleared,Predmemorija očišćena (oslobođeno {size}).
+settings.diag.about,O programu
+settings.diag.version,Verzija
+settings.diag.system,Sustav
+settings.diag.channel,Kanal
+settings.diag.exportHint,"Izvoz stvara .zip datoteku s konzolom pokretača, informacijama o sustavu, postavkama (bez ključeva) i zapisima igre."
+settings.diag.export,Izvezi zapise (.zip)
+settings.diag.openExports,Otvori mapu izvoza
+settings.diag.exported,Spremljeno: {path}
+nav.expand,Proširi ploču
+nav.collapse,Sažmi ploču
+account.switch,Promijeni račun
+inst.menu,Više radnji
+inst.settings,Postavke instance
+icon.title,Ikona instance
+icon.upload,Prenesi sliku…
+icon.remove,Ukloni sliku
+account.none,Nema računa
+accounts.title,Računi i skinovi
+accounts.subtitle,"Više Microsoft i izvanmrežnih računa, 3D pregled i biblioteka skinova"
+accounts.add,Dodaj drugi račun
+accounts.addOffline,Dodaj izvanmrežni račun
+accounts.list,Računi
+accounts.empty,Još nema računa – dodajte jedan za igranje.
+accounts.active,Aktivan
+accounts.setActive,Postavi kao aktivan
+accounts.remove,Ukloni
+accounts.confirmRemove,Ukloniti račun {name} iz pokretača?
+accounts.preview,3D pregled
+accounts.noSkin,Nema skina za prikaz
+accounts.offlineNoSkin,Izvanmrežni računi nemaju skin – odaberite skin iz biblioteke za pregled
+accounts.anim.walk,Hodanje
+accounts.anim.run,Trčanje
+accounts.anim.idle,Mirovanje
+accounts.model,Model
+accounts.cape,plašt
+accounts.refresh,Osvježi podatke računa
+accounts.refreshed,Podaci računa su osvježeni
+skins.library,Biblioteka skinova
+skins.upload,Prenesi skin (.png)
+skins.empty,Prenesite PNG datoteke veličine 64x64 ili 64x32 kako biste izgradili vlastitu biblioteku.
+skins.preview,3D pregled
+skins.apply,Primijeni na Minecraft račun
+skins.applied,Skin je primijenjen na vaš Minecraft račun
+skins.msOnly,Odaberite Microsoft račun
+browse.clearTags,Očisti oznake
+missing.title,Datoteke za ručno preuzimanje
+missing.intro,Neke datoteke iz „{name}“ nisu se mogle automatski preuzeti. Ostatak je instaliran – nadopunite nedostatke iz drugog izvora ili ih preuzmite u pregledniku.
+missing.progress,Otkriveno {done} od {total}
+missing.allDone,Sve datoteke su pronađene i dodane u profil.
+missing.download,Otvori stranicu
+missing.hint,Preuzete .jar datoteke u mapi Preuzimanja automatski se otkrivaju i kopiraju u mods/.
+common.close,Zatvori
+browse.zipHint,Uvezi iz .zip datoteke (CurseForge) – povucite datoteku u prozor ili zalijepite njezinu putanju
+browse.zipImport,Uvezi
+missing.fromModrinth,Instaliraj nedostajuće s Modrintha
+missing.modrinthResult,Preuzeto s Modrintha: {found}. Preostalo za ručno preuzimanje: {left}.
+missing.fromCurseforge,Instaliraj nedostajuće s CurseForgea
+missing.curseforgeResult,Preuzeto s CurseForgea: {found}. Preostalo za ručno preuzimanje: {left}.
+theme.title,Tema sučelja
+theme.dark,Tamna
+theme.neutral,Neutralno siva
+theme.light,Svijetla
+theme.create,Izradi prilagođenu temu
+theme.edit,Uredi temu
+theme.delete,Izbriši temu
+theme.export,Izvezi temu (.json)
+theme.import,Uvezi temu (.json)
+theme.openExports,Otvori mapu izvoza
+theme.confirmDelete,Izbrisati temu „{name}“?
+theme.name,Naziv teme
+theme.namePlaceholder,Moja tema
+theme.base,Osnovna tema
+theme.color.bg,Glavna pozadina
+theme.color.panel,Kartice i površine
+theme.color.sidebar,Bočna traka
+theme.color.border,Obrubi
+theme.color.accent,Istaknuta boja
+theme.color.text,Primarni tekst
+theme.color.muted,Sekundarni tekst
+theme.liveHint,Promjene se odmah primjenjuju na cijeli pokretač; „Odustani“ vraća prethodnu temu.
+theme.exported,Spremljeno: {path}
+theme.imported,Uvezena tema „{name}“
+theme.importFailed,Nije moguće uvesti temu
+locale.exportTitle,Prijevodi zajednice
+locale.import,Uvezi prijevod (.json / .csv)
+locale.hint,"Svaki je jezik CSV datoteka u custom/locales/ s dva stupca: key,value (UTF-8). Uredite datoteku i pritisnite „Ponovno učitaj prijevode s diska“ – ponovno pokretanje nije potrebno. Ključevi koji nedostaju koriste engleski."
+locale.exported,Spremljeno: {path}
+locale.importFailed,Nije moguće pročitati prijevod
+locale.code,Kod jezika (npr. de)
+locale.name,Naziv jezika
+locale.stats,Prevedeno {done} od {total} izraza
+locale.unknown,Zanemareno {n} nepoznatih ključeva
+locale.save,Spremi jezik
+locale.badCode,"Kod jezika: 2–12 znakova (a–z, 0–9, - _)"
+locale.saved,Dodan je jezik „{name}“ ({code}) – sada je na popisu jezika.
+queue.title,Red čekanja zadataka
+queue.queued,U redu čekanja
+queue.waiting,+{n} u redu čekanja
+queue.installingGame,Instaliranje igre: {name}
+folders.root,Postavke (settings.json) i računi (accounts.json)
+folders.instances,Izolirani profili igrača i modpackovi – jedna mapa po profilu
+folders.runtime,"Dijeljene datoteke igre: assets/, libraries/, versions/, natives/ i java/ (Temurin okruženja)"
+folders.custom,"Vaši resursi: themes/ (teme), locales/ (prijevodi), skins/ (biblioteka skinova)"
+folders.cache,Predmemorija i privremene datoteke (sigurno za brisanje)
+folders.exports,"Izvezeni zapisi, teme i predlošci prijevoda"
+common.add,Dodaj
+global.title,Globalne postavke Minecrafta
+global.hint,Zadane vrijednosti za sve profile. Profil ih može koristiti ili nadjačati vlastitim vrijednostima u svojim postavkama.
+global.ramMin,Minimalna memorija (Xms)
+global.window,Prozor igre
+global.fullscreen,Cijeli zaslon
+global.resolution,Razlučivost prozora (š × v)
+global.resolutionHint,Prazno ili 0 = zadana razlučivost igre.
+global.useGlobal,Koristi globalne postavke
+global.current,Globalno: RAM {min}–{ram} GB (promijenite u Postavke → Java i performanse).
+fav.title,Favoriti
+fav.open,Favoriti
+fav.add,Dodaj u favorite
+fav.addShort,Dodaj u favorite
+fav.addTitle,Dodaj u favorite: {name}
+fav.added,Dodano u favorite: {name}
+fav.mcVersions,Podržane verzije Minecrafta
+fav.allVersions,sve verzije
+fav.loaders,Podržani loaderi
+fav.anyLoader,bilo koji
+fav.loadersHintMod,Odaberite barem jedan loader s kojim ovaj mod radi.
+fav.loadersHintPack,Shaderi i paketi resursa obično ne ovise o loaderu – ostavite „bilo koji“.
+fav.kind.mod,Modovi
+fav.kind.shader,Shaderi
+fav.kind.resourcepack,Paketi resursa
+fav.forInstance,"Profil „{name}“ – Minecraft {mc}, {loader}"
+fav.onlyMatching,Samo oni koji odgovaraju ovom profilu
+fav.empty,Nema favorita u ovoj kategoriji.
+fav.edit,Uredi verzije i loadere
+fav.remove,Ukloni iz favorita
+fav.apply,Primijeni odgovarajuće favorite ({n})
+fav.result,"Dodano: {copied}, preskočeno (već postoji): {skipped}, neuspjelo: {failed}."
+fav.withNew,"Uključi odgovarajuće favorite (modove, shadere, pakete resursa) u novi profil"
+pack.tabItems,Stavke
+pack.tabPacks,Paketi
+pack.new,Novi paket
+pack.name,Naziv paketa
+pack.namePlaceholder,npr. Performanse i QoL
+pack.items,Sadržaj (odabrano: {n})
+pack.none,Još nemate nijedan paket.
+pack.count,{n} stavki
+pack.pickInstance,Odaberite profil…
+pack.addToInstance,Dodaj paket u instancu
+pack.createInstance,Izradi instancu iz ovog paketa
+pack.createTitle,Instanca iz paketa: {name}
+pack.create,Izradi instancu ({n} stavki)
+pack.empty,Paket je prazan.
+pack.compatible,Kompatibilno
+pack.universal,Univerzalno / Shader / Paket resursa
+pack.unsupported,Nije podržano za ovu verziju — bit će preskočeno
+pack.skipped,preskočeno
+upd.title,Ažuriranja modova
+upd.check,Provjeri ažuriranja modova
+upd.globalButton,Ažuriranja modova
+upd.profiles,Profili za provjeru
+upd.all,Svi
+upd.none,Nijedan
+upd.noModded,Nema modiranih profila (Fabric/Forge/NeoForge).
+upd.upToDate,Svi modovi su ažurirani.
+upd.found,Dostupna ažuriranja: {n}
+upd.disabled,onemogućeno
+upd.updateSelected,Ažuriraj odabrano ({n})
+upd.queued,Ažuriranja su dodana u red čekanja zadataka – pratite napredak u bočnoj ploči.
+upd.task,Ažuriranja modova: {name} ({n})
+splash.loading,Inicijalizacija…
+splash.ready,Spremno
+upd.short,Ažuriranja
+inst.running,Pokrenuto
+inst.updates,{n} ažuriranja
+inst.modsN,{n} modova
+inst.never,nikad
+settings.section.updates,Ažuriranja
+settings.section.notifications,Obavijesti
+settings.section.about,O programu
+about.title,O programu Octopus Launcher
+about.tagline,Lagan Minecraft pokretač otvorenog koda s izoliranim profilima.
+about.author,Autor
+about.license,Licenca
+about.stack,Tehnologije
+about.platform,Sustav
+about.repo,GitHub repozitorij
+about.report,Prijavi pogrešku
+about.dirs,Mape podataka
+upd.l.title,Ažuriranja pokretača
+upd.l.installed,Instalirana verzija
+upd.l.lastCheck,Zadnja provjera
+upd.l.never,nikad
+upd.l.auto,Automatski provjeri ažuriranja pri pokretanju
+upd.l.checkNow,Provjeri ažuriranja sada
+upd.l.available,Dostupna je nova verzija: {v}
+upd.l.download,Idi na preuzimanje
+upd.l.upToDate,Imate najnoviju verziju ({v}) u odabranom kanalu.
+upd.l.noReleases,Nema izdanja u kanalu {channel}.
+notif.title,Obavijesti
+notif.empty,Nema obavijesti.
+notif.markRead,Označi sve kao pročitano
+notif.clear,Očisti sve
+notif.now,upravo sada
+notif.minAgo,prije {n} min
+notif.hAgo,prije {n} h
+notif.dAgo,prije {n} d
+notif.show,Prikaži
+notif.openConsole,Otvori konzolu
+notif.launcherUpdate,Dostupno je ažuriranje za Octopus Launcher: {v}
+notif.modUpdates,{n} ažuriranja modova u „{name}“
+notif.taskDone,Dovršeno: {title}
+notif.taskFailed,Zadatak nije uspio: {title}
+notif.launchFailed,Nije moguće pokrenuti igru
+notif.gameCrashed,Igra je završila s kodom {code}
+notif.settingsTitle,Kategorije obavijesti
+notif.settingsHint,Odaberite o čemu vas pokretač obavještava (zvono u naslovnoj traci).
+notif.cat.launcherUpdate,Ažuriranja programa Octopus Launcher
+notif.cat.modUpdates,Dostupna ažuriranja modova u profilima
+notif.cat.downloads,Dovršeni zadaci u redu čekanja i preuzimanja
+notif.cat.errors,Pogreške pri pokretanju i rušenja igre
+notif.system,Obavijesti sustava
+notif.systemToggle,Prikazuj i izvorne obavijesti sustava
+notif.systemHint,Zahtijeva dopuštenje sustava; odnosi se na gore omogućene kategorije.
+nav.about,O programu
+common.next,Dalje
+locale.openFolder,Otvori mapu prijevoda (custom/locales/)
+locale.exportTemplate,Izvezi CSV predložak
+locale.reload,Ponovno učitaj prijevode s diska
+locale.reloaded,Prijevodi ponovno učitani ({n} jezika).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Službena izdanja u formatu x.x.x – testirana i preporučena većini igrača.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – interne testne verzije (x.x.x-notr) plus novije Release verzije; mogu biti nestabilne.
+wiz.step,Korak {n} od {total}
+wiz.back,Natrag
+wiz.next,Dalje
+wiz.skip,Preskoči postavljanje
+wiz.finish,Završi i pokreni
+wiz.welcome.title,Dobro došli u Octopus Launcher
+wiz.welcome.text,Postavimo nekoliko osnovnih stvari. Sve možete kasnije promijeniti u Postavkama.
+wiz.theme.title,Odaberite izgled
+wiz.theme.text,Tema se primjenjuje odmah.
+wiz.account.title,Microsoft račun
+wiz.account.text,Prijavite se svojim Microsoft računom za igranje. Podržani su samo službeni Microsoft računi.
+wiz.account.signedAs,Prijavljen kao {name}
+wiz.account.skipHint,Možete ovo preskočiti i prijaviti se kasnije s bočne trake.
+wiz.account.skip,Preskoči zasad
+wiz.perf.title,Performanse i ažuriranja
+wiz.perf.text,Odaberite zadanu memoriju za Minecraft i kanal ažuriranja.
+wiz.perf.recommended,Preporučeno za ovaj sustav: {n} GB (otkriveno {total} GB RAM-a).
+wiz.perf.useRecommended,Koristi preporuku
+wiz.perf.dataDir,Mapa podataka
+wiz.perf.dataDirHint,"Instance, datoteke igre i vaši prilagođeni resursi pohranjuju se ovdje."
+wiz.summary.title,Sažetak
+wiz.summary.text,Pregledajte svoje odabire i dovršite postavljanje.
+wiz.summary.noAccount,niste prijavljeni
+settings.gen.onboarding,Prvo postavljanje
+settings.gen.onboardingHint,"Ponovno pokrenite čarobnjak za postavljanje kako biste pregledali jezik, temu, račun, memoriju i kanal ažuriranja."
+settings.gen.onboardingBtn,Pokreni čarobnjak za postavljanje
+nav.roadmap,Plan razvoja
+roadmap.title,Plan razvoja
+roadmap.subtitle,Planirani i trenutni radovi na Octopus Launcheru.
+roadmap.updated,Ažurirano u {time}
+roadmap.refresh,Osvježi
+roadmap.openBoard,Otvori ploču
+roadmap.retry,Pokušaj ponovno
+roadmap.errorTitle,Plan razvoja nije moguće učitati
+roadmap.error,Provjerite internetsku vezu i pokušajte ponovno.
+roadmap.empty,Plan razvoja nema aktivnih popisa.
+roadmap.emptyColumn,Nema kartica
+roadmap.col.ideas,Ideje
+roadmap.col.planned,Planirano
+roadmap.col.inprogress,U tijeku
+roadmap.col.done,Gotovo

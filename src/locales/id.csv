@@ -1,0 +1,518 @@
+key,value
+key,value
+_name,Bahasa Indonesia
+common.cancel,Batal
+common.clear,Bersihkan
+common.download,Unduh
+common.loading,Memuat…
+common.loadMore,Muat lebih banyak
+common.remove,Hapus
+common.save,Simpan
+common.search,Cari…
+window.minimize,Minimalkan
+window.maximize,Maksimalkan
+window.restore,Pulihkan
+window.close,Tutup
+nav.instances,Instans
+nav.browse,Peramban konten
+nav.settings,Pengaturan
+nav.console,Konsol
+top.noInstance,Tidak ada instans aktif
+top.preparing,Menyiapkan…
+top.running,Game berjalan
+top.ready,Siap bermain
+app.gameExited,Game keluar (kode keluar: {code})
+play.play,MAIN
+play.playBig,MAIN
+play.preparing,MENYIAPKAN…
+play.preparingShort,Menyiapkan…
+play.stop,BERHENTI
+play.stopBig,BERHENTI
+inst.title,Instans
+inst.count,"{n} instans · masing-masing dengan folder, mod, dan dunia sendiri"
+inst.new,Instans baru
+inst.emptyTitle,Anda belum memiliki instans
+inst.emptyText,"Buat instans Vanilla, Fabric, Forge, atau NeoForge, atau pasang modpack siap pakai dari peramban konten."
+inst.createFirst,Buat instans pertama Anda
+inst.mods,Mod
+inst.playtime,Waktu bermain
+new.title,Instans baru
+new.name,Nama
+new.namePlaceholder,mis. Vanilla 1.21
+new.mcVersion,Versi Minecraft
+new.choose,Pilih…
+new.change,Ubah
+new.loader,Loader
+new.colorIcon,Warna dan ikon
+new.create,Buat instans
+picker.title,Pilih versi Minecraft
+picker.release,Rilis (Releases)
+picker.snapshot,Snapshot
+picker.old,Versi lama
+picker.all,Semua
+picker.error,Gagal memuat daftar versi: {error}
+console.title,Konsol
+console.clear,Bersihkan
+console.empty,Log peluncur dan game akan muncul di sini.
+list.enabled,{on}/{total} diaktifkan
+list.noMods,Instans ini tidak mendukung mod
+list.disable,Nonaktifkan
+list.enable,Aktifkan
+list.remove,Hapus
+list.empty.mods,Tidak ada mod terpasang
+list.empty.shaderpacks,Tidak ada shader
+list.empty.resourcepacks,Tidak ada paket sumber daya
+list.empty.saves,Tidak ada dunia – akan muncul setelah penyimpanan pertama
+java.launcher,peluncur
+java.system,sistem
+detail.allInstances,Semua instans
+detail.modsCount,{n} mod
+detail.tab.overview,Ikhtisar
+detail.tab.mods,Mod
+detail.tab.shaders,Shader
+detail.tab.packs,Paket sumber daya
+detail.tab.saves,Dunia
+detail.addMods,+ Tambah mod
+detail.addShaders,+ Tambah shader
+detail.addPacks,+ Tambah paket sumber daya
+detail.launchSettings,Pengaturan peluncuran
+detail.name,Nama instans
+detail.ram,Memori (RAM)
+detail.javaAuto,Default / otomatis
+detail.info,Info dan tindakan
+detail.created,Dibuat
+detail.lastPlayed,Terakhir dimainkan
+detail.dir,Folder
+detail.openFolder,Buka folder
+detail.duplicate,Duplikat
+detail.confirmDelete,Yakin ingin menghapus?
+detail.delete,Hapus instans
+kind.mod,Mod
+kind.modpack,Modpack
+kind.shader,Shader
+kind.resourcepack,Paket sumber daya
+source.modrinth,Modrinth
+source.curseforge,CurseForge
+source.ftb,FTB
+sort.downloads,Terpopuler
+sort.newest,Terbaru
+sort.updated,Baru diperbarui
+sort.relevance,Relevansi
+browse.source,Sumber
+browse.targetInstance,Instans tujuan
+browse.packCreatesInstance,Modpack akan membuat instans baru dengan versi MC dan loader yang sesuai.
+browse.noInstances,Tidak ada instans
+browse.sort,Urutkan
+browse.categories,Kategori
+browse.catsModrinthOnly,Penyaringan kategori hanya berfungsi untuk Modrinth.
+browse.search,Cari {kind}…
+browse.searching,Mencari…
+browse.noResults,Tidak ada hasil
+browse.noInstance,Buat instans di tab Instans terlebih dahulu.
+browse.vanillaNoMods,"Instans “{name}” menggunakan loader Vanilla – mod memerlukan instans Fabric, Forge, atau NeoForge."
+browse.needCfKey,Tidak ada kunci API CurseForge – masukkan di Pengaturan → Integrasi & API.
+cat.optimization,Optimasi
+cat.technology,Teknologi
+cat.adventure,Petualangan
+cat.magic,Sihir
+cat.decoration,Dekorasi
+cat.equipment,Perlengkapan
+cat.mobs,Mob
+cat.worldgen,Pembuatan dunia
+cat.storage,Penyimpanan
+cat.food,Makanan
+cat.utility,Utilitas
+cat.library,Pustaka
+cat.lightweight,Ringan
+cat.quests,Misi
+cat.combat,Pertarungan
+cat.multiplayer,Multipemain
+cat.kitchen-sink,Serba ada (Kitchen sink)
+cat.realistic,Realistis
+cat.semi-realistic,Semi-realistis
+cat.vanilla-like,Gaya Vanilla
+cat.cartoon,Kartun
+cat.fantasy,Fantasi
+cat.16x,16x
+cat.32x,32x
+cat.64x,64x
+cat.128x,128x
+cat.simplistic,Sederhana
+cat.themed,Bertema
+cat.tweaks,Penyesuaian (Tweaks)
+project.back,Kembali
+project.openInBrowser,Buka di browser
+project.tab.overview,Ikhtisar
+project.tab.gallery,Galeri
+project.tab.versions,Versi
+project.downloads,Unduhan
+project.downloadsShort,unduhan
+project.followers,Pengikut
+project.published,Diterbitkan
+project.updated,Diperbarui
+project.license,Lisensi
+project.loaders,Loader
+project.noDescription,Tidak ada deskripsi.
+project.noGallery,Proyek ini tidak memiliki galeri.
+project.noVersions,Tidak ada versi untuk filter yang dipilih.
+project.noChangelog,Tidak ada catatan perubahan.
+project.targetInstance,Pasang ke
+project.newInstance,Instans baru
+project.mcVersion,Versi Minecraft
+project.allVersions,Semua
+project.loader,Loader
+project.allLoaders,Semua
+project.changelog,Catatan perubahan
+project.hideChangelog,Sembunyikan
+project.install,Pasang
+project.createInstance,Buat instans
+project.installed,Terpasang
+project.installedDeps,Terpasang (+{n} dependensi)
+project.instanceCreated,Instans dibuat
+project.incompatible,Tidak kompatibel dengan instans yang dipilih
+project.noGameVersion,Versi ini tidak mencantumkan versi Minecraft yang kompatibel.
+project.noLoader,Versi ini tidak mendukung loader apa pun yang dapat kami pasang (Fabric / Forge / NeoForge).
+project.type.release,Release
+project.type.beta,Beta
+project.type.alpha,Alpha
+account.title,Akun
+account.offline,Offline
+account.offlineShort,OFF
+account.nick,Nama pengguna
+account.useOffline,Gunakan akun offline
+account.signedIn,Masuk
+account.loginFailed,Gagal masuk
+account.loginBrowser,Masuk melalui situs web Microsoft
+account.reloginBrowser,Masuk kembali melalui situs web Microsoft
+account.loginDevice,Masuk dengan kode perangkat
+account.methodsHint,Halaman masuk Microsoft terbuka di browser default Anda. Gunakan kode perangkat jika Anda lebih suka mengetik kode secara manual.
+account.browserWaiting,Selesaikan proses masuk di browser Anda…
+account.browserHint,Peluncur menangkap respons secara otomatis (callback lokal 127.0.0.1).
+account.deviceEnter,Buka halaman dan masukkan kode:
+account.open,Buka {host}
+account.deviceWaiting,Menunggu persetujuan…
+account.logout,Keluar
+account.useThis,Gunakan akun ini
+settings.title,Pengaturan
+settings.section.general,Umum & tampilan
+settings.section.java,Java & performa
+settings.section.integrations,Integrasi & API
+settings.section.diagnostics,Diagnostik
+settings.gen.language,Bahasa
+settings.gen.interfaceLanguage,Bahasa antarmuka
+settings.gen.auto,Otomatis (sistem)
+settings.gen.languageHint,Aktif: {lang}. Bahasa tambahan (★) dimuat dari file *.json di folder locales/.
+settings.gen.dataDir,Direktori data
+settings.gen.dataDirPath,Jalur
+settings.gen.openFolder,Buka folder
+settings.gen.behavior,Perilaku peluncur
+settings.gen.afterLaunch,Setelah game dimulai
+settings.gen.afterConsole,Beralih ke konsol
+settings.gen.afterNothing,Jangan lakukan apa pun
+settings.gen.afterMinimize,Minimalkan peluncur
+settings.gen.channel,Saluran pembaruan
+settings.java.runtimes,Runtime Java
+settings.java.runtimesHint,Runtime Eclipse Temurin terisolasi milik sendiri – Java sistem Anda tetap aman. Java yang kurang akan diunduh otomatis saat game dimulai.
+settings.java.downloading,Mengunduh
+settings.java.extracting,Mengekstrak
+settings.java.notInstalled,Eclipse Temurin (JRE) – belum diunduh
+settings.java.detected,Java sistem terdeteksi
+settings.java.none,Tidak ditemukan Java di sistem.
+settings.java.default,Java default
+settings.java.auto,Otomatis (disarankan)
+settings.java.customPath,…atau masukkan jalur kustom ke java
+settings.perf.ram,Memori default (RAM)
+settings.perf.ramHint,Tersedia di sistem ini: hingga {max} GB. Setiap instans dapat menimpa nilai ini.
+settings.perf.jvm,Argumen JVM
+settings.perf.jvmArgs,Argumen tambahan
+settings.perf.jvmHint,Ditambahkan pada setiap peluncuran game (dipisahkan spasi).
+settings.perf.preset.aikar,Flag GC (ringan)
+settings.perf.preset.shenandoah,Shenandoah GC
+settings.perf.preset.zgc,ZGC
+settings.int.account,Akun Microsoft
+settings.int.notSignedIn,Belum masuk
+settings.int.signInHint,Masuk untuk bermain dengan akun premium
+settings.int.active,Aktif
+settings.int.manage,Kelola akun…
+settings.int.keys,Kunci API
+settings.int.cfKey,Kunci API CurseForge (opsional)
+settings.int.azure,AZURE_CLIENT_ID kustom (opsional)
+settings.int.azureHint,Opsional. Kosong = ID klien bawaan peluncur. Aplikasi Azure kustom harus berupa klien publik dengan pengalihan http://localhost dan “allow public client flows” diaktifkan.
+settings.int.cache,Cache
+settings.int.cacheHint,"Menghapus manifes versi dan cache/tmp (paket yang diunduh, pemasang); penanda loader di cache/loaders tetap disimpan. Game dan pustaka yang diunduh (runtime/) serta profil (instances/) tidak tersentuh."
+settings.int.clearCache,Bersihkan cache
+settings.int.cacheCleared,Cache dibersihkan ({size} dibebaskan).
+settings.diag.about,Tentang
+settings.diag.version,Versi
+settings.diag.system,Sistem
+settings.diag.channel,Saluran
+settings.diag.exportHint,"Ekspor membuat file .zip berisi konsol peluncur, info sistem, pengaturan (tanpa kunci), dan log game."
+settings.diag.export,Ekspor log (.zip)
+settings.diag.openExports,Buka folder ekspor
+settings.diag.exported,Tersimpan: {path}
+nav.expand,Perluas panel
+nav.collapse,Ciutkan panel
+account.switch,Ganti akun
+inst.menu,Tindakan lainnya
+inst.settings,Pengaturan instans
+icon.title,Ikon instans
+icon.upload,Unggah gambar…
+icon.remove,Hapus gambar
+account.none,Tidak ada akun
+accounts.title,Akun & Skin
+accounts.subtitle,"Beberapa akun Microsoft dan Offline, pratinjau 3D, dan pustaka skin"
+accounts.add,Tambah akun lain
+accounts.addOffline,Tambah akun offline
+accounts.list,Akun
+accounts.empty,Belum ada akun – tambahkan satu untuk bermain.
+accounts.active,Aktif
+accounts.setActive,Jadikan aktif
+accounts.remove,Hapus
+accounts.confirmRemove,Hapus akun {name} dari peluncur?
+accounts.preview,Pratinjau 3D
+accounts.noSkin,Tidak ada skin untuk ditampilkan
+accounts.offlineNoSkin,Akun offline tidak memiliki skin – pilih skin dari pustaka untuk melihat pratinjaunya
+accounts.anim.walk,Jalan
+accounts.anim.run,Lari
+accounts.anim.idle,Diam
+accounts.model,Model
+accounts.cape,jubah
+accounts.refresh,Segarkan data akun
+accounts.refreshed,Data akun disegarkan
+skins.library,Pustaka skin
+skins.upload,Unggah skin (.png)
+skins.empty,Unggah file PNG 64x64 atau 64x32 untuk membangun pustaka Anda sendiri.
+skins.preview,Pratinjau 3D
+skins.apply,Terapkan ke akun Minecraft
+skins.applied,Skin diterapkan ke akun Minecraft Anda
+skins.msOnly,Pilih akun Microsoft
+browse.clearTags,Hapus tag
+missing.title,File untuk diunduh secara manual
+missing.intro,Beberapa file dari “{name}” tidak dapat diunduh secara otomatis. Sisanya sudah terpasang – lengkapi kekurangannya dari sumber lain atau unduh di browser Anda.
+missing.progress,Terdeteksi {done} dari {total}
+missing.allDone,Semua file ditemukan dan ditambahkan ke profil.
+missing.download,Buka halaman
+missing.hint,File .jar yang diunduh di folder Unduhan Anda terdeteksi otomatis dan disalin ke mods/.
+common.close,Tutup
+browse.zipHint,Impor dari file .zip (CurseForge) – seret file ke jendela atau tempel jalurnya
+browse.zipImport,Impor
+missing.fromModrinth,Pasang yang hilang dari Modrinth
+missing.modrinthResult,Diunduh dari Modrinth: {found}. Tersisa untuk unduhan manual: {left}.
+missing.fromCurseforge,Pasang yang hilang dari CurseForge
+missing.curseforgeResult,Diunduh dari CurseForge: {found}. Tersisa untuk unduhan manual: {left}.
+theme.title,Tema antarmuka
+theme.dark,Gelap
+theme.neutral,Abu-abu netral
+theme.light,Terang
+theme.create,Buat tema kustom
+theme.edit,Edit tema
+theme.delete,Hapus tema
+theme.export,Ekspor tema (.json)
+theme.import,Impor tema (.json)
+theme.openExports,Buka folder ekspor
+theme.confirmDelete,Hapus tema “{name}”?
+theme.name,Nama tema
+theme.namePlaceholder,Tema saya
+theme.base,Tema dasar
+theme.color.bg,Latar belakang utama
+theme.color.panel,Kartu & permukaan
+theme.color.sidebar,Bilah sisi
+theme.color.border,Batas
+theme.color.accent,Aksen
+theme.color.text,Teks utama
+theme.color.muted,Teks sekunder
+theme.liveHint,Perubahan langsung berlaku ke seluruh peluncur; “Batal” mengembalikan tema sebelumnya.
+theme.exported,Tersimpan: {path}
+theme.imported,Tema “{name}” diimpor
+theme.importFailed,Tidak dapat mengimpor tema
+locale.exportTitle,Terjemahan komunitas
+locale.import,Impor terjemahan (.json / .csv)
+locale.hint,"Setiap bahasa adalah file CSV di custom/locales/ dengan dua kolom: key,value (UTF-8). Edit file lalu tekan “Muat ulang terjemahan dari disk” – tidak perlu restart. Kunci yang hilang akan kembali ke bahasa Inggris."
+locale.exported,Tersimpan: {path}
+locale.importFailed,Tidak dapat membaca terjemahan
+locale.code,Kode bahasa (mis. de)
+locale.name,Nama bahasa
+locale.stats,Diterjemahkan {done} dari {total} frasa
+locale.unknown,Mengabaikan {n} kunci tidak dikenal
+locale.save,Simpan bahasa
+locale.badCode,"Kode bahasa: 2–12 karakter (a–z, 0–9, - _)"
+locale.saved,Bahasa “{name}” ({code}) ditambahkan – kini ada di daftar bahasa.
+queue.title,Antrean tugas
+queue.queued,Dalam antrean
+queue.waiting,+{n} dalam antrean
+queue.installingGame,Memasang game: {name}
+folders.root,Pengaturan (settings.json) dan akun (accounts.json)
+folders.instances,Profil pemain dan modpack terisolasi – satu folder per profil
+folders.runtime,"File game bersama: assets/, libraries/, versions/, natives/, dan java/ (runtime Temurin)"
+folders.custom,"Sumber daya Anda: themes/ (tema), locales/ (terjemahan), skins/ (pustaka skin)"
+folders.cache,Cache dan file sementara (aman untuk dibersihkan)
+folders.exports,"Log, tema, dan templat terjemahan yang diekspor"
+common.add,Tambah
+global.title,Pengaturan Minecraft global
+global.hint,Nilai default untuk semua profil. Profil dapat menggunakannya atau menimpanya dengan nilainya sendiri di pengaturannya.
+global.ramMin,Memori minimum (Xms)
+global.window,Jendela game
+global.fullscreen,Layar penuh
+global.resolution,Resolusi jendela (l × t)
+global.resolutionHint,Kosong atau 0 = resolusi default game.
+global.useGlobal,Gunakan pengaturan global
+global.current,Global: RAM {min}–{ram} GB (ubah di Pengaturan → Java & performa).
+fav.title,Favorit
+fav.open,Favorit
+fav.add,Tambahkan ke favorit
+fav.addShort,Tambahkan ke favorit
+fav.addTitle,Tambahkan ke favorit: {name}
+fav.added,Ditambahkan ke favorit: {name}
+fav.mcVersions,Versi Minecraft yang didukung
+fav.allVersions,semua versi
+fav.loaders,Loader yang didukung
+fav.anyLoader,apa saja
+fav.loadersHintMod,Pilih setidaknya satu loader yang didukung mod ini.
+fav.loadersHintPack,Shader dan paket sumber daya biasanya tidak bergantung pada loader – biarkan “apa saja”.
+fav.kind.mod,Mod
+fav.kind.shader,Shader
+fav.kind.resourcepack,Paket sumber daya
+fav.forInstance,"Profil “{name}” – Minecraft {mc}, {loader}"
+fav.onlyMatching,Hanya yang cocok dengan profil ini
+fav.empty,Tidak ada favorit dalam kategori ini.
+fav.edit,Edit versi dan loader
+fav.remove,Hapus dari favorit
+fav.apply,Terapkan favorit yang cocok ({n})
+fav.result,"Ditambahkan: {copied}, dilewati (sudah ada): {skipped}, gagal: {failed}."
+fav.withNew,"Sertakan favorit yang cocok (mod, shader, paket sumber daya) di profil baru"
+pack.tabItems,Item
+pack.tabPacks,Paket
+pack.new,Paket baru
+pack.name,Nama paket
+pack.namePlaceholder,mis. Performa & QoL
+pack.items,Isi ({n} dipilih)
+pack.none,Anda belum memiliki paket.
+pack.count,{n} item
+pack.pickInstance,Pilih profil…
+pack.addToInstance,Tambahkan paket ke instans
+pack.createInstance,Buat instans dari paket ini
+pack.createTitle,Instans dari paket: {name}
+pack.create,Buat instans ({n} item)
+pack.empty,Paket kosong.
+pack.compatible,Kompatibel
+pack.universal,Universal / Shader / Paket sumber daya
+pack.unsupported,Tidak didukung untuk versi ini — akan dilewati
+pack.skipped,dilewati
+upd.title,Pembaruan mod
+upd.check,Periksa pembaruan mod
+upd.globalButton,Pembaruan mod
+upd.profiles,Profil untuk diperiksa
+upd.all,Semua
+upd.none,Tidak ada
+upd.noModded,Tidak ada profil bermod (Fabric/Forge/NeoForge).
+upd.upToDate,Semua mod sudah terbaru.
+upd.found,Pembaruan tersedia: {n}
+upd.disabled,dinonaktifkan
+upd.updateSelected,Perbarui yang dipilih ({n})
+upd.queued,Pembaruan ditambahkan ke antrean tugas – pantau kemajuannya di panel samping.
+upd.task,Pembaruan mod: {name} ({n})
+splash.loading,Menginisialisasi…
+splash.ready,Siap
+upd.short,Pembaruan
+inst.running,Berjalan
+inst.updates,{n} pembaruan
+inst.modsN,{n} mod
+inst.never,tidak pernah
+settings.section.updates,Pembaruan
+settings.section.notifications,Notifikasi
+settings.section.about,Tentang
+about.title,Tentang Octopus Launcher
+about.tagline,Peluncur Minecraft sumber terbuka yang ringan dengan profil terisolasi.
+about.author,Pembuat
+about.license,Lisensi
+about.stack,Teknologi
+about.platform,Sistem
+about.repo,Repositori GitHub
+about.report,Laporkan bug
+about.dirs,Folder data
+upd.l.title,Pembaruan peluncur
+upd.l.installed,Versi terpasang
+upd.l.lastCheck,Terakhir diperiksa
+upd.l.never,tidak pernah
+upd.l.auto,Periksa pembaruan secara otomatis saat mulai
+upd.l.checkNow,Periksa pembaruan sekarang
+upd.l.available,Versi baru tersedia: {v}
+upd.l.download,Buka unduhan
+upd.l.upToDate,Anda memiliki versi terbaru ({v}) di saluran yang dipilih.
+upd.l.noReleases,Tidak ada rilis di saluran {channel}.
+notif.title,Notifikasi
+notif.empty,Tidak ada notifikasi.
+notif.markRead,Tandai semua sudah dibaca
+notif.clear,Bersihkan semua
+notif.now,baru saja
+notif.minAgo,{n} mnt lalu
+notif.hAgo,{n} jam lalu
+notif.dAgo,{n} hr lalu
+notif.show,Tampilkan
+notif.openConsole,Buka konsol
+notif.launcherUpdate,Pembaruan Octopus Launcher tersedia: {v}
+notif.modUpdates,{n} pembaruan mod di “{name}”
+notif.taskDone,Selesai: {title}
+notif.taskFailed,Tugas gagal: {title}
+notif.launchFailed,Tidak dapat meluncurkan game
+notif.gameCrashed,Game keluar dengan kode {code}
+notif.settingsTitle,Kategori notifikasi
+notif.settingsHint,Pilih hal yang diberitahukan peluncur kepada Anda (lonceng di bilah judul).
+notif.cat.launcherUpdate,Pembaruan Octopus Launcher
+notif.cat.modUpdates,Pembaruan mod yang tersedia di profil
+notif.cat.downloads,Tugas antrean dan unduhan yang selesai
+notif.cat.errors,Kesalahan peluncuran dan crash game
+notif.system,Notifikasi sistem
+notif.systemToggle,Tampilkan juga notifikasi sistem asli
+notif.systemHint,Memerlukan izin sistem; berlaku untuk kategori yang diaktifkan di atas.
+nav.about,Tentang
+common.next,Berikutnya
+locale.openFolder,Buka folder terjemahan (custom/locales/)
+locale.exportTemplate,Ekspor templat CSV
+locale.reload,Muat ulang terjemahan dari disk
+locale.reloaded,Terjemahan dimuat ulang ({n} bahasa).
+settings.gen.channel.release,Release
+settings.gen.channelDesc.release,Rilis resmi dalam format x.x.x – teruji dan disarankan untuk sebagian besar pemain.
+settings.gen.channel.notr,NotR
+settings.gen.channelDesc.notr,Not Release – build uji internal (x.x.x-notr) ditambah versi Release yang lebih baru; mungkin tidak stabil.
+wiz.step,Langkah {n} dari {total}
+wiz.back,Kembali
+wiz.next,Berikutnya
+wiz.skip,Lewati pengaturan
+wiz.finish,Selesai dan mulai
+wiz.welcome.title,Selamat datang di Octopus Launcher
+wiz.welcome.text,Mari atur beberapa hal dasar. Anda dapat mengubah semuanya nanti di Pengaturan.
+wiz.theme.title,Pilih tampilan
+wiz.theme.text,Tema langsung diterapkan.
+wiz.account.title,Akun Microsoft
+wiz.account.text,Masuk dengan akun Microsoft Anda untuk bermain. Hanya akun Microsoft resmi yang didukung.
+wiz.account.signedAs,Masuk sebagai {name}
+wiz.account.skipHint,Anda dapat melewati ini dan masuk nanti dari bilah sisi.
+wiz.account.skip,Lewati untuk saat ini
+wiz.perf.title,Performa dan pembaruan
+wiz.perf.text,Pilih memori default untuk Minecraft dan saluran pembaruan.
+wiz.perf.recommended,Disarankan untuk sistem ini: {n} GB (terdeteksi {total} GB RAM).
+wiz.perf.useRecommended,Gunakan rekomendasi
+wiz.perf.dataDir,Folder data
+wiz.perf.dataDirHint,"Instans, file game, dan sumber daya kustom Anda disimpan di sini."
+wiz.summary.title,Ringkasan
+wiz.summary.text,Tinjau pilihan Anda dan selesaikan pengaturan.
+wiz.summary.noAccount,belum masuk
+settings.gen.onboarding,Pengaturan awal
+settings.gen.onboardingHint,"Jalankan kembali panduan pengaturan untuk meninjau bahasa, tema, akun, memori, dan saluran pembaruan."
+settings.gen.onboardingBtn,Jalankan panduan pengaturan
+nav.roadmap,Peta jalan
+roadmap.title,Peta jalan
+roadmap.subtitle,Pekerjaan terencana dan yang sedang berjalan untuk Octopus Launcher.
+roadmap.updated,Diperbarui pukul {time}
+roadmap.refresh,Segarkan
+roadmap.openBoard,Buka papan
+roadmap.retry,Coba lagi
+roadmap.errorTitle,Peta jalan tidak dapat dimuat
+roadmap.error,Periksa koneksi internet Anda lalu coba lagi.
+roadmap.empty,Peta jalan tidak memiliki daftar aktif.
+roadmap.emptyColumn,Tidak ada kartu
+roadmap.col.ideas,Ide
+roadmap.col.planned,Direncanakan
+roadmap.col.inprogress,Sedang dikerjakan
+roadmap.col.done,Selesai
