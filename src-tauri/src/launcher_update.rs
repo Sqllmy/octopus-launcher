@@ -42,9 +42,23 @@ fn parse(v: &str) -> Option<([u64; 3], Vec<String>)> {
     Some(([it.next()??, it.next()??, it.next()??], pre))
 }
 
+/// Zgodność wsteczna: pierwszy identyfikator `rc<N>` (np. `rc2`) traktujemy jak `rc.<N>`.
+fn normalize_pre(pre: Vec<String>) -> Vec<String> {
+    match pre.split_first() {
+        Some((first, rest)) if first.len() > 2 && first.starts_with("rc") && first[2..].chars().all(|c| c.is_ascii_digit()) => {
+            let mut v = vec!["rc".to_string(), first[2..].to_string()];
+            v.extend_from_slice(rest);
+            v
+        }
+        _ => pre,
+    }
+}
+
 /// Porównanie wersji wg SemVer (prerelease < wydanie; identyfikatory liczbowe < tekstowe).
+/// `rc` < `rc.1` < `rc.2`; dawny zapis `rc2` jest równoważny `rc.2`.
 pub fn cmp_versions(a: &str, b: &str) -> Ordering {
     let (Some((ca, pa)), Some((cb, pb))) = (parse(a), parse(b)) else { return Ordering::Equal };
+    let (pa, pb) = (normalize_pre(pa), normalize_pre(pb));
     ca.cmp(&cb).then_with(|| match (pa.is_empty(), pb.is_empty()) {
         (true, true) => Ordering::Equal,
         (true, false) => Ordering::Greater,
@@ -315,7 +329,18 @@ mod tests {
         let l = list_from(&r, "rc");
         assert!(l[0].latest && !l[1].latest);
         assert!(in_channel("rc", "v0.1.1-rc2", true) && !in_channel("stable", "v0.1.1-rc2", true));
-        assert_eq!(cmp_versions("0.1.1-rc2", "0.1.1-rc"), Ordering::Greater);
+        assert!(in_channel("rc", "v0.1.1-rc.2", true) && in_channel("rc", "v0.1.1-rc", true) && !in_channel("stable", "v0.1.1-rc.2", true));
+        assert_eq!(cmp_versions("0.1.1-rc.2", "0.1.1-rc"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.1-rc.2", "0.1.1-rc.1"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.1-rc.1", "0.1.1-rc"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.1-rc.10", "0.1.1-rc.9"), Ordering::Greater);
+        // zgodność wsteczna: rc2 ≡ rc.2
+        assert_eq!(cmp_versions("0.1.1-rc2", "0.1.1-rc.2"), Ordering::Equal);
+        assert_eq!(cmp_versions("0.1.1-rc2", "0.1.1-rc.1"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.1-rc.2", "0.1.1-rc3"), Ordering::Less);
+        // wydanie końcowe wyższe od każdego RC, a RC od wersji poprzedniej
+        assert_eq!(cmp_versions("0.1.1", "0.1.1-rc.2"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.1-rc.2", "0.1.0"), Ordering::Greater);
         assert_eq!(normalize_channel("release"), "stable");
         assert_eq!(normalize_channel("notr"), "nightly");
         assert_eq!(normalize_channel("rc"), "rc");

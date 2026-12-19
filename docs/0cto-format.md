@@ -27,7 +27,7 @@ zrzuty ekranu, konta i tokeny **nigdy** nie są eksportowane. Dowiązania symbol
   "formatVersion": 1,
   "beta": true,
   "createdAt": 1766150000,
-  "launcher": { "name": "Octopus Launcher", "version": "0.1.1-rc2" },
+  "launcher": { "name": "Octopus Launcher", "version": "0.1.1-rc.2" },
   "includesWorlds": false,
   "instances": [
     {
