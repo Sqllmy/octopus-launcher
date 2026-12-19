@@ -12,7 +12,7 @@ use tokio::io::AsyncWriteExt;
 use crate::events::java_progress;
 use crate::paths;
 
-pub const SUPPORTED: [u32; 3] = [8, 17, 21];
+pub const SUPPORTED: [u32; 4] = [8, 17, 21, 25];
 
 struct Package {
     link: String,

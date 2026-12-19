@@ -2,6 +2,12 @@
 
 Format wzorowany na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/); wersje zgodne z SemVer.
 
+## [0.1.1-rc2] - 2026-12-19
+
+- Java 25: pobieranie Eclipse Temurin 25 (Ustawienia → Java), wykrywanie i automatyczny dobór dla Minecrafta wymagającego Javy 25.
+- Naprawa blokady przycisku „Graj” po zakończeniu kolejki/instalacji (uzgadnianie stanu z backendem, wyścig `game-exit`, odporność kolejki na wyjątki).
+- Eksport paczek wraz z ustawieniami do formatu `.0cto` (Beta) – specyfikacja w `docs/0cto-format.md`.
+
 ## [0.1.1-rc] - 2026-12-15
 
 - Ekran główny (Start): kontynuacja gry, szybkie dołączanie do serwerów (`servers.dat`) i światów (Quick Play 1.20+), statystyki, przypięte instancje.

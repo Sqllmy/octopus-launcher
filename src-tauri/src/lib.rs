@@ -1,6 +1,7 @@
 mod auth;
 mod dashboard;
 mod nbt;
+mod octo_pack;
 mod config;
 mod events;
 mod desktop;
@@ -1212,6 +1213,21 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
     Ok(())
 }
 
+/// Eksport wybranych paczek do pliku `.0cto` (Beta) w `<dane>/exports/`.
+#[tauri::command]
+async fn export_0cto(instance_ids: Vec<String>, include_worlds: bool) -> Result<octo_pack::ExportResult, String> {
+    tauri::async_runtime::spawn_blocking(move || octo_pack::export(&instance_ids, include_worlds))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(err)
+}
+
+/// Czy launcher jest zajęty (instalacja lub działająca gra) – do uzgadniania stanu przycisków w UI.
+#[tauri::command]
+fn is_busy(state: State<'_, AppState>) -> bool {
+    state.busy.load(Ordering::SeqCst)
+}
+
 /// Serwery (`servers.dat`) i ostatnie światy (`saves/`) instancji dla ekranu głównego.
 #[tauri::command]
 async fn dashboard_extras(instance_id: String) -> Result<dashboard::Extras, String> {
@@ -1347,6 +1363,8 @@ pub fn run() {
             export_logs,
             play,
             stop_game,
+            export_0cto,
+            is_busy,
             dashboard_extras,
             dashboard_stats
         ])

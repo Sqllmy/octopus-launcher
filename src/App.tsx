@@ -61,6 +61,8 @@ export default function App() {
   const [maxRam, setMaxRam] = useState(16);
   const [totalRam, setTotalRam] = useState(16);
   const [phase, setPhase] = useState<Phase>("idle");
+  const phaseRef = useRef<Phase>("idle");
+  phaseRef.current = phase;
   const [progress, setProgress] = useState<ProgressView | null>(null);
   const [logs, setLogs] = useState<LogLine[]>([]);
   const [tab, setTab] = useState<Tab>("home");
@@ -166,6 +168,7 @@ export default function App() {
         setProgress({ ...p, speed: speedRef.current.speed });
       }),
       listen<{ code: number | null }>("game-exit", (e) => {
+        exitSeq.current++;
         setPhase("idle");
         setProgress(null);
         setPlayingId(null);
@@ -336,6 +339,24 @@ export default function App() {
     }
   };
 
+  // Zdarzenie `game-exit` może przyjść, zanim `api.play` zwróci wynik (szybki crash) – wtedy nie wolno ustawić „running”.
+  const exitSeq = useRef(0);
+  const playInFlight = useRef(false);
+  /** Uzgadnia stan UI z backendem: jeśli launcher nie jest zajęty, a UI wciąż blokuje grę – zwalnia blokadę. */
+  const reconcileBusy = useCallback(() => {
+    if (playInFlight.current) return;
+    api
+      .isBusy()
+      .then((b) => {
+        if (b || playInFlight.current) return;
+        if (phaseRef.current === "idle") return;
+        setPhase("idle");
+        setPlayingId(null);
+        setProgress(null);
+      })
+      .catch(() => {});
+  }, []);
+
   const onPlay = async (id: string, quick?: api.QuickPlay) => {
     if (!settings) return;
     if (phase === "running" && playingId === id) {
@@ -349,8 +370,17 @@ export default function App() {
     setPhase("installing");
     setProgress(null);
     speedRef.current = { stage: "", t: 0, bytes: 0, speed: 0 };
+    playInFlight.current = true;
+    const seq = exitSeq.current;
     try {
       await api.play({ ...settings, selectedInstance: id }, id, quick);
+      if (exitSeq.current !== seq) {
+        // gra zdążyła się zakończyć, zanim wywołanie wróciło: stan „idle” ustawił już listener
+        setPhase("idle");
+        setPlayingId(null);
+        setProgress(null);
+        return;
+      }
       setPhase("running");
       setProgress(null);
       if (settings.launchBehavior === "console") openTab("console");
@@ -365,6 +395,8 @@ export default function App() {
       });
       setPhase("idle"); // pełny komunikat błędu trafia też do konsoli z backendu
       setPlayingId(null);
+    } finally {
+      playInFlight.current = false;
     }
   };
 
@@ -384,11 +416,12 @@ export default function App() {
     <QueueProvider
       externalBusy={phase === "installing"}
       onTaskStart={resetProgress}
-      onTaskDone={(title, error) =>
-        error
+      onTaskDone={(title, error) => {
+        reconcileBusy();
+        return error
           ? notify({ category: "errors", level: "error", title: tRef.current("notif.taskFailed", { title }), body: error.slice(0, 300) })
-          : notify({ category: "downloads", level: "success", title: tRef.current("notif.taskDone", { title }) })
-      }
+          : notify({ category: "downloads", level: "success", title: tRef.current("notif.taskDone", { title }) });
+      }}
     >
       <div className={`app ${entered ? "entered" : ""}`}>
         <div className="main">

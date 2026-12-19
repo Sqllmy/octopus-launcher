@@ -81,7 +81,7 @@ fn in_channel(channel: &str, tag: &str, prerelease_flag: bool) -> bool {
     let Some((_, pre)) = parse(tag) else { return false };
     let full = !prerelease_flag && pre.is_empty();
     let first = pre.first().map(|p| p.to_ascii_lowercase()).unwrap_or_default();
-    let is_rc = first == "rc";
+    let is_rc = first == "rc" || (first.starts_with("rc") && first[2..].chars().all(|c| c.is_ascii_digit()));
     let is_test = first.starts_with("nightly") || first == "notr";
     match normalize_channel(channel) {
         "nightly" => full || is_rc || is_test,
@@ -314,6 +314,8 @@ mod tests {
         assert_eq!(tags("nightly").len(), 5);
         let l = list_from(&r, "rc");
         assert!(l[0].latest && !l[1].latest);
+        assert!(in_channel("rc", "v0.1.1-rc2", true) && !in_channel("stable", "v0.1.1-rc2", true));
+        assert_eq!(cmp_versions("0.1.1-rc2", "0.1.1-rc"), Ordering::Greater);
         assert_eq!(normalize_channel("release"), "stable");
         assert_eq!(normalize_channel("notr"), "nightly");
         assert_eq!(normalize_channel("rc"), "rc");

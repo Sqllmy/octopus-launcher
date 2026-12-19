@@ -60,8 +60,9 @@ export function QueueProvider({
     setTasks((l) => l.map((t) => (t.id === next.id ? { ...t, status: "running" } : t)));
     onTaskStart?.();
     job.onStart?.();
-    job
-      .run()
+    // `run` mogło rzucić synchronicznie – bez opakowania flaga `running` zostałaby zajęta na stałe
+    Promise.resolve()
+      .then(() => job.run())
       .then(
         (r) => {
           doneRef.current?.(job.title, null);

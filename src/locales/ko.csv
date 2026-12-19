@@ -756,3 +756,13 @@ home.qpModern,Quick Play: servers + worlds
 home.qpLegacy,Legacy: servers only
 home.qpModernTip,This Minecraft version supports joining servers and worlds directly.
 home.more,+{n} more
+octo.title,Export to .0cto
+octo.btn,Export to .0cto (Beta)
+octo.desc,"Export packs with their settings (Java, JVM flags, window, mods, configs, packs) into one .0cto file. The format is experimental and may change."
+octo.worlds,Include worlds (saves) – can make the file much larger
+octo.contents,"Included: mods, config, resource/shader/data packs, options.txt, servers.dat and instance settings. Logs, screenshots and accounts are never exported."
+octo.export,Export ({n})
+octo.exporting,Exporting…
+octo.done,Exported {n} pack(s)
+octo.doneInfo,"{files} files, {size}"
+octo.reveal,Show in folder

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Copy, FolderOpen, Play, RefreshCw, Square, Star, Trash2 } from "lucide-react";
+import { Copy, FolderOpen, PackageOpen, Play, RefreshCw, Square, Star, Trash2 } from "lucide-react";
 import * as api from "../api";
 import type { ContentKind, DirKind, Instance, JavaInstall, LogFile, Settings } from "../api";
 import { useTranslation } from "../i18n";
@@ -8,6 +8,7 @@ import ContentList from "./ContentList";
 import IconPicker from "./IconPicker";
 import InstIcon from "./InstIcon";
 import ModUpdatesModal from "./ModUpdatesModal";
+import Export0ctoModal from "./Export0ctoModal";
 import type { Phase } from "./TopBar";
 import CustomSelect from "./CustomSelect";
 
@@ -68,6 +69,7 @@ export default function InstanceDetail({
   const { t, lang } = useTranslation();
   const [tab, setTab] = useState<DTab>("overview");
   const [confirmDel, setConfirmDel] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [showUpd, setShowUpd] = useState(false);
   const [lastLog, setLastLog] = useState<LogFile | null | undefined>(undefined);
   const [noteDraft, setNoteDraft] = useState(note);
@@ -140,6 +142,9 @@ export default function InstanceDetail({
             <button className="icon-btn" onClick={() => api.openInstanceDir(inst.id)} title={t("detail.openFolder")} aria-label={t("detail.openFolder")}>
               <FolderOpen size={16} />
             </button>
+            <button className="icon-btn" onClick={() => setExportOpen(true)} title={t("octo.btn")} aria-label={t("octo.btn")}>
+              <PackageOpen size={16} />
+            </button>
             <button className="icon-btn" onClick={onDuplicate} disabled={phase !== "idle"} title={t("detail.duplicate")} aria-label={t("detail.duplicate")}>
               <Copy size={16} />
             </button>
@@ -182,6 +187,7 @@ export default function InstanceDetail({
           onClose={() => setShowUpd(false)}
         />
       )}
+      {exportOpen && <Export0ctoModal initialId={inst.id} onClose={() => setExportOpen(false)} />}
       <div className="tab-body" key={tab}>
         {tab === "overview" && (
           <div className="overview">

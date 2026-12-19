@@ -26,7 +26,7 @@ const SECTIONS: { id: Section; icon: LucideIcon }[] = [
   { id: "about", icon: Info },
 ];
 
-export const RUNTIMES = [21, 17, 8];
+export const RUNTIMES = [25, 21, 17, 8];
 const JVM_PRESETS = [
   { id: "aikar", args: "-XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC -XX:+AlwaysPreTouch" },
   { id: "shenandoah", args: "-XX:+UseShenandoahGC" },

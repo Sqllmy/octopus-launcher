@@ -457,6 +457,15 @@ export interface DashboardStats {
   freeBytes: number | null;
 }
 export const dashboardExtras = (instanceId: string) => invoke<DashboardExtras>("dashboard_extras", { instanceId });
+export interface ExportResult {
+  path: string;
+  size: number;
+  instances: number;
+  files: number;
+}
+/** Eksport paczek do formatu `.0cto` (Beta). */
+export const export0cto = (instanceIds: string[], includeWorlds: boolean) => invoke<ExportResult>("export_0cto", { instanceIds, includeWorlds });
+export const isBusy = () => invoke<boolean>("is_busy");
 export const dashboardStats = () => invoke<DashboardStats>("dashboard_stats");
 export const stopGame = () => invoke<void>("stop_game");
 

@@ -755,3 +755,13 @@ home.qpModern,Quick Play: serwery + światy
 home.qpLegacy,Starsza wersja: tylko serwery
 home.qpModernTip,Ta wersja Minecrafta pozwala wejść bezpośrednio na serwer lub do świata.
 home.more,+{n} więcej
+octo.title,Eksport do .0cto
+octo.btn,Eksportuj do .0cto (Beta)
+octo.desc,"Eksportuje paczki wraz z ustawieniami (Java, flagi JVM, okno, mody, konfiguracje, paczki zasobów) do jednego pliku .0cto. Format jest eksperymentalny i może się zmienić."
+octo.worlds,Dołącz światy (saves) – plik może być dużo większy
+octo.contents,"Zawartość: mody, config, paczki zasobów/shaderów/danych, options.txt, servers.dat i ustawienia instancji. Logi, zrzuty ekranu i konta nigdy nie są eksportowane."
+octo.export,Eksportuj ({n})
+octo.exporting,Eksportowanie…
+octo.done,Wyeksportowano paczek: {n}
+octo.doneInfo,"{files} plików, {size}"
+octo.reveal,Pokaż w folderze
