@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Download, FolderOpen, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import * as api from "../api";
 import { useTranslation } from "../i18n";
-import { applyTheme, BASE_COLORS, BUILTIN_THEMES, COLOR_KEYS, isHex, parseTheme, slugify, themeJson, type BuiltinTheme, type ColorKey, type CustomTheme } from "../theme";
+import { applyTheme, BASE_COLORS, BUILTIN_THEMES, SPECIAL_THEMES, STANDARD_THEMES, COLOR_KEYS, isHex, parseTheme, slugify, themeJson, type BuiltinTheme, type ColorKey, type CustomTheme } from "../theme";
 import CustomSelect from "./CustomSelect";
 
-function Swatches({ c }: { c: CustomTheme["colors"] }) {
+function Swatches({ c, id }: { c: CustomTheme["colors"]; id?: string }) {
   return (
-    <span className="theme-sw" style={{ background: c.bg, borderColor: c.border }}>
+    <span className="theme-sw" data-pv={id} style={{ background: c.bg, borderColor: c.border }}>
       <i style={{ background: c.panel, borderColor: c.border }} />
       <i style={{ background: c.accent }} />
       <b style={{ color: c.text }}>Aa</b>
@@ -42,7 +42,7 @@ export default function ThemeSettings({
 
   const startNew = () => {
     setEditingExisting(false);
-    setDraft({ id: "", name: "", base: "dark", colors: { ...BASE_COLORS.dark } });
+    setDraft({ id: "", name: "", base: "neutral", colors: { ...BASE_COLORS.neutral } });
   };
 
   const save = async () => {
@@ -94,10 +94,11 @@ export default function ThemeSettings({
   return (
     <section className="panel pad-lg">
       <h3>{t("theme.title")}</h3>
+      <h4 className="theme-group">{t("theme.group.standard")}</h4>
       <div className="theme-grid">
-        {BUILTIN_THEMES.map((id) => (
+        {STANDARD_THEMES.map((id) => (
           <button key={id} className={`theme-card ${theme === id ? "on" : ""}`} onClick={() => onTheme(id)}>
-            <Swatches c={BASE_COLORS[id]} />
+            <Swatches c={BASE_COLORS[id]} id={id} />
             <span>{t(`theme.${id}`)}</span>
           </button>
         ))}
@@ -115,7 +116,7 @@ export default function ThemeSettings({
                 onClick={() => {
                   if (!confirm(t("theme.confirmDelete", { name: c.name }))) return;
                   api.deleteTheme(c.id).then(() => {
-                    if (theme === `custom:${c.id}`) onTheme("dark");
+                    if (theme === `custom:${c.id}`) onTheme("neutral");
                     onReload();
                   });
                 }}
@@ -124,6 +125,16 @@ export default function ThemeSettings({
               </button>
             </div>
           </div>
+        ))}
+      </div>
+
+      <h4 className="theme-group">{t("theme.group.special")}</h4>
+      <div className="theme-grid">
+        {SPECIAL_THEMES.map((id) => (
+          <button key={id} className={`theme-card ${theme === id ? "on" : ""}`} onClick={() => onTheme(id)}>
+            <Swatches c={BASE_COLORS[id]} id={id} />
+            <span>{t(`theme.${id}`)}</span>
+          </button>
         ))}
       </div>
 

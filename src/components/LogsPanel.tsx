@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Copy, FileText, FolderOpen, Search, Share2 } from "lucide-react";
+import { AlertTriangle, Copy, Stethoscope, X, FileText, FolderOpen, Search, Share2 } from "lucide-react";
 import * as api from "../api";
-import type { LogContent, LogFile } from "../api";
+import type { DiagnosticIssue, LogContent, LogFile } from "../api";
 import { useTranslation } from "../i18n";
 import { fmtSize } from "../util";
 import Modal from "./Modal";
@@ -47,7 +47,7 @@ function Highlight({ text, q }: { text: string; q: string }) {
 }
 
 /** Wirtualizowana lista linii – renderuje tylko widoczne wiersze, więc 50 tys. linii nie obciąża UI. */
-function LogLines({ lines, levels, indices, q, stickBottom }: { lines: string[]; levels: (Level | null)[]; indices: number[]; q: string; stickBottom: boolean }) {
+function LogLines({ lines, levels, indices, q, stickBottom, jump }: { lines: string[]; levels: (Level | null)[]; indices: number[]; q: string; stickBottom: boolean; jump: { line: number; n: number } | null }) {
   const ref = useRef<HTMLDivElement>(null);
   const [top, setTop] = useState(0);
   const [height, setHeight] = useState(400);
@@ -69,6 +69,17 @@ function LogLines({ lines, levels, indices, q, stickBottom }: { lines: string[];
     setTop(el.scrollTop);
   }, [lines, stickBottom]);
 
+  const handled = useRef(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !jump || handled.current === jump.n) return;
+    const pos = indices.indexOf(jump.line);
+    if (pos < 0) return; // filtry jeszcze się aktualizują
+    handled.current = jump.n;
+    el.scrollTop = Math.max(0, (pos - 3) * ROW);
+    setTop(el.scrollTop);
+  }, [jump, indices]);
+
   const start = Math.max(0, Math.floor(top / ROW) - OVERSCAN);
   const end = Math.min(indices.length, Math.ceil((top + height) / ROW) + OVERSCAN);
   const width = String(lines.length).length;
@@ -76,7 +87,7 @@ function LogLines({ lines, levels, indices, q, stickBottom }: { lines: string[];
     <div className="log-lines" ref={ref} onScroll={(e) => setTop(e.currentTarget.scrollTop)} tabIndex={0}>
       <div style={{ height: indices.length * ROW, position: "relative", minWidth: "max-content" }}>
         {indices.slice(start, end).map((li, k) => (
-          <div key={li} className={`log-row lv-${(levels[li] ?? "none").toLowerCase()}`} style={{ top: (start + k) * ROW, height: ROW }}>
+          <div key={li} className={`log-row lv-${(levels[li] ?? "none").toLowerCase()} ${jump?.line === li ? "hot" : ""}`} style={{ top: (start + k) * ROW, height: ROW }}>
             <span className="log-no" style={{ width: `${width + 1}ch` }}>{li + 1}</span>
             <span className="log-text"><Highlight text={lines[li]} q={q} /></span>
           </div>
@@ -101,6 +112,9 @@ export default function LogsPanel({ instanceId }: { instanceId: string | null })
   const [preview, setPreview] = useState<{ content: string; redactions: number } | null>(null);
   const [sharing, setSharing] = useState(false);
   const toast = useToast();
+  const [issues, setIssues] = useState<DiagnosticIssue[] | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [jump, setJump] = useState<{ line: number; n: number } | null>(null);
 
   const loadList = useCallback(async () => {
     setLoadingList(true);
@@ -122,6 +136,8 @@ export default function LogsPanel({ instanceId }: { instanceId: string | null })
   useEffect(() => {
     setLog(null);
     setPreview(null);
+    setIssues(null);
+    setJump(null);
     setFilter("all");
     setProblems(false);
     if (!sel) return;
@@ -179,6 +195,27 @@ export default function LogsPanel({ instanceId }: { instanceId: string | null })
     }
   };
 
+  const analyze = async () => {
+    if (!log || !sel) return;
+    setAnalyzing(true);
+    try {
+      setIssues(await api.analyzeLog(log.content, sel.filename, sel.instanceId || null));
+    } catch (e) {
+      fail(e);
+    } finally {
+      setAnalyzing(false);
+    }
+  };
+  const jumpTo = (anchor: string) => {
+    if (!anchor) return;
+    const line = lines.findIndex((l) => l.trimEnd() === anchor || l.includes(anchor));
+    if (line < 0) return toast.show(t("logs.analyze.notFound"), true);
+    setQuery("");
+    setProblems(false);
+    setFilter("all");
+    setJump({ line, n: Date.now() });
+  };
+
   const crashes = files.filter((f) => f.category === "crash");
   const games = files.filter((f) => f.category !== "crash");
   const when = (u: number) => new Date(u * 1000).toLocaleString(lang, { dateStyle: "short", timeStyle: "short" });
@@ -193,7 +230,6 @@ export default function LogsPanel({ instanceId }: { instanceId: string | null })
               {!instanceId && <span className="tag sm">{f.instanceName}</span>}
               <span>{when(f.modifiedAt)}</span>
               <span>{fmtSize(f.sizeBytes)}</span>
-              {f.category === "archive" && <span className="tag sm">{t("logs.cat.archive")}</span>}
             </span>
           </button>
         ))}
@@ -249,6 +285,10 @@ export default function LogsPanel({ instanceId }: { instanceId: string | null })
                     </label>
                   )}
                   <span className="spacer" />
+                  <button className="ghost sm" disabled={!log || analyzing} onClick={() => void analyze()} title={t("logs.analyze.hint")}>
+                    {analyzing ? <span className="spinner sm" /> : <Stethoscope size={14} className="ic" />}
+                    {t("logs.analyze")}
+                  </button>
                   <button className="ghost sm" disabled={!log} onClick={copyLog}><Copy size={14} className="ic" />{t("logs.copy")}</button>
                   <button className="ghost sm" onClick={() => api.revealInFileManager(sel.filePath).catch(fail)}><FolderOpen size={14} className="ic" />{t("logs.openFile")}</button>
                   <button className="ghost sm" disabled={!log || sharing} onClick={() => void share()} title={t("logs.shareHint")}>
@@ -256,13 +296,28 @@ export default function LogsPanel({ instanceId }: { instanceId: string | null })
                     {sharing ? t("logs.sharing") : t("logs.share")}
                   </button>
                 </div>
+                {issues && (
+                  <div className="log-analysis" role="status">
+                    <div className="log-analysis-head">
+                      <b>{issues.length === 0 ? t("logs.analyze.none") : t("logs.analyze.summary", { errors: issues.filter((i) => i.severity === "error").length, warnings: issues.filter((i) => i.severity === "warning").length })}</b>
+                      <button className="icon-btn" onClick={() => setIssues(null)} aria-label={t("common.close")} title={t("common.close")}><X size={14} /></button>
+                    </div>
+                    {issues.slice(0, 6).map((i, n) => (
+                      <div key={n} className={`log-analysis-item ${i.severity}`}>
+                        <AlertTriangle size={13} className="ic" />
+                        <span className="log-analysis-text"><b>{i.title}</b>{i.culprit && <span className="tag sm">{i.culprit}</span>}<small className="muted">{i.summary}</small></span>
+                        {i.anchor && <button className="ghost sm" onClick={() => jumpTo(i.anchor)}>{t("logs.analyze.jump")}</button>}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {log?.truncated && <small className="muted log-note">{t("logs.truncated")}</small>}
                 {loadingLog && <div className="muted log-note"><span className="spinner sm" /> {t("common.loading")}</div>}
                 {log && (
                   indices.length === 0 ? (
                     <div className="media-empty"><span>{t("logs.noLines")}</span></div>
                   ) : (
-                    <LogLines lines={lines} levels={levels} indices={indices} q={q} stickBottom={sel.category !== "crash"} />
+                    <LogLines lines={lines} levels={levels} indices={indices} q={q} stickBottom={sel.category !== "crash"} jump={jump} />
                   )
                 )}
                 {log && <small className="muted log-note log-foot">{t("logs.lines", { shown: indices.length, total: lines.length })} · {sel.filename}</small>}

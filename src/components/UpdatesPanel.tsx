@@ -68,17 +68,23 @@ export function InstallUpdate({ channel, url, compact, tag, warn }: { channel: s
   );
 }
 
-/** Pasek nad treścią, gdy dostępna jest nowa wersja launchera. */
+/** Baner na górze widoku Start: nowe wydanie Stable lub RC w kanale wybranym przez użytkownika (nightly ma własne powiadomienia). */
 export function UpdateBanner({ u, settings }: { u: UpdateState; settings: Settings }) {
   const { t } = useTranslation();
   const [hidden, setHidden] = useState<string | null>(null);
   const r = u.check;
   if (!r || !r.updateAvailable || !r.latest || r.channel !== settings.updateChannel || hidden === r.latest.tag) return null;
+  if (r.channel !== "stable" && r.channel !== "rc") return null;
+  const tag = r.latest.tag;
   return (
-    <div className="update-banner" role="status">
-      <b>{t("upd.l.available", { v: r.latest.tag })}</b>
+    <div className={`update-banner ${r.channel}`} role="status">
+      <span className="update-banner-text">
+        <b>{t("upd.l.available", { v: tag })}</b>
+        <span className="tag sm">{t(`settings.gen.channel.${r.channel}`)}</span>
+      </span>
       <InstallUpdate channel={r.channel} url={r.latest.url} compact />
-      <button className="ghost sm" onClick={() => setHidden(r.latest!.tag)}>{t("upd.l.later")}</button>
+      <button className="ghost sm" onClick={() => window.dispatchEvent(new CustomEvent("octopus:nav", { detail: "settings:updates" }))}>{t("upd.l.details")}</button>
+      <button className="ghost sm" onClick={() => setHidden(tag)}>{t("upd.l.later")}</button>
     </div>
   );
 }

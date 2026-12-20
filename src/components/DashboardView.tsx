@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { ArrowRight, Clock, FolderOpen, Globe2, HardDrive, Image as ImageIcon, Layers, Map as MapIcon, Newspaper, Pencil, Play, Puzzle, ScrollText, Server, Square } from "lucide-react";
 import * as api from "../api";
@@ -31,12 +31,15 @@ export default function DashboardView({
   running,
   busy,
   onPlay,
+  banner,
 }: {
   instances: Instance[];
   playingId: string | null;
   running: boolean;
   busy: boolean;
   onPlay: (id: string, quick?: QuickPlay) => void;
+  /** Baner na samej górze widoku (np. dostępna aktualizacja launchera). */
+  banner?: ReactNode;
 }) {
   const { t, lang } = useTranslation();
   const starred = useInstanceGroups().data.starred;
@@ -91,7 +94,7 @@ export default function DashboardView({
     const live = playingId === i.id && running;
     return (
       <button
-        className={live ? "ghost sm danger" : "primary sm"}
+        className={live ? "ghost sm danger" : "primary sm santa-hat"}
         disabled={!live && busy}
         title={title}
         onClick={(e) => {
@@ -107,6 +110,7 @@ export default function DashboardView({
   if (instances.length === 0) {
     return (
       <div className="page">
+        {banner}
         <div className="section-head"><h1>{t("home.title")}</h1></div>
         <section className="panel pad-lg home-empty">
           <Layers size={28} />
@@ -121,6 +125,7 @@ export default function DashboardView({
   const modern = joinInst ? supportsQuickPlay(joinInst.mcVersion) : false;
   return (
     <div className="page home">
+      {banner}
       <div className="section-head"><h1>{t("home.title")}</h1></div>
 
       {last && (
@@ -221,7 +226,7 @@ export default function DashboardView({
       <section className="panel pad-lg home-fill">
         <div className="home-sec-head">
           <h3><ImageIcon size={15} className="ic" />{t("home.screenshots")}</h3>
-          <button className="ghost sm" onClick={() => nav("media")}>{t("home.seeAll")}<ArrowRight size={13} className="ic" /></button>
+          <button className="ghost sm" onClick={() => nav("screenshots")}>{t("home.seeAll")}<ArrowRight size={13} className="ic" /></button>
         </div>
         {!shots && <div className="home-shots">{[0, 1, 2, 3].map((i) => <span key={i} className="rm-sk home-shot-sk" />)}</div>}
         {shots && shots.length === 0 && <span className="muted small">{t("home.noShots")}</span>}

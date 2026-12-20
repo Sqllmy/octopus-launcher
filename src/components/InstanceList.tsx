@@ -6,8 +6,33 @@ import type { Instance, InstanceGroups } from "../api";
 import { useTranslation } from "../i18n";
 import { LOADER_LABEL } from "../util";
 import InstIcon from "./InstIcon";
+import { consolidateSections, familyKey, splitFamily } from "../grouping";
 
 type Section = { key: string; kind: "favorites" | "ungrouped" | "group"; id: string; name: string; items: Instance[]; collapsed: boolean };
+
+type Entry = { kind: "one"; inst: Instance } | { kind: "family"; key: string; base: string; members: Instance[] };
+
+/** Zbiera w jedną pozycję wszystkie instancje o tej samej „rodzinie” nazwy (≥ 2 wersje), zachowując kolejność. */
+function toEntries(items: Instance[]): Entry[] {
+  const fam = new Map<string, Instance[]>();
+  for (const i of items) {
+    const k = familyKey(i.name);
+    fam.set(k, [...(fam.get(k) ?? []), i]);
+  }
+  const out: Entry[] = [];
+  const seen = new Set<string>();
+  for (const i of items) {
+    const { base } = splitFamily(i.name);
+    const k = familyKey(i.name);
+    const members = fam.get(k) ?? [];
+    if (members.length < 2) out.push({ kind: "one", inst: i });
+    else if (!seen.has(k)) {
+      seen.add(k);
+      out.push({ kind: "family", key: k, base, members });
+    }
+  }
+  return out;
+}
 
 function newId() {
   return `g${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -19,6 +44,7 @@ export default function InstanceList({
   selectedId,
   playingId,
   running,
+  groupVersions,
   updCounts,
   data,
   onData,
@@ -29,6 +55,7 @@ export default function InstanceList({
   selectedId: string | null;
   playingId: string | null;
   running: boolean;
+  groupVersions: boolean;
   updCounts: Record<string, number>;
   data: InstanceGroups;
   onData: (fn: (g: InstanceGroups) => InstanceGroups) => void;
@@ -43,6 +70,9 @@ export default function InstanceList({
   const [editName, setEditName] = useState("");
   const [dragId, setDragId] = useState<string | null>(null);
   const [overKey, setOverKey] = useState<string | null>(null);
+  const [openFam, setOpenFam] = useState<Set<string>>(new Set());
+  const [closedFam, setClosedFam] = useState<Set<string>>(new Set());
+  const flip = (set: Set<string>, k: string) => { const n = new Set(set); if (n.has(k)) n.delete(k); else n.add(k); return n; };
   const popRef = useRef<HTMLDivElement>(null);
 
   const query = q.trim().toLowerCase();
@@ -51,19 +81,23 @@ export default function InstanceList({
   const sections = useMemo<Section[]>(() => {
     const starred = new Set(data.starred);
     const groupIds = new Set(data.groups.map((g) => g.id));
+    const base = (id: string) => (starred.has(id) ? "favorites" : groupIds.has(data.assign[id]) ? data.assign[id] : "ungrouped");
+    // wersje jednej paczki rozproszone po sekcjach (np. UNGROUPED + grupa) zbieramy w jednym miejscu
+    const home = groupVersions ? consolidateSections(instances, base, "favorites") : null;
+    const homeOf = (id: string) => home?.get(id) ?? base(id);
     const list = instances.filter(matches);
     const out: Section[] = [];
-    const fav = list.filter((i) => starred.has(i.id));
+    const fav = list.filter((i) => homeOf(i.id) === "favorites");
     if (fav.length > 0) out.push({ key: "favorites", kind: "favorites", id: "favorites", name: t("grp.favorites"), items: fav, collapsed: data.collapsedBuiltin.includes("favorites") });
     for (const g of data.groups) {
-      const items = list.filter((i) => !starred.has(i.id) && data.assign[i.id] === g.id);
+      const items = list.filter((i) => homeOf(i.id) === g.id);
       if (items.length > 0 || !query) out.push({ key: g.id, kind: "group", id: g.id, name: g.name, items, collapsed: g.collapsed });
     }
-    const rest = list.filter((i) => !starred.has(i.id) && !groupIds.has(data.assign[i.id]));
+    const rest = list.filter((i) => homeOf(i.id) === "ungrouped");
     if (rest.length > 0 || (!query && out.length === 0)) out.push({ key: "ungrouped", kind: "ungrouped", id: "ungrouped", name: t("grp.ungrouped"), items: rest, collapsed: data.collapsedBuiltin.includes("ungrouped") });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [instances, data, query, t]);
+  }, [instances, data, query, t, groupVersions]);
 
   useEffect(() => {
     if (!menu && !gmenu) return;
@@ -138,6 +172,37 @@ export default function InstanceList({
       });
   };
 
+  const renderRow = (i: Instance, subLabel?: string, sub = false) => {
+    const live = playingId === i.id && running;
+    const star = data.starred.includes(i.id);
+    return (
+      <div
+        key={i.id}
+        role="button"
+        tabIndex={0}
+        draggable
+        className={`im-row ${sub ? "im-sub" : ""} ${selectedId === i.id ? "sel" : ""} ${dragId === i.id ? "dragging" : ""}`}
+        style={{ ["--c" as string]: i.color || "#e12525" }}
+        onClick={() => onSelect(i.id)}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(i.id); } }}
+        onDragStart={(e) => { setDragId(i.id); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", i.id); }}
+        onDragEnd={() => { setDragId(null); setOverKey(null); }}
+        onContextMenu={(e) => { e.preventDefault(); setGmenu(null); setMenu({ inst: i, x: e.clientX, y: e.clientY }); }}
+      >
+        {!sub && <InstIcon inst={i} size={34} radius={9} />}
+        <div className="im-text">
+          <b title={i.name}>{sub ? (subLabel ?? i.name) : i.name}</b>
+          <small>{i.mcVersion} · {i.loader === "vanilla" ? "Vanilla" : LOADER_LABEL[i.loader]}</small>
+        </div>
+        {live && <span className="im-badge run" title={t("inst.running")}><Play size={9} fill="currentColor" /></span>}
+        {!!updCounts[i.id] && <span className="im-badge upd" title={t("inst.updates", { n: updCounts[i.id] })}><RefreshCw size={9} /></span>}
+        <button className={`im-star ${star ? "on" : ""}`} aria-label={star ? t("grp.unstar") : t("grp.star")} title={star ? t("grp.unstar") : t("grp.star")} onClick={(e) => { e.stopPropagation(); toggleStar(i.id); }}>
+          <Star size={13} fill={star ? "currentColor" : "none"} />
+        </button>
+      </div>
+    );
+  };
+
   const placePop = (m: { x: number; y: number }) => ({ left: Math.min(m.x, window.innerWidth - 230), top: Math.min(m.y, window.innerHeight - 280) });
 
   return (
@@ -180,33 +245,37 @@ export default function InstanceList({
             {!s.collapsed && (
               <div className="im-items">
                 {s.items.length === 0 && <p className="muted small im-empty">{t("grp.dropHere")}</p>}
-                {s.items.map((i) => {
-                  const live = playingId === i.id && running;
-                  const star = data.starred.includes(i.id);
+                {(groupVersions ? toEntries(s.items) : s.items.map((inst): Entry => ({ kind: "one", inst }))).map((en) => {
+                  if (en.kind === "one") return renderRow(en.inst);
+                  const famKey = `${s.key}|${en.key}`;
+                  const hasSel = en.members.some((m) => m.id === selectedId);
+                  const open = !!query || (hasSel ? !closedFam.has(famKey) : openFam.has(famKey));
+                  const rep = en.members.find((m) => m.id === selectedId) ?? [...en.members].sort((a, b) => b.lastPlayed - a.lastPlayed || b.created - a.created)[0];
+                  const live = en.members.some((m) => playingId === m.id && running);
                   return (
-                    <div
-                      key={i.id}
-                      role="button"
-                      tabIndex={0}
-                      draggable
-                      className={`im-row ${selectedId === i.id ? "sel" : ""} ${dragId === i.id ? "dragging" : ""}`}
-                      style={{ ["--c" as string]: i.color || "#e12525" }}
-                      onClick={() => onSelect(i.id)}
-                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(i.id); } }}
-                      onDragStart={(e) => { setDragId(i.id); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", i.id); }}
-                      onDragEnd={() => { setDragId(null); setOverKey(null); }}
-                      onContextMenu={(e) => { e.preventDefault(); setGmenu(null); setMenu({ inst: i, x: e.clientX, y: e.clientY }); }}
-                    >
-                      <InstIcon inst={i} size={34} radius={9} />
-                      <div className="im-text">
-                        <b title={i.name}>{i.name}</b>
-                        <small>{i.mcVersion} · {i.loader === "vanilla" ? "Vanilla" : LOADER_LABEL[i.loader]}</small>
+                    <div key={famKey} className={`im-fam ${open ? "open" : ""}`}>
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        aria-expanded={open}
+                        className={`im-row im-famhead ${hasSel ? "sel" : ""}`}
+                        style={{ ["--c" as string]: rep.color || "#e12525" }}
+                        onClick={() => { if (hasSel) setClosedFam((p) => flip(p, famKey)); else { onSelect(rep.id); setOpenFam((p) => new Set(p).add(famKey)); setClosedFam((p) => { const n = new Set(p); n.delete(famKey); return n; }); } }}
+                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); (e.currentTarget as HTMLElement).click(); } }}
+                      >
+                        <InstIcon inst={rep} size={34} radius={9} />
+                        <div className="im-text">
+                          <b title={en.base}>{en.base}</b>
+                          <small>{t("grp.versions", { n: en.members.length })} · {rep.mcVersion}</small>
+                        </div>
+                        {live && <span className="im-badge run" title={t("inst.running")}><Play size={9} fill="currentColor" /></span>}
+                        <span className="im-famchev">{open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</span>
                       </div>
-                      {live && <span className="im-badge run" title={t("inst.running")}><Play size={9} fill="currentColor" /></span>}
-                      {!!updCounts[i.id] && <span className="im-badge upd" title={t("inst.updates", { n: updCounts[i.id] })}><RefreshCw size={9} /></span>}
-                      <button className={`im-star ${star ? "on" : ""}`} aria-label={star ? t("grp.unstar") : t("grp.star")} title={star ? t("grp.unstar") : t("grp.star")} onClick={(e) => { e.stopPropagation(); toggleStar(i.id); }}>
-                        <Star size={13} fill={star ? "currentColor" : "none"} />
-                      </button>
+                      {open && (
+                        <div className="im-fam-list">
+                          {[...en.members].sort((a, b) => b.created - a.created).map((m) => renderRow(m, splitFamily(m.name).version || m.mcVersion, true))}
+                        </div>
+                      )}
                     </div>
                   );
                 })}

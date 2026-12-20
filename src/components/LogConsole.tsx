@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 import type { LogLine } from "../api";
 import { useTranslation } from "../i18n";
+import GameLoadPanel from "./GameLoadPanel";
 
-export default function LogConsole({ lines, onClear }: { lines: LogLine[]; onClear: () => void }) {
+export default function LogConsole({ lines, onClear, running }: { lines: LogLine[]; onClear: () => void; running: boolean }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
 
@@ -19,6 +20,7 @@ export default function LogConsole({ lines, onClear }: { lines: LogLine[]; onCle
           {t("console.clear")}
         </button>
       </div>
+      <GameLoadPanel running={running} />
       <div className="log" ref={ref}>
         {lines.length === 0 && <span className="muted">{t("console.empty")}</span>}
         {lines.map((l, i) => (

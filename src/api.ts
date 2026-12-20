@@ -44,6 +44,17 @@ export interface NewInstance {
   icon: string;
 }
 
+export interface GlobalGame {
+  applyOnLaunch: boolean;
+  renderDistance: number | null;
+  fov: number | null;
+  soundMaster: number | null;
+  soundMusic: number | null;
+  maxFps: number | null;
+  fullscreen: boolean | null;
+  guiScale: number | null;
+}
+
 export interface Settings {
   ramGb: number;
   ramMinGb: number;
@@ -57,7 +68,22 @@ export interface Settings {
   language: string;
   theme: string;
   jvmArgs: string;
-  launchBehavior: "console" | "nothing" | "minimize";
+  /** Skala UI w %: 0 = automatyczna, inaczej 50–200 co 25. */
+  uiScale: number;
+  /** Kolejka zadań: "fifo" (w kolejności dodania) | "lifo" (najnowsze najpierw). */
+  queueMode: "fifo" | "lifo";
+  /** Eksperymentalne: eksport `.0cto`. */
+  experimentalOctoExport: boolean;
+  /** Eksperymentalne: grupowanie wersji tej samej paczki na liście instancji. */
+  experimentalPackGrouping: boolean;
+  /** Eksperymentalne (Beta): nakładka z metrykami w grze. */
+  /** Nakładka: krycie tła w % (20–100), narożnik okna gry i tryb ("corner" | "fit"). */
+  /** Globalne ustawienia gry zapisywane do options.txt (null = nie zmieniaj). */
+  /** Animowane tła motywów specjalnych (wstrzymywane bez fokusu i podczas gry). */
+  animatedBackgrounds: boolean;
+  /** Położenie paska bocznego. */
+  sidebarSide: "left" | "right";
+  globalGame: GlobalGame;
   updateChannel: "stable" | "rc" | "nightly";
   autoCheckUpdates: boolean;
   lastUpdateCheck: number;
@@ -72,6 +98,10 @@ export interface Settings {
   introCompleted: boolean;
   /** Eksperymentalne: OctoHub zastępuje standardową przeglądarkę treści. */
   experimentalOctohub: boolean;
+  /** Eksperymentalne: dawna przeglądarka treści zamiast OctoHuba. */
+  experimentalLegacyInstaller: boolean;
+  /** Roadmapa widoczna w menu bocznym. */
+  showRoadmap: boolean;
   /** Własny katalog instancji (pusty = domyślny). */
   instancesDir: string;
 }
@@ -614,3 +644,111 @@ export const octohubSearch = (
   page: number,
   limit: number,
 ) => invoke<{ items: HubItem[]; statuses: HubStatus[] }>("octohub_search", { kind, query, mcVersion, loader, categories, sort, source, page, limit });
+
+export interface GameMetrics {
+  running: boolean;
+  cpuPercent: number;
+  sysCpuPercent: number;
+  memMb: number;
+  sysMemUsedMb: number;
+  sysMemTotalMb: number;
+  sessionSecs: number;
+  /** null – system nie udostępnia przenośnego odczytu GPU. */
+  gpuPercent: number | null;
+  /** Okno gry w pikselach fizycznych; null, gdy nieznane. */
+}
+export const gameMetrics = () => invoke<GameMetrics>("game_metrics");
+
+// ---- Diagnostyka, naprawa modów, RAM, ustawienia gry (rc.5) ----
+export type DiagCategory = "missingMod" | "outdatedMod" | "java" | "modCrash" | "graphics" | "memory" | "unknown";
+export interface SuggestedAction {
+  kind: "installMod" | "updateMod" | "installJava" | "increaseRam" | "disableMod" | "updateDrivers";
+  target: string | null;
+}
+export interface DiagnosticIssue {
+  category: DiagCategory;
+  severity: "error" | "warning";
+  title: string;
+  summary: string;
+  culprit: string | null;
+  requiredVersion: string | null;
+  logSnippet: string;
+  anchor: string;
+  suggestedAction: SuggestedAction | null;
+}
+export const analyzeLog = (content: string, filename: string, instanceId: string | null) =>
+  invoke<DiagnosticIssue[]>("analyze_log", { content, filename, instanceId });
+export interface Analysis {
+  issues: DiagnosticIssue[];
+  hasLatest: boolean;
+  crashReport: string | null;
+  hsErr: string | null;
+  modsScanned: number;
+}
+export interface RepairCandidate {
+  source: "modrinth" | "curseforge";
+  projectId: string;
+  projectTitle: string;
+  modId: string;
+  kind: "install" | "update";
+  oldFile: string | null;
+  oldVersion: string | null;
+  newVersion: string;
+  newFile: string;
+  url: string;
+  sha1: string | null;
+  size: number | null;
+}
+export interface RepairPlan {
+  candidate: RepairCandidate | null;
+  manualUrl: string;
+  note: string | null;
+}
+export interface RepairResult {
+  installed: string;
+  backup: string | null;
+}
+export interface RamAdvice {
+  tier: "light" | "medium" | "large" | "huge";
+  mods: number;
+  shaders: boolean;
+  minGb: number;
+  recMinGb: number;
+  recMaxGb: number;
+  systemGb: number;
+  capped: boolean;
+  warnAboveGb: number | null;
+}
+export const diagnoseInstance = (instanceId: string) => invoke<Analysis>("diagnose_instance", { instanceId });
+export const buildAiPrompt = (instanceId: string, settings: Settings) => invoke<string>("build_ai_prompt", { instanceId, settings });
+export const findModRepair = (instanceId: string, modId: string, required: string | null, kind: "install" | "update") =>
+  invoke<RepairPlan>("find_mod_repair", { instanceId, modId, required, kind });
+export const applyModRepair = (instanceId: string, candidate: RepairCandidate) => invoke<RepairResult>("apply_mod_repair", { instanceId, candidate });
+export const ramAdvice = (instanceId: string) => invoke<RamAdvice>("ram_advice", { instanceId });
+export const applyGlobalGame = (settings: Settings, instanceId: string | null) => invoke<number>("apply_global_game", { settings, instanceId });
+
+// ---- rc.6: analiza sprzętu, zgłaszanie błędów ----
+export interface Hardware {
+  cpuName: string;
+  cpuCores: number;
+  ramGb: number;
+  gpuName: string | null;
+  vramMb: number | null;
+  gpuIntegrated: boolean;
+}
+export interface HardwareRecommendation {
+  tier: "low" | "mid" | "high";
+  renderDistance: number;
+  fov: number;
+  maxFps: number;
+  soundMaster: number;
+  soundMusic: number;
+  guiScale: number;
+}
+export interface HardwareAnalysis {
+  hardware: Hardware;
+  recommendation: HardwareRecommendation;
+}
+export const analyzeHardware = () => invoke<HardwareAnalysis>("analyze_hardware");
+/** Adres `issues/new` z wypełnionym, zanonimizowanym podsumowaniem; `logUrl` – log udostępniony (za zgodą) na mclo.gs. */
+export const buildIssueUrl = (instanceId: string, settings: Settings, logUrl: string | null) => invoke<string>("build_issue_url", { instanceId, settings, logUrl });

@@ -1,32 +1,37 @@
 import { useEffect, useState } from "react";
-import { Bell, Coffee, Download, Eraser, FlaskConical, Info, Palette, FolderOpen, Package, Plug, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { Bell, Coffee, Download, Eraser, Gamepad2, Info, Palette, FolderOpen, Package, Plug, SlidersHorizontal, Stethoscope, X, type LucideIcon } from "lucide-react";
 import * as api from "../api";
 import type { AccountView, AppInfo, JavaInstall, JavaProgress, LogLine, Settings } from "../api";
 import { useTranslation } from "../i18n";
 import { fmtSize } from "../util";
 import SkinHead from "./SkinHead";
 import ThemeSettings from "./ThemeSettings";
+import LanguagePicker from "./LanguagePicker";
+import { UI_SCALES } from "../uiScale";
 import LocaleTools from "./LocaleTools";
 import type { CustomTheme } from "../theme";
 import CustomSelect from "./CustomSelect";
 import AboutPanel from "./AboutPanel";
 import NotificationSettings from "./NotificationSettings";
 import FactoryReset from "./FactoryReset";
+import { FeaturesPanels } from "./FeaturesView";
+import GlobalGameSettings from "./GlobalGameSettings";
 import UpdatesPanel, { type UpdateState } from "./UpdatesPanel";
 
-export type Section = "general" | "java" | "updates" | "notifications" | "integrations" | "diagnostics" | "experimental" | "about";
+export type Section = "general" | "java" | "game" | "updates" | "notifications" | "integrations" | "features" | "diagnostics" | "about";
 const SECTIONS: { id: Section; icon: LucideIcon }[] = [
   { id: "general", icon: Palette },
   { id: "java", icon: Coffee },
+  { id: "game", icon: Gamepad2 },
   { id: "updates", icon: Download },
   { id: "notifications", icon: Bell },
   { id: "integrations", icon: Plug },
+  { id: "features", icon: SlidersHorizontal },
   { id: "diagnostics", icon: Stethoscope },
-  { id: "experimental", icon: FlaskConical },
   { id: "about", icon: Info },
 ];
 
-export const RUNTIMES = [25, 21, 17, 8];
+export const RUNTIMES = [25, 21, 17, 16, 8];
 const JVM_PRESETS = [
   { id: "aikar", args: "-XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC -XX:+AlwaysPreTouch" },
   { id: "shenandoah", args: "-XX:+UseShenandoahGC" },
@@ -175,35 +180,35 @@ export default function SettingsView({
           {section === "general" && (
             <>
               <section className="panel pad-lg">
-                <h3>{t("settings.gen.language")}</h3>
-                <label className="field">
-                  <span>{t("settings.gen.interfaceLanguage")}</span>
-                  <CustomSelect
-                    value={settings.language}
-                    onChange={(e) => {
-                      onChange({ language: e.target.value });
-                      setLanguage(e.target.value);
-                    }}
-                  >
-                    <option value="">{t("settings.gen.auto")}</option>
-                    {languages.map((l) => (
-                      <option key={l.code} value={l.code}>
-                        {l.name}
-                        {l.external ? " ★" : ""} ({l.code})
-                      </option>
+                <h3>{t("settings.gen.sidebar")}</h3>
+                <div className="exp-row">
+                  <span>
+                    <b>{t("settings.gen.sidebarSide")}</b>
+                    <small className="muted">{t("settings.gen.sidebarSideHint")}</small>
+                  </span>
+                  <div className="seg">
+                    {(["left", "right"] as const).map((v) => (
+                      <button key={v} className={settings.sidebarSide === v ? "on" : ""} onClick={() => onChange({ sidebarSide: v })}>{t(`settings.gen.side.${v}`)}</button>
                     ))}
-                  </CustomSelect>
-                  <small className="muted">{t("settings.gen.languageHint", { lang })}</small>
-                </label>
-                <LocaleTools />
-              </section>
-
-              <section className="panel pad-lg">
-                <h3>{t("settings.gen.onboarding")}</h3>
-                <small className="muted">{t("settings.gen.onboardingHint")}</small>
-                <div className="btn-row">
-                  <button className="ghost" onClick={() => onChange({ setupCompleted: false })}>{t("settings.gen.onboardingBtn")}</button>
+                  </div>
                 </div>
+              </section>
+              <section className="panel pad-lg">
+                <h3>{t("settings.gen.language")}</h3>
+                <div className="field">
+                  <span>{t("settings.gen.interfaceLanguage")}</span>
+                  <LanguagePicker
+                    value={settings.language}
+                    languages={languages}
+                    autoLabel={t("settings.gen.auto")}
+                    onChange={(code) => {
+                      onChange({ language: code });
+                      setLanguage(code);
+                    }}
+                  />
+                  <small className="muted">{t("settings.gen.languageHint", { lang })}</small>
+                </div>
+                <LocaleTools />
               </section>
 
               {import.meta.env.DEV && (
@@ -243,15 +248,26 @@ export default function SettingsView({
               </section>
 
               <section className="panel pad-lg">
-                <h3>{t("settings.gen.behavior")}</h3>
+                <h3>{t("settings.gen.scale")}</h3>
+                <small className="muted">{t("settings.gen.scaleHint")}</small>
+                <div className="seg scale-seg" role="radiogroup" aria-label={t("settings.gen.scale")}>
+                  <button role="radio" aria-checked={settings.uiScale === 0} className={settings.uiScale === 0 ? "on" : ""} onClick={() => onChange({ uiScale: 0 })}>{t("settings.gen.scaleAuto")}</button>
+                  {UI_SCALES.map((v) => (
+                    <button key={v} role="radio" aria-checked={settings.uiScale === v} className={settings.uiScale === v ? "on" : ""} onClick={() => onChange({ uiScale: v })}>{v}%</button>
+                  ))}
+                </div>
+              </section>
+
+              <section className="panel pad-lg">
+                <h3>{t("settings.gen.queue")}</h3>
                 <label className="field">
-                  <span>{t("settings.gen.afterLaunch")}</span>
-                  <CustomSelect value={settings.launchBehavior} onChange={(e) => onChange({ launchBehavior: e.target.value as Settings["launchBehavior"] })}>
-                    <option value="console">{t("settings.gen.afterConsole")}</option>
-                    <option value="nothing">{t("settings.gen.afterNothing")}</option>
-                    <option value="minimize">{t("settings.gen.afterMinimize")}</option>
+                  <span>{t("settings.gen.queueMode")}</span>
+                  <CustomSelect value={settings.queueMode} onChange={(e) => onChange({ queueMode: e.target.value as Settings["queueMode"] })}>
+                    <option value="fifo">{t("settings.gen.queueFifo")}</option>
+                    <option value="lifo">{t("settings.gen.queueLifo")}</option>
                   </CustomSelect>
                 </label>
+                <small className="muted">{t("settings.gen.queueHint")}</small>
               </section>
             </>
           )}
@@ -366,20 +382,6 @@ export default function SettingsView({
             </>
           )}
 
-          {section === "experimental" && (
-            <section className="panel pad-lg">
-              <h3>{t("settings.exp.title")}</h3>
-              <div className="notice warn small">{t("settings.exp.warning")}</div>
-              <label className="check exp-toggle">
-                <input type="checkbox" checked={settings.experimentalOctohub} onChange={(e) => onChange({ experimentalOctohub: e.target.checked })} />
-                <span>
-                  <b>{t("settings.exp.octohub")}</b>
-                  <small className="muted">{t("settings.exp.octohubHint")}</small>
-                </span>
-              </label>
-            </section>
-          )}
-
           {section === "integrations" && (
             <>
               <section className="panel pad-lg">
@@ -424,6 +426,9 @@ export default function SettingsView({
               </section>
             </>
           )}
+
+          {section === "features" && <FeaturesPanels settings={settings} onChange={onChange} />}
+          {section === "game" && <GlobalGameSettings settings={settings} onChange={onChange} />}
 
           {section === "diagnostics" && (
             <section className="panel pad-lg">

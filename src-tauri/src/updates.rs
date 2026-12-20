@@ -260,7 +260,7 @@ pub async fn check_instance(client: &reqwest::Client, id: &str) -> InstanceUpdat
     res
 }
 
-fn trusted_url(u: &str) -> bool {
+pub(crate) fn trusted_url(u: &str) -> bool {
     ["https://cdn.modrinth.com/", "https://edge.forgecdn.net/", "https://mediafilez.forgecdn.net/", "https://media.forgecdn.net/"]
         .iter()
         .any(|p| u.starts_with(p))

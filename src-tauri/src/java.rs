@@ -235,7 +235,7 @@ pub fn resolve(manual: Option<&str>, required: u32) -> Result<(JavaInstall, Vec<
 }
 
 /// Jak `resolve`, ale gdy nie ma ręcznej ścieżki i brakuje dokładnie wymaganej Javy
-/// (8 / 17 / 21), pobiera ją automatycznie jako Eclipse Temurin do `runtimes/`.
+/// (8 / 16 / 17 / 21 / 25), pobiera ją automatycznie jako Eclipse Temurin do `runtimes/`.
 pub async fn resolve_auto(
     app: &tauri::AppHandle,
     client: &reqwest::Client,

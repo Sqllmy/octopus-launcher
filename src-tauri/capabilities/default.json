@@ -14,6 +14,7 @@
     "core:window:allow-is-maximized",
     "core:window:allow-set-focus",
     "core:window:allow-unminimize",
+    "core:webview:allow-set-webview-zoom",
     "notification:default",
     "updater:default",
     "process:allow-restart"

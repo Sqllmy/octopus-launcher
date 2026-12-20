@@ -27,8 +27,6 @@ pub struct Settings {
     pub language: String,
     /// Dodatkowe argumenty JVM (rozdzielane spacjami).
     pub jvm_args: String,
-    /// Co zrobić po starcie gry: "console" | "nothing" | "minimize".
-    pub launch_behavior: String,
     /// "stable" | "rc" | "nightly".
     pub update_channel: String,
     /// Sprawdzaj aktualizacje launchera przy starcie.
@@ -42,7 +40,7 @@ pub struct Settings {
     pub notify_errors: bool,
     /// Dodatkowo natywne powiadomienia systemowe.
     pub system_notifications: bool,
-    /// Motyw interfejsu: "dark" | "neutral" | "light" | "warm" | "custom:<id>".
+    /// Motyw interfejsu: "contrast" | "neutral" | "warm" | "edgerunner" | "santa" | "kaukaz" | "custom:<id>".
     pub theme: String,
     /// Czy obowiązkowa konfiguracja początkowa została ukończona.
     #[serde(alias = "onboardingCompleted")]
@@ -51,6 +49,24 @@ pub struct Settings {
     pub intro_completed: bool,
     /// Eksperymentalne: OctoHub zastępuje standardową przeglądarkę treści.
     pub experimental_octohub: bool,
+    /// Eksperymentalne: przywraca dawną przeglądarkę treści zamiast OctoHuba (domyślnie wyłączone).
+    pub experimental_legacy_installer: bool,
+    /// Pokazuje Roadmapę w menu bocznym (domyślnie ukryta).
+    pub show_roadmap: bool,
+    /// Eksperymentalne: eksport paczek do formatu `.0cto` (Beta). Domyślnie włączony.
+    pub experimental_octo_export: bool,
+    /// Eksperymentalne: grupowanie wersji tej samej paczki na liście instancji. Domyślnie włączone.
+    pub experimental_pack_grouping: bool,
+    /// Położenie paska bocznego: "left" (domyślnie) | "right".
+    pub sidebar_side: String,
+    /// Animowane tła motywów specjalnych (zatrzymywane po utracie fokusu i podczas gry).
+    pub animated_backgrounds: bool,
+    /// Globalne ustawienia gry (options.txt) stosowane do profili.
+    pub global_game: crate::game_options::GlobalGame,
+    /// Skala interfejsu w procentach: 0 = automatyczna (wg rozdzielczości), inaczej 50–200 co 25.
+    pub ui_scale: u32,
+    /// Zachowanie kolejki zadań: "fifo" (w kolejności dodania) | "lifo" (najnowsze najpierw).
+    pub queue_mode: String,
     /// Własny katalog instancji (pusty = domyślny w katalogu danych).
     pub instances_dir: String,
 }
@@ -69,7 +85,6 @@ impl Default for Settings {
             selected_instance: None,
             language: String::new(),
             jvm_args: String::new(),
-            launch_behavior: "console".into(),
             update_channel: "stable".into(),
             auto_check_updates: true,
             last_update_check: 0,
@@ -78,13 +93,33 @@ impl Default for Settings {
             notify_downloads: true,
             notify_errors: true,
             system_notifications: false,
-            theme: "dark".into(),
+            theme: "neutral".into(),
             setup_completed: false,
             intro_completed: false,
             experimental_octohub: false,
+            experimental_legacy_installer: false,
+            show_roadmap: false,
+            experimental_octo_export: true,
+            experimental_pack_grouping: true,
+            sidebar_side: "left".into(),
+            animated_backgrounds: true,
+            global_game: Default::default(),
+            ui_scale: 0,
+            queue_mode: "fifo".into(),
             instances_dir: String::new(),
         }
     }
+}
+
+/// Migracja starych identyfikatorów motywów (dark → contrast, light/warm-light/warm_light → warm).
+pub fn migrate_theme(id: &str) -> String {
+    match id {
+        "dark" => "contrast",
+        "light" | "warm-light" | "warm_light" => "warm",
+        "neon" => "edgerunner",
+        other => other,
+    }
+    .into()
 }
 
 pub fn load() -> Settings {
@@ -97,6 +132,18 @@ pub fn load() -> Settings {
     }
     // kanały: stable | rc | nightly; dawne release → stable, notr/beta/opentest → nightly
     s.update_channel = crate::launcher_update::normalize_channel(&s.update_channel).into();
+    s.theme = migrate_theme(&s.theme);
+    // skala: 0 (auto) albo 50–200 co 25; wartości spoza zakresu wracają do auto
+    if s.ui_scale != 0 && !(50..=200).contains(&s.ui_scale) {
+        s.ui_scale = 0;
+    }
+    s.ui_scale = if s.ui_scale == 0 { 0 } else { (s.ui_scale + 12) / 25 * 25 };
+    if s.sidebar_side != "right" {
+        s.sidebar_side = "left".into();
+    }
+    if s.queue_mode != "lifo" {
+        s.queue_mode = "fifo".into();
+    }
     s
 }
 
@@ -104,4 +151,20 @@ pub fn save(s: &Settings) -> Result<()> {
     crate::fsutil::create_private_dir(&paths::root())?;
     crate::fsutil::write_private(&paths::settings_file(), serde_json::to_vec_pretty(s)?)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::migrate_theme;
+
+    #[test]
+    fn stare_motywy_sa_migrowane() {
+        assert_eq!(migrate_theme("dark"), "contrast");
+        assert_eq!(migrate_theme("light"), "warm");
+        assert_eq!(migrate_theme("warm_light"), "warm");
+        assert_eq!(migrate_theme("warm-light"), "warm");
+        assert_eq!(migrate_theme("neon"), "edgerunner");
+        assert_eq!(migrate_theme("edgerunner"), "edgerunner");
+        assert_eq!(migrate_theme("custom:x"), "custom:x");
+    }
 }

@@ -124,16 +124,18 @@ export default function ScreenshotsPanel({ instanceId }: { instanceId: string | 
       <div className="shot-grid">
         {shown.map((s, i) => (
           <figure key={s.id} className="shot-card">
-            <button className="shot-thumb" onClick={() => setOpen(i)} aria-label={s.filename}>
-              <img src={convertFileSrc(s.filePath)} alt="" loading="lazy" decoding="async" draggable={false} />
-            </button>
-            <div className="shot-actions">
-              {actions(s).map((a) => (
-                <button key={a.key} className={a.danger ? "danger" : ""} title={a.label} aria-label={a.label} onClick={a.run}>
-                  {a.icon}
-                  {a.danger && confirmId === s.id && <span>{a.label}</span>}
-                </button>
-              ))}
+            <div className="shot-media">
+              <button className="shot-thumb" onClick={() => setOpen(i)} aria-label={s.filename}>
+                <img src={convertFileSrc(s.filePath)} alt="" loading="lazy" decoding="async" draggable={false} />
+              </button>
+              <div className="shot-actions">
+                {actions(s).map((a) => (
+                  <button key={a.key} className={a.danger ? "danger" : ""} title={a.label} aria-label={a.label} onClick={a.run}>
+                    {a.icon}
+                    {a.danger && confirmId === s.id && <span>{a.label}</span>}
+                  </button>
+                ))}
+              </div>
             </div>
             <figcaption>
               <b title={s.filename}>{s.filename}</b>

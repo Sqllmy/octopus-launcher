@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock, Package, Puzzle, X } from "lucide-react";
+import { CheckCircle2, Clock, Package, Puzzle } from "lucide-react";
 import * as api from "../api";
 import type { ContentKind, HubItem, HubStatus, Instance, ModHit, ModSource, Sort, VersionEntry } from "../api";
 import { useTranslation } from "../i18n";
@@ -51,7 +51,6 @@ export default function OctoHub({
 }) {
   const { t } = useTranslation();
   const queue = useQueue();
-  const [banner, setBanner] = useState(true);
   const setKind = onKind;
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
@@ -214,16 +213,6 @@ export default function OctoHub({
   return (
     <div className="browser">
       <section className="results-col">
-        {banner && (
-          <div className="hub-banner" role="alert">
-            <AlertTriangle size={18} className="ic" />
-            <div>
-              <b>{t("hub.betaTitle")}</b>
-              <span>{t("hub.betaText")}</span>
-            </div>
-            <button className="icon-btn" onClick={() => setBanner(false)} aria-label={t("common.close")} title={t("common.close")}><X size={15} /></button>
-          </div>
-        )}
         <div className="bb-bar panel">
           <div className="tb-row">
             <div className="kind-tabs">

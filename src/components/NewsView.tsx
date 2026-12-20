@@ -52,7 +52,7 @@ export default function NewsView() {
       </div>
 
       {loading && !data && (
-        <div className="cl-list" aria-busy="true">
+        <div className="cl-list news-grid" aria-busy="true">
           {[0, 1].map((i) => (
             <div key={i} className="cl-card panel">
               <span className="rm-sk" style={{ width: "30%", height: 16 }} />
@@ -77,7 +77,7 @@ export default function NewsView() {
       {data && !error && (list.length === 0 ? (
         <div className="notice">{t("news.empty")}</div>
       ) : (
-        <div className="cl-list">
+        <div className="cl-list news-grid">
           {list.map((e) => (
             <article key={e.id} className="cl-card panel">
               <header>

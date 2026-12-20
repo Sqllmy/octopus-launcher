@@ -4,9 +4,10 @@ import { listen } from "@tauri-apps/api/event";
 import * as api from "../api";
 import type { AccountView, JavaInstall, JavaProgress, MsLogin, Settings } from "../api";
 import { useTranslation } from "../i18n";
-import { BASE_COLORS, BUILTIN_THEMES, type CustomTheme } from "../theme";
+import { BASE_COLORS, SPECIAL_THEMES, STANDARD_THEMES, type CustomTheme } from "../theme";
 import logo from "../assets/Octopus_logo.png";
 import CustomSelect from "./CustomSelect";
+import LanguagePicker from "./LanguagePicker";
 import { RUNTIMES, RuntimeRow } from "./SettingsView";
 import SkinHead from "./SkinHead";
 import { CHANNELS } from "./UpdatesPanel";
@@ -21,9 +22,9 @@ export function recommendedRam(totalGb: number): number {
   return 8;
 }
 
-function Swatches({ c }: { c: { bg: string; panel: string; border: string; accent: string; text: string } }) {
+function Swatches({ c, id }: { c: { bg: string; panel: string; border: string; accent: string; text: string }; id?: string }) {
   return (
-    <span className="theme-sw" style={{ background: c.bg, borderColor: c.border }}>
+    <span className="theme-sw" data-pv={id} style={{ background: c.bg, borderColor: c.border }}>
       <i style={{ background: c.panel, borderColor: c.border }} />
       <i style={{ background: c.accent }} />
       <b style={{ color: c.text }}>Aa</b>
@@ -162,14 +163,10 @@ export default function Onboarding({
               <img className="wizard-logo" src={logo} alt="" draggable={false} />
               <h1>{t("wiz.welcome.title")}</h1>
               <p className="muted">{t("wiz.welcome.text")}</p>
-              <label className="field wizard-field">
+              <div className="field wizard-field">
                 <span>{t("settings.gen.interfaceLanguage")}</span>
-                <CustomSelect value={preference || lang} onChange={(e) => pickLanguage(e.target.value)}>
-                  {languages.map((l) => (
-                    <option key={l.code} value={l.code}>{l.name}{l.external ? " ★" : ""} ({l.code})</option>
-                  ))}
-                </CustomSelect>
-              </label>
+                <LanguagePicker value={preference || lang} languages={languages} onChange={pickLanguage} />
+              </div>
             </>
           )}
 
@@ -177,10 +174,11 @@ export default function Onboarding({
             <>
               <h1>{t("wiz.theme.title")}</h1>
               <p className="muted">{t("wiz.theme.text")}</p>
+              <h4 className="theme-group">{t("theme.group.standard")}</h4>
               <div className="theme-grid">
-                {BUILTIN_THEMES.map((b) => (
+                {STANDARD_THEMES.map((b) => (
                   <button key={b} className={`theme-card ${settings.theme === b ? "on" : ""}`} onClick={() => onChange({ theme: b })}>
-                    <Swatches c={BASE_COLORS[b]} />
+                    <Swatches c={BASE_COLORS[b]} id={b} />
                     <span>{t(`theme.${b}`)}</span>
                   </button>
                 ))}
@@ -188,6 +186,15 @@ export default function Onboarding({
                   <button key={c.id} className={`theme-card ${settings.theme === `custom:${c.id}` ? "on" : ""}`} onClick={() => onChange({ theme: `custom:${c.id}` })}>
                     <Swatches c={c.colors} />
                     <span>{c.name}</span>
+                  </button>
+                ))}
+              </div>
+              <h4 className="theme-group">{t("theme.group.special")}</h4>
+              <div className="theme-grid">
+                {SPECIAL_THEMES.map((b) => (
+                  <button key={b} className={`theme-card ${settings.theme === b ? "on" : ""}`} onClick={() => onChange({ theme: b })}>
+                    <Swatches c={BASE_COLORS[b]} id={b} />
+                    <span>{t(`theme.${b}`)}</span>
                   </button>
                 ))}
               </div>

@@ -15,6 +15,7 @@ export default function InstancesView({
   selectedId,
   playingId,
   phase,
+  groupVersions,
   onSelect,
   onNew,
   onRefresh,
@@ -26,6 +27,7 @@ export default function InstancesView({
   selectedId: string | null;
   playingId: string | null;
   phase: Phase;
+  groupVersions: boolean;
   onSelect: (id: string) => void;
   onNew: () => void;
   onRefresh: () => void;
@@ -61,6 +63,7 @@ export default function InstancesView({
           selectedId={current?.id ?? null}
           playingId={playingId}
           running={phase === "running"}
+          groupVersions={groupVersions}
           updCounts={updCounts}
           data={groups.data}
           onData={groups.update}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, Compass, Download, LayoutDashboard, Orbit, Images, ScrollText, Newspaper, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ArrowDown, ArrowUp, ChevronUp, Circle, Compass, Download, LayoutDashboard, Orbit, Images, ScrollText, FileText, Newspaper, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
 import { useQueue } from "../queue";
 import type { ProgressView } from "./TopBar";
 import logo from "../assets/Octopus_logo.png";
@@ -10,7 +10,7 @@ import NotificationBell from "./NotificationBell";
 import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
 
-export type Tab = "home" | "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "changelog" | "news" | "media" | "octohub";
+export type Tab = "home" | "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "changelog" | "news" | "screenshots" | "logs" | "octohub";
 type NavTab = Exclude<Tab, "accounts">;
 
 const ICONS: Record<NavTab, LucideIcon> = {
@@ -21,17 +21,19 @@ const ICONS: Record<NavTab, LucideIcon> = {
   roadmap: Milestone,
   changelog: ScrollText,
   news: Newspaper,
-  media: Images,
+  screenshots: Images,
+  logs: FileText,
   settings: Settings,
   console: Terminal,
   about: Info,
 };
 
-/** Grupy nawigacji: rozgrywka i treści / projekt i informacje / narzędzia i ustawienia. */
+/** Grupy nawigacji: rozgrywka / zrzuty, logi i konsola / aktualności i roadmapa / ustawienia i o programie. Dziennik zmian jest ukryty (treść w Aktualnościach). */
 const GROUPS: { id: string; items: NavTab[] }[] = [
-  { id: "play", items: ["home", "instances", "browse", "octohub", "media"] },
-  { id: "project", items: ["news", "roadmap", "changelog", "about"] },
-  { id: "tools", items: ["console", "settings"] },
+  { id: "play", items: ["home", "instances", "browse", "octohub"] },
+  { id: "media", items: ["screenshots", "logs", "console"] },
+  { id: "info", items: ["news", "roadmap"] },
+  { id: "app", items: ["settings", "about"] },
 ];
 
 const COLLAPSE_KEY = "octopus.sidebarCollapsed";
@@ -51,6 +53,7 @@ export default function Sidebar({
   installingName,
   badges,
   octohub,
+  showRoadmap,
 }: {
   tab: Tab;
   onTab: (t: Tab) => void;
@@ -69,9 +72,10 @@ export default function Sidebar({
   badges: Partial<Record<NavTab, boolean>>;
   /** Eksperymentalny OctoHub włączony: zastępuje przeglądarkę treści w nawigacji. */
   octohub: boolean;
+  showRoadmap: boolean;
 }) {
   const { t } = useTranslation();
-  const { tasks } = useQueue();
+  const { tasks, move } = useQueue();
   const [openQ, setOpenQ] = useState(false);
   const [profile, setProfile] = useState(false);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1");
@@ -99,13 +103,12 @@ export default function Sidebar({
         {GROUPS.map((g) => (
           <div key={g.id} className="side-group" role="group" aria-label={t(`nav.group.${g.id}`)}>
             {collapsed ? <span className="side-sep" /> : <span className="side-group-title">{t(`nav.group.${g.id}`)}</span>}
-            {g.items.filter((id) => (id !== "octohub" || octohub) && (id !== "browse" || !octohub)).map((id) => {
+            {g.items.filter((id) => (id !== "octohub" || octohub) && (id !== "browse" || !octohub) && (id !== "roadmap" || showRoadmap)).map((id) => {
               const Ico = ICONS[id];
               return (
                 <button key={id} className={`side-btn ${tab === id ? "on" : ""}`} onClick={() => onTab(id)} title={t(`nav.${id}`)} aria-label={t(`nav.${id}`)}>
                   <Ico size={20} strokeWidth={1.8} />
                   {!collapsed && <span className="side-label">{t(`nav.${id}`)}</span>}
-                  {id === "octohub" && !collapsed && <span className="beta-badge">BETA</span>}
                   {badges[id] && <span className="dot new" aria-label={t("nav.new")} />}
                   {id === "console" && (running || unread > 0) && (
                     <span className={`dot ${running ? "live" : ""}`}>{!running && unread > 0 ? (unread > 99 ? "99+" : unread) : ""}</span>
@@ -153,8 +156,12 @@ export default function Sidebar({
                 )}
                 {openQ && waiting.length > 0 && (
                   <ol className="queue-list">
-                    {waiting.map((w) => (
-                      <li key={w.id} title={w.title}>{w.title}</li>
+                    {waiting.map((w, k) => (
+                      <li key={w.id} title={w.title}>
+                        <span className="q-title">{w.title}</span>
+                        <button className="q-mv" disabled={k === 0} aria-label={t("queue.up")} title={t("queue.up")} onClick={() => move(w.id, -1)}><ArrowUp size={12} /></button>
+                        <button className="q-mv" disabled={k === waiting.length - 1} aria-label={t("queue.down")} title={t("queue.down")} onClick={() => move(w.id, 1)}><ArrowDown size={12} /></button>
+                      </li>
                     ))}
                   </ol>
                 )}

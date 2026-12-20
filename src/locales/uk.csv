@@ -199,11 +199,6 @@ settings.gen.languageHint,Активна: {lang}. Додаткові мови (�
 settings.gen.dataDir,Папка даних
 settings.gen.dataDirPath,Шлях
 settings.gen.openFolder,Відкрити папку
-settings.gen.behavior,Поведінка лаунчера
-settings.gen.afterLaunch,Після запуску гри
-settings.gen.afterConsole,Перемкнутися на консоль
-settings.gen.afterNothing,Нічого не робити
-settings.gen.afterMinimize,Згорнути лаунчер
 settings.gen.channel,Канал оновлень
 settings.java.runtimes,Середовища Java
 settings.java.runtimesHint,Власні ізольовані середовища Eclipse Temurin – ваша системна Java залишається недоторканою. Відсутня Java завантажується автоматично під час запуску гри.
@@ -289,9 +284,7 @@ missing.modrinthResult,Завантажено з Modrinth: {found}. Залиши
 missing.fromCurseforge,Встановити відсутні з CurseForge
 missing.curseforgeResult,Завантажено з CurseForge: {found}. Залишилося завантажити вручну: {left}.
 theme.title,Тема інтерфейсу
-theme.dark,Темна
 theme.neutral,Нейтрально-сіра
-theme.light,Світла
 theme.create,Створити власну тему
 theme.edit,Редагувати тему
 theme.delete,Видалити тему
@@ -497,11 +490,6 @@ roadmap.col.ideas,Ідеї
 roadmap.col.planned,Заплановано
 roadmap.col.inprogress,У роботі
 roadmap.col.done,Готово
-nav.media,Media & logs
-media.title,Screenshots & logs
-media.subtitle,"Screenshots, game logs and crash reports from your instances."
-media.tab.screenshots,Screenshots
-media.tab.logs,Logs
 media.allInstances,All instances
 media.instance,Instance
 shots.search,Search by name or instance…
@@ -525,7 +513,6 @@ logs.crashes,Crash reports
 logs.games,Game logs
 logs.empty,No logs yet. They appear after the first game launch.
 logs.select,Select a file from the list.
-logs.cat.archive,Archive
 logs.suspected,Suspected mods
 logs.level.all,All
 logs.level.info,Info
@@ -557,8 +544,6 @@ card.collapse,Exit fullscreen
 card.openTrello,Open in Trello
 card.noDescription,No description.
 nav.group.play,Play & content
-nav.group.project,Project & info
-nav.group.tools,Tools & settings
 profile.open,Profile & history
 profile.title,Player profile
 profile.namemc,View on NameMC
@@ -636,8 +621,6 @@ wiz.java.title,Java
 wiz.java.text,Minecraft needs Java. Download a runtime managed by the launcher or use one found on your system.
 wiz.java.hint,Leave on automatic to let the launcher pick the right Java for each game version.
 nav.octohub,OctoHub
-hub.betaTitle,Experimental feature (BETA)
-hub.betaText,OctoHub is a test feature. Stability of package downloads and installations is not guaranteed.
 hub.allSources,All sources
 hub.anyVersion,Any Minecraft version
 hub.anyLoader,Any loader
@@ -731,11 +714,8 @@ upd.l.downgradeWarn,"Downgrade from {cur} to {v}?
 
 Older versions may not understand data created by the newer one. Make a backup first. The launcher will restart."
 upd.l.testWarn,Install pre-release {v}? It may be unstable. The launcher will restart.
-settings.section.experimental,Experimental
 settings.exp.title,Experimental features
 settings.exp.warning,These features are unfinished and may change or break. Use them at your own risk.
-settings.exp.octohub,Unlock OctoHub (replaces the standard content browser)
-settings.exp.octohubHint,"When enabled, OctoHub replaces the content browser in the navigation and in the add mods/packs/shaders shortcuts, keeping the target instance, loader and Minecraft version. Applies instantly."
 settings.gen.channel.stable,Stable
 settings.gen.channelDesc.stable,Full releases only – tested and recommended for most players.
 settings.gen.channel.rc,Release Candidate (RC)
@@ -766,3 +746,151 @@ octo.exporting,Exporting…
 octo.done,Exported {n} pack(s)
 octo.doneInfo,"{files} files, {size}"
 octo.reveal,Show in folder
+settings.gen.scale,Interface scale
+settings.gen.scaleHint,Auto adjusts to your screen resolution; or pick 50–200%. Applied instantly.
+settings.gen.queue,Task queue
+settings.gen.queueMode,Queue order
+settings.gen.queueFifo,In the order added (oldest first)
+settings.gen.queueLifo,Newest task first
+settings.gen.queueHint,You can also reorder waiting tasks with the arrows in the sidebar queue list.
+queue.up,Move up
+queue.down,Move down
+grp.versions,{n} versions
+settings.exp.octoExport,Enable .0cto export (Beta)
+settings.exp.octoExportHint,Shows the export button in the instance view. Turn off to hide and block creating .0cto files.
+settings.gen.scaleAuto,Auto
+theme.edgerunner,Edgerunner
+theme.santa,Santa
+settings.exp.packGrouping,Group pack versions
+settings.exp.packGroupingHint,"Instances of the same pack (e.g. ""Pack 1.2"" and ""Pack 1.3"") share one entry with a version list. Turn off to list every version separately."
+theme.contrast,High Contrast
+theme.kaukaz,Kaukaz
+load.title,Game load
+load.idle,Start the game to see CPU and RAM usage.
+load.gpuNA,n/a
+load.session,Session
+load.system,System: CPU {cpu}% · RAM {used}/{total} GB
+theme.montblanc,Mont-Blanc
+theme.polandia,Polandia
+theme.alps,Alps
+theme.seas,Seas
+theme.alaska,Alaska
+theme.group.standard,Standard themes
+theme.group.special,Special themes
+settings.section.game,Game settings
+game.title,Global game settings
+game.hint,"Default values written to each profile's options.txt. Only the checked keys are changed – other options, mod settings and keybinds stay untouched."
+game.applyOnLaunch,Apply on every launch
+game.applyOnLaunchHint,Updates the selected keys in options.txt just before the game starts.
+game.renderDistance,Render distance (chunks)
+game.fov,Field of view
+game.soundMaster,Master volume
+game.soundMusic,Music volume
+game.maxFps,Max FPS
+game.guiScale,GUI scale
+game.fullscreen,Fullscreen
+game.auto,Auto
+game.unlimited,Unlimited
+game.on,On
+game.off,Off
+game.apply,Apply global settings
+game.applied,Global settings applied to {n} profile(s)
+game.fovNote,"FOV is stored in options.txt as (FOV − 70) / 40, e.g. 70 → 0.0, 90 → 0.5, 110 → 1.0."
+diag.title,Diagnostics
+diag.refresh,Re-scan
+diag.askAi,Ask AI
+diag.aiCopied,Anonymized prompt copied to clipboard – paste it into your AI assistant
+diag.none,No known problems found in the latest logs.
+diag.noLogs,No logs yet – launch the game first.
+diag.required,Required
+diag.snippet,Log excerpt
+diag.searching,Searching…
+diag.fixInstall,Find and install
+diag.fixUpdate,Find update
+diag.repaired,Done: {file}
+diag.repairTitle,Confirm mod repair
+diag.repairIntro,"Found “{mod}” on {source} matching your Minecraft version, loader and the required version range."
+diag.repairBackup,The old file {file} will be moved to mods-backup/. No other file is changed.
+diag.repairInstall,Only {file} will be added to mods/.
+diag.confirm,Confirm
+diag.cancel,Cancel
+diag.noMatch,No exact safe match for “{mod}” was found automatically. Nothing was changed – search for it manually.
+diag.manual,Open manual search
+diag.cat.missingMod,Missing mod
+diag.cat.outdatedMod,Outdated mod
+diag.cat.java,Java
+diag.cat.modCrash,Mod crash
+diag.cat.graphics,Graphics
+diag.cat.memory,Memory
+diag.cat.unknown,Unknown
+diag.action.installJava,Suggested: install or select Java {target} in Settings → Java.
+diag.action.increaseRam,Suggested: raise the profile's RAM (see the recommendation in profile settings).
+diag.action.disableMod,Suggested: update or temporarily disable mod “{target}”.
+diag.action.updateDrivers,Suggested: update your graphics drivers.
+ram.title,Recommended RAM
+ram.tier.light,Light setup ({mods} mods)
+ram.tier.medium,Medium pack ({mods} mods)
+ram.tier.large,Large pack ({mods} mods)
+ram.tier.huge,Very large pack ({mods} mods)
+ram.shaders,shaders enabled
+ram.min,minimum {min} GB
+ram.low,Below the minimum ({min} GB) – expect stutter or crashes.
+ram.below,Below the recommended range.
+ram.gc,Far above {gb} GB can worsen garbage-collection pauses – more is not always better.
+ram.capped,Capped to leave headroom for the system ({sys} GB total).
+nav.screenshots,Screenshots
+nav.logs,Logs
+media.title.screenshots,Screenshots
+media.title.logs,Logs
+media.subtitle.screenshots,Screenshots from your instances.
+media.subtitle.logs,Game logs and crash reports from your instances.
+settings.exp.legacyInstaller,Legacy content installer
+settings.exp.legacyInstallerHint,OctoHub is the default for installing packs and content. Enable this to restore the previous content browser in the navigation and add shortcuts. Applies instantly.
+settings.gen.showRoadmap,Show Roadmap in the sidebar
+settings.gen.showRoadmapHint,Roadmap is hidden by default while it is being rebuilt.
+logs.analyze,Analyze
+logs.analyze.hint,Run local diagnostics on this log (nothing is sent anywhere)
+logs.analyze.none,No known problems found in this log.
+logs.analyze.summary,Found {errors} error(s) and {warnings} warning(s)
+logs.analyze.jump,Go to line
+logs.analyze.notFound,The relevant line is not in the loaded part of the log.
+features.intro,"Launcher visibility toggles, experimental features and re-running the first-time setup in one place."
+features.interface,Interface
+features.animations,Animated theme backgrounds
+features.animationsHint,Subtle animated backgrounds for the special themes ({themes}). Paused when the window loses focus or a game is running; disabled when the system asks for reduced motion.
+pc.title,PC analysis
+pc.hint,"Reads CPU, RAM, GPU and VRAM (where the system exposes them) and suggests global game settings. It is only a recommendation – nothing changes without your action."
+pc.run,Analyze my PC
+pc.rerun,Analyze again
+pc.cores,{n} cores
+pc.unknown,not detected
+pc.integrated,integrated
+pc.tier.low,Recommendation: light settings
+pc.tier.mid,Recommendation: medium settings
+pc.tier.high,Recommendation: high settings
+pc.suggest,"render distance {rd}, FOV {fov}°, max FPS {fps}, master volume {vol}%, music {music}%."
+pc.fill,Fill into game settings
+pc.filled,Filled into the global game settings (not yet applied to options.txt).
+pc.openGame,Open game settings
+pc.note,Filling in does not enable “Apply on launch” and does not touch options.txt – apply it manually in Settings → Game settings.
+upd.l.details,Details
+diag.report,Report on GitHub
+diag.report.title,Report a problem on GitHub
+diag.report.intro,"We will open a new-issue form in your browser, pre-filled with a sanitized diagnostic summary (versions, RAM, detected problems, a short log excerpt). Nothing is sent automatically – you submit the issue yourself on GitHub."
+diag.report.share,Also include a link to a sanitized log (mclo.gs)
+diag.report.shareHint,The log will be uploaded to mclo.gs and be publicly available at the link. You will first see exactly what will be sent.
+diag.report.offline,By default analysis stays local and no log leaves your computer.
+diag.report.next,Next – preview the log
+diag.report.open,Open the issue
+diag.report.noLog,There is no log to share for this profile.
+diag.report.previewIntro,Below is the end of the log that will be uploaded to mclo.gs ({n} personal details/tokens were masked). The link will be added to the issue.
+diag.report.upload,Upload log and open the issue
+nav.group.media,Media & logs
+nav.group.info,News
+nav.group.app,Application
+settings.gen.sidebar,Sidebar
+settings.gen.sidebarSide,Sidebar placement
+settings.gen.sidebarSideHint,Which side of the window the navigation bar is shown on.
+settings.gen.side.left,Left
+settings.gen.side.right,Right
+settings.section.features,Features

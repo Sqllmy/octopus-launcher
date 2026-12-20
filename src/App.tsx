@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "./i18n";
 import * as api from "./api";
 import type { MissingFile, AccountView, ContentKind, Instance, JavaInstall, JavaProgress, LogLine, Progress, Settings, UpdateCheck, VersionEntry } from "./api";
@@ -10,6 +9,7 @@ import ContentBrowser from "./components/ContentBrowser";
 import { configureNotifications, notify } from "./notifications";
 import { useFeeds } from "./useFeeds";
 import type { Section } from "./components/SettingsView";
+import { applyUiScale } from "./uiScale";
 import { applyTheme, parseTheme, type CustomTheme } from "./theme";
 import { QueueProvider } from "./queue";
 import MissingFilesModal from "./components/MissingFilesModal";
@@ -26,6 +26,7 @@ import MediaView, { type MediaPreset } from "./components/MediaView";
 import NewsView from "./components/NewsView";
 import ChangelogView from "./components/ChangelogView";
 import RoadmapView from "./components/RoadmapView";
+import { useMotion } from "./useMotion";
 import Onboarding from "./components/Onboarding";
 import Intro from "./components/Intro";
 import DashboardView from "./components/DashboardView";
@@ -67,6 +68,7 @@ export default function App() {
   const [logs, setLogs] = useState<LogLine[]>([]);
   const [tab, setTab] = useState<Tab>("home");
   const [unread, setUnread] = useState(0);
+  useMotion(settings?.animatedBackgrounds ?? true, phase === "running");
   const [modal, setModal] = useState<"new" | null>(null);
   const [modsVersion, setModsVersion] = useState(0);
   const [browseKind, setBrowseKind] = useState<ContentKind>("mod");
@@ -93,6 +95,11 @@ export default function App() {
   useEffect(() => {
     if (themePref) applyTheme(themePref, customThemes);
   }, [themePref, customThemes]);
+  const uiScalePref = settings?.uiScale;
+  useEffect(() => {
+    if (uiScalePref === undefined) return;
+    void applyUiScale(uiScalePref);
+  }, [uiScalePref]);
   const resetProgress = useCallback(() => setProgress(null), []);
   const [missing, setMissing] = useState<{ id: string; name: string; files: MissingFile[] } | null>(null);
   const [splash, setSplash] = useState(true);
@@ -125,7 +132,7 @@ export default function App() {
   }, []);
 
   // OctoHub (eksperymentalny) zastępuje przeglądarkę treści: wszystkie skróty „dodaj mody/paczki” trafiają tam
-  const octohubOn = !!settings?.experimentalOctohub;
+  const octohubOn = !settings?.experimentalLegacyInstaller;
   const octohubRef = useRef(false);
   octohubRef.current = octohubOn;
   const openTab = (t: Tab) => {
@@ -134,6 +141,9 @@ export default function App() {
     setTab(t);
     if (t === "console") setUnread(0);
   };
+  useEffect(() => {
+    if (settings && !settings.showRoadmap) setTab((cur) => (cur === "roadmap" ? "home" : cur));
+  }, [settings?.showRoadmap]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // przełączenie opcji działa od razu: widok, który znika z nawigacji, zamieniamy na jego odpowiednik
     setTab((cur) => (octohubOn && cur === "browse" ? "octohub" : !octohubOn && cur === "octohub" ? "browse" : cur));
@@ -178,7 +188,6 @@ export default function App() {
         }
         stopRequested.current = false;
         addLog({ source: "launcher", message: tRef.current("app.gameExited", { code: e.payload.code ?? "?" }) });
-        getCurrentWindow().unminimize().catch(() => {});
       }),
       listen<JavaProgress>("java-progress", (e) => {
         const p = e.payload;
@@ -299,8 +308,8 @@ export default function App() {
         openTabRef.current("settings");
       } else if (target.startsWith("media:")) {
         const [, instanceId, kind] = target.split(":");
-        setMediaPreset({ instanceId, tab: kind === "screenshots" ? "screenshots" : "logs", n: Date.now() });
-        openTabRef.current("media");
+        setMediaPreset({ instanceId, n: Date.now() });
+        openTabRef.current(kind === "screenshots" ? "screenshots" : "logs");
       } else if (target.startsWith("instance:")) {
         openTabRef.current("instances");
         update({ selectedInstance: target.slice(9) });
@@ -365,6 +374,7 @@ export default function App() {
       return;
     }
     if (phase !== "idle") return;
+    setLogs([]); // konsola zawiera wyłącznie logi bieżącej sesji
     update({ selectedInstance: id });
     setPlayingId(id);
     setPhase("installing");
@@ -383,8 +393,6 @@ export default function App() {
       }
       setPhase("running");
       setProgress(null);
-      if (settings.launchBehavior === "console") openTab("console");
-      else if (settings.launchBehavior === "minimize") getCurrentWindow().minimize().catch(() => {});
     } catch (e) {
       notify({
         category: "errors",
@@ -414,6 +422,7 @@ export default function App() {
   return (
     <>
     <QueueProvider
+      mode={settings.queueMode}
       externalBusy={phase === "installing"}
       onTaskStart={resetProgress}
       onTaskDone={(title, error) => {
@@ -423,10 +432,9 @@ export default function App() {
           : notify({ category: "downloads", level: "success", title: tRef.current("notif.taskDone", { title }) });
       }}
     >
-      <div className={`app ${entered ? "entered" : ""}`}>
+      <div className={`app ${entered ? "entered" : ""} side-${settings.sidebarSide}`}>
         <div className="main">
           <TopBar phase={phase} progress={progress} />
-          <UpdateBanner u={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} settings={settings} />
           <div className="workspace">
             <div className="view" key={tab}>
               {tab === "home" && (
@@ -436,6 +444,7 @@ export default function App() {
                   running={phase === "running"}
                   busy={phase !== "idle"}
                   onPlay={onPlay}
+                  banner={<UpdateBanner u={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} settings={settings} />}
                 />
               )}
               {tab === "instances" && (
@@ -444,6 +453,7 @@ export default function App() {
                   selectedId={settings.selectedInstance}
                   playingId={playingId}
                   phase={phase}
+                  groupVersions={settings.experimentalPackGrouping}
                   onSelect={(id) => update({ selectedInstance: id })}
                   onNew={() => setModal("new")}
                   onRefresh={refreshInstances}
@@ -543,14 +553,14 @@ export default function App() {
               {tab === "roadmap" && <RoadmapView />}
               {tab === "changelog" && <ChangelogView />}
               {tab === "news" && <NewsView />}
-              {tab === "media" && <MediaView instances={instances} preset={mediaPreset} />}
+              {(tab === "screenshots" || tab === "logs") && <MediaView mode={tab} instances={instances} preset={mediaPreset} />}
               {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
               {tab === "accounts" && (
                 <Suspense fallback={null}>
                   <AccountsView accounts={accounts} onAccounts={setAccounts} />
                 </Suspense>
               )}
-              {tab === "console" && <LogConsole lines={logs} onClear={() => setLogs([])} />}
+              {tab === "console" && <LogConsole lines={logs} onClear={() => setLogs([])} running={phase === "running"} />}
             </div>
           </div>
         </div>
@@ -568,6 +578,7 @@ export default function App() {
           progress={progress}
           badges={feedUnread}
           octohub={octohubOn}
+          showRoadmap={!!settings.showRoadmap}
           installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
         />
       </div>

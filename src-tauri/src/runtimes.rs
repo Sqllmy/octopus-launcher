@@ -12,7 +12,7 @@ use tokio::io::AsyncWriteExt;
 use crate::events::java_progress;
 use crate::paths;
 
-pub const SUPPORTED: [u32; 4] = [8, 17, 21, 25];
+pub const SUPPORTED: [u32; 5] = [8, 16, 17, 21, 25];
 
 struct Package {
     link: String,
@@ -30,8 +30,15 @@ async fn adoptium_package(client: &reqwest::Client, major: u32) -> Result<Packag
         "linux"
     };
     let arch = if cfg!(target_arch = "aarch64") { "aarch64" } else { "x64" };
-    let url = format!("https://api.adoptium.net/v3/assets/latest/{major}/hotspot?architecture={arch}&image_type=jre&os={os}&vendor=eclipse");
-    let v: serde_json::Value = client.get(url).send().await?.error_for_status().context("API Adoptium")?.json().await?;
+    // Temurin 16 nie ma obrazu JRE – wtedy bierzemy JDK (ta sama struktura katalogów, `bin/java`)
+    let mut v = serde_json::Value::Null;
+    for image in ["jre", "jdk"] {
+        let url = format!("https://api.adoptium.net/v3/assets/latest/{major}/hotspot?architecture={arch}&image_type={image}&os={os}&vendor=eclipse");
+        v = client.get(url).send().await?.error_for_status().context("API Adoptium")?.json().await?;
+        if v.as_array().is_some_and(|a| !a.is_empty()) {
+            break;
+        }
+    }
     let pkg = &v[0]["binary"]["package"];
     let (link, sha256) = (pkg["link"].as_str(), pkg["checksum"].as_str());
     match (link, sha256) {

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import DiagnosticsPanel from "./DiagnosticsPanel";
+import RamAdviceCard from "./RamAdviceCard";
 import { Copy, FolderOpen, PackageOpen, Play, RefreshCw, Square, Star, Trash2 } from "lucide-react";
 import * as api from "../api";
 import type { ContentKind, DirKind, Instance, JavaInstall, LogFile, Settings } from "../api";
@@ -142,9 +144,11 @@ export default function InstanceDetail({
             <button className="icon-btn" onClick={() => api.openInstanceDir(inst.id)} title={t("detail.openFolder")} aria-label={t("detail.openFolder")}>
               <FolderOpen size={16} />
             </button>
-            <button className="icon-btn" onClick={() => setExportOpen(true)} title={t("octo.btn")} aria-label={t("octo.btn")}>
-              <PackageOpen size={16} />
-            </button>
+            {settings.experimentalOctoExport && (
+              <button className="icon-btn" onClick={() => setExportOpen(true)} title={t("octo.btn")} aria-label={t("octo.btn")}>
+                <PackageOpen size={16} />
+              </button>
+            )}
             <button className="icon-btn" onClick={onDuplicate} disabled={phase !== "idle"} title={t("detail.duplicate")} aria-label={t("detail.duplicate")}>
               <Copy size={16} />
             </button>
@@ -187,7 +191,7 @@ export default function InstanceDetail({
           onClose={() => setShowUpd(false)}
         />
       )}
-      {exportOpen && <Export0ctoModal initialId={inst.id} onClose={() => setExportOpen(false)} />}
+      {exportOpen && settings.experimentalOctoExport && <Export0ctoModal initialId={inst.id} onClose={() => setExportOpen(false)} />}
       <div className="tab-body" key={tab}>
         {tab === "overview" && (
           <div className="overview">
@@ -210,6 +214,7 @@ export default function InstanceDetail({
                 )}
               </div>
             </section>
+            <DiagnosticsPanel instanceId={inst.id} settings={settings} />
             <section className="panel pad-lg">
               <h3>{t("detail.info")}</h3>
               <dl className="facts">
@@ -242,6 +247,7 @@ export default function InstanceDetail({
                 <input type="checkbox" checked={!overridden} onChange={(e) => useGlobal(e.target.checked)} />
                 {t("global.useGlobal")}
               </label>
+              {!overridden && <RamAdviceCard instanceId={inst.id} current={ram} />}
               {!overridden && (
                 <small className="muted">
                   {t("global.current", { ram: settings.ramGb, min: settings.ramMinGb })}
@@ -255,6 +261,7 @@ export default function InstanceDetail({
                     </span>
                     <input type="range" min={1} max={maxRam} value={Math.min(ram, maxRam)} onChange={(e) => onChange({ ...inst, ramGb: Number(e.target.value) })} />
                   </label>
+                  <RamAdviceCard instanceId={inst.id} current={ram} />
                   <label className="field">
                     <span>
                       {t("global.ramMin")} <b className="accent">{Math.min(inst.ramMinGb ?? settings.ramMinGb, ram)} GB</b>

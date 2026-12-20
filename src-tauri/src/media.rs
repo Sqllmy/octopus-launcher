@@ -288,15 +288,16 @@ pub struct Preview {
 
 /// Wersja logu, która faktycznie zostanie wysłana (ścieżki, nazwa użytkownika i tokeny zamaskowane).
 pub fn preview_share(content: &str) -> Preview {
+    // dodatkowo UUID, adresy IP i e-maile (tak jak w podsumowaniu zgłoszenia); operacja jest idempotentna
     let r = crate::redact::redact(content);
-    Preview { content: r.text, redactions: r.count }
+    Preview { content: crate::log_analyzer::sanitize(&r.text), redactions: r.count }
 }
 
 pub async fn upload_mclogs(client: &reqwest::Client, content: &str) -> Result<Uploaded> {
     if content.trim().is_empty() {
         bail!("Log jest pusty");
     }
-    let content = &crate::redact::redact(content).text;
+    let content = &crate::log_analyzer::sanitize(&crate::redact::redact(content).text);
     // mclo.gs ma limit 10 MB – wysyłamy końcówkę logu
     let mut start = content.len().saturating_sub(MCLOGS_MAX);
     while !content.is_char_boundary(start) {

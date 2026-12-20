@@ -18,17 +18,22 @@ interface Ctx {
   tasks: QueueTask[];
   /** Dodaje zadanie do kolejki (wykonywane po kolei); zwraca wynik, gdy zadanie się zakończy. */
   enqueue: <T>(job: { title: string; run: () => Promise<T>; onStart?: () => void }) => Promise<T>;
+  /** Przesuwa oczekujące zadanie o `delta` miejsc wśród oczekujących (uruchomione zadanie się nie rusza). */
+  move: (id: number, delta: -1 | 1) => void;
 }
 
 const QueueContext = createContext<Ctx | null>(null);
 
 /** Seryjna kolejka pobierań/instalacji. `externalBusy` wstrzymuje start następnego zadania (np. instalacja gry). */
 export function QueueProvider({
+  mode = "fifo",
   externalBusy,
   onTaskStart,
   onTaskDone,
   children,
 }: {
+  /** "fifo" – w kolejności dodania; "lifo" – najnowsze zadanie najpierw. */
+  mode?: "fifo" | "lifo";
   externalBusy: boolean;
   onTaskStart?: () => void;
   /** Wywoływane po zakończeniu zadania (sukces lub błąd). */
@@ -52,7 +57,8 @@ export function QueueProvider({
 
   useEffect(() => {
     if (running.current || externalBusy) return;
-    const next = tasks.find((t) => t.status === "queued");
+    const queued = tasks.filter((t) => t.status === "queued");
+    const next = mode === "lifo" ? queued[queued.length - 1] : queued[0];
     if (!next) return;
     const job = jobs.current.get(next.id);
     if (!job) return;
@@ -78,9 +84,23 @@ export function QueueProvider({
         running.current = false;
         setTasks((l) => l.filter((t) => t.id !== next.id));
       });
-  }, [tasks, externalBusy, onTaskStart]);
+  }, [tasks, externalBusy, onTaskStart, mode]);
 
-  const value = useMemo(() => ({ tasks, enqueue }), [tasks, enqueue]);
+  // zmiana kolejności działa wyłącznie na stanie `tasks` (funkcyjna aktualizacja), a flaga `running`
+  // i wybór kolejnego zadania zostają w efekcie – więc przestawianie w trakcie pracy nie wprowadza wyścigów
+  const move = useCallback<Ctx["move"]>((id, delta) => {
+    setTasks((l) => {
+      const idxs = l.flatMap((t, i) => (t.status === "queued" ? [i] : []));
+      const pos = idxs.findIndex((i) => l[i].id === id);
+      const to = pos + delta;
+      if (pos < 0 || to < 0 || to >= idxs.length) return l;
+      const out = [...l];
+      [out[idxs[pos]], out[idxs[to]]] = [out[idxs[to]], out[idxs[pos]]];
+      return out;
+    });
+  }, []);
+
+  const value = useMemo(() => ({ tasks, enqueue, move }), [tasks, enqueue, move]);
   return <QueueContext.Provider value={value}>{children}</QueueContext.Provider>;
 }
 

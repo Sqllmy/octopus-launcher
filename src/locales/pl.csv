@@ -198,11 +198,6 @@ settings.gen.languageHint,Aktywny: {lang}. Dodatkowe języki (★) wczytywane s�
 settings.gen.dataDir,Katalog danych
 settings.gen.dataDirPath,Ścieżka
 settings.gen.openFolder,Otwórz folder
-settings.gen.behavior,Zachowanie launchera
-settings.gen.afterLaunch,Po uruchomieniu gry
-settings.gen.afterConsole,Przełącz na konsolę
-settings.gen.afterNothing,Nic nie rób
-settings.gen.afterMinimize,Zminimalizuj launcher
 settings.gen.channel,Kanał aktualizacji
 settings.java.runtimes,Środowiska Java (Runtimes)
 settings.java.runtimesHint,"Własne, izolowane środowiska Eclipse Temurin – nie ruszają Javy z systemu. Brakująca Java jest pobierana automatycznie przy starcie gry."
@@ -288,9 +283,7 @@ missing.modrinthResult,Z Modrinth pobrano: {found}. Do ręcznego pobrania zosta�
 missing.fromCurseforge,Doinstaluj brakujące z CurseForge
 missing.curseforgeResult,Z CurseForge pobrano: {found}. Do ręcznego pobrania zostało: {left}.
 theme.title,Motyw interfejsu
-theme.dark,Ciemny
 theme.neutral,Neutralny szary
-theme.light,Jasny
 theme.create,Stwórz własny motyw
 theme.edit,Edytuj motyw
 theme.delete,Usuń motyw
@@ -496,11 +489,6 @@ roadmap.col.ideas,Pomysły
 roadmap.col.planned,Planowane
 roadmap.col.inprogress,W toku
 roadmap.col.done,Zrobione
-nav.media,Media i logi
-media.title,Zrzuty ekranu i logi
-media.subtitle,"Zrzuty ekranu, logi gry i raporty awarii z Twoich instancji."
-media.tab.screenshots,Zrzuty ekranu
-media.tab.logs,Logi
 media.allInstances,Wszystkie instancje
 media.instance,Instancja
 shots.search,Szukaj po nazwie lub instancji…
@@ -524,7 +512,6 @@ logs.crashes,Raporty awarii
 logs.games,Logi gry
 logs.empty,Brak logów. Pojawią się po pierwszym uruchomieniu gry.
 logs.select,Wybierz plik z listy.
-logs.cat.archive,Archiwum
 logs.suspected,Podejrzane mody
 logs.level.all,Wszystko
 logs.level.info,Info
@@ -556,8 +543,6 @@ card.collapse,Wyjdź z pełnego ekranu
 card.openTrello,Otwórz w Trello
 card.noDescription,Brak opisu.
 nav.group.play,Gra i treści
-nav.group.project,Projekt i informacje
-nav.group.tools,Narzędzia i ustawienia
 profile.open,Profil i historia
 profile.title,Profil gracza
 profile.namemc,Zobacz w NameMC
@@ -635,8 +620,6 @@ wiz.java.title,Java
 wiz.java.text,Minecraft potrzebuje Javy. Pobierz środowisko zarządzane przez launcher lub użyj znalezionego w systemie.
 wiz.java.hint,"Zostaw automatyczny wybór, a launcher dobierze odpowiednią Javę do każdej wersji gry."
 nav.octohub,OctoHub
-hub.betaTitle,Funkcja eksperymentalna (BETA)
-hub.betaText,OctoHub to funkcja testowa. Stabilność pobierania i instalacji paczek nie jest gwarantowana.
 hub.allSources,Wszystkie źródła
 hub.anyVersion,Dowolna wersja Minecrafta
 hub.anyLoader,Dowolny loader
@@ -730,11 +713,8 @@ upd.l.downgradeWarn,"Obniżyć wersję z {cur} do {v}?
 
 Starsze wersje mogą nie rozumieć danych utworzonych przez nowszą. Najpierw zrób kopię zapasową. Launcher zostanie uruchomiony ponownie."
 upd.l.testWarn,Zainstalować wersję przedpremierową {v}? Może być niestabilna. Launcher zostanie uruchomiony ponownie.
-settings.section.experimental,Eksperymentalne
 settings.exp.title,Funkcje eksperymentalne
 settings.exp.warning,Te funkcje są niedokończone i mogą się zmieniać lub nie działać. Używasz ich na własne ryzyko.
-settings.exp.octohub,Odblokuj OctoHub (zastępuje standardową przeglądarkę treści)
-settings.exp.octohubHint,"Po włączeniu OctoHub zastępuje przeglądarkę treści w nawigacji oraz w skrótach dodawania modów/paczek/shaderów, zachowując docelową instancję, loader i wersję Minecrafta. Działa od razu."
 settings.gen.channel.stable,Stable
 settings.gen.channelDesc.stable,Tylko pełne wydania – przetestowane i polecane większości graczy.
 settings.gen.channel.rc,Release Candidate (RC)
@@ -765,3 +745,151 @@ octo.exporting,Eksportowanie…
 octo.done,Wyeksportowano paczek: {n}
 octo.doneInfo,"{files} plików, {size}"
 octo.reveal,Pokaż w folderze
+settings.gen.scale,Skala interfejsu
+settings.gen.scaleHint,Auto dopasowuje się do rozdzielczości ekranu; możesz też wybrać 50–200%. Zmiana działa od razu.
+settings.gen.queue,Kolejka zadań
+settings.gen.queueMode,Kolejność kolejki
+settings.gen.queueFifo,W kolejności dodania (najstarsze pierwsze)
+settings.gen.queueLifo,Najnowsze zadanie najpierw
+settings.gen.queueHint,Oczekujące zadania możesz też przestawiać strzałkami na liście kolejki w panelu bocznym.
+queue.up,Przesuń wyżej
+queue.down,Przesuń niżej
+grp.versions,Wersje: {n}
+settings.exp.octoExport,Włącz eksport .0cto (Beta)
+settings.exp.octoExportHint,"Pokazuje przycisk eksportu w widoku instancji. Wyłącz, aby ukryć go i zablokować tworzenie plików .0cto."
+settings.gen.scaleAuto,Auto
+theme.edgerunner,Edgerunner
+theme.santa,Santa
+settings.exp.packGrouping,Grupuj wersje paczek
+settings.exp.packGroupingHint,"Instancje tej samej paczki (np. „Paczka 1.2” i „Paczka 1.3”) mają jeden wpis z listą wersji. Wyłącz, aby każda wersja wyświetlała się osobno."
+theme.contrast,Wysoki kontrast
+theme.kaukaz,Kaukaz
+load.title,Obciążenie podczas gry
+load.idle,"Uruchom grę, aby zobaczyć użycie CPU i RAM."
+load.gpuNA,brak danych
+load.session,Sesja
+load.system,System: CPU {cpu}% · RAM {used}/{total} GB
+theme.montblanc,Mont-Blanc
+theme.polandia,Polandia
+theme.alps,Alpy
+theme.seas,Morza
+theme.alaska,Alaska
+theme.group.standard,Motywy standardowe
+theme.group.special,Motywy specjalne
+settings.section.game,Ustawienia gry
+game.title,Globalne ustawienia gry
+game.hint,"Wartości domyślne zapisywane do options.txt każdego profilu. Zmieniane są tylko zaznaczone klucze – pozostałe opcje, ustawienia modów i skróty klawiszowe pozostają bez zmian."
+game.applyOnLaunch,Stosuj przy każdym uruchomieniu
+game.applyOnLaunchHint,Aktualizuje wybrane klucze w options.txt tuż przed startem gry.
+game.renderDistance,Zasięg renderowania (chunki)
+game.fov,Pole widzenia (FOV)
+game.soundMaster,Głośność główna
+game.soundMusic,Głośność muzyki
+game.maxFps,Maks. FPS
+game.guiScale,Skala interfejsu gry
+game.fullscreen,Pełny ekran
+game.auto,Auto
+game.unlimited,Bez limitu
+game.on,Wł.
+game.off,Wył.
+game.apply,Zastosuj ustawienia globalne
+game.applied,Zastosowano ustawienia globalne w {n} profilach
+game.fovNote,"FOV jest zapisywany w options.txt jako (FOV − 70) / 40, np. 70 → 0.0, 90 → 0.5, 110 → 1.0."
+diag.title,Diagnostyka
+diag.refresh,Skanuj ponownie
+diag.askAi,Zapytaj AI
+diag.aiCopied,Zanonimizowany prompt skopiowany do schowka – wklej go do swojego asystenta AI
+diag.none,Nie znaleziono znanych problemów w ostatnich logach.
+diag.noLogs,Brak logów – najpierw uruchom grę.
+diag.required,Wymagane
+diag.snippet,Fragment logu
+diag.searching,Szukam…
+diag.fixInstall,Znajdź i zainstaluj
+diag.fixUpdate,Znajdź aktualizację
+diag.repaired,Gotowe: {file}
+diag.repairTitle,Potwierdź naprawę moda
+diag.repairIntro,"Znaleziono „{mod}” w serwisie {source} zgodnego z wersją Minecrafta, loaderem i wymaganym zakresem wersji."
+diag.repairBackup,Stary plik {file} zostanie przeniesiony do mods-backup/. Żaden inny plik nie jest zmieniany.
+diag.repairInstall,Do mods/ zostanie dodany tylko plik {file}.
+diag.confirm,Potwierdź
+diag.cancel,Anuluj
+diag.noMatch,"Nie znaleziono automatycznie dokładnego, bezpiecznego dopasowania dla „{mod}”. Nic nie zmieniono – wyszukaj go ręcznie."
+diag.manual,Otwórz ręczne wyszukiwanie
+diag.cat.missingMod,Brakujący mod
+diag.cat.outdatedMod,Przestarzały mod
+diag.cat.java,Java
+diag.cat.modCrash,Awaria moda
+diag.cat.graphics,Grafika
+diag.cat.memory,Pamięć
+diag.cat.unknown,Nieznany
+diag.action.installJava,Sugestia: zainstaluj lub wybierz Javę {target} w Ustawienia → Java.
+diag.action.increaseRam,Sugestia: zwiększ RAM profilu (zobacz zalecenie w ustawieniach profilu).
+diag.action.disableMod,Sugestia: zaktualizuj lub tymczasowo wyłącz mod „{target}”.
+diag.action.updateDrivers,Sugestia: zaktualizuj sterowniki karty graficznej.
+ram.title,Zalecany RAM
+ram.tier.light,Lekka konfiguracja ({mods} modów)
+ram.tier.medium,Średnia paczka ({mods} modów)
+ram.tier.large,Duża paczka ({mods} modów)
+ram.tier.huge,Bardzo duża paczka ({mods} modów)
+ram.shaders,włączone shadery
+ram.min,minimum {min} GB
+ram.low,Poniżej minimum ({min} GB) – spodziewaj się przycięć lub awarii.
+ram.below,Poniżej zalecanego zakresu.
+ram.gc,Znacznie powyżej {gb} GB może pogorszyć pauzy odśmiecania pamięci – więcej nie zawsze znaczy lepiej.
+ram.capped,"Ograniczone, aby zostawić zapas dla systemu ({sys} GB łącznie)."
+nav.screenshots,Zrzuty ekranu
+nav.logs,Logi
+media.title.screenshots,Zrzuty ekranu
+media.title.logs,Logi
+media.subtitle.screenshots,Zrzuty ekranu z Twoich instancji.
+media.subtitle.logs,Logi gry i raporty awarii z Twoich instancji.
+settings.exp.legacyInstaller,Dawny instalator treści
+settings.exp.legacyInstallerHint,"OctoHub jest domyślnym sposobem instalacji paczek i treści. Włącz, aby przywrócić poprzednią przeglądarkę treści w nawigacji i skrótach dodawania. Działa od razu."
+settings.gen.showRoadmap,Pokaż Roadmapę w menu bocznym
+settings.gen.showRoadmapHint,Roadmapa jest domyślnie ukryta na czas przebudowy.
+logs.analyze,Analizuj
+logs.analyze.hint,Uruchom lokalną diagnostykę tego logu (nic nie jest nigdzie wysyłane)
+logs.analyze.none,Nie znaleziono znanych problemów w tym logu.
+logs.analyze.summary,"Znaleziono błędy: {errors}, ostrzeżenia: {warnings}"
+logs.analyze.jump,Przejdź do linii
+logs.analyze.notFound,Odpowiednia linia nie znajduje się w wczytanej części logu.
+features.intro,"Widoczność elementów launchera, funkcje eksperymentalne i ponowna konfiguracja początkowa w jednym miejscu."
+features.interface,Interfejs
+features.animations,Animowane tła motywów
+features.animationsHint,"Subtelne animowane tła motywów specjalnych ({themes}). Wstrzymywane, gdy okno traci fokus lub gra jest uruchomiona; wyłączane, gdy system prosi o ograniczenie ruchu."
+pc.title,Analiza komputera
+pc.hint,"Odczytuje CPU, RAM, GPU i VRAM (o ile system je udostępnia) i proponuje globalne ustawienia gry. To tylko zalecenie – nic nie jest zmieniane bez Twojej akcji."
+pc.run,Analizuj komputer
+pc.rerun,Analizuj ponownie
+pc.cores,rdzenie: {n}
+pc.unknown,nie wykryto
+pc.integrated,zintegrowana
+pc.tier.low,Zalecenie: lekkie ustawienia
+pc.tier.mid,Zalecenie: ustawienia średnie
+pc.tier.high,Zalecenie: ustawienia wysokie
+pc.suggest,"zasięg renderowania {rd}, FOV {fov}°, limit FPS {fps}, głośność {vol}%, muzyka {music}%."
+pc.fill,Wpisz do ustawień gry
+pc.filled,Wpisano do globalnych ustawień gry (jeszcze niezastosowane do options.txt).
+pc.openGame,Otwórz ustawienia gry
+pc.note,Wpisanie nie włącza „Stosuj przy starcie” i nie zmienia options.txt – zastosujesz je ręcznie w Ustawienia → Ustawienia gry.
+upd.l.details,Szczegóły
+diag.report,Zgłoś na GitHubie
+diag.report.title,Zgłoś problem na GitHubie
+diag.report.intro,"Otworzymy w przeglądarce formularz nowego zgłoszenia, wypełniony zanonimizowanym podsumowaniem diagnostycznym (wersje, RAM, wykryte problemy, krótki fragment logu). Nic nie jest wysyłane automatycznie – zgłoszenie wyślesz sam(a) na GitHubie."
+diag.report.share,Dołącz też link do zanonimizowanego logu (mclo.gs)
+diag.report.shareHint,"Log zostanie wysłany na mclo.gs i będzie dostępny publicznie pod linkiem. Najpierw zobaczysz dokładnie, co zostanie wysłane."
+diag.report.offline,Domyślnie analiza pozostaje lokalna i żaden log nie opuszcza komputera.
+diag.report.next,Dalej – podgląd logu
+diag.report.open,Otwórz zgłoszenie
+diag.report.noLog,Brak logu do udostępnienia dla tego profilu.
+diag.report.previewIntro,"Poniżej końcówka logu, który zostanie wysłany na mclo.gs (zamaskowano {n} danych osobistych/tokenów). Link trafi do treści zgłoszenia."
+diag.report.upload,Wyślij log i otwórz zgłoszenie
+nav.group.media,Zrzuty i logi
+nav.group.info,Aktualności
+nav.group.app,Aplikacja
+settings.gen.sidebar,Pasek boczny
+settings.gen.sidebarSide,Położenie paska bocznego
+settings.gen.sidebarSideHint,"Strona okna, po której wyświetlany jest pasek nawigacji."
+settings.gen.side.left,Lewa
+settings.gen.side.right,Prawa
+settings.section.features,Funkcje

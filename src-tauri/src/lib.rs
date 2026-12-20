@@ -29,6 +29,13 @@ mod runtimes;
 mod groups;
 mod octohub;
 mod skins;
+mod game_options;
+mod hardware;
+mod log_analyzer;
+mod ram_advice;
+mod report;
+mod metrics;
+mod mod_repair;
 mod window_title;
 mod versions;
 
@@ -1142,6 +1149,13 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
     let inst = instances::get(instance_id)?;
     validate_instance(&inst)?;
     let game_dir = instances::dir(&inst.id)?;
+    if settings.global_game.apply_on_launch {
+        match game_options::apply_to_instance(&inst.id, &settings.global_game) {
+            Ok(n) if n > 0 => log(app, "launcher", format!("Zastosowano globalne ustawienia gry ({n} kluczy w options.txt)")),
+            Ok(_) => {}
+            Err(e) => log(app, "launcher", format!("Nie udało się zastosować globalnych ustawień gry: {e:#}")),
+        }
+    }
 
     let acc = store::active().ok_or_else(|| anyhow!("Brak aktywnego konta – dodaj konto w zakładce Konta i Skiny"))?;
     if acc.kind != "microsoft" {
@@ -1216,10 +1230,116 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
 /// Eksport wybranych paczek do pliku `.0cto` (Beta) w `<dane>/exports/`.
 #[tauri::command]
 async fn export_0cto(instance_ids: Vec<String>, include_worlds: bool) -> Result<octo_pack::ExportResult, String> {
+    if !config::load().experimental_octo_export {
+        return Err("Eksport .0cto jest wyłączony w ustawieniach (Eksperymentalne).".into());
+    }
     tauri::async_runtime::spawn_blocking(move || octo_pack::export(&instance_ids, include_worlds))
         .await
         .map_err(|e| e.to_string())?
         .map_err(err)
+}
+
+/// Metryki działającej gry (CPU / RAM / czas sesji) dla panelu obciążenia i nakładki.
+#[tauri::command]
+fn game_metrics() -> metrics::GameMetrics {
+    metrics::sample()
+}
+
+#[tauri::command]
+async fn diagnose_instance(instance_id: String) -> Result<log_analyzer::Analysis, String> {
+    tauri::async_runtime::spawn_blocking(move || log_analyzer::analyze_instance(&instance_id))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(err)
+}
+
+/// Krótki, zanonimizowany prompt do wklejenia w dowolny czat AI (nic nie jest wysyłane z launchera).
+#[tauri::command]
+async fn analyze_log(content: String, filename: String, instance_id: Option<String>) -> Result<Vec<log_analyzer::DiagnosticIssue>, String> {
+    if content.len() > 16 * 1024 * 1024 {
+        return Err("Log jest zbyt duży do analizy".into());
+    }
+    tauri::async_runtime::spawn_blocking(move || log_analyzer::analyze_text(&content, &filename, instance_id.as_deref()))
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn build_ai_prompt(instance_id: String, settings: Settings) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let inst = instances::get(&instance_id)?;
+        let analysis = log_analyzer::analyze_instance(&instance_id)?;
+        let ram = inst.ram_gb.unwrap_or(settings.ram_gb);
+        Ok::<_, anyhow::Error>(log_analyzer::build_ai_prompt(&inst, &analysis, ram))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+    .map_err(err)
+}
+
+#[tauri::command]
+async fn analyze_hardware() -> Result<hardware::Analysis, String> {
+    tauri::async_runtime::spawn_blocking(hardware::analyze).await.map_err(|e| e.to_string())
+}
+
+/// Adres `issues/new` z wypełnionym tytułem i zanonimizowanym podsumowaniem diagnostycznym profilu.
+/// `log_url` (opcjonalny) to wcześniej, za zgodą użytkownika, udostępniony log na mclo.gs.
+#[tauri::command]
+async fn build_issue_url(instance_id: String, settings: Settings, log_url: Option<String>) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let inst = instances::get(&instance_id)?;
+        let analysis = log_analyzer::analyze_instance(&instance_id)?;
+        let ram = inst.ram_gb.unwrap_or(settings.ram_gb);
+        let summary = log_analyzer::build_ai_prompt(&inst, &analysis, ram);
+        let os = format!("{} {}", std::env::consts::OS, std::env::consts::ARCH);
+        let title = analysis.issues.first().map(|i| format!("[{}] {}", inst.mc_version, i.title)).unwrap_or_else(|| format!("[{}] Problem z uruchomieniem gry", inst.mc_version));
+        let body = report::compose_body(env!("CARGO_PKG_VERSION"), &os, &summary, log_url.as_deref());
+        report::issue_url(&log_analyzer::sanitize(&title), &body)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+    .map_err(err)
+}
+
+#[tauri::command]
+async fn find_mod_repair(
+    state: State<'_, AppState>,
+    instance_id: String,
+    mod_id: String,
+    required: Option<String>,
+    kind: String,
+) -> Result<mod_repair::RepairPlan, String> {
+    mod_repair::find(&state.client, &instance_id, &mod_id, required.as_deref(), &kind).await.map_err(err)
+}
+
+#[tauri::command]
+async fn apply_mod_repair(
+    state: State<'_, AppState>,
+    instance_id: String,
+    candidate: mod_repair::RepairCandidate,
+) -> Result<mod_repair::RepairResult, String> {
+    if state.busy.load(Ordering::SeqCst) {
+        return Err("Trwa instalacja lub gra jest uruchomiona – spróbuj ponownie po jej zakończeniu".into());
+    }
+    mod_repair::apply(&state.client, &instance_id, candidate).await.map_err(err)
+}
+
+#[tauri::command]
+fn ram_advice(instance_id: String) -> Result<ram_advice::RamAdvice, String> {
+    let inst = instances::get(&instance_id).map_err(err)?;
+    Ok(ram_advice::for_instance(&inst, system_memory_gb()))
+}
+
+#[tauri::command]
+async fn apply_global_game(settings: Settings, instance_id: Option<String>) -> Result<usize, String> {
+    let g = settings.global_game.clone();
+    tauri::async_runtime::spawn_blocking(move || match instance_id {
+        Some(id) => game_options::apply_to_instance(&id, &g),
+        None => game_options::apply_to_all(&g),
+    })
+    .await
+    .map_err(|e| e.to_string())?
+    .map_err(err)
 }
 
 /// Czy launcher jest zajęty (instalacja lub działająca gra) – do uzgadniania stanu przycisków w UI.
@@ -1365,6 +1485,16 @@ pub fn run() {
             stop_game,
             export_0cto,
             is_busy,
+            game_metrics,
+            diagnose_instance,
+            analyze_log,
+            build_ai_prompt,
+            build_issue_url,
+            analyze_hardware,
+            find_mod_repair,
+            apply_mod_repair,
+            ram_advice,
+            apply_global_game,
             dashboard_extras,
             dashboard_stats
         ])

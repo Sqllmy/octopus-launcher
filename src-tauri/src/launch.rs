@@ -266,6 +266,7 @@ pub fn spawn(
         pump(app.clone(), err, "game", mode.clone());
     }
     crate::window_title::start(child.id(), mc_version, mode, stop_title.clone());
+    crate::metrics::set_game_pid(child.id());
     *slot.lock().unwrap_or_else(|e| e.into_inner()) = Some(child);
 
     let app = app.clone();
@@ -290,6 +291,7 @@ pub fn spawn(
             }
         };
         stop_title.store(true, Ordering::Relaxed);
+        crate::metrics::clear_game_pid();
         let _ = crate::instances::add_playtime(&instance_id, started.elapsed().as_secs());
         busy.store(false, Ordering::SeqCst);
         events::game_exit(&app, code);
