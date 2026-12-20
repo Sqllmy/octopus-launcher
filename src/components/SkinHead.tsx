@@ -1,55 +1,55 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as api from "../api";
-import Head3D from "./Head3D";
+import { headComposite, paintHead } from "../headRender";
 
-const cache = new Map<string, string>();
-
-function validSkin(src: string): Promise<boolean> {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(img.naturalWidth >= 64 && img.naturalWidth % 64 === 0 && (img.naturalHeight === img.naturalWidth || img.naturalHeight === img.naturalWidth / 2));
-    img.onerror = () => resolve(false);
-    img.src = src;
-  });
-}
+const fetched = new Map<string, string>();
 
 /**
- * Głowa gracza 3D z tekstury skina. Skin pochodzi z oficjalnego API Mojang (po UUID, z cache na dysku),
- * a przy braku odpowiedzi z adresu zapisanego w koncie; bez tekstury pokazujemy awatar-literę.
+ * Głowa gracza (twarz + hat) renderowana na canvasie 2D z tekstury skina.
+ * Skin: oficjalne API Mojang po UUID (cache na dysku), a przy braku odpowiedzi adres zapisany w koncie.
+ * Klucz cache = UUID + hash zawartości skina; bez poprawnej tekstury pokazujemy awatar-literę.
  */
 export default function SkinHead({ account, name, size = 30, className = "" }: { account: { uuid: string; skinUrl?: string | null } | null; name: string; size?: number; className?: string }) {
-  const key = account?.skinUrl ? `${account.uuid}|${account.skinUrl}` : "";
-  const [src, setSrc] = useState<string | null>(() => cache.get(key) ?? null);
+  const uuid = account?.uuid ?? "";
+  const skinUrl = account?.skinUrl ?? "";
+  const [tile, setTile] = useState<HTMLCanvasElement | null>(null);
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [dpr, setDpr] = useState(() => window.devicePixelRatio || 1);
 
   useEffect(() => {
-    let cancelled = false;
-    if (!account || !key) {
-      setSrc(null);
-      return;
-    }
-    const hit = cache.get(key);
-    if (hit) {
-      setSrc(hit);
-      return;
-    }
-    setSrc(null);
+    const mq = window.matchMedia(`(resolution: ${dpr}dppx)`);
+    const on = () => setDpr(window.devicePixelRatio || 1);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [dpr]);
+
+  useEffect(() => {
+    let off = false;
+    setTile(null);
+    if (!uuid || !skinUrl) return;
     (async () => {
-      let data = (await api.profileSkin(account.uuid).catch(() => null))?.dataUrl ?? null;
-      if (!data && account.skinUrl) data = await api.msSkin(account.skinUrl).catch(() => null);
-      // tekstura musi się poprawnie zdekodować i mieć sensowny rozmiar (64×64 / 64×32 / HD); inaczej awatar-litera
-      if (data && !(await validSkin(data))) data = null;
-      if (data) cache.set(key, data);
-      if (!cancelled) setSrc(data);
+      const k = `${uuid}|${skinUrl}`;
+      let data = fetched.get(k) ?? (await api.profileSkin(uuid).catch(() => null))?.dataUrl ?? null;
+      if (!data) data = await api.msSkin(skinUrl).catch(() => null);
+      if (!data) return;
+      const t = await headComposite({ uuid, data });
+      if (t) fetched.set(k, data);
+      if (!off) setTile(t);
     })();
     return () => {
-      cancelled = true;
+      off = true;
     };
-  }, [key, account]);
+  }, [uuid, skinUrl]);
 
-  if (src) return <Head3D src={src} size={size} className={className} />;
+  useEffect(() => {
+    if (tile && ref.current) paintHead(ref.current, tile, Math.max(8, Math.round(size * dpr)));
+  }, [tile, size, dpr]);
+
+  if (tile) return <canvas ref={ref} className={`skin-head ${className}`} style={{ width: size, height: size }} aria-hidden="true" />;
   return (
     <div className={`avatar ${className}`} style={{ width: size, height: size, fontSize: size * 0.43 }}>
       {(name[0] ?? "?").toUpperCase()}
     </div>
   );
 }
+

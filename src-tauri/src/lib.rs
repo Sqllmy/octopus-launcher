@@ -236,6 +236,12 @@ async fn install_java(app: AppHandle, state: State<'_, AppState>, major: u32) ->
     }
 }
 
+/// Pakiet Java 8/16/17/21/25 jedną akcją (SHA-256, bezpieczne rozpakowanie, rollback przy błędzie).
+#[tauri::command]
+async fn install_java_bundle(app: AppHandle, state: State<'_, AppState>) -> Result<Vec<runtimes::BundleItem>, String> {
+    Ok(runtimes::install_bundle(&app, &state.client).await)
+}
+
 #[tauri::command]
 fn remove_java(major: u32) -> Result<(), String> {
     runtimes::remove(major).map_err(err)
@@ -1396,6 +1402,7 @@ pub fn run() {
             open_instance_dir,
             detect_java,
             install_java,
+            install_java_bundle,
             remove_java,
             list_instances,
             duplicate_instance,

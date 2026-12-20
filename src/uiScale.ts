@@ -1,8 +1,26 @@
 import { currentMonitor } from "@tauri-apps/api/window";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 
-/** Dozwolone skale ręczne (w %). 0 w ustawieniach oznacza skalę automatyczną. */
+/** Szybkie kroki skali (co 25 %). 0 w ustawieniach oznacza skalę automatyczną. */
 export const UI_SCALES = [50, 75, 100, 125, 150, 175, 200] as const;
+export const UI_SCALE_MIN = 50;
+export const UI_SCALE_MAX = 200;
+
+/** Zawęża wartość do 50–200 % z krokiem 1 %. */
+export function clampScale(v: number): number {
+  if (!Number.isFinite(v)) return 100;
+  return Math.min(UI_SCALE_MAX, Math.max(UI_SCALE_MIN, Math.round(v)));
+}
+
+/** Czy monitor jest większy niż 2560×1440 (px fizyczne) – wtedy domyślne okno gry to 1600×900. */
+export async function isOversizedDisplay(): Promise<boolean> {
+  try {
+    const m = await currentMonitor();
+    return !!m && (m.size.width > 2560 || m.size.height > 1440);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Skala automatyczna z fizycznego rozmiaru monitora (niezależnego od aktualnego zoomu webview).

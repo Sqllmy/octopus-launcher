@@ -474,21 +474,12 @@ wiz.summary.noAccount,sin sesión iniciada
 settings.gen.onboarding,Configuración inicial
 settings.gen.onboardingHint,"Vuelve a ejecutar el asistente para revisar idioma, tema, cuenta, memoria y canal de actualizaciones."
 settings.gen.onboardingBtn,Ejecutar el asistente
-nav.roadmap,Hoja de ruta
-roadmap.title,Hoja de ruta
-roadmap.subtitle,Trabajo planificado y en curso de Octopus Launcher.
 roadmap.updated,Actualizado a las {time}
 roadmap.refresh,Actualizar
 roadmap.openBoard,Abrir tablero
 roadmap.retry,Reintentar
 roadmap.errorTitle,No se pudo cargar la hoja de ruta
 roadmap.error,Comprueba tu conexión a internet e inténtalo de nuevo.
-roadmap.empty,La hoja de ruta no tiene listas activas.
-roadmap.emptyColumn,Sin tarjetas
-roadmap.col.ideas,Ideas
-roadmap.col.planned,Planificado
-roadmap.col.inprogress,En curso
-roadmap.col.done,Hecho
 media.allInstances,All instances
 media.instance,Instance
 shots.search,Search by name or instance…
@@ -533,11 +524,6 @@ logs.noLines,No lines match the filters.
 link.confirm,This link leads to an external site ({host}). Open it in your browser?
 logs.previewTitle,Review before sharing
 logs.previewNote,"{n} sensitive items (home path, username, tokens) were masked. Last 60 lines of what will be uploaded:"
-nav.changelog,Changelog
-changelog.title,Changelog
-changelog.subtitle,Release notes from the project board.
-changelog.latest,Latest
-changelog.empty,No release notes yet.
 card.expand,Expand
 card.collapse,Exit fullscreen
 card.openTrello,Open in Trello
@@ -558,7 +544,6 @@ nav.new,New
 news.title,News
 news.subtitle,Project announcements from the board.
 news.empty,No news yet.
-notif.newChangelog,New release notes: {title}
 notif.newNews,News: {title}
 grp.favorites,Favorites
 grp.ungrouped,Ungrouped
@@ -727,8 +712,6 @@ home.noShots,No screenshots yet. Press F2 in game to take one.
 home.seeAll,See all
 home.news,Latest news
 home.noNews,No news to show (or you are offline).
-home.changelogs,Latest changelogs
-home.noChangelogs,No changelogs to show (or you are offline).
 home.neverPlayed,Never played
 home.openFolder,Open instance folder
 home.qpModern,Quick Play: servers + worlds
@@ -845,15 +828,13 @@ media.subtitle.screenshots,Screenshots from your instances.
 media.subtitle.logs,Game logs and crash reports from your instances.
 settings.exp.legacyInstaller,Legacy content installer
 settings.exp.legacyInstallerHint,OctoHub is the default for installing packs and content. Enable this to restore the previous content browser in the navigation and add shortcuts. Applies instantly.
-settings.gen.showRoadmap,Show Roadmap in the sidebar
-settings.gen.showRoadmapHint,Roadmap is hidden by default while it is being rebuilt.
 logs.analyze,Analyze
 logs.analyze.hint,Run local diagnostics on this log (nothing is sent anywhere)
 logs.analyze.none,No known problems found in this log.
 logs.analyze.summary,Found {errors} error(s) and {warnings} warning(s)
 logs.analyze.jump,Go to line
 logs.analyze.notFound,The relevant line is not in the loaded part of the log.
-features.intro,"Launcher visibility toggles, experimental features and re-running the first-time setup in one place."
+features.intro,"Launcher element visibility, experimental features, and re-running initial setup in one place."
 features.interface,Interface
 features.animations,Animated theme backgrounds
 features.animationsHint,Subtle animated backgrounds for the special themes ({themes}). Paused when the window loses focus or a game is running; disabled when the system asks for reduced motion.
@@ -893,3 +874,120 @@ settings.gen.sidebarSideHint,Which side of the window the navigation bar is show
 settings.gen.side.left,Left
 settings.gen.side.right,Right
 settings.section.features,Features
+home.avgPer,avg {v}
+home.byLoader,Playtime by loader
+home.cores,cores
+home.hDiskLow,Low disk space: {v} free
+home.hDiskOk,Disk space OK ({v} free)
+home.health,Health
+home.healthIssues,{n} to check
+home.healthOk,All good
+home.hJavaMissing,No Java {v} found – install it in Java settings
+home.hJavaOk,Java {v} is ready for the last instance
+home.hRamLow,Only {v} GB of system RAM – keep modpacks light
+home.hRamOk,{v} GB of system RAM available
+home.latest,Latest
+home.needs,needs Java {v}
+home.openDiagnostics,Open diagnostics
+home.perInst,{v} per instance
+home.statJava,Java runtimes
+home.statRam,System RAM
+home.tier.low,light
+home.tier.mid,medium
+home.tier.high,high
+settings.gen.scaleFine,Fine scale (1% steps)
+java.bundle.title,"Full Java bundle (8, 16, 17, 21, 25)"
+java.bundle.hint,"Installs every missing Temurin runtime in one go. Each download is SHA-256 verified; if one fails, the versions added in this run are rolled back."
+java.bundle.install,Install bundle ({n} missing)
+java.bundle.busy,Installing…
+java.bundle.complete,Bundle installed
+java.bundle.failed,Java {major} failed: {error}. Versions added in this run were rolled back.
+java.bundle.st.installed,Installed
+java.bundle.st.missing,Not installed
+java.bundle.st.skipped,Skipped
+java.bundle.st.failed,Failed
+java.bundle.st.rolledBack,Rolled back
+jvm.group.gc,Garbage collector (pick one)
+jvm.group.tuning,GC tuning
+jvm.group.memory,Memory
+jvm.group.misc,Other
+jvm.safe,safe default
+jvm.javaAll,Java 8+
+jvm.javaRange,Java {range}
+jvm.warn.multiGc,More than one garbage collector selected – the JVM will refuse to start:
+jvm.warn.heap,Heap size is set by the RAM sliders; these flags override or clash with it:
+jvm.warn.contradict,Contradicting +/- flag pair for:
+jvm.warn.duplicate,Duplicated arguments:
+jvm.warn.zgenNoZgc,-XX:+ZGenerational has no effect without -XX:+UseZGC.
+jvm.warn.badToken,These tokens do not start with “-” and will be rejected:
+jvm.flag.g1.name,G1 collector
+jvm.flag.g1.desc,"Balanced low-pause collector; the default on Java 9+, explicit on Java 8."
+jvm.flag.g1.trade,"Good all-round choice, moderate memory overhead"
+jvm.flag.parallel.name,Parallel collector
+jvm.flag.parallel.desc,Throughput-oriented collector with longer pauses.
+jvm.flag.parallel.trade,"Higher FPS spikes risk, low overhead; fine for small heaps"
+jvm.flag.zgc.name,ZGC
+jvm.flag.zgc.desc,Concurrent collector with very short pauses for large heaps.
+jvm.flag.zgc.trade,Uses more RAM and CPU; best with 8 GB+
+jvm.flag.zgcGen.name,Generational ZGC
+jvm.flag.zgcGen.desc,"ZGC with generations: cheaper collections than plain ZGC (Java 21–22; default on 23, removed flag later)."
+jvm.flag.zgcGen.trade,Do not use on Java 24+
+jvm.flag.shenandoah.name,Shenandoah
+jvm.flag.shenandoah.desc,Low-pause concurrent collector available in Temurin builds.
+jvm.flag.shenandoah.trade,"Smooth frames, extra CPU use; not in every JVM vendor build"
+jvm.flag.pause.name,Target GC pause 100 ms
+jvm.flag.pause.desc,Hints G1 to keep pauses near 100 ms.
+jvm.flag.pause.trade,Shorter pauses may mean slightly more frequent collections
+jvm.flag.parallelRef.name,Parallel reference processing
+jvm.flag.parallelRef.desc,Processes object references on several threads during GC.
+jvm.flag.parallelRef.trade,"Shorter pauses, negligible cost"
+jvm.flag.noExplicitGc.name,Ignore System.gc()
+jvm.flag.noExplicitGc.desc,Stops mods from forcing full garbage collections.
+jvm.flag.noExplicitGc.trade,Prevents lag spikes; no downside for normal play
+jvm.flag.strDedup.name,String deduplication
+jvm.flag.strDedup.desc,G1 shares identical strings to save heap.
+jvm.flag.strDedup.trade,"Saves RAM in big modpacks, small CPU cost; G1 only"
+jvm.flag.preTouch.name,Pre-touch memory
+jvm.flag.preTouch.desc,Commits the whole heap at start so the game never stalls growing it.
+jvm.flag.preTouch.trade,Slower start and RAM fully used from the first second
+jvm.flag.codeCache.name,Bigger code cache (512 MB)
+jvm.flag.codeCache.desc,Room for compiled code; helps very large modpacks.
+jvm.flag.codeCache.trade,Uses up to 512 MB extra address space
+jvm.flag.compactHeaders.name,Compact object headers
+jvm.flag.compactHeaders.desc,"Shrinks every object header, reducing heap use."
+jvm.flag.compactHeaders.trade,10–20% less heap; Java 25 only
+jvm.flag.largePages.name,Large memory pages
+jvm.flag.largePages.desc,Uses huge pages to cut memory-management overhead.
+jvm.flag.largePages.trade,"Needs OS setup, JVM may fail to start without it"
+jvm.flag.noPerfShm.name,No perf shared memory
+jvm.flag.noPerfShm.desc,Skips the JVM's performance-counter file on disk.
+jvm.flag.noPerfShm.trade,Less disk I/O; disables some monitoring tools
+jvm.flag.utf8.name,UTF-8 file encoding
+jvm.flag.utf8.desc,"Forces UTF-8 for text files, fixing garbled names on some systems."
+jvm.flag.utf8.trade,No cost
+jvm.flag.log4j.name,Log4j lookups off
+jvm.flag.log4j.desc,Mitigation for the Log4Shell exploit in older Minecraft versions.
+jvm.flag.log4j.trade,No cost; recommended for MC before 1.18.1
+features.support,"Support buttons (test)"
+features.supportHint,"Shows placeholder Ko-fi and Patreon buttons in the sidebar. They do nothing: no links, no network requests."
+features.friends,Friends tab
+features.friendsHint,"Early alpha stub: adds an empty Friends page to the navigation. No backend, no data."
+nav.friends,Friends
+friends.stubTitle,Friends – early alpha
+friends.stubText,"This page is only a placeholder. Nothing is loaded, sent or stored yet."
+support.testOnly,"test button, does nothing"
+support.note,{name}: test button – no action
+hub.status.ftbPacksOnly,FTB: modpacks only
+hub.status.catsOnlyModrinth,categories: Modrinth only
+about.buildChannel,Channel of this build
+about.updateChannel,Channel used to look for updates
+about.updatesFrom,updates: {c}
+features.changelogs,Changelogs view
+features.changelogsHint,Locked for now – the standalone changelog page will return in a future release. Release notes are still in News.
+features.soon,SOON
+splash.openSource,"Octopus Launcher is fully open-source software, licensed under the GNU GPLv3."
+brand.license,"Octopus Launcher is open source, licensed under the GNU GPLv3."
+brand.github,GitHub repository
+brand.settings,Settings
+brand.news,News
+brand.hint,Esc or a click outside closes this panel.

@@ -3,7 +3,7 @@ import * as api from "../api";
 import type { AppInfo, Settings } from "../api";
 import logo from "../assets/Octopus_logo.png";
 import { useTranslation } from "../i18n";
-import { versionLabel } from "../util";
+import { channelOf, versionLabel } from "../util";
 import { CheckButton, UpdateResult, type UpdateState } from "./UpdatesPanel";
 
 /** Panel „About Octopus Launcher”: logo, wersja, kanał, autor, licencja, stack, linki i ścieżki katalogów. */
@@ -25,7 +25,8 @@ export default function AboutPanel({ info, settings, u }: { info: AppInfo | null
             <h2>Octopus Launcher</h2>
             <div className="tags">
               <span className="tag mono">{info ? versionLabel(info.version) : "…"}</span>
-              <span className="tag">{t(`settings.gen.channel.${settings.updateChannel}`)}</span>
+              {info && channelOf(info.version) && <span className="tag" title={t("about.buildChannel")}>{t(`settings.gen.channel.${channelOf(info.version)}`)}</span>}
+              {info && channelOf(info.version) !== settings.updateChannel && <span className="tag muted" title={t("about.updateChannel")}>{t("about.updatesFrom", { c: t(`settings.gen.channel.${settings.updateChannel}`) })}</span>}
             </div>
             <p className="muted small">{t("about.tagline")}</p>
           </div>

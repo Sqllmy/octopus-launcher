@@ -8,14 +8,14 @@ import { useToast } from "./mediaCommon";
 
 type Props = { settings: Settings; onChange: (p: Partial<Settings>) => void };
 
-function Row({ title, hint, on, onToggle, badge }: { title: string; hint: string; on: boolean; onToggle: () => void; badge?: string }) {
+function Row({ title, hint, on, onToggle, badge, locked }: { title: string; hint: string; on: boolean; onToggle: () => void; badge?: string; locked?: boolean }) {
   return (
     <div className="exp-row">
       <span>
         <b>{title}{badge && <span className="badge beta">{badge}</span>}</b>
         <small className="muted">{hint}</small>
       </span>
-      <button type="button" role="switch" aria-checked={on} aria-label={title} className={`switch ${on ? "on" : ""}`} onClick={onToggle} />
+      <button type="button" role="switch" aria-checked={on} aria-label={title} disabled={locked} className={`switch ${on ? "on" : ""} ${locked ? "locked" : ""}`} onClick={onToggle} />
     </div>
   );
 }
@@ -93,11 +93,10 @@ export function FeaturesPanels({ settings, onChange }: Props) {
   const special = (SPECIAL_THEMES as BuiltinTheme[]).map((id) => t(`theme.${id}`)).join(", ");
   return (
     <>
-      <p className="muted small">{t("features.intro")}</p>
-
       <section className="panel pad-lg">
         <h3>{t("features.interface")}</h3>
-        <Row title={t("settings.gen.showRoadmap")} hint={t("settings.gen.showRoadmapHint")} on={settings.showRoadmap} onToggle={() => onChange({ showRoadmap: !settings.showRoadmap })} />
+        <Row title={t("features.changelogs")} hint={t("features.changelogsHint")} badge={t("features.soon")} on={false} locked onToggle={() => {}} />
+        <Row title={t("features.support")} hint={t("features.supportHint")} badge="TEST" on={settings.showSupportButtons} onToggle={() => onChange({ showSupportButtons: !settings.showSupportButtons })} />
         <Row title={t("features.animations")} hint={t("features.animationsHint", { themes: special })} on={settings.animatedBackgrounds} onToggle={() => onChange({ animatedBackgrounds: !settings.animatedBackgrounds })} />
       </section>
 
@@ -107,6 +106,7 @@ export function FeaturesPanels({ settings, onChange }: Props) {
         <Row title={t("settings.exp.legacyInstaller")} hint={t("settings.exp.legacyInstallerHint")} on={settings.experimentalLegacyInstaller} onToggle={() => onChange({ experimentalLegacyInstaller: !settings.experimentalLegacyInstaller })} />
         <Row title={t("settings.exp.octoExport")} hint={t("settings.exp.octoExportHint")} on={settings.experimentalOctoExport} onToggle={() => onChange({ experimentalOctoExport: !settings.experimentalOctoExport })} />
         <Row title={t("settings.exp.packGrouping")} hint={t("settings.exp.packGroupingHint")} on={settings.experimentalPackGrouping} onToggle={() => onChange({ experimentalPackGrouping: !settings.experimentalPackGrouping })} />
+        <Row title={t("features.friends")} hint={t("features.friendsHint")} badge="ALPHA" on={settings.experimentalFriends} onToggle={() => onChange({ experimentalFriends: !settings.experimentalFriends })} />
         <PcAnalysis settings={settings} onChange={onChange} />
       </section>
 
@@ -117,6 +117,8 @@ export function FeaturesPanels({ settings, onChange }: Props) {
           <button className="ghost" onClick={() => onChange({ setupCompleted: false })}><RotateCcw size={14} className="ic" />{t("settings.gen.onboardingBtn")}</button>
         </div>
       </section>
+
+      <p className="muted small features-note">{t("features.intro")}</p>
     </>
   );
 }

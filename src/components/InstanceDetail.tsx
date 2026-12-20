@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import JvmArgsEditor from "./JvmArgsEditor";
 import DiagnosticsPanel from "./DiagnosticsPanel";
 import RamAdviceCard from "./RamAdviceCard";
 import { Copy, FolderOpen, PackageOpen, Play, RefreshCw, Square, Star, Trash2 } from "lucide-react";
@@ -279,10 +280,7 @@ export default function InstanceDetail({
                       ))}
                     </CustomSelect>
                   </label>
-                  <label className="field">
-                    <span>{t("settings.perf.jvmArgs")}</span>
-                    <input spellCheck={false} placeholder="-XX:+UseG1GC" value={inst.jvmArgs ?? settings.jvmArgs} onChange={(e) => onChange({ ...inst, jvmArgs: e.target.value })} />
-                  </label>
+                  <JvmArgsEditor value={inst.jvmArgs ?? settings.jvmArgs} onChange={(v) => onChange({ ...inst, jvmArgs: v })} />
                   <label className="check">
                     <input type="checkbox" checked={fs} onChange={(e) => onChange({ ...inst, fullscreen: e.target.checked })} />
                     {t("global.fullscreen")}

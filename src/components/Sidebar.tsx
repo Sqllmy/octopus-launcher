@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ArrowDown, ArrowUp, ChevronUp, Circle, Compass, Download, LayoutDashboard, Orbit, Images, ScrollText, FileText, Newspaper, Info, Layers, Loader2, Milestone, Plus, Settings, Terminal, type LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeftRight, History, ChevronDown, ChevronLeft, ChevronRight, ArrowDown, ArrowUp, ChevronUp, Circle, Coffee, Compass, Download, Heart, LayoutDashboard, Orbit, Images, FileText, Newspaper, Info, Layers, Loader2, Plus, Settings, Terminal, Users, type LucideIcon } from "lucide-react";
 import { useQueue } from "../queue";
 import type { ProgressView } from "./TopBar";
 import logo from "../assets/Octopus_logo.png";
@@ -9,8 +9,9 @@ import { versionLabel } from "../util";
 import NotificationBell from "./NotificationBell";
 import ProfileModal from "./ProfileModal";
 import SkinHead from "./SkinHead";
+import BrandPanel from "./BrandPanel";
 
-export type Tab = "home" | "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "roadmap" | "changelog" | "news" | "screenshots" | "logs" | "octohub";
+export type Tab = "home" | "instances" | "browse" | "settings" | "console" | "accounts" | "about" | "news" | "screenshots" | "logs" | "octohub" | "friends";
 type NavTab = Exclude<Tab, "accounts">;
 
 const ICONS: Record<NavTab, LucideIcon> = {
@@ -18,23 +19,62 @@ const ICONS: Record<NavTab, LucideIcon> = {
   instances: Layers,
   browse: Compass,
   octohub: Orbit,
-  roadmap: Milestone,
-  changelog: ScrollText,
   news: Newspaper,
   screenshots: Images,
   logs: FileText,
   settings: Settings,
   console: Terminal,
   about: Info,
+  friends: Users,
 };
 
-/** Grupy nawigacji: rozgrywka / zrzuty, logi i konsola / aktualności i roadmapa / ustawienia i o programie. Dziennik zmian jest ukryty (treść w Aktualnościach). */
+/** Grupy nawigacji: rozgrywka / zrzuty, logi i konsola / aktualności / ustawienia i o programie. */
 const GROUPS: { id: string; items: NavTab[] }[] = [
-  { id: "play", items: ["home", "instances", "browse", "octohub"] },
+  { id: "play", items: ["home", "instances", "browse", "octohub", "friends"] },
   { id: "media", items: ["screenshots", "logs", "console"] },
-  { id: "info", items: ["news", "roadmap"] },
+  { id: "info", items: ["news"] },
   { id: "app", items: ["settings", "about"] },
 ];
+
+/**
+ * Testowe przyciski wsparcia: dwa w jednym rzędzie, najechany rozszerza się, drugi zwęża do kafelka.
+ * To atrapy – żadnych linków, nawigacji ani zapytań sieciowych; klik pokazuje tylko lokalny komunikat.
+ */
+function SupportButtons() {
+  const { t } = useTranslation();
+  const [hover, setHover] = useState<"kofi" | "patreon" | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const items = [
+    { id: "kofi" as const, label: "Ko-fi", Ico: Coffee },
+    { id: "patreon" as const, label: "Patreon", Ico: Heart },
+  ];
+  return (
+    <div className="sup-wrap">
+      <div className="sup-row" onMouseLeave={() => setHover(null)}>
+        {items.map(({ id, label, Ico }) => (
+          <button
+            key={id}
+            type="button"
+            className={`sup-btn ${id} ${hover === id ? "grow" : hover ? "shrink" : ""}`}
+            title={`${label} – ${t("support.testOnly")}`}
+            aria-label={`${label} (${t("support.testOnly")})`}
+            onMouseEnter={() => setHover(id)}
+            onFocus={() => setHover(id)}
+            onBlur={() => setHover(null)}
+            onClick={() => {
+              setNote(label);
+              window.setTimeout(() => setNote((n) => (n === label ? null : n)), 2200);
+            }}
+          >
+            <Ico size={16} />
+            <span className="sup-label">{label}</span>
+          </button>
+        ))}
+      </div>
+      {note && <small className="muted sup-note" role="status">{t("support.note", { name: note })}</small>}
+    </div>
+  );
+}
 
 const COLLAPSE_KEY = "octopus.sidebarCollapsed";
 
@@ -47,13 +87,14 @@ export default function Sidebar({
   account,
   onAccount,
   onNew,
-  onAbout,
+  navLocked,
   version,
   progress,
   installingName,
   badges,
   octohub,
-  showRoadmap,
+  showSupport,
+  friends,
 }: {
   tab: Tab;
   onTab: (t: Tab) => void;
@@ -63,7 +104,8 @@ export default function Sidebar({
   account: AccountView | null;
   onAccount: () => void;
   onNew: () => void;
-  onAbout: () => void;
+  /** Kreator lub ekran startowy aktywny – logo i wersja są bierne (bez nawigacji pod spodem). */
+  navLocked: boolean;
   version: string;
   progress: ProgressView | null;
   /** Nazwa profilu, którego gra/loader jest właśnie instalowany (przy starcie gry). */
@@ -72,12 +114,21 @@ export default function Sidebar({
   badges: Partial<Record<NavTab, boolean>>;
   /** Eksperymentalny OctoHub włączony: zastępuje przeglądarkę treści w nawigacji. */
   octohub: boolean;
-  showRoadmap: boolean;
+  /** Testowe przyciski Ko-fi / Patreon (Funkcje, domyślnie wyłączone). */
+  showSupport: boolean;
+  /** Eksperymentalna zakładka „Znajomi”. */
+  friends: boolean;
 }) {
   const { t } = useTranslation();
   const { tasks, move } = useQueue();
   const [openQ, setOpenQ] = useState(false);
   const [profile, setProfile] = useState(false);
+  const [brand, setBrand] = useState(false);
+  // logo i wersja otwierają panel marki (nie „O programie”); podczas ekranu startowego, intro i kreatora są bierne
+  useEffect(() => {
+    if (navLocked) setBrand(false);
+  }, [navLocked]);
+  const openBrand = navLocked ? undefined : () => setBrand(true);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1");
   const toggle = () =>
     setCollapsed((c) => {
@@ -90,11 +141,11 @@ export default function Sidebar({
   return (
     <nav className={`sidebar ${collapsed ? "collapsed" : ""}`}>
       <div className="side-brand">
-        <img className="side-logo clickable" src={logo} alt="Octopus Launcher" draggable={false} onClick={onAbout} title={t("about.title")} />
+        <img className={`side-logo ${navLocked ? "" : "clickable"}`} src={logo} alt="Octopus Launcher" draggable={false} onClick={openBrand} title={navLocked ? undefined : "Octopus Launcher"} />
         {!collapsed && (
           <div className="brand-text">
             <span className="brand-name">Octopus Launcher</span>
-            <button className="side-ver" onClick={onAbout} title={t("about.title")}>v{versionLabel(version)}</button>
+            <button className="side-ver" disabled={navLocked} onClick={openBrand} title="Octopus Launcher">v{versionLabel(version)}</button>
           </div>
         )}
       </div>
@@ -103,7 +154,7 @@ export default function Sidebar({
         {GROUPS.map((g) => (
           <div key={g.id} className="side-group" role="group" aria-label={t(`nav.group.${g.id}`)}>
             {collapsed ? <span className="side-sep" /> : <span className="side-group-title">{t(`nav.group.${g.id}`)}</span>}
-            {g.items.filter((id) => (id !== "octohub" || octohub) && (id !== "browse" || !octohub) && (id !== "roadmap" || showRoadmap)).map((id) => {
+            {g.items.filter((id) => (id !== "octohub" || octohub) && (id !== "browse" || !octohub) && (id !== "friends" || friends)).map((id) => {
               const Ico = ICONS[id];
               return (
                 <button key={id} className={`side-btn ${tab === id ? "on" : ""}`} onClick={() => onTab(id)} title={t(`nav.${id}`)} aria-label={t(`nav.${id}`)}>
@@ -172,6 +223,7 @@ export default function Sidebar({
       })()}
 
       <div className="side-bottom">
+        {showSupport && !collapsed && <SupportButtons />}
         <NotificationBell collapsed={collapsed} />
         <button className="side-new" onClick={onNew} title={t("inst.new")}>
           <Plus size={18} />
@@ -202,6 +254,7 @@ export default function Sidebar({
         </button>
       </div>
       {profile && account && <ProfileModal account={account} onClose={() => setProfile(false)} />}
+      {brand && !navLocked && <BrandPanel version={version} onClose={() => setBrand(false)} />}
     </nav>
   );
 }

@@ -87,7 +87,13 @@ export default function OctoHub({
   useEffect(() => {
     setCats([]);
     if (!loaderKind) setLoader("");
+    // FTB ma tylko modpacki – po przejściu na inny typ wracamy do „Wszystkich źródeł” zamiast pustej listy
+    if (kind !== "modpack") setSource((s) => (s === "ftb" ? "all" : s));
   }, [kind, loaderKind]);
+  // kategorie (tagi) działają tylko w Modrinth – wybór samego FTB czyści je, żeby nie dawały pustych wyników
+  useEffect(() => {
+    if (source === "ftb" || source === "curseforge") setCats((c) => (c.length ? [] : c));
+  }, [source]);
 
   const fetchPage = useCallback(
     (p: number) => api.octohubSearch(kind, debounced, mc, loaderKind ? loader : "", cats, sort, source, p, PAGE),
@@ -256,7 +262,7 @@ export default function OctoHub({
             <div className="hub-status">
               {statuses.map((s) => (
                 <span key={s.source} className={`hub-st ${s.state}`} title={s.message ?? ""}>
-                  <i />{SRC_LABEL[s.source]}: {s.state === "ok" ? t("hub.status.ok", { n: s.count }) : s.state === "skipped" ? t("hub.status.skipped") : t("hub.status.error")}
+                  <i />{SRC_LABEL[s.source]}: {s.state === "ok" ? t("hub.status.ok", { n: s.count }) : s.state === "skipped" ? t(s.source === "ftb" && kind !== "modpack" ? "hub.status.ftbPacksOnly" : cats.length > 0 ? "hub.status.catsOnlyModrinth" : "hub.status.skipped") : t("hub.status.error")}
                 </span>
               ))}
             </div>

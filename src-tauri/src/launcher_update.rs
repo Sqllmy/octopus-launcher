@@ -42,15 +42,22 @@ fn parse(v: &str) -> Option<([u64; 3], Vec<String>)> {
     Some(([it.next()??, it.next()??, it.next()??], pre))
 }
 
-/// Zgodność wsteczna: pierwszy identyfikator `rc<N>` (np. `rc2`) traktujemy jak `rc.<N>`.
+/// Pierwszy identyfikator prerelease `<litery><cyfry>` (np. `rc2`, `nightly1`) traktujemy jak `<litery>.<cyfry>`,
+/// dzięki czemu `nightly2` < `nightly10` (porównanie liczbowe, nie tekstowe). Zapisy z myślnikiem (`nightly-11`) zostają bez zmian.
 fn normalize_pre(pre: Vec<String>) -> Vec<String> {
     match pre.split_first() {
-        Some((first, rest)) if first.len() > 2 && first.starts_with("rc") && first[2..].chars().all(|c| c.is_ascii_digit()) => {
-            let mut v = vec!["rc".to_string(), first[2..].to_string()];
-            v.extend_from_slice(rest);
-            v
+        Some((first, rest)) => {
+            let split = first.find(|c: char| c.is_ascii_digit()).unwrap_or(first.len());
+            let (word, num) = first.split_at(split);
+            if matches!(word.to_ascii_lowercase().as_str(), "rc" | "nightly" | "notr") && !num.is_empty() && num.chars().all(|c| c.is_ascii_digit()) {
+                let mut v = vec![word.to_ascii_lowercase(), num.to_string()];
+                v.extend_from_slice(rest);
+                v
+            } else {
+                pre
+            }
         }
-        _ => pre,
+        None => pre,
     }
 }
 
@@ -90,17 +97,26 @@ pub fn normalize_channel(c: &str) -> &'static str {
     }
 }
 
+/// Kanał, do którego należy wydanie: `stable` (bez przyrostka), `rc` (`-rc.N` / `-rcN`), w przeciwnym razie `nightly`
+/// (`-nightlyN`, `-notr*`, nieznane przyrostki oraz pełny numer oznaczony na GitHubie jako prerelease).
+pub fn channel_of(tag: &str, prerelease_flag: bool) -> Option<&'static str> {
+    let (_, pre) = parse(tag)?;
+    let pre = normalize_pre(pre);
+    Some(match pre.first().map(|p| p.to_ascii_lowercase()) {
+        None if prerelease_flag => "nightly",
+        None => "stable",
+        Some(p) if p == "rc" => "rc",
+        Some(_) => "nightly",
+    })
+}
+
 /// Czy wydanie o danym tagu wchodzi w skład kanału (każdy szerszy kanał zawiera węższe).
 fn in_channel(channel: &str, tag: &str, prerelease_flag: bool) -> bool {
-    let Some((_, pre)) = parse(tag) else { return false };
-    let full = !prerelease_flag && pre.is_empty();
-    let first = pre.first().map(|p| p.to_ascii_lowercase()).unwrap_or_default();
-    let is_rc = first == "rc" || (first.starts_with("rc") && first[2..].chars().all(|c| c.is_ascii_digit()));
-    let is_test = first.starts_with("nightly") || first == "notr";
+    let Some(kind) = channel_of(tag, prerelease_flag) else { return false };
     match normalize_channel(channel) {
-        "nightly" => full || is_rc || is_test,
-        "rc" => full || is_rc,
-        _ => full,
+        "nightly" => true,
+        "rc" => kind != "nightly",
+        _ => kind == "stable",
     }
 }
 
@@ -310,6 +326,65 @@ mod tests {
         let newer = json!([{"tag_name":"v0.3.0-notr.2","prerelease":true},{"tag_name":"v0.3.0","prerelease":false}]);
         assert_eq!(pick(&newer, "nightly").unwrap().tag, "v0.3.0");
         assert_eq!(pick(&newer, "release").unwrap().tag, "v0.3.0");
+    }
+
+    #[test]
+    fn channel_classification() {
+        for (tag, flag, want) in [
+            ("v0.1.1", false, "stable"),
+            ("0.1.1-rc.2", true, "rc"),
+            ("0.1.1-rc2", true, "rc"),
+            ("0.1.2-nightly1", true, "nightly"),
+            ("0.1.0-nightly-11", true, "nightly"),
+            ("0.1.2-beta.1", true, "nightly"),
+            ("0.1.2", true, "nightly"), // pełny numer oznaczony jako prerelease nie trafia do Stable
+        ] {
+            assert_eq!(channel_of(tag, flag), Some(want), "{tag}");
+        }
+        assert_eq!(channel_of("latest", false), None);
+    }
+
+    #[test]
+    fn eligibility_matrix() {
+        let (st, rc, nt) = (("v0.1.1", false), ("v0.1.1-rc.2", true), ("v0.1.2-nightly1", true));
+        for (ch, s, r, n) in [("stable", true, false, false), ("rc", true, true, false), ("nightly", true, true, true)] {
+            assert_eq!(in_channel(ch, st.0, st.1), s, "{ch} stable");
+            assert_eq!(in_channel(ch, rc.0, rc.1), r, "{ch} rc");
+            assert_eq!(in_channel(ch, nt.0, nt.1), n, "{ch} nightly");
+        }
+    }
+
+    #[test]
+    fn prerelease_ordering() {
+        use Ordering::*;
+        assert_eq!(cmp_versions("0.1.1-rc.2", "0.1.1-rc.10"), Less);
+        assert_eq!(cmp_versions("0.1.2-nightly2", "0.1.2-nightly10"), Less);
+        assert_eq!(cmp_versions("0.1.2-nightly1", "0.1.2-nightly1"), Equal);
+        assert_eq!(cmp_versions("0.1.1-rc.7", "0.1.1"), Less);
+        assert_eq!(cmp_versions("0.1.1", "0.1.2-nightly1"), Less);
+        assert_eq!(cmp_versions("0.1.2-nightly1", "0.1.1-rc.9"), Greater);
+    }
+
+    #[test]
+    fn pick_routes_each_channel_to_its_own_latest() {
+        let rel = serde_json::json!([
+            {"tag_name":"v0.1.2-nightly10","prerelease":true},
+            {"tag_name":"v0.1.2-nightly2","prerelease":true},
+            {"tag_name":"v0.1.1-rc.2","prerelease":true},
+            {"tag_name":"v0.1.1","prerelease":false},
+        ]);
+        assert_eq!(pick(&rel, "stable").unwrap().tag, "v0.1.1");
+        assert_eq!(pick(&rel, "rc").unwrap().tag, "v0.1.1");
+        assert_eq!(pick(&rel, "nightly").unwrap().tag, "v0.1.2-nightly10");
+    }
+
+    #[test]
+    fn nightly1_orders_above_stable_0_1_1() {
+        assert_eq!(cmp_versions("0.1.2-nightly1", "0.1.1"), Ordering::Greater);
+        assert_eq!(cmp_versions("0.1.2-nightly1", "0.1.2"), Ordering::Less);
+        assert!(in_channel("nightly", "v0.1.2-nightly1", true));
+        assert!(!in_channel("stable", "v0.1.2-nightly1", true));
+        assert!(!in_channel("rc", "v0.1.2-nightly1", true));
     }
 
     #[test]

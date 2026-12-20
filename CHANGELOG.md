@@ -2,6 +2,23 @@
 
 Format wzorowany na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/); wersje zgodne z SemVer.
 
+## [0.1.2-nightly1] - 2026-12-20
+
+Pierwszy nightly z linii 0.1.2 (kanał Nightly; SemVer: wyżej niż `0.1.1`, niżej niż `0.1.2`).
+
+- Głowa gracza: nowy, deterministyczny renderer na canvasie 2D z prawdziwej tekstury skina (twarz 8×8 z (8, 8) + nakładka 8×8 z (40, 8) z zachowaniem przezroczystości, skiny HD i stare 64×32). Klucz cache = UUID + hash skina. Koniec z CSS 3D (artefakty i widok tyłu głowy w AppImage/WebKitGTK); `image-rendering: pixelated`.
+- Ekran główny: przeprojektowany – 6 kafelków KPI (czas gry ze średnią, instancje wg loaderów, mody, dysk, zainstalowane Javy, RAM/CPU), karta „Stan” (Java dla ostatniej instancji, miejsce na dysku, RAM), podział czasu gry wg loadera i ranking instancji, jedna karta „Najnowsze” (Aktualności / Dziennik zmian) zamiast dwóch osobnych.
+- Skala interfejsu: szybkie kroki co 25% (50–200%) oraz suwak 50–200% z krokiem 1% (podgląd na żywo, zapis jak dotąd).
+- Przełączniki: wszystkie pola wyboru (w tym ustawienia gry) mają wygląd przełącznika-pigułki z „Funkcji”; natywne checkboxy, więc pełna obsługa klawiatury.
+- Java: akcja „Pełny pakiet” instaluje Java 8, 16, 17, 21 i 25 naraz (statusy per wersja, SHA-256, bezpieczne rozpakowanie). Błąd którejkolwiek wersji wycofuje te dodane w danym przebiegu; pojedyncza instalacja zachowuje poprzednią wersję do czasu sukcesu.
+- Argumenty JVM: katalog flag z opisem, kompromisem pamięć/wydajność i zakresem wersji Javy (GC, strojenie, pamięć, inne); surowe pole nadal edytowalne, z ostrzeżeniami o konfliktach (wiele GC, `-Xmx`/`-Xms`, sprzeczne `+/-`, duplikaty).
+- Domyślna rozdzielczość okna gry: na ekranach większych niż 2560×1440 pierwsze uruchomienie ustawia 1600×900 (jednorazowo, własne wartości są respektowane).
+- Pasek boczny: domyślnie po prawej stronie (dla nowych konfiguracji; zapisane ustawienie użytkownika zostaje).
+- Kanały aktualizacji: jedna funkcja `channel_of` klasyfikuje wydania (`stable` / `rc` / `nightly`); numerowane przyrostki (`nightly2` < `nightly10`, `rc2` ≡ `rc.2`) porównywane liczbowo, także w UI (`cmpSemver`). Pełny numer oznaczony jako prerelease i nieznane przyrostki trafiają do Nightly, nie znikają ze wszystkich kanałów. „O programie” pokazuje kanał zainstalowanej wersji oraz kanał używany do aktualizacji. Nowe testy (Rust i Node).
+- OctoHub/FTB: wyszukiwanie FTB filtruje teraz po wersji MC i loaderze (na podstawie celów wersji paczki, z cache w pamięci) zamiast być pomijane; zmiana typu na inny niż Modpacki wraca do „Wszystkich źródeł”, wybór FTB/CurseForge czyści kategorie, a chipy statusu podają przyczynę pominięcia.
+- Funkcje (domyślnie wyłączone): testowe przyciski Ko-fi i Patreon w pasku bocznym (w jednym rzędzie, płynne rozszerzanie/zwężanie przy najechaniu, respektuje `data-anim`; bez linków i bez zapytań sieciowych) oraz eksperymentalna zakładka „Znajomi” (pusty szkielet wczesnej alfy).
+- Wersja `0.1.2-nightly1` w plikach projektu; test porządku SemVer i kanałów aktualizacji.
+
 ## [0.1.1] - 2026-12-23
 
 Pierwsze wydanie Stable z linii 0.1.1 (w interfejsie widoczne jako „0.1.1 Stable”). Zawiera całość zmian z rc.1–rc.7 oraz poprawki z audytu bezpieczeństwa:

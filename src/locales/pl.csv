@@ -156,7 +156,7 @@ project.noGallery,Ten projekt nie ma galerii.
 project.noVersions,Brak wersji dla wybranych filtrów.
 project.noChangelog,Brak changelogu.
 project.targetInstance,Instaluj do
-project.newInstance,Nowa instancja
+project.newInstance,Nowy profil
 project.mcVersion,Wersja Minecrafta
 project.allVersions,Wszystkie
 project.loader,Loader
@@ -369,10 +369,10 @@ pack.items,Składniki ({n} wybrano)
 pack.none,Nie masz jeszcze żadnych zestawów.
 pack.count,{n} składników
 pack.pickInstance,Wybierz profil…
-pack.addToInstance,Dodaj zestaw do instancji
-pack.createInstance,Utwórz instancję z tego zestawu
-pack.createTitle,Instancja z zestawu: {name}
-pack.create,Utwórz instancję ({n} składników)
+pack.addToInstance,Dodaj zestaw do profilu
+pack.createInstance,Utwórz profil z tego zestawu
+pack.createTitle,Profil z zestawu: {name}
+pack.create,Utwórz profil ({n} składników)
 pack.empty,Zestaw jest pusty.
 pack.compatible,Kompatybilny
 pack.universal,Uniwersalny / Shader / Resource Pack
@@ -467,31 +467,22 @@ wiz.perf.text,Wybierz domyślną pamięć dla Minecrafta oraz kanał aktualizacj
 wiz.perf.recommended,Zalecane dla tego systemu: {n} GB (wykryto {total} GB RAM).
 wiz.perf.useRecommended,Użyj zalecanej wartości
 wiz.perf.dataDir,Folder danych
-wiz.perf.dataDirHint,"Tutaj przechowywane są instancje, pliki gry i Twoje zasoby."
+wiz.perf.dataDirHint,"Tutaj przechowywane są profile, pliki gry i Twoje zasoby."
 wiz.summary.title,Podsumowanie
 wiz.summary.text,Sprawdź wybrane ustawienia i zakończ konfigurację.
 wiz.summary.noAccount,brak zalogowanego konta
 settings.gen.onboarding,Konfiguracja pierwszego uruchomienia
 settings.gen.onboardingHint,"Uruchom kreator ponownie, aby przejrzeć język, motyw, konto, pamięć i kanał aktualizacji."
 settings.gen.onboardingBtn,Uruchom kreator konfiguracji
-nav.roadmap,Roadmapa
-roadmap.title,Roadmapa
-roadmap.subtitle,Planowane i trwające prace nad Octopus Launcher.
 roadmap.updated,Zaktualizowano {time}
 roadmap.refresh,Odśwież
 roadmap.openBoard,Otwórz tablicę
 roadmap.retry,Spróbuj ponownie
 roadmap.errorTitle,Nie udało się wczytać roadmapy
 roadmap.error,Sprawdź połączenie z internetem i spróbuj ponownie.
-roadmap.empty,Roadmapa nie ma aktywnych list.
-roadmap.emptyColumn,Brak kart
-roadmap.col.ideas,Pomysły
-roadmap.col.planned,Planowane
-roadmap.col.inprogress,W toku
-roadmap.col.done,Zrobione
-media.allInstances,Wszystkie instancje
-media.instance,Instancja
-shots.search,Szukaj po nazwie lub instancji…
+media.allInstances,Wszystkie profile
+media.instance,Profil
+shots.search,Szukaj po nazwie lub profilu…
 shots.sortNewest,Najnowsze
 shots.sortOldest,Najstarsze
 shots.count,Zrzutów: {n}
@@ -533,11 +524,6 @@ logs.noLines,Żadna linia nie pasuje do filtrów.
 link.confirm,Ten odnośnik prowadzi do zewnętrznej strony ({host}). Otworzyć ją w przeglądarce?
 logs.previewTitle,Sprawdź przed udostępnieniem
 logs.previewNote,"Zamaskowano elementów wrażliwych: {n} (ścieżka domowa, nazwa użytkownika, tokeny). Ostatnie 60 linii wysyłanej treści:"
-nav.changelog,Dziennik zmian
-changelog.title,Dziennik zmian
-changelog.subtitle,Notatki do wydań z tablicy projektu.
-changelog.latest,Najnowsza
-changelog.empty,Brak notatek do wydań.
 card.expand,Powiększ
 card.collapse,Wyjdź z pełnego ekranu
 card.openTrello,Otwórz w Trello
@@ -558,24 +544,23 @@ nav.new,Nowe
 news.title,Aktualności
 news.subtitle,Ogłoszenia projektu z tablicy.
 news.empty,Brak aktualności.
-notif.newChangelog,Nowe notatki do wydania: {title}
 notif.newNews,Aktualność: {title}
 grp.favorites,Ulubione
 grp.ungrouped,Bez grupy
 grp.newName,Nowa grupa
-grp.search,Szukaj instancji…
-grp.newInstance,Nowa instancja
+grp.search,Szukaj profili…
+grp.newInstance,Nowy profil
 grp.newGroup,Utwórz grupę
 grp.expandAll,Rozwiń wszystkie grupy
 grp.collapseAll,Zwiń wszystkie grupy
-grp.noMatch,Brak instancji pasujących do wyszukiwania.
-grp.dropHere,Upuść tu instancje
+grp.noMatch,Brak profili pasujących do wyszukiwania.
+grp.dropHere,Upuść tu profile
 grp.groupMenu,Opcje grupy
 grp.star,Dodaj do ulubionych
 grp.unstar,Usuń z ulubionych
 grp.moveTo,Przenieś do grupy
 grp.rename,Zmień nazwę grupy
-grp.delete,Usuń grupę (instancje zostają)
+grp.delete,Usuń grupę (profile zostają)
 detail.summary,Podsumowanie
 detail.loader,Loader
 detail.javaCustom,Własna
@@ -585,12 +570,12 @@ detail.lastCrash,Ostatni raport awarii
 detail.lastLog,Ostatni log
 detail.openLogs,Otwórz logi
 detail.notes,Notatki
-detail.notesHint,Twoje notatki o tej instancji…
+detail.notesHint,Twoje notatki o tym profilu…
 detail.tab.settings,Ustawienia
 browse.mcVersion,Wersja Minecrafta
-browse.mcAuto,Wersja MC: z instancji ({v})
+browse.mcAuto,Wersja MC: z profilu ({v})
 browse.loader,Loader modów
-browse.loaderAuto,Loader: z instancji ({v})
+browse.loaderAuto,Loader: z profilu ({v})
 browse.resetFilters,Resetuj filtry
 detail.viewError,Zobacz ostatni błąd
 reset.title,Przywracanie ustawień fabrycznych
@@ -599,23 +584,23 @@ reset.button,Przywróć ustawienia fabryczne…
 reset.warning,Tej operacji nie można cofnąć. Zostanie usunięte:
 reset.item.settings,Ustawienia i preferencje launchera
 reset.item.accounts,Zalogowane konta i zapisane tokeny
-reset.item.groups,"Grupy instancji, ulubione i notatki"
+reset.item.groups,"Grupy profili, ulubione i notatki"
 reset.item.cache,Pamięć podręczna oraz historia nicków i skinów
 reset.kept,"Zostaje: motywy, tłumaczenia, biblioteka skinów i pobrane pliki środowiska gry."
-reset.deleteInstances,Usuń także wszystkie instancje
-reset.deleteOff,"Instancje, światy i modpacki zostaną na dysku."
-reset.deleteOn,"Wszystkie instancje wraz ze światami, modami i zrzutami zostaną trwale usunięte!"
+reset.deleteInstances,Usuń także wszystkie profile
+reset.deleteOff,"Profile, światy i modpacki zostaną na dysku."
+reset.deleteOn,"Wszystkie profile wraz ze światami, modami i zrzutami zostaną trwale usunięte!"
 reset.typeToConfirm,"Wpisz „{word}”, aby potwierdzić"
 reset.word,RESET
 reset.confirm,Zresetuj launcher
 wiz.storage.title,Pliki i katalogi
-wiz.storage.text,"Wybierz, gdzie launcher ma trzymać Twoje instancje."
-wiz.storage.instancesDir,Katalog instancji
+wiz.storage.text,"Wybierz, gdzie launcher ma trzymać Twoje profile."
+wiz.storage.instancesDir,Katalog profili
 wiz.storage.apply,Zastosuj katalog
 wiz.storage.useDefault,Użyj domyślnego
 wiz.storage.applied,Katalog ustawiony.
 wiz.storage.default,Domyślny
-wiz.storage.hint,"Katalog zostanie utworzony, jeśli nie istnieje. Istniejące instancje nie są przenoszone."
+wiz.storage.hint,"Katalog zostanie utworzony, jeśli nie istnieje. Istniejące profile nie są przenoszone."
 wiz.java.title,Java
 wiz.java.text,Minecraft potrzebuje Javy. Pobierz środowisko zarządzane przez launcher lub użyj znalezionego w systemie.
 wiz.java.hint,"Zostaw automatyczny wybór, a launcher dobierze odpowiednią Javę do każdej wersji gry."
@@ -659,7 +644,7 @@ upd.l.later,Później
 wiz.account.required,"Aby kontynuować, wymagane jest konto Microsoft z grą Minecraft: Java Edition."
 intro.title,Witaj w Octopus Launcher
 intro.subtitle,"Krótki przegląd tego, co dostajesz, zanim zaczniemy konfigurację."
-intro.f1.title,Izolowane instancje
+intro.f1.title,Izolowane profile
 intro.f1.text,"Każdy profil ma własne mody, zapisy i ustawienia."
 intro.f2.title,Tylko oficjalne konta
 intro.f2.text,Logowanie kontem Microsoft z grą Minecraft: Java Edition.
@@ -674,9 +659,9 @@ settings.dev.introShow,Pokaż intro teraz
 settings.dev.introReset,Zresetuj flagę intro
 nav.home,Start
 home.title,Start
-home.empty,Brak instancji
-home.emptyHint,"Utwórz pierwszą instancję, aby zacząć grać."
-home.openInstances,Przejdź do instancji
+home.empty,Brak profili
+home.emptyHint,"Utwórz pierwszy profil, aby zacząć grać."
+home.openInstances,Przejdź do profili
 home.continue,Kontynuuj grę
 home.lastPlayed,ostatnio grano
 home.playNow,Graj teraz
@@ -684,22 +669,22 @@ home.play,Graj
 home.stop,Zatrzymaj
 home.join,Dołącz
 home.openWorld,Otwórz świat
-home.launchInstance,Uruchom instancję
-home.worldNeeds120,Bezpośrednie wejście do świata wymaga Minecrafta 1.20+. Instancja zostanie uruchomiona normalnie.
+home.launchInstance,Uruchom profil
+home.worldNeeds120,Bezpośrednie wejście do świata wymaga Minecrafta 1.20+. Profil zostanie uruchomiony normalnie.
 home.statPlaytime,Łączny czas gry
-home.statInstances,Instancje
+home.statInstances,Profile
 home.statMods,Zainstalowane mody
 home.statDisk,Zajęte miejsce
 home.free,wolne: {v}
 home.quickJoin,Szybkie dołączanie
 home.servers,Serwery
 home.worlds,Ostatnie światy
-home.noServers,Brak zapisanych serwerów w tej instancji.
-home.noWorlds,Brak światów w tej instancji.
+home.noServers,Brak zapisanych serwerów w tym profilu.
+home.noWorlds,Brak światów w tym profilu.
 home.topInstances,Najczęściej grane
-home.pinned,Przypięte instancje
-home.recent,Ostatnie instancje
-home.edit,Edytuj instancję
+home.pinned,Przypięte profile
+home.recent,Ostatnie profile
+home.edit,Edytuj profil
 upd.l.installVersion,Zainstaluj {v}
 upd.l.versions,Dostępne wersje
 upd.l.pickVersion,Wybierz wersję…
@@ -727,10 +712,8 @@ home.noShots,"Brak zrzutów ekranu. Naciśnij F2 w grze, aby zrobić pierwszy."
 home.seeAll,Zobacz wszystkie
 home.news,Najnowsze aktualności
 home.noNews,Brak aktualności do wyświetlenia (lub brak internetu).
-home.changelogs,Najnowsze zmiany
-home.noChangelogs,Brak changelogów do wyświetlenia (lub brak internetu).
 home.neverPlayed,Jeszcze nie grano
-home.openFolder,Otwórz folder instancji
+home.openFolder,Otwórz folder profilu
 home.qpModern,Quick Play: serwery + światy
 home.qpLegacy,Starsza wersja: tylko serwery
 home.qpModernTip,Ta wersja Minecrafta pozwala wejść bezpośrednio na serwer lub do świata.
@@ -841,12 +824,10 @@ nav.screenshots,Zrzuty ekranu
 nav.logs,Logi
 media.title.screenshots,Zrzuty ekranu
 media.title.logs,Logi
-media.subtitle.screenshots,Zrzuty ekranu z Twoich instancji.
-media.subtitle.logs,Logi gry i raporty awarii z Twoich instancji.
+media.subtitle.screenshots,Zrzuty ekranu z Twoich profili.
+media.subtitle.logs,Logi gry i raporty awarii z Twoich profili.
 settings.exp.legacyInstaller,Dawny instalator treści
 settings.exp.legacyInstallerHint,"OctoHub jest domyślnym sposobem instalacji paczek i treści. Włącz, aby przywrócić poprzednią przeglądarkę treści w nawigacji i skrótach dodawania. Działa od razu."
-settings.gen.showRoadmap,Pokaż Roadmapę w menu bocznym
-settings.gen.showRoadmapHint,Roadmapa jest domyślnie ukryta na czas przebudowy.
 logs.analyze,Analizuj
 logs.analyze.hint,Uruchom lokalną diagnostykę tego logu (nic nie jest nigdzie wysyłane)
 logs.analyze.none,Nie znaleziono znanych problemów w tym logu.
@@ -893,3 +874,120 @@ settings.gen.sidebarSideHint,"Strona okna, po której wyświetlany jest pasek na
 settings.gen.side.left,Lewa
 settings.gen.side.right,Prawa
 settings.section.features,Funkcje
+home.avgPer,śr. {v}
+home.byLoader,Czas gry wg loadera
+home.cores,rdzeni
+home.hDiskLow,Mało miejsca na dysku: wolne {v}
+home.hDiskOk,Miejsce na dysku w normie (wolne {v})
+home.health,Stan
+home.healthIssues,{n} do sprawdzenia
+home.healthOk,Wszystko w porządku
+home.hJavaMissing,Brak Javy {v} – zainstaluj ją w ustawieniach Javy
+home.hJavaOk,Java {v} gotowa dla ostatniego profilu
+home.hRamLow,Tylko {v} GB RAM w systemie – wybieraj lekkie paczki
+home.hRamOk,Dostępne {v} GB RAM w systemie
+home.latest,Najnowsze
+home.needs,wymaga Javy {v}
+home.openDiagnostics,Otwórz diagnostykę
+home.perInst,{v} na profil
+home.statJava,Środowiska Java
+home.statRam,RAM systemu
+home.tier.low,lekkie
+home.tier.mid,średnie
+home.tier.high,wysokie
+settings.gen.scaleFine,Dokładna skala (krok 1%)
+java.bundle.title,"Pełny pakiet Java (8, 16, 17, 21, 25)"
+java.bundle.hint,"Instaluje wszystkie brakujące środowiska Temurin naraz. Każde pobranie jest weryfikowane SHA-256; gdy któreś zawiedzie, wersje dodane w tym przebiegu są wycofywane."
+java.bundle.install,Zainstaluj pakiet (brakuje: {n})
+java.bundle.busy,Instalowanie…
+java.bundle.complete,Pakiet zainstalowany
+java.bundle.failed,Java {major} – błąd: {error}. Wersje dodane w tym przebiegu zostały wycofane.
+java.bundle.st.installed,Zainstalowana
+java.bundle.st.missing,Niezainstalowana
+java.bundle.st.skipped,Pominięta
+java.bundle.st.failed,Błąd
+java.bundle.st.rolledBack,Wycofana
+jvm.group.gc,Garbage collector (wybierz jeden)
+jvm.group.tuning,Strojenie GC
+jvm.group.memory,Pamięć
+jvm.group.misc,Inne
+jvm.safe,bezpieczne
+jvm.javaAll,Java 8+
+jvm.javaRange,Java {range}
+jvm.warn.multiGc,Wybrano więcej niż jeden garbage collector – JVM nie uruchomi się:
+jvm.warn.heap,Rozmiar sterty ustawiają suwaki RAM; te flagi go nadpisują lub kolidują:
+jvm.warn.contradict,Sprzeczna para flag +/- dla:
+jvm.warn.duplicate,Zduplikowane argumenty:
+jvm.warn.zgenNoZgc,-XX:+ZGenerational nie działa bez -XX:+UseZGC.
+jvm.warn.badToken,Te elementy nie zaczynają się od „-” i zostaną odrzucone:
+jvm.flag.g1.name,Kolektor G1
+jvm.flag.g1.desc,"Zrównoważony kolektor o krótkich pauzach; domyślny od Javy 9, na Javie 8 trzeba go włączyć."
+jvm.flag.g1.trade,"Dobry wybór ogólny, umiarkowany narzut pamięci"
+jvm.flag.parallel.name,Kolektor Parallel
+jvm.flag.parallel.desc,"Kolektor nastawiony na przepustowość, z dłuższymi pauzami."
+jvm.flag.parallel.trade,"Ryzyko zacięć, mały narzut; dobry dla małych stert"
+jvm.flag.zgc.name,ZGC
+jvm.flag.zgc.desc,Współbieżny kolektor z bardzo krótkimi pauzami dla dużych stert.
+jvm.flag.zgc.trade,Zużywa więcej RAM i CPU; najlepszy od 8 GB
+jvm.flag.zgcGen.name,ZGC generacyjny
+jvm.flag.zgcGen.desc,"ZGC z generacjami: tańsze zbieranie niż zwykły ZGC (Java 21–22; od 23 domyślne, flaga później usunięta)."
+jvm.flag.zgcGen.trade,Nie używaj na Javie 24+
+jvm.flag.shenandoah.name,Shenandoah
+jvm.flag.shenandoah.desc,"Współbieżny kolektor o krótkich pauzach, dostępny w buildach Temurin."
+jvm.flag.shenandoah.trade,"Płynne klatki, więcej CPU; nie w każdym buildzie JVM"
+jvm.flag.pause.name,Cel pauzy GC 100 ms
+jvm.flag.pause.desc,"Podpowiada G1, by pauzy trzymały się ok. 100 ms."
+jvm.flag.pause.trade,Krótsze pauzy = nieco częstsze zbieranie
+jvm.flag.parallelRef.name,Równoległe przetwarzanie referencji
+jvm.flag.parallelRef.desc,Przetwarza referencje obiektów na wielu wątkach podczas GC.
+jvm.flag.parallelRef.trade,"Krótsze pauzy, pomijalny koszt"
+jvm.flag.noExplicitGc.name,Ignoruj System.gc()
+jvm.flag.noExplicitGc.desc,Blokuje wymuszanie pełnego GC przez mody.
+jvm.flag.noExplicitGc.trade,Zapobiega przycięciom; bez wad w zwykłej grze
+jvm.flag.strDedup.name,Deduplikacja stringów
+jvm.flag.strDedup.desc,"G1 współdzieli identyczne stringi, oszczędzając stertę."
+jvm.flag.strDedup.trade,"Oszczędza RAM w dużych paczkach, mały koszt CPU; tylko G1"
+jvm.flag.preTouch.name,Wstępne zajęcie pamięci
+jvm.flag.preTouch.desc,"Rezerwuje całą stertę na starcie, by gra nie zacinała się przy jej powiększaniu."
+jvm.flag.preTouch.trade,"Wolniejszy start, cała pamięć zajęta od początku"
+jvm.flag.codeCache.name,Większy cache kodu (512 MB)
+jvm.flag.codeCache.desc,Miejsce na skompilowany kod; pomaga w bardzo dużych paczkach.
+jvm.flag.codeCache.trade,Do 512 MB dodatkowej przestrzeni adresowej
+jvm.flag.compactHeaders.name,Kompaktowe nagłówki obiektów
+jvm.flag.compactHeaders.desc,"Zmniejsza nagłówek każdego obiektu, obniżając zużycie sterty."
+jvm.flag.compactHeaders.trade,10–20% mniej sterty; tylko Java 25
+jvm.flag.largePages.name,Duże strony pamięci
+jvm.flag.largePages.desc,"Używa dużych stron pamięci, zmniejszając narzut zarządzania nią."
+jvm.flag.largePages.trade,"Wymaga konfiguracji systemu, bez niej JVM może nie wystartować"
+jvm.flag.noPerfShm.name,Bez pamięci współdzielonej perf
+jvm.flag.noPerfShm.desc,Pomija plik liczników wydajności JVM na dysku.
+jvm.flag.noPerfShm.trade,Mniej operacji dyskowych; wyłącza część narzędzi monitorujących
+jvm.flag.utf8.name,Kodowanie plików UTF-8
+jvm.flag.utf8.desc,"Wymusza UTF-8 w plikach tekstowych, naprawiając krzaczki w nazwach."
+jvm.flag.utf8.trade,Bez kosztów
+jvm.flag.log4j.name,Wyłączone lookupy Log4j
+jvm.flag.log4j.desc,Zabezpieczenie przed exploitem Log4Shell w starszych wersjach Minecrafta.
+jvm.flag.log4j.trade,Bez kosztów; zalecane dla MC sprzed 1.18.1
+features.support,Przyciski wsparcia (test)
+features.supportHint,Pokazuje w pasku bocznym atrapy przycisków Ko-fi i Patreon. Nic nie robią: bez linków i bez zapytań sieciowych.
+features.friends,Zakładka Znajomi
+features.friendsHint,Szkielet wczesnej alfy: dodaje pustą stronę Znajomi do nawigacji. Bez backendu i danych.
+nav.friends,Znajomi
+friends.stubTitle,Znajomi – wczesna alfa
+friends.stubText,"Ta strona to na razie tylko szkielet. Nic nie jest jeszcze pobierane, wysyłane ani zapisywane."
+support.testOnly,"przycisk testowy, nic nie robi"
+support.note,{name}: przycisk testowy – brak akcji
+"hub.status.ftbPacksOnly",FTB: tylko modpacki
+hub.status.catsOnlyModrinth,kategorie: tylko Modrinth
+about.buildChannel,Kanał tej wersji
+about.updateChannel,Kanał używany do szukania aktualizacji
+about.updatesFrom,aktualizacje: {c}
+features.changelogs,Widok Dziennika zmian
+features.changelogsHint,Zablokowane – osobna strona dziennika zmian wróci w przyszłym wydaniu. Notatki wydań nadal są w Aktualnościach.
+features.soon,WKRÓTCE
+splash.openSource,Octopus Launcher to w pełni otwartoźródłowe oprogramowanie na licencji GNU GPLv3.
+brand.license,Octopus Launcher jest oprogramowaniem otwartoźródłowym na licencji GNU GPLv3.
+brand.github,Repozytorium GitHub
+brand.settings,Ustawienia
+brand.news,Aktualności
+brand.hint,Esc lub kliknięcie poza panelem zamyka go.

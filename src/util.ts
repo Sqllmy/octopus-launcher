@@ -97,7 +97,11 @@ export function cmpMcDesc(a: string, b: string): number {
 export function cmpSemver(a: string, b: string): number {
   const parse = (v: string) => {
     const [core, pre] = v.trim().replace(/^v/, "").split("+")[0].split(/-(.*)/s);
-    return { n: core.split(".").map((x) => parseInt(x, 10) || 0), pre: pre ? pre.split(".") : [] };
+    let ids = pre ? pre.split(".") : [];
+    // `rc2` / `nightly1` ≡ `rc.2` / `nightly.1` (porównanie liczbowe); lustro `normalize_pre`
+    const m = ids[0] && /^(rc|nightly|notr)(\d+)$/i.exec(ids[0]);
+    if (m) ids = [m[1].toLowerCase(), m[2], ...ids.slice(1)];
+    return { n: core.split(".").map((x) => parseInt(x, 10) || 0), pre: ids };
   };
   const [x, y] = [parse(a), parse(b)];
   for (let i = 0; i < 3; i++) if ((x.n[i] ?? 0) !== (y.n[i] ?? 0)) return (x.n[i] ?? 0) - (y.n[i] ?? 0);
@@ -110,6 +114,16 @@ export function cmpSemver(a: string, b: string): number {
     if (!pn && p !== q) return p < q ? -1 : 1;
   }
   return x.pre.length - y.pre.length;
+}
+
+export type Channel = "stable" | "rc" | "nightly";
+
+/** Kanał, do którego należy dana wersja (lustro `launcher_update::channel_of`); `null` dla nieprawidłowego numeru. */
+export function channelOf(version: string, prereleaseFlag = false): Channel | null {
+  const m = /^v?\d+\.\d+\.\d+(?:-([^+]*))?(?:\+.*)?$/.exec(version.trim());
+  if (!m) return null;
+  if (!m[1]) return prereleaseFlag ? "nightly" : "stable";
+  return /^rc(\.|\d|$)/i.test(m[1]) ? "rc" : "nightly";
 }
 
 /** Etykieta wersji w UI: pełne wydanie (bez przyrostka) dostaje dopisek „Stable”. */

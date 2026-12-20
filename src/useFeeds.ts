@@ -3,17 +3,17 @@ import * as api from "./api";
 import type { Roadmap } from "./api";
 import { notify } from "./notifications";
 
-type Kind = "changelog" | "news";
+type Kind = "news";
 const CHECK_EVERY = 30 * 60 * 1000;
 
 /**
- * Śledzi nowe wpisy Dziennika zmian i News z Trello: przy nowej karcie na górze listy
+ * Śledzi nowe wpisy News z Trello: przy nowej karcie na górze listy
  * (inna niż ostatnio obejrzana) dodaje powiadomienie i znacznik nieprzeczytanych do czasu otwarcia zakładki.
  * Pierwsze uruchomienie tylko zapamiętuje stan, żeby nie zasypywać nowego użytkownika.
  */
 export function useFeeds(tab: string, t: (key: string, vars?: Record<string, string | number>) => string) {
-  const [unread, setUnread] = useState<Record<Kind, boolean>>({ changelog: false, news: false });
-  const top = useRef<Record<Kind, string>>({ changelog: "", news: "" });
+  const [unread, setUnread] = useState<Record<Kind, boolean>>({ news: false });
+  const top = useRef<Record<Kind, string>>({ news: "" });
   const seen = useRef<Record<Kind, string> | null>(null);
   const tabRef = useRef(tab);
   const tRef = useRef(t);
@@ -31,9 +31,9 @@ export function useFeeds(tab: string, t: (key: string, vars?: Record<string, str
 
   const process = useCallback(
     async (data: Roadmap) => {
-      if (!seen.current) seen.current = await api.feedSeen().catch(() => ({ changelog: "", news: "" }));
-      for (const kind of ["changelog", "news"] as const) {
-        const entry = kind === "changelog" ? data.changelog[0] : data.news[0];
+      if (!seen.current) seen.current = await api.feedSeen().catch(() => ({ news: "" }));
+      for (const kind of ["news"] as const) {
+        const entry = data.news[0];
         top.current[kind] = entry?.id ?? "";
         if (!entry) continue;
         if (!seen.current[kind]) {
@@ -43,12 +43,12 @@ export function useFeeds(tab: string, t: (key: string, vars?: Record<string, str
             markSeen(kind);
           } else {
             setUnread((u) => ({ ...u, [kind]: true }));
-            const title = "version" in entry ? entry.version : entry.title;
+            const title = entry.title;
             notify({
               category: "launcherUpdate",
               level: "info",
               key: `feed:${kind}:${entry.id}`,
-              title: tRef.current(kind === "changelog" ? "notif.newChangelog" : "notif.newNews", { title }),
+              title: tRef.current("notif.newNews", { title }),
               action: { label: tRef.current("notif.show"), kind: "nav", target: kind },
             });
           }
@@ -70,7 +70,7 @@ export function useFeeds(tab: string, t: (key: string, vars?: Record<string, str
   }, [process]);
 
   useEffect(() => {
-    if (tab === "changelog" || tab === "news") markSeen(tab);
+    if (tab === "news") markSeen(tab);
   }, [tab, markSeen]);
 
   return unread;

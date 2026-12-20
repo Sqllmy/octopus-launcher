@@ -9,6 +9,7 @@ import logo from "../assets/Octopus_logo.png";
 import CustomSelect from "./CustomSelect";
 import LanguagePicker from "./LanguagePicker";
 import { RUNTIMES, RuntimeRow } from "./SettingsView";
+import RuntimeBundle from "./RuntimeBundle";
 import SkinHead from "./SkinHead";
 import { CHANNELS } from "./UpdatesPanel";
 
@@ -301,6 +302,7 @@ export default function Onboarding({
             <>
               <h1>{t("wiz.java.title")}</h1>
               <p className="muted">{t("wiz.java.text")}</p>
+              <RuntimeBundle javas={javas} progress={javaProgress} />
               <div className="rt-list">
                 {RUNTIMES.map((m) => (
                   <RuntimeRow key={m} major={m} installed={javas.find((j) => j.managed && j.major === m)} progress={javaProgress[m]} onInstall={() => onInstallJava(m)} onRemove={() => onRemoveJava(m)} />

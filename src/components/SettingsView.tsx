@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, Coffee, Download, Eraser, Gamepad2, Info, Palette, FolderOpen, Package, Plug, SlidersHorizontal, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { Bell, Coffee, Download, Eraser, Gamepad2, Info, Palette, FolderOpen, Package, Plug, SlidersHorizontal, Stethoscope, type LucideIcon } from "lucide-react";
 import * as api from "../api";
 import type { AccountView, AppInfo, JavaInstall, JavaProgress, LogLine, Settings } from "../api";
 import { useTranslation } from "../i18n";
@@ -7,7 +7,7 @@ import { fmtSize } from "../util";
 import SkinHead from "./SkinHead";
 import ThemeSettings from "./ThemeSettings";
 import LanguagePicker from "./LanguagePicker";
-import { UI_SCALES } from "../uiScale";
+import { UI_SCALES, UI_SCALE_MAX, UI_SCALE_MIN, clampScale } from "../uiScale";
 import LocaleTools from "./LocaleTools";
 import type { CustomTheme } from "../theme";
 import CustomSelect from "./CustomSelect";
@@ -16,6 +16,8 @@ import NotificationSettings from "./NotificationSettings";
 import FactoryReset from "./FactoryReset";
 import { FeaturesPanels } from "./FeaturesView";
 import GlobalGameSettings from "./GlobalGameSettings";
+import JvmArgsEditor from "./JvmArgsEditor";
+import RuntimeBundle from "./RuntimeBundle";
 import UpdatesPanel, { type UpdateState } from "./UpdatesPanel";
 
 export type Section = "general" | "java" | "game" | "updates" | "notifications" | "integrations" | "features" | "diagnostics" | "about";
@@ -32,11 +34,6 @@ const SECTIONS: { id: Section; icon: LucideIcon }[] = [
 ];
 
 export const RUNTIMES = [25, 21, 17, 16, 8];
-const JVM_PRESETS = [
-  { id: "aikar", args: "-XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC -XX:+AlwaysPreTouch" },
-  { id: "shenandoah", args: "-XX:+UseShenandoahGC" },
-  { id: "zgc", args: "-XX:+UseZGC -XX:+ZGenerational" },
-];
 
 export function RuntimeRow({
   major,
@@ -156,11 +153,6 @@ export default function SettingsView({
     }
   };
 
-  const addPreset = (args: string) => {
-    const cur = settings.jvmArgs.trim();
-    if (!cur.includes(args)) onChange({ jvmArgs: (cur + " " + args).trim() });
-  };
-
   return (
     <div className="page">
       <div className="section-head">
@@ -256,6 +248,28 @@ export default function SettingsView({
                     <button key={v} role="radio" aria-checked={settings.uiScale === v} className={settings.uiScale === v ? "on" : ""} onClick={() => onChange({ uiScale: v })}>{v}%</button>
                   ))}
                 </div>
+                <div className="scale-fine">
+                  <input
+                    type="range"
+                    min={UI_SCALE_MIN}
+                    max={UI_SCALE_MAX}
+                    step={1}
+                    value={settings.uiScale || 100}
+                    aria-label={t("settings.gen.scaleFine")}
+                    onChange={(e) => onChange({ uiScale: clampScale(Number(e.target.value)) })}
+                  />
+                  <input
+                    type="number"
+                    min={UI_SCALE_MIN}
+                    max={UI_SCALE_MAX}
+                    step={1}
+                    value={settings.uiScale || ""}
+                    placeholder={t("settings.gen.scaleAuto")}
+                    aria-label={t("settings.gen.scaleFine")}
+                    onChange={(e) => e.target.value !== "" && onChange({ uiScale: clampScale(Number(e.target.value)) })}
+                  />
+                  <span className="muted">%</span>
+                </div>
               </section>
 
               <section className="panel pad-lg">
@@ -286,6 +300,7 @@ export default function SettingsView({
               <section className="panel pad-lg">
                 <h3>{t("settings.java.runtimes")}</h3>
                 <p className="muted small">{t("settings.java.runtimesHint")}</p>
+                <RuntimeBundle javas={javas} progress={javaProgress} />
                 <div className="rt-list">
                   {RUNTIMES.map((m) => (
                     <RuntimeRow
@@ -361,23 +376,7 @@ export default function SettingsView({
 
               <section className="panel pad-lg">
                 <h3>{t("settings.perf.jvm")}</h3>
-                <label className="field">
-                  <span>{t("settings.perf.jvmArgs")}</span>
-                  <input placeholder="-XX:+UseG1GC -Dfoo=bar" spellCheck={false} value={settings.jvmArgs} onChange={(e) => onChange({ jvmArgs: e.target.value })} />
-                  <small className="muted">{t("settings.perf.jvmHint")}</small>
-                </label>
-                <div className="chips">
-                  {JVM_PRESETS.map((p) => (
-                    <button key={p.id} className="chip" onClick={() => addPreset(p.args)} title={p.args}>
-                      + {t(`settings.perf.preset.${p.id}`)}
-                    </button>
-                  ))}
-                  {settings.jvmArgs && (
-                    <button className="chip" onClick={() => onChange({ jvmArgs: "" })}>
-                      <X size={13} className="ic" />{t("common.clear")}
-                    </button>
-                  )}
-                </div>
+                <JvmArgsEditor value={settings.jvmArgs} onChange={(v) => onChange({ jvmArgs: v })} />
               </section>
             </>
           )}

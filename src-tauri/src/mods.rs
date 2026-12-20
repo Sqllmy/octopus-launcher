@@ -219,8 +219,8 @@ pub async fn search(
     match source {
         "modrinth" => modrinth_search(client, kind, query, mc, loader, categories, sort, offset, limit.min(100)).await,
         "curseforge" => curseforge_search(client, kind, query, mc, loader, sort, offset, limit.min(50)).await,
-        "ftb" if !mc.is_empty() || !loader.is_empty() => bail!("FTB nie obsługuje filtrów wersji Minecrafta i loadera"),
-        "ftb" if kind == "modpack" => crate::ftb::search(client, query, sort, offset, limit as usize).await,
+        "ftb" if kind == "modpack" => crate::ftb::search(client, query, mc, loader, sort, offset, limit as usize).await,
+        "ftb" => bail!("FTB udostępnia tylko modpacki"),
         _ => bail!("Nieznane źródło: {source}"),
     }
 }

@@ -71,8 +71,8 @@ export default function InstancesView({
           onNew={onNew}
         />
         <div className="im-foot">
-          <button className="ghost sm" onClick={() => setFavs(true)}><Star size={14} className="ic" />{t("fav.title")}</button>
-          <button className="ghost sm" onClick={() => setUpd(true)}><RefreshCw size={14} className="ic" />{t("upd.globalButton")}</button>
+          <button className="ghost sm" title={t("fav.title")} onClick={() => setFavs(true)}><Star size={14} className="ic" /><span className="im-foot-lbl">{t("fav.title")}</span></button>
+          <button className="ghost sm" title={t("upd.globalButton")} onClick={() => setUpd(true)}><RefreshCw size={14} className="ic" /><span className="im-foot-lbl">{t("upd.globalButton")}</span></button>
         </div>
       </div>
       <div className="md-detail">{current && renderDetail(current, groups)}</div>

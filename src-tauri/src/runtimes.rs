@@ -184,8 +184,17 @@ pub async fn install(app: &AppHandle, client: &reqwest::Client, major: u32) -> R
             .await
             .map_err(|e| anyhow!("{e}"))??;
     }
-    let _ = tokio::fs::remove_dir_all(&dest).await;
-    tokio::fs::rename(&tmp, &dest).await?;
+    // poprzednia wersja zostaje jako kopia, dopóki nowa nie przejdzie weryfikacji (rollback przy błędzie)
+    let backup = root.join(format!(".java-{major}.bak"));
+    let _ = tokio::fs::remove_dir_all(&backup).await;
+    let had_old = dest.is_dir() && tokio::fs::rename(&dest, &backup).await.is_ok();
+    if let Err(e) = tokio::fs::rename(&tmp, &dest).await {
+        if had_old {
+            let _ = tokio::fs::rename(&backup, &dest).await;
+        }
+        let _ = tokio::fs::remove_dir_all(&tmp).await;
+        return Err(e.into());
+    }
     let _ = tokio::fs::remove_file(&archive).await;
 
     #[cfg(unix)]
@@ -194,10 +203,62 @@ pub async fn install(app: &AppHandle, client: &reqwest::Client, major: u32) -> R
         let _ = std::fs::set_permissions(java, std::fs::Permissions::from_mode(0o755));
     }
     if find_java(major).is_none() {
+        let _ = tokio::fs::remove_dir_all(&dest).await;
+        if had_old {
+            let _ = tokio::fs::rename(&backup, &dest).await;
+        }
         bail!("Po rozpakowaniu nie znaleziono pliku java");
     }
+    let _ = tokio::fs::remove_dir_all(&backup).await;
     java_progress(app, major, "done", 1, 1);
     Ok(())
+}
+
+/// Wynik instalacji jednej wersji w pakiecie.
+#[derive(serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct BundleItem {
+    pub major: u32,
+    /// "installed" | "skipped" | "failed" | "rolledBack"
+    pub status: &'static str,
+    pub error: Option<String>,
+}
+
+/// Instaluje wszystkie wersje z `SUPPORTED` po kolei (pomija już zainstalowane).
+/// Przy błędzie którejkolwiek wycofuje wersje doinstalowane w tym przebiegu, więc pakiet jest „wszystko albo nic”.
+pub async fn install_bundle(app: &AppHandle, client: &reqwest::Client) -> Vec<BundleItem> {
+    let mut out: Vec<BundleItem> = Vec::new();
+    let mut fresh: Vec<u32> = Vec::new();
+    for major in SUPPORTED {
+        if find_java(major).is_some() {
+            out.push(BundleItem { major, status: "skipped", error: None });
+            java_progress(app, major, "done", 1, 1);
+            continue;
+        }
+        match install(app, client, major).await {
+            Ok(()) => {
+                fresh.push(major);
+                out.push(BundleItem { major, status: "installed", error: None });
+            }
+            Err(e) => {
+                java_progress(app, major, "error", 0, 0);
+                out.push(BundleItem { major, status: "failed", error: Some(format!("{e:#}")) });
+                for m in fresh.drain(..) {
+                    if remove(m).is_ok() {
+                        if let Some(it) = out.iter_mut().find(|i| i.major == m) {
+                            it.status = "rolledBack";
+                        }
+                        java_progress(app, m, "rollback", 0, 0);
+                    }
+                }
+                // pozostałych wersji nie ruszamy – lista pokazuje, co zostało pominięte
+                let rest: Vec<u32> = SUPPORTED.iter().copied().filter(|m| !out.iter().any(|i| i.major == *m)).collect();
+                out.extend(rest.into_iter().map(|major| BundleItem { major, status: "skipped", error: None }));
+                break;
+            }
+        }
+    }
+    out
 }
 
 pub fn remove(major: u32) -> Result<()> {

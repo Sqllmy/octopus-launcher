@@ -14,7 +14,7 @@ export interface CardDetail {
   url: string;
 }
 
-/** Szczegóły karty Trello (Roadmapa i Dziennik zmian) z przełącznikiem pełnego ekranu. */
+/** Szczegóły karty Trello (Aktualności) z przełącznikiem pełnego ekranu. */
 export default function CardModal({ card, onClose, startExpanded = false }: { card: CardDetail; onClose: () => void; startExpanded?: boolean }) {
   const { t } = useTranslation();
   const [full, setFull] = useState(startExpanded);

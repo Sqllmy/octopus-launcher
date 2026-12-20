@@ -15,6 +15,8 @@ pub struct Settings {
     /// Rozdzielczość okna gry (0 = domyślna) i tryb pełnoekranowy.
     pub window_width: u32,
     pub window_height: u32,
+    /// Domyślną rozdzielczość okna (1600×900 na ekranach > 2560×1440) ustawiamy tylko raz.
+    pub window_default_applied: bool,
     pub fullscreen: bool,
     /// Domyślna Java; `None` = autodetekcja.
     pub java_path: Option<String>,
@@ -52,7 +54,10 @@ pub struct Settings {
     /// Eksperymentalne: przywraca dawną przeglądarkę treści zamiast OctoHuba (domyślnie wyłączone).
     pub experimental_legacy_installer: bool,
     /// Pokazuje Roadmapę w menu bocznym (domyślnie ukryta).
-    pub show_roadmap: bool,
+    /// Testowe przyciski Ko-fi / Patreon w pasku bocznym (atrapy, bez żadnej akcji sieciowej).
+    pub show_support_buttons: bool,
+    /// Eksperymentalna zakładka „Znajomi” (wczesna alfa, sam szkielet).
+    pub experimental_friends: bool,
     /// Eksperymentalne: eksport paczek do formatu `.0cto` (Beta). Domyślnie włączony.
     pub experimental_octo_export: bool,
     /// Eksperymentalne: grupowanie wersji tej samej paczki na liście instancji. Domyślnie włączone.
@@ -78,6 +83,7 @@ impl Default for Settings {
             ram_min_gb: 1,
             window_width: 0,
             window_height: 0,
+            window_default_applied: false,
             fullscreen: false,
             java_path: None,
             azure_client_id: String::new(),
@@ -98,10 +104,11 @@ impl Default for Settings {
             intro_completed: false,
             experimental_octohub: false,
             experimental_legacy_installer: false,
-            show_roadmap: false,
+            show_support_buttons: false,
+            experimental_friends: false,
             experimental_octo_export: true,
             experimental_pack_grouping: true,
-            sidebar_side: "left".into(),
+            sidebar_side: "right".into(),
             animated_backgrounds: true,
             global_game: Default::default(),
             ui_scale: 0,
@@ -133,13 +140,12 @@ pub fn load() -> Settings {
     // kanały: stable | rc | nightly; dawne release → stable, notr/beta/opentest → nightly
     s.update_channel = crate::launcher_update::normalize_channel(&s.update_channel).into();
     s.theme = migrate_theme(&s.theme);
-    // skala: 0 (auto) albo 50–200 co 25; wartości spoza zakresu wracają do auto
+    // skala: 0 (auto) albo 50–200 z krokiem 1 %; wartości spoza zakresu wracają do auto
     if s.ui_scale != 0 && !(50..=200).contains(&s.ui_scale) {
         s.ui_scale = 0;
     }
-    s.ui_scale = if s.ui_scale == 0 { 0 } else { (s.ui_scale + 12) / 25 * 25 };
-    if s.sidebar_side != "right" {
-        s.sidebar_side = "left".into();
+    if s.sidebar_side != "left" {
+        s.sidebar_side = "right".into();
     }
     if s.queue_mode != "lifo" {
         s.queue_mode = "fifo".into();

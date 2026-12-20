@@ -37,6 +37,57 @@ pub fn icon_of(pack: &Value) -> Option<String> {
         .map(String::from)
 }
 
+/// Unikalne nazwy celów danego typu (`game` / `modloader`) ze wszystkich publicznych wersji paczki.
+fn pack_targets(p: &Value, ty: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for v in p["versions"].as_array().into_iter().flatten().filter(|v| !v["private"].as_bool().unwrap_or(false)) {
+        for t in v["targets"].as_array().into_iter().flatten().filter(|t| t["type"].as_str() == Some(ty)) {
+            let val = if ty == "game" { t["version"].as_str() } else { t["name"].as_str() };
+            if let Some(val) = val.map(str::to_lowercase) {
+                if !out.contains(&val) {
+                    out.push(val);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Czy któraś publiczna wersja paczki pasuje jednocześnie do wersji MC i loadera (puste = dowolne).
+pub(crate) fn pack_matches(p: &Value, mc: &str, loader: &str) -> bool {
+    if mc.is_empty() && loader.is_empty() {
+        return true;
+    }
+    let loader = loader.to_lowercase();
+    p["versions"].as_array().into_iter().flatten().filter(|v| !v["private"].as_bool().unwrap_or(false)).any(|v| {
+        let ts = v["targets"].as_array().cloned().unwrap_or_default();
+        let has = |ty: &str, f: &dyn Fn(&Value) -> bool| ts.iter().any(|t| t["type"].as_str() == Some(ty) && f(t));
+        (mc.is_empty() || has("game", &|t| t["version"].as_str() == Some(mc))) && (loader.is_empty() || loader == "vanilla" || has("modloader", &|t| t["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(&loader))))
+    })
+}
+
+/// Szczegóły paczki z krótkim cache w pamięci (filtrowanie wymaga pobrania wielu paczek; kolejne strony go nie powtarzają).
+async fn pack_detail(client: &reqwest::Client, id: u64) -> Option<Value> {
+    type Cache = std::sync::Mutex<std::collections::HashMap<u64, (std::time::Instant, Value)>>;
+    static C: std::sync::OnceLock<Cache> = std::sync::OnceLock::new();
+    let cache = C.get_or_init(Default::default);
+    if let Some((at, v)) = cache.lock().unwrap_or_else(|e| e.into_inner()).get(&id) {
+        if at.elapsed() < std::time::Duration::from_secs(600) {
+            return Some(v.clone());
+        }
+    }
+    let v = get(client, &format!("/modpack/{id}"), &[]).await.ok()?;
+    let mut g = cache.lock().unwrap_or_else(|e| e.into_inner());
+    if g.len() > 400 {
+        g.clear();
+    }
+    g.insert(id, (std::time::Instant::now(), v.clone()));
+    Some(v)
+}
+
+/// Górny limit kandydatów pobieranych przy aktywnych filtrach (każdy to osobne zapytanie do API).
+const FILTER_SCAN: usize = 96;
+
 fn hit_of(p: &Value) -> ModHit {
     ModHit {
         source: "ftb",
@@ -47,8 +98,8 @@ fn hit_of(p: &Value) -> ModHit {
         downloads: p["installs"].as_u64().unwrap_or(0),
         author: p["authors"][0]["name"].as_str().unwrap_or("FTB").to_string(),
         updated: p["refreshed"].as_u64().or_else(|| p["updated"].as_u64()).map(|n| n.to_string()).unwrap_or_default(),
-        loaders: Vec::new(),
-        game_versions: Vec::new(),
+        loaders: pack_targets(p, "modloader"),
+        game_versions: pack_targets(p, "game"),
         categories: p["tags"]
             .as_array()
             .into_iter()
@@ -58,10 +109,13 @@ fn hit_of(p: &Value) -> ModHit {
     }
 }
 
-pub async fn search(client: &reqwest::Client, query: &str, sort: &str, offset: u32, limit: usize) -> Result<Vec<ModHit>> {
+#[allow(clippy::too_many_arguments)]
+pub async fn search(client: &reqwest::Client, query: &str, mc: &str, loader: &str, sort: &str, offset: u32, limit: usize) -> Result<Vec<ModHit>> {
     let offset = offset as usize;
     let page = limit.clamp(12, 100);
-    let n = offset + page;
+    let filtering = !mc.is_empty() || (!loader.is_empty() && loader != "vanilla");
+    // przy filtrach przeglądamy szerszą listę kandydatów, bo część paczek odpadnie po sprawdzeniu wersji
+    let n = if filtering { FILTER_SCAN.max(offset + page) } else { offset + page };
     let q = query.trim();
     let list = if !q.is_empty() {
         get(client, &format!("/modpack/search/{n}"), &[("term", q.to_string())]).await?
@@ -76,15 +130,17 @@ pub async fn search(client: &reqwest::Client, query: &str, sort: &str, offset: u
     if q.is_empty() && !matches!(sort, "downloads" | "relevance" | "updated") {
         ids.sort_unstable_by(|a, b| b.cmp(a)); // „najnowsze” ≈ najwyższe ID
     }
-    let page: Vec<u64> = ids.into_iter().skip(offset).take(page).collect();
-    let packs: Vec<Option<Value>> = stream::iter(page.into_iter().map(|id| {
+    let window: Vec<u64> = if filtering { ids.into_iter().take(n).collect() } else { ids.into_iter().skip(offset).take(page).collect() };
+    let packs: Vec<Option<Value>> = stream::iter(window.into_iter().map(|id| {
         let client = client.clone();
-        async move { get(&client, &format!("/modpack/{id}"), &[]).await.ok() }
+        async move { pack_detail(&client, id).await }
     }))
     .buffered(8)
     .collect()
     .await;
-    Ok(packs.iter().flatten().filter(|p| !p["private"].as_bool().unwrap_or(false)).map(hit_of).collect())
+    let mut hits = packs.iter().flatten().filter(|p| !p["private"].as_bool().unwrap_or(false) && pack_matches(p, mc, loader));
+    let out: Vec<ModHit> = if filtering { hits.by_ref().skip(offset).take(page).map(hit_of).collect() } else { hits.map(hit_of).collect() };
+    Ok(out)
 }
 
 /// Cel instalacji z wersji FTB: (wersja MC, loader, wersja loadera).
@@ -184,4 +240,29 @@ pub async fn install_modpack(
     }
     log(app, "launcher", format!("Paczka FTB „{}” zainstalowana jako nowy profil", inst.name));
     Ok(inst)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn pack() -> Value {
+        json!({"versions":[
+            {"private":false,"targets":[{"type":"game","version":"1.18.2"},{"type":"modloader","name":"forge","version":"40.2.34"}]},
+            {"private":true,"targets":[{"type":"game","version":"1.21.1"},{"type":"modloader","name":"neoforge","version":"21"}]},
+        ]})
+    }
+
+    #[test]
+    fn filters_by_version_and_loader_on_same_release() {
+        let p = pack();
+        assert!(pack_matches(&p, "", ""));
+        assert!(pack_matches(&p, "1.18.2", "forge"));
+        assert!(pack_matches(&p, "1.18.2", "Forge"));
+        assert!(!pack_matches(&p, "1.18.2", "fabric"));
+        assert!(!pack_matches(&p, "1.21.1", "")); // wersja prywatna nie liczy się
+        assert_eq!(pack_targets(&p, "game"), vec!["1.18.2"]);
+        assert_eq!(pack_targets(&p, "modloader"), vec!["forge"]);
+    }
 }

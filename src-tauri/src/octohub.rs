@@ -156,10 +156,6 @@ pub async fn search(
         if src != "modrinth" && !categories.is_empty() {
             return (src, Vec::new(), Some(("skipped", "Filtr kategorii działa tylko w Modrinth".to_string())));
         }
-        if src == "ftb" && (!loader.is_empty() || !mc.is_empty()) {
-            // FTB nie filtruje po loaderze/wersji – wyniki byłyby niezgodne z filtrami
-            return (src, Vec::new(), Some(("skipped", "FTB nie obsługuje filtrów wersji i loadera".to_string())));
-        }
         let cats: &[String] = if src == "modrinth" { categories } else { &[] };
         match tokio::time::timeout(TIMEOUT, mods::search(client, src, kind, query, mc, loader, cats, sort, offset, limit)).await {
             Ok(Ok(h)) => (src, h, None),

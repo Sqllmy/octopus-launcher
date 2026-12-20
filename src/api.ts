@@ -60,6 +60,7 @@ export interface Settings {
   ramMinGb: number;
   windowWidth: number;
   windowHeight: number;
+  windowDefaultApplied: boolean;
   fullscreen: boolean;
   javaPath: string | null;
   azureClientId: string;
@@ -100,8 +101,8 @@ export interface Settings {
   experimentalOctohub: boolean;
   /** Eksperymentalne: dawna przeglądarka treści zamiast OctoHuba. */
   experimentalLegacyInstaller: boolean;
-  /** Roadmapa widoczna w menu bocznym. */
-  showRoadmap: boolean;
+  showSupportButtons: boolean;
+  experimentalFriends: boolean;
   /** Własny katalog instancji (pusty = domyślny). */
   instancesDir: string;
 }
@@ -128,7 +129,7 @@ export interface Progress {
 
 export interface JavaProgress {
   major: number;
-  stage: "download" | "extract" | "done" | "error";
+  stage: "download" | "extract" | "done" | "error" | "rollback";
   done: number;
   total: number;
 }
@@ -386,6 +387,12 @@ export const openInstanceDir = (id: string) => invoke<void>("open_instance_dir",
 
 export const detectJava = () => invoke<JavaInstall[]>("detect_java");
 export const installJava = (major: number) => invoke<void>("install_java", { major });
+export interface JavaBundleItem {
+  major: number;
+  status: "installed" | "skipped" | "failed" | "rolledBack";
+  error: string | null;
+}
+export const installJavaBundle = () => invoke<JavaBundleItem[]>("install_java_bundle");
 export const removeJava = (major: number) => invoke<void>("remove_java", { major });
 
 export const listInstances = () => invoke<Instance[]>("list_instances");

@@ -9,7 +9,7 @@ import ContentBrowser from "./components/ContentBrowser";
 import { configureNotifications, notify } from "./notifications";
 import { useFeeds } from "./useFeeds";
 import type { Section } from "./components/SettingsView";
-import { applyUiScale } from "./uiScale";
+import { applyUiScale, isOversizedDisplay } from "./uiScale";
 import { applyTheme, parseTheme, type CustomTheme } from "./theme";
 import { QueueProvider } from "./queue";
 import MissingFilesModal from "./components/MissingFilesModal";
@@ -24,8 +24,7 @@ import Sidebar, { type Tab } from "./components/Sidebar";
 import Splash from "./components/Splash";
 import MediaView, { type MediaPreset } from "./components/MediaView";
 import NewsView from "./components/NewsView";
-import ChangelogView from "./components/ChangelogView";
-import RoadmapView from "./components/RoadmapView";
+import FriendsView from "./components/FriendsView";
 import { useMotion } from "./useMotion";
 import Onboarding from "./components/Onboarding";
 import Intro from "./components/Intro";
@@ -100,6 +99,20 @@ export default function App() {
     if (uiScalePref === undefined) return;
     void applyUiScale(uiScalePref);
   }, [uiScalePref]);
+  // pierwsze uruchomienie: na ekranach > 2560×1440 domyślne okno gry to 1600×900 (jednorazowo; późniejsze zmiany użytkownika są respektowane)
+  const winDefault = settings ? settings.windowDefaultApplied : undefined;
+  const winCustom = settings ? settings.windowWidth > 0 || settings.windowHeight > 0 : false;
+  useEffect(() => {
+    if (winDefault !== false) return;
+    let off = false;
+    (async () => {
+      const big = !winCustom && (await isOversizedDisplay());
+      if (!off) setSettings((cur) => (cur && !cur.windowDefaultApplied ? { ...cur, windowDefaultApplied: true, ...(big ? { windowWidth: 1600, windowHeight: 900 } : {}) } : cur));
+    })();
+    return () => {
+      off = true;
+    };
+  }, [winDefault, winCustom]);
   const resetProgress = useCallback(() => setProgress(null), []);
   const [missing, setMissing] = useState<{ id: string; name: string; files: MissingFile[] } | null>(null);
   const [splash, setSplash] = useState(true);
@@ -142,8 +155,8 @@ export default function App() {
     if (t === "console") setUnread(0);
   };
   useEffect(() => {
-    if (settings && !settings.showRoadmap) setTab((cur) => (cur === "roadmap" ? "home" : cur));
-  }, [settings?.showRoadmap]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (settings && !settings.experimentalFriends) setTab((cur) => (cur === "friends" ? "home" : cur));
+  }, [settings?.experimentalFriends]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // przełączenie opcji działa od razu: widok, który znika z nawigacji, zamieniamy na jego odpowiednik
     setTab((cur) => (octohubOn && cur === "browse" ? "octohub" : !octohubOn && cur === "octohub" ? "browse" : cur));
@@ -192,7 +205,7 @@ export default function App() {
       listen<JavaProgress>("java-progress", (e) => {
         const p = e.payload;
         setJavaProgress((m) => ({ ...m, [p.major]: p }));
-        if (p.stage === "done" || p.stage === "error") {
+        if (p.stage === "done" || p.stage === "error" || p.stage === "rollback") {
           refreshJavas();
           setTimeout(() => setJavaProgress((m) => {
             const { [p.major]: _drop, ...rest } = m;
@@ -297,9 +310,14 @@ export default function App() {
       system: settings.systemNotifications,
     });
   }, [settings]);
-  const openAbout = () => {
-    openTab("about");
-  };
+  // Kreator (intro / pierwsza konfiguracja) i ekran startowy blokują klik w logo (panel marki) – nic nie reaguje pod spodem.
+  const wizardActive = splash || introForce || (introEnforced && !!settings && !settings.introCompleted) || (!!settings && !settings.setupCompleted);
+  // każde (ponowne) uruchomienie kreatora montuje go od nowa – zawsze od kroku 1
+  const [wizardRun, setWizardRun] = useState(0);
+  const setupDone = settings?.setupCompleted;
+  useEffect(() => {
+    if (setupDone === false) setWizardRun((n) => n + 1);
+  }, [setupDone]);
   useEffect(() => {
     const h = (e: Event) => {
       const target = String((e as CustomEvent).detail ?? "");
@@ -408,7 +426,7 @@ export default function App() {
     }
   };
 
-  const splashEl = splash ? <Splash ready={!!settings} theme={settings?.theme} channel={settings?.updateChannel} onLeaving={onSplashLeaving} onDone={onSplashDone} /> : null;
+  const splashEl = splash ? <Splash ready={!!settings} onLeaving={onSplashLeaving} onDone={onSplashDone} /> : null;
   if (!settings) return <>{null}{splashEl}</>;
 
   const account = accounts.find((a) => a.active) ?? null;
@@ -550,8 +568,7 @@ export default function App() {
                   update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }}
                 />
               )}
-              {tab === "roadmap" && <RoadmapView />}
-              {tab === "changelog" && <ChangelogView />}
+              {tab === "friends" && settings.experimentalFriends && <FriendsView />}
               {tab === "news" && <NewsView />}
               {(tab === "screenshots" || tab === "logs") && <MediaView mode={tab} instances={instances} preset={mediaPreset} />}
               {tab === "about" && <AboutView settings={settings} update={{ check: updCheck, busy: updBusy, error: updErr, onCheck: () => void checkLauncher(true) }} />}
@@ -573,12 +590,13 @@ export default function App() {
           account={account}
           onAccount={() => openTab("accounts")}
           onNew={() => setModal("new")}
-          onAbout={openAbout}
+          navLocked={wizardActive}
           version={appVersion}
           progress={progress}
           badges={feedUnread}
           octohub={octohubOn}
-          showRoadmap={!!settings.showRoadmap}
+          showSupport={!!settings.showSupportButtons}
+          friends={!!settings.experimentalFriends}
           installingName={phase === "installing" ? (playing?.name ?? selected?.name ?? "") : null}
         />
       </div>
@@ -594,6 +612,7 @@ export default function App() {
 
       {!settings.setupCompleted && (introEnforced ? settings.introCompleted : true) && !introForce && (
         <Onboarding
+          key={`wizard-${wizardRun}`}
           settings={settings}
           onChange={update}
           accounts={accounts}
