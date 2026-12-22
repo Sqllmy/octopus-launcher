@@ -38,8 +38,46 @@ fn parse(v: &str) -> Option<([u64; 3], Vec<String>)> {
         Some((c, p)) => (c, p.split('.').map(String::from).collect()),
         None => (v, vec![]),
     };
-    let mut it = core.split('.').map(|p| p.parse::<u64>().ok());
+    // SemVer 2.0: dokładnie trzy liczby bez zer wiodących (`0.01.1` i `1.2` nie są poprawnymi wersjami)
+    let nums: Vec<&str> = core.split('.').collect();
+    if nums.len() != 3 || nums.iter().any(|n| n.len() > 1 && n.starts_with('0')) {
+        return None;
+    }
+    let mut it = nums.iter().map(|p| p.parse::<u64>().ok());
     Some(([it.next()??, it.next()??, it.next()??], pre))
+}
+
+/// Naruszenia polityki wersjonowania (`docs/versioning.md`) – to lint dla twórców wydań, nie filtr kanałów.
+/// Zwraca kody: `invalid`, `leadingZero`, `rcNoDot` (np. `rc2` zamiast `rc.2`), `rcOnPatch` (RC dla wydania PATCH).
+#[cfg_attr(not(test), allow(dead_code))] // wykorzystywane przez testy i skrypty wydań
+pub fn policy_issues(version: &str) -> Vec<&'static str> {
+    let v = version.trim().trim_start_matches('v');
+    let v = v.split('+').next().unwrap_or_default();
+    let (core, pre) = match v.split_once('-') {
+        Some((c, p)) => (c, Some(p)),
+        None => (v, None),
+    };
+    let nums: Vec<&str> = core.split('.').collect();
+    if nums.len() != 3 || nums.iter().any(|n| n.is_empty() || !n.chars().all(|c| c.is_ascii_digit())) {
+        return vec!["invalid"];
+    }
+    let mut out = Vec::new();
+    let numeric_zero = |n: &str| n.len() > 1 && n.starts_with('0') && n.chars().all(|c| c.is_ascii_digit());
+    if nums.iter().any(|n| numeric_zero(n)) || pre.is_some_and(|p| p.split('.').any(numeric_zero)) {
+        out.push("leadingZero");
+    }
+    if let Some(first) = pre.and_then(|p| p.split('.').next()) {
+        let lower = first.to_ascii_lowercase();
+        if let Some(rest) = lower.strip_prefix("rc") {
+            if !rest.is_empty() && rest.chars().all(|c| c.is_ascii_digit()) {
+                out.push("rcNoDot");
+            }
+            if nums[2] != "0" {
+                out.push("rcOnPatch");
+            }
+        }
+    }
+    out
 }
 
 /// Pierwszy identyfikator prerelease `<litery><cyfry>` (np. `rc2`, `nightly1`) traktujemy jak `<litery>.<cyfry>`,
@@ -326,6 +364,45 @@ mod tests {
         let newer = json!([{"tag_name":"v0.3.0-notr.2","prerelease":true},{"tag_name":"v0.3.0","prerelease":false}]);
         assert_eq!(pick(&newer, "nightly").unwrap().tag, "v0.3.0");
         assert_eq!(pick(&newer, "release").unwrap().tag, "v0.3.0");
+    }
+
+    #[test]
+    fn documented_precedence_chain() {
+        use Ordering::*;
+        let chain = ["0.1.1-rc.4", "0.2.0-rc.1", "0.2.0-rc.2", "0.2.0", "0.2.1", "0.10.0"];
+        for w in chain.windows(2) {
+            assert_eq!(cmp_versions(w[0], w[1]), Less, "{} < {}", w[0], w[1]);
+            assert_eq!(cmp_versions(w[1], w[0]), Greater);
+        }
+        assert_eq!(cmp_versions("0.2.1", "0.2.1"), Equal);
+        // PATCH nie jest prereleasem: 0.2.1 jest zwykłym wydaniem Stable, a 0.2.1-rc.1 (wyjątek hotfixowy) stoi przed nim
+        assert_eq!(channel_of("0.2.1", false), Some("stable"));
+        assert_eq!(channel_of("0.2.1-rc.1", true), Some("rc"));
+        assert_eq!(cmp_versions("0.2.1-rc.1", "0.2.1"), Less);
+        assert_eq!(cmp_versions("0.2.0", "0.2.1-rc.1"), Less);
+    }
+
+    #[test]
+    fn policy_lint_flags_forbidden_forms() {
+        assert!(policy_issues("0.2.0").is_empty());
+        assert!(policy_issues("v0.2.0-rc.1").is_empty());
+        assert!(policy_issues("0.2.1").is_empty());
+        assert!(policy_issues("0.1.2-nightly1").is_empty());
+        assert_eq!(policy_issues("0.2.0-rc2"), vec!["rcNoDot"]);
+        assert_eq!(policy_issues("0.2.1-rc.1"), vec!["rcOnPatch"]);
+        assert_eq!(policy_issues("0.2.01"), vec!["leadingZero"]);
+        assert_eq!(policy_issues("0.2.0-rc.01"), vec!["leadingZero"]);
+        assert_eq!(policy_issues("0.2"), vec!["invalid"]);
+        assert_eq!(policy_issues("latest"), vec!["invalid"]);
+    }
+
+    #[test]
+    fn parser_rejects_leading_zeros_and_short_versions() {
+        assert!(parse("0.01.1").is_none());
+        assert!(parse("1.2").is_none());
+        assert!(parse("1.2.3.4").is_none());
+        assert!(parse("0.2.0-rc.1").is_some());
+        assert!(!in_channel("nightly", "v0.2.01", true));
     }
 
     #[test]

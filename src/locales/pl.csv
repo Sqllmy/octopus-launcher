@@ -991,3 +991,32 @@ brand.github,Repozytorium GitHub
 brand.settings,Ustawienia
 brand.news,Aktualności
 brand.hint,Esc lub kliknięcie poza panelem zamyka go.
+project.serverPack,Paczka serwerowa
+project.serverPackHint,Pobierz paczkę serwerową tej wersji
+project.serverPackDone,Zapisano {name}
+octo.tabExport,Eksport
+octo.tabOpen,Otwórz archiwum
+octo.items,Co dołączyć
+octo.files,{n} plików
+octo.estimate,Szacowany rozmiar: {size}
+octo.excluded,"logi, konta, sesje, cache i pliki .part nigdy nie są eksportowane"
+octo.archivePath,Ścieżka do pliku .zip lub .0cto
+octo.inspect,Podejrzyj
+octo.inspectHint,"Podgląd tylko do odczytu: nic nie jest rozpakowywane. Ścieżki z ../, bezwzględne, dowiązania symboliczne i bomby ZIP są oznaczane."
+octo.safe,Nie znaleziono zagrożeń
+octo.unsafe,Niebezpieczne archiwum – nie rozpakowuj go
+octo.reportInfo,{n} wpisów · {size} po rozpakowaniu · {packed} na dysku
+octo.manifest,Manifest
+octo.manifestInfo,"format v{v}, utworzony w launcherze {launcher}"
+octo.withWorlds,ze światami
+octo.more,…i {n} kolejnych wpisów
+octo.issue.zipSlip,Ścieżka wychodzi poza katalog docelowy (Zip Slip):
+octo.issue.absolutePath,Ścieżka bezwzględna:
+octo.issue.symlink,Dowiązanie symboliczne:
+octo.issue.tooManyEntries,Zbyt wiele wpisów (limit 100 000).
+octo.issue.tooLarge,Rozmiar po rozpakowaniu przekracza 6 GB.
+octo.issue.entryTooLarge,Pojedynczy plik powyżej 1 GB:
+octo.issue.zipBomb,Podejrzany współczynnik kompresji (bomba ZIP):
+octo.issue.manifest,manifest.json jest niepoprawny lub zbyt duży.
+octo.issue.manifestUnsupported,Manifest pochodzi z nowszej wersji formatu.
+octo.issue.noManifest,Brak manifest.json – to nie jest poprawny .0cto.

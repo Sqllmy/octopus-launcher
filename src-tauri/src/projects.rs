@@ -62,6 +62,8 @@ pub struct ProjectVersion {
     pub downloads: u64,
     pub filename: Option<String>,
     pub size: Option<u64>,
+    /// Paczka serwerowa tej wersji (tylko gdy źródło faktycznie ją udostępnia).
+    pub server_pack: Option<crate::server_pack::ServerPackInfo>,
 }
 
 #[derive(Serialize)]
@@ -314,6 +316,7 @@ pub async fn versions(
                         downloads: x["downloads"].as_u64().unwrap_or(0),
                         filename: file.and_then(|f| opt(f, "filename")),
                         size: file.and_then(|f| f["size"].as_u64()),
+                        server_pack: crate::server_pack::mr_info(&x["files"]),
                     }
                 })
                 .collect())
@@ -359,6 +362,7 @@ pub async fn versions(
                         downloads: x["downloadCount"].as_u64().unwrap_or(0),
                         filename: opt(x, "fileName"),
                         size: x["fileLength"].as_u64(),
+                        server_pack: crate::server_pack::cf_info(x),
                     }
                 })
                 .collect())
@@ -390,6 +394,7 @@ pub async fn versions(
                             downloads: 0,
                             filename: None,
                             size: None,
+                            server_pack: if kind == "modpack" { crate::server_pack::ftb_info() } else { None },
                         },
                     ))
                 })

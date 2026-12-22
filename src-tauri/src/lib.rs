@@ -25,7 +25,9 @@ mod mods;
 mod paths;
 mod projects;
 mod roadmap;
+mod archive;
 mod runtimes;
+mod server_pack;
 mod groups;
 mod octohub;
 mod skins;
@@ -1235,14 +1237,44 @@ async fn play_inner(app: &AppHandle, st: &AppState, settings: Settings, instance
 
 /// Eksport wybranych paczek do pliku `.0cto` (Beta) w `<dane>/exports/`.
 #[tauri::command]
-async fn export_0cto(instance_ids: Vec<String>, include_worlds: bool) -> Result<octo_pack::ExportResult, String> {
+async fn export_0cto(instance_ids: Vec<String>, items: Option<Vec<String>>) -> Result<octo_pack::ExportResult, String> {
     if !config::load().experimental_octo_export {
         return Err("Eksport .0cto jest wyłączony w ustawieniach (Eksperymentalne).".into());
     }
-    tauri::async_runtime::spawn_blocking(move || octo_pack::export(&instance_ids, include_worlds))
+    tauri::async_runtime::spawn_blocking(move || octo_pack::export(&instance_ids, items))
         .await
         .map_err(|e| e.to_string())?
         .map_err(err)
+}
+
+/// Pobiera paczkę serwerową wersji projektu (CurseForge / Modrinth / FTB) do `<dane>/exports/server-packs/`.
+#[tauri::command]
+async fn download_server_pack(app: AppHandle, state: State<'_, AppState>, source: String, project_id: String, version_id: String) -> Result<server_pack::ServerPackResult, String> {
+    server_pack::download(&app, &state.client, &source, &project_id, &version_id).await.map_err(err)
+}
+
+/// Plan eksportu `.0cto`: elementy instancji z szacowanym rozmiarem (tylko lista dozwolonych).
+#[tauri::command]
+async fn plan_0cto(instance_ids: Vec<String>) -> Result<Vec<octo_pack::ExportItem>, String> {
+    tauri::async_runtime::spawn_blocking(move || octo_pack::plan(&instance_ids))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(err)
+}
+
+/// Podgląd archiwum `.zip` / `.0cto` bez rozpakowywania (lista wpisów, manifest, ostrzeżenia bezpieczeństwa).
+#[tauri::command]
+async fn inspect_archive(path: String) -> Result<archive::ArchiveReport, String> {
+    tauri::async_runtime::spawn_blocking(move || archive::inspect(std::path::Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(err)
+}
+
+/// Pliki `.0cto` z katalogu eksportów (do szybkiego wyboru w podglądzie).
+#[tauri::command]
+fn list_exports() -> Vec<archive::ExportFile> {
+    archive::list_exports()
 }
 
 /// Metryki działającej gry (CPU / RAM / czas sesji) dla panelu obciążenia i nakładki.
@@ -1491,6 +1523,10 @@ pub fn run() {
             play,
             stop_game,
             export_0cto,
+            plan_0cto,
+            inspect_archive,
+            list_exports,
+            download_server_pack,
             is_busy,
             game_metrics,
             diagnose_instance,

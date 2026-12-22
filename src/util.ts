@@ -116,6 +116,25 @@ export function cmpSemver(a: string, b: string): number {
   return x.pre.length - y.pre.length;
 }
 
+/** Naruszenia polityki wersjonowania (`docs/versioning.md`); lustro `launcher_update::policy_issues`. */
+export function policyIssues(version: string): string[] {
+  const v = version.trim().replace(/^v/, "").split("+")[0];
+  const i = v.indexOf("-");
+  const core = i < 0 ? v : v.slice(0, i);
+  const pre = i < 0 ? null : v.slice(i + 1);
+  const nums = core.split(".");
+  if (nums.length !== 3 || nums.some((n) => !/^\d+$/.test(n))) return ["invalid"];
+  const out: string[] = [];
+  const zero = (n: string) => /^0\d+$/.test(n);
+  if (nums.some(zero) || (pre !== null && pre.split(".").some(zero))) out.push("leadingZero");
+  const first = pre?.split(".")[0]?.toLowerCase() ?? "";
+  if (first.startsWith("rc")) {
+    if (/^rc\d+$/.test(first)) out.push("rcNoDot");
+    if (nums[2] !== "0") out.push("rcOnPatch");
+  }
+  return out;
+}
+
 export type Channel = "stable" | "rc" | "nightly";
 
 /** Kanał, do którego należy dana wersja (lustro `launcher_update::channel_of`); `null` dla nieprawidłowego numeru. */

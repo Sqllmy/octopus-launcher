@@ -991,3 +991,32 @@ brand.github,GitHub repository
 brand.settings,Settings
 brand.news,News
 brand.hint,Esc or a click outside closes this panel.
+project.serverPack,Server pack
+project.serverPackHint,Download the server pack of this version
+project.serverPackDone,Saved {name}
+octo.tabExport,Export
+octo.tabOpen,Open archive
+octo.items,What to include
+octo.files,{n} files
+octo.estimate,Estimated size: {size}
+octo.excluded,"logs, accounts, sessions, cache and .part files are never exported"
+octo.archivePath,Path to a .zip or .0cto file
+octo.inspect,Inspect
+octo.inspectHint,"Read-only preview: nothing is extracted. Paths with ../, absolute paths, symlinks and zip bombs are flagged."
+octo.safe,No threats found
+octo.unsafe,Unsafe archive – do not extract it
+octo.reportInfo,{n} entries · {size} unpacked · {packed} on disk
+octo.manifest,Manifest
+octo.manifestInfo,"format v{v}, created by launcher {launcher}"
+octo.withWorlds,with worlds
+octo.more,…and {n} more entries
+octo.issue.zipSlip,Path escapes the target folder (Zip Slip):
+octo.issue.absolutePath,Absolute path:
+octo.issue.symlink,Symbolic link:
+octo.issue.tooManyEntries,"Too many entries (limit 100,000)."
+octo.issue.tooLarge,Unpacked size exceeds 6 GB.
+octo.issue.entryTooLarge,Single file over 1 GB:
+octo.issue.zipBomb,Suspicious compression ratio (zip bomb):
+octo.issue.manifest,manifest.json is invalid or too large.
+octo.issue.manifestUnsupported,Manifest comes from a newer format version.
+octo.issue.noManifest,manifest.json is missing – not a valid .0cto.

@@ -1,8 +1,9 @@
 # Format `.0cto` (Beta)
 
 Plik `.0cto` (zero zamiast litery „o”) to **archiwum ZIP** ze zmienionym rozszerzeniem. Format jest eksperymentalny
-(`beta: true`) i może się zmienić; zgodność kontroluje pole `formatVersion`. Obecnie launcher obsługuje tylko
-**eksport** (Ustawienia instancji → przycisk „Eksportuj do .0cto”); pliki trafiają do `<dane>/exports/`.
+(`beta: true`) i może się zmienić; zgodność kontroluje pole `formatVersion`. Launcher obsługuje **eksport** (Ustawienia instancji → „Eksportuj do .0cto”: panel z wyborem folderów i plików oraz szacowanym rozmiarem;
+pliki trafiają do `<dane>/exports/`) i **podgląd** archiwów `.zip` / `.0cto` bez rozpakowywania (lista wpisów, manifest, wykrywanie
+Zip Slip, ścieżek bezwzględnych, dowiązań symbolicznych i bomb ZIP). Import nie jest jeszcze dostępny.
 
 ## Układ archiwum
 
@@ -17,7 +18,8 @@ instances/<key>/saves/…           (tylko gdy includesWorlds = true)
 
 Eksportowane są: `mods`, `config`, `defaultconfigs`, `resourcepacks`, `shaderpacks`, `datapacks`, `kubejs`, `scripts`,
 `options.txt`, `optionsof.txt`, `optionsshaders.txt`, `servers.dat` oraz opcjonalnie `saves`. Logi, crash-reporty,
-zrzuty ekranu, konta i tokeny **nigdy** nie są eksportowane. Dowiązania symboliczne są pomijane.
+zrzuty ekranu, konta, sesje, cache i pliki `.part`/`.log`/`.tmp`/`.lock` **nigdy** nie są eksportowane (twarde wykluczenie także
+w zagnieżdżonych katalogach). Dowiązania symboliczne są pomijane.
 
 ## `manifest.json` (formatVersion 1)
 

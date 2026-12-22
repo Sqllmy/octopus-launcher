@@ -1871,3 +1871,7 @@ html[data-anim="off"] .sup-btn, html[data-anim="off"] .sup-label { transition: n
 @media (max-width: 640px) { .brand-panel { grid-template-columns: minmax(0, 1fr); } .brand-hero { border-right: 0; border-bottom: 1px solid var(--border); padding: 20px; } .brand-hero img { width: 96px; height: 96px; } }
 html[data-anim="off"] .brand-panel { animation: none; }
 @media (prefers-reduced-motion: reduce) { .brand-panel { animation: none; } }
+.link-btn { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
+.octo-h { margin: 8px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+.octo-report { display: flex; flex-direction: column; gap: 10px; }
+.octo-report ul { margin: 6px 0 0; padding-left: 18px; }

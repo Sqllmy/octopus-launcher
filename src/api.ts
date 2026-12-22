@@ -218,7 +218,22 @@ export interface ProjectVersion {
   downloads: number;
   filename: string | null;
   size: number | null;
+  /** Paczka serwerowa tej wersji; `null` = źródło jej nie udostępnia. */
+  serverPack: ServerPackInfo | null;
 }
+
+export interface ServerPackInfo {
+  kind: "file" | "installer";
+  filename: string | null;
+  size: number | null;
+}
+export interface ServerPackResult {
+  path: string;
+  filename: string;
+  size: number;
+}
+/** Pobiera paczkę serwerową do `<dane>/exports/server-packs/` (adres wyznacza backend). */
+export const downloadServerPack = (source: string, projectId: string, versionId: string) => invoke<ServerPackResult>("download_server_pack", { source, projectId, versionId });
 
 export interface Changelog {
   format: "markdown" | "html";
@@ -501,7 +516,47 @@ export interface ExportResult {
   files: number;
 }
 /** Eksport paczek do formatu `.0cto` (Beta). */
-export const export0cto = (instanceIds: string[], includeWorlds: boolean) => invoke<ExportResult>("export_0cto", { instanceIds, includeWorlds });
+export const export0cto = (instanceIds: string[], items: string[]) => invoke<ExportResult>("export_0cto", { instanceIds, items });
+export interface ExportItem {
+  name: string;
+  isDir: boolean;
+  files: number;
+  size: number;
+  defaultOn: boolean;
+}
+/** Elementy instancji możliwe do eksportu (lista dozwolonych) wraz z szacowanym rozmiarem. */
+export const plan0cto = (instanceIds: string[]) => invoke<ExportItem[]>("plan_0cto", { instanceIds });
+
+export interface ArchiveEntry {
+  path: string;
+  size: number;
+  compressed: number;
+  isDir: boolean;
+}
+export interface ArchiveIssue {
+  code: string;
+  path: string | null;
+}
+export interface ArchiveReport {
+  path: string;
+  kind: "0cto" | "zip";
+  archiveSize: number;
+  entriesTotal: number;
+  entries: ArchiveEntry[];
+  uncompressedTotal: number;
+  manifest: { formatVersion: number; createdAt: number; launcherVersion: string; includesWorlds: boolean; instances: { name: string; mcVersion: string; loader: string; files: number }[] } | null;
+  issues: ArchiveIssue[];
+  safe: boolean;
+}
+export interface ExportFile {
+  path: string;
+  name: string;
+  size: number;
+  modified: number;
+}
+/** Podgląd `.zip` / `.0cto` bez rozpakowywania (z kontrolą Zip Slip / Zip Bomb). */
+export const inspectArchive = (path: string) => invoke<ArchiveReport>("inspect_archive", { path });
+export const listExports = () => invoke<ExportFile[]>("list_exports");
 export const isBusy = () => invoke<boolean>("is_busy");
 export const dashboardStats = () => invoke<DashboardStats>("dashboard_stats");
 export const stopGame = () => invoke<void>("stop_game");

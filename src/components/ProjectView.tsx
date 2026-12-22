@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, Heart, Scale, ArrowUpRight, CheckCircle2, ChevronRight, Clock, Download, Package, Puzzle, RefreshCw, User, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Heart, Scale, ArrowUpRight, CheckCircle2, ChevronRight, Clock, Download, Package, Puzzle, RefreshCw, Server, User, X } from "lucide-react";
 import * as api from "../api";
 import type { Changelog, ContentKind, Instance, Loader, ModHit, ProjectDetail, ProjectVersion } from "../api";
 import { useTranslation } from "../i18n";
@@ -88,6 +88,19 @@ function VersionRow({
   const [log, setLog] = useState<Changelog | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const queue = useQueue();
+  const [sp, setSp] = useState<{ phase: "idle" | "queued" | "busy" | "done" | "error"; text?: string; path?: string }>({ phase: "idle" });
+  const getServerPack = () => {
+    setSp({ phase: "queued" });
+    queue
+      .enqueue({
+        title: `${t("project.serverPack")}: ${v.name || v.versionNumber}`,
+        onStart: () => setSp({ phase: "busy" }),
+        run: () => api.downloadServerPack(source, projectId, v.id),
+      })
+      .then((r) => setSp({ phase: "done", text: `${r.filename} · ${fmtSize(r.size)}`, path: r.path }))
+      .catch((e) => setSp({ phase: "error", text: String(e) }));
+  };
 
   const toggle = async () => {
     setOpen((o) => !o);
@@ -131,6 +144,12 @@ function VersionRow({
               </span>
             ))}
         </div>
+        {v.serverPack && (
+          <button className="ghost sm" disabled={sp.phase === "queued" || sp.phase === "busy"} onClick={getServerPack} title={v.serverPack.filename ?? t("project.serverPackHint")}>
+            {sp.phase === "busy" ? <Spinner /> : sp.phase === "queued" ? <Clock size={14} className="ic" /> : <Server size={14} className="ic" />}
+            {t("project.serverPack")}
+          </button>
+        )}
         <button className="ghost sm" onClick={toggle}>
           {open ? t("project.hideChangelog") : t("project.changelog")}
         </button>
@@ -145,6 +164,13 @@ function VersionRow({
       </div>
       {warn && <small className="warn-text"><AlertTriangle size={13} className="ic" />{t("project.incompatible")}</small>}
       {state?.phase === "error" && <small className="bad-text">{state.text}</small>}
+      {sp.phase === "done" && sp.path && (
+        <small className="muted">
+          <CheckCircle2 size={13} className="ic" />{t("project.serverPackDone", { name: sp.text ?? "" })}{" "}
+          <button className="link-btn" onClick={() => api.revealInFileManager(sp.path!).catch(() => {})}>{t("octo.reveal")}</button>
+        </small>
+      )}
+      {sp.phase === "error" && <small className="bad-text">{sp.text}</small>}
       {open && (
         <div className="ver-log">
           {loading && <span className="muted small"><Spinner /> {t("common.loading")}</span>}
